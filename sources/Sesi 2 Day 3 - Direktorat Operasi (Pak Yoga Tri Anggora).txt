@@ -120,13 +120,6 @@ Yang jadi perhatian: kendaraan ODOL (Over Dimension Over Loading), yaitu kendara
 
 Dampaknya: kerusakan infrastruktur jalan, risiko kecelakaan naik, gangguan keselamatan lalu lintas.
 
-Salah satu kemungkinan pendekatan solusi yang sempat dibahas, pakai teknologi:
-
-- LiDAR: dapet data spasial dan identifikasi dimensi kendaraan
-- Machine Learning: pakai data hasil pengukuran dan latih model buat bantu identifikasi serta klasifikasi kendaraan
-
-Catatannya: pendekatan ini masih perlu kajian lanjut, pengujian, dan training data yang memadai sebelum bisa dipakai secara operasional.
-
 11. Layanan Preservasi
 
 Fokusnya pemeliharaan dan pemantauan kondisi infrastruktur jalan tol supaya tetap memenuhi standar pelayanan.
