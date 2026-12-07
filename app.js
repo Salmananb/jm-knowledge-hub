@@ -857,7 +857,7 @@ async function trackVisit(kind){
   const h={apikey:cfg.key,Authorization:"Bearer "+cfg.key,"Content-Type":"application/json"};
   try{
     if(kind==="open")await fetch(cfg.url.replace(/\/+$/,"")+"/rest/v1/hub_visits",{method:"POST",headers:h,body:JSON.stringify(body)});
-    await fetch(cfg.url.replace(/\/+$/,"")+"/rest/v1/hub_presence?on_conflict=visitor_id",{method:"POST",headers:{...h,Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({...body,last_seen:new Date().toISOString()})});
+    await fetch(cfg.url.replace(/\/+$/,"")+"/rest/v1/rpc/touch_presence",{method:"POST",headers:h,body:JSON.stringify({p_visitor_id:body.visitor_id,p_session_id:body.session_id,p_ip:body.ip,p_ua:body.ua,p_path:body.path,p_lang:body.lang,p_tz:body.tz,p_screen:body.screen})});
   }catch(e){}
 }
 function startTracking(){
