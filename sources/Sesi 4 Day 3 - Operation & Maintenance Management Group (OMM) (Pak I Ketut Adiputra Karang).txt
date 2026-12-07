@@ -1,0 +1,214 @@
+Sesi 4 Day 3 - Operation & Maintenance Management Group (OMM) (Pak I Ketut Adiputra Karang)
+
+Narasumber: Pak I Ketut Adiputra Karang
+
+Materi: pengelolaan operasional dan pemeliharaan jalan tol, arah strategis layanan, struktur OMM, SPM, sistem transaksi, pengelolaan lalu lintas, dan teknologi pendukung preservasi.
+
+1. Inisiatif strategis bidang operasi dan preservasi
+
+Arah pengembangan JM dibagi tiga tahap berdasarkan jangka waktu.
+
+1.1 Jangka Pendek (2025–2029)
+
+"Optimize Existing Portfolio, Engage and Better Understand Our Customer"
+
+Fokusnya: optimalkan portofolio dan infrastruktur yang sudah ada, sekalian naikin keterlibatan dengan pengguna jalan.
+
+Arahnya:
+
+- Optimalkan aset dan infrastruktur jalan tol yang sudah beroperasi
+- Naikin kualitas pelayanan operasional dan pemeliharaan
+- Pahami kebutuhan, karakteristik, dan ekspektasi pengguna jalan
+- Naikin kualitas pengalaman pengguna lewat perbaikan layanan
+
+1.2 Jangka Menengah (2030–2034)
+
+"Expand Service Offering and Value Proposition"
+
+Perusahaan diarahkan buat perluas penawaran layanan dan naikin nilai yang dikasih ke pengguna maupun pemangku kepentingan.
+
+Fokusnya:
+
+- Perluas jenis layanan yang tersedia
+- Kembangkan inovasi dalam pelayanan jalan tol
+- Naikin nilai tambah dari infrastruktur dan ekosistem bisnis yang dimiliki
+- Kembangkan layanan yang lebih sesuai kebutuhan pengguna
+
+1.3 Jangka Panjang (2035–2040)
+
+"Advancing into Global Infrastructure as a Service Stage"
+
+JM diarahkan buat kembangkan kapabilitas menuju konsep Infrastructure as a Service, dengan cakupan dan standar yang lebih luas.
+
+Arah ini nunjukin ambisi perusahaan: tidak cuma kelola infrastruktur jalan tol, tapi juga kembangkan layanan dan kapabilitas infrastruktur yang nilainya lebih luas.
+
+2. Struktur Operation & Maintenance Management Group
+
+OMM punya empat fungsi utama:
+
+- Toll Collection: kelola sistem dan proses pengumpulan pendapatan tol, termasuk pengembangan sistem transaksi dan pengendalian penerimaan
+- Traffic System: kelola sistem lalu lintas dan pelayanan informasi buat dukung kelancaran serta keselamatan pengguna jalan
+- Maintenance: kelola pemantauan dan manajemen pemeliharaan serta preservasi infrastruktur jalan tol
+- Traffic Data Modelling: kelola data lalu lintas dan bikin pemodelan buat dukung analisis, perencanaan, dan proyeksi kondisi lalu lintas
+
+Keempatnya saling nyambung buat jaga kelancaran operasional, kualitas pelayanan, dan keberlanjutan kondisi infrastruktur.
+
+3. Layanan operasional jalan tol
+
+Empat kelompok layanan:
+
+- Layanan Lalu Lintas dan Informasi: pemantauan kondisi lalu lintas, pengaturan arus kendaraan, penanganan gangguan, penyampaian informasi ke pengguna jalan
+- Layanan Transaksi: pengumpulan tarif tol, pengelolaan gerbang, penyediaan sistem pembayaran
+- Layanan Preservasi: pemeliharaan kondisi infrastruktur supaya tetap memenuhi standar pelayanan dan aman dipakai
+- Layanan Khusus: pelayanan tambahan yang dibutuhkan dalam kondisi tertentu buat dukung kenyamanan, keselamatan, dan kebutuhan pengguna
+
+4. Standar Pelayanan Minimal (SPM)
+
+SPM jadi acuan dalam penyelenggaraan pelayanan jalan tol. Pemenuhannya perlu biar pengguna dapet pelayanan sesuai standar yang ditetapkan.
+
+Delapan aspeknya:
+
+1. Kondisi Jalan Tol: kondisi fisik jalan tetap terjaga dan memenuhi persyaratan pelayanan
+2. Kecepatan Tempuh: kecepatan perjalanan pengguna sesuai standar pelayanan yang berlaku
+3. Aksesibilitas: kemudahan akses masuk dan keluar dari jalan tol
+4. Keselamatan: jaga keselamatan lewat kondisi infrastruktur, fasilitas keselamatan, dan penanganan potensi bahaya
+5. Mobilitas: jaga kelancaran pergerakan kendaraan dan minimalkan gangguan arus lalu lintas
+6. Unit Pertolongan: ketersediaan bantuan dan penanganan buat pengguna yang kena kondisi darurat
+7. Lingkungan: jaga aspek lingkungan di sekitar jalan tol supaya tetap memenuhi ketentuan pelayanan
+8. Rest Area: fasilitas tempat istirahat tersedia dan memenuhi standar pelayanan
+
+Pemenuhan semua aspek itu bagian penting dalam evaluasi kualitas pelayanan jalan tol.
+
+5. Toll Collection Department
+
+Fokusnya kelola sistem transaksi dan pengumpulan pendapatan tol.
+
+5.1 Sistem transaksi jalan tol
+
+Dua sistem utama, beda di mekanisme penarifan:
+
+- Sistem Transaksi Terbuka: tarifnya relatif tetap sesuai golongan kendaraan dan ketentuan ruas jalan tol
+- Sistem Transaksi Tertutup: transaksi berdasarkan jarak perjalanan. Tarif ditentukan dari titik masuk dan titik keluar, jadi proporsional dengan jarak tempuh
+
+Perbedaan utamanya di cara hitung tarif yang dikenakan ke pengguna.
+
+5.2 Sistem Pengumpulan Tol (SISPULTOL)
+
+SISPULTOL mendukung proses transaksi dan pengelolaan penerimaan tarif tol.
+
+Kriteria produk pengumpulan tol:
+
+- Cepat: proses transaksi singkat, tidak hambat arus kendaraan
+- Akurat: identifikasi kendaraan dan pengenaan tarif sesuai ketentuan
+- Mudah dan Sederhana: sistemnya mudah dipakai pengguna dan tidak rumit
+
+Kriteria pengelolaan pendapatan tol:
+
+- Zero Loss: mastiin seluruh pendapatan tol yang jadi hak perusahaan terkumpul dan tercatat benar
+- Aman: jamin keamanan transaksi dan penerimaan pendapatan
+- Efisien: optimalkan pengumpulan dan pengelolaan pendapatan, biaya dan proses yang tidak perlu diminimal
+
+Jadi pengembangan sistem pengumpulan tol tidak cuma soal kecepatan, tapi juga akurasi, keamanan, dan optimalisasi penerimaan.
+
+6. Traffic System Department
+
+Fokusnya kelola lalu lintas, keselamatan, dan penyediaan informasi buat pengguna jalan tol.
+
+Beberapa isu dan tantangan:
+
+6.1 Kepadatan Lalu Lintas
+
+Volume kendaraan tinggi di waktu dan ruas tertentu bikin kepadatan dan waktu tempuh naik.
+
+Tantangannya: gimana pantau, atur, dan tangani lalu lintas supaya kondisi perjalanan tetap terkendali.
+
+6.2 Penanganan Kendaraan ODOL
+
+Kendaraan Over Dimension Over Loading (ODOL) jadi tantangan operasional. Dimensi atau muatan melebihi ketentuan bisa naikin risiko kecelakaan dan percepat kerusakan jalan.
+
+Penanganannya butuh dukungan pengawasan, identifikasi kendaraan, dan teknologi buat bantu deteksi pelanggaran.
+
+6.3 Peningkatan Keselamatan Jalan Tol
+
+Keselamatan pengguna jadi prioritas. Ini mencakup pemantauan kondisi jalan, identifikasi potensi bahaya, penyediaan fasilitas keselamatan, dan naikin respons terhadap kejadian di tol.
+
+6.4 Pengelolaan Informasi Lalu Lintas
+
+Info lalu lintas harus tersedia tepat waktu dan mudah diakses. Dibutuhkan biar pengguna paham kondisi perjalanan: kepadatan, kecelakaan, gangguan operasional, maupun kondisi cuaca.
+
+7. Maintenance Department
+
+Fokusnya kelola pemeliharaan dan preservasi infrastruktur jalan tol.
+
+Ada perbedaan antara preservasi dan maintenance:
+
+- Preservasi: upaya pertahankan kondisi infrastruktur yang sudah ada supaya tetap baik dan cegah penurunan kualitas atau kerusakan lanjutan
+- Maintenance: kegiatan pemeliharaan atau perbaikan buat jaga maupun kembalikan kondisi infrastruktur supaya tetap memenuhi standar
+
+Singkatnya, preservasi lebih ke pertahankan kondisi dan cegah kerusakan, sedangkan maintenance mencakup pemeliharaan maupun perbaikan sesuai kebutuhan dan kondisi infrastruktur.
+
+7.1 Pembagian peran OMM dan JMTM
+
+- OMM: fokus pada pemantauan, pengawasan, dan manajemen kegiatan operasional serta pemeliharaan
+- JMTM: pelaksanaan atau eksekusi pekerjaan pemeliharaan dan preservasi di lapangan
+
+Jadi OMM mastiin kebutuhan pemeliharaan teridentifikasi dan terpantau, JMTM yang kerjain di lapangan.
+
+Pembagian ini nunjukin pemisahan antara fungsi manajemen dan pengawasan dengan fungsi pelaksanaan pekerjaan.
+
+8. Proses bisnis manajemen layanan pemeliharaan
+
+Siklusnya berkesinambungan:
+
+1. Perencanaan: identifikasi kebutuhan pemeliharaan, tentukan prioritas pekerjaan, susun rencana kegiatan berdasarkan kondisi infrastruktur
+2. Pelaksanaan: jalankan kegiatan pemeliharaan dan preservasi sesuai rencana
+3. Pengendalian: pantau pelaksanaan pekerjaan dan mastiin hasilnya sesuai standar serta target
+4. Pengelolaan Dukungan: kelola kebutuhan pendukung, termasuk teknologi, sumber daya, peralatan, dan informasi
+
+Hasil evaluasi jadi masukan buat perencanaan berikutnya.
+
+Jadi pengelolaan pemeliharaan bukan cuma kegiatan pas kerusakan terjadi, tapi siklus berkelanjutan: Perencanaan -> Pelaksanaan -> Pengendalian -> Pengelolaan Dukungan -> evaluasi -> perencanaan lagi.
+
+9. Teknologi pendukung preservasi
+
+JM pakai berbagai teknologi dan sistem digital buat dukung pemeliharaan dan preservasi jalan tol.
+
+9.1 Jasa Marga Integrated Maintenance Management System (JIMMS)
+
+Platform digital buat kelola kegiatan pemeliharaan infrastruktur jalan tol. Bagian dari digitalisasi proses manajemen pemeliharaan, mulai dari pengelolaan informasi sampai pemantauan kegiatan preservasi.
+
+9.2 Road Inspection Hawkeye 2000
+
+Teknologi inspeksi jalan buat bantu kumpulin data kondisi permukaan jalan dan evaluasi kondisi perkerasan lewat kendaraan inspeksi.
+
+Data hasil inspeksi jadi dasar buat tentukan kebutuhan dan prioritas pemeliharaan.
+
+9.3 Road Sweeper
+
+Kendaraan khusus buat bersihin permukaan jalan dari debu, pasir, dan material lain yang bisa ganggu kebersihan serta keselamatan.
+
+Pakainya bikin kegiatan kebersihan dan pemeliharaan lebih efisien.
+
+9.4 Bridge Inspection
+
+Teknologi dan metode pemeriksaan kondisi jembatan buat identifikasi potensi kerusakan pada struktur dan komponen jembatan.
+
+Diperlukan buat dukung pemeliharaan struktur jembatan dan jaga keselamatan infrastruktur.
+
+9.5 Water Level Monitoring System
+
+Sistem pantau ketinggian air buat deteksi kenaikan permukaan air yang bisa bikin genangan di area jalan tol.
+
+Infonya jadi dasar buat kasih peringatan dini dan antisipasi gangguan operasional.
+
+9.6 Early Warning System (EWS) – Automatic Rain Detector (ARR)
+
+Perangkat pemantauan curah hujan otomatis, bagian dari sistem peringatan dini buat identifikasi kondisi hujan yang bisa pengaruhi operasional jalan tol.
+
+ARR bantu perusahaan dapet info cuaca lebih cepat buat langkah antisipasi.
+
+9.7 Smart Road Light / Smart PJU
+
+Sistem penerangan jalan berbasis teknologi pintar buat kelola penerangan lebih efisien dan terpantau.
+
+Smart PJU dukung efisiensi energi dan naikin kualitas penerangan sepanjang jalan tol.

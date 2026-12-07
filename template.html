@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasa Marga Knowledge Hub</title>
+<meta name="description" content="Knowledge hub interaktif dari catatan sesi Kejasamargaan Day 1–Day 5.">
+<link rel="icon" href="__LOGO__">
+<style>__CSS__</style>
+</head>
+<body class="locked">
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <img src="__LOGO__" alt="Jasa Marga">
+      <div class="brand-text"><b>Knowledge Hub</b><span>Corporate Learning</span></div>
+    </div>
+    <div class="nav-label">Navigasi</div>
+    <nav class="nav" id="nav">
+      <button data-nav="dashboard" data-href="#/dashboard"><span class="ico">⌂</span> Dashboard</button>
+      <button data-nav="sessions" data-href="#/sessions"><span class="ico">▤</span> Semua sesi <span class="count">22</span></button>
+      <button data-nav="map" data-href="#/map"><span class="ico">⌘</span> Mind map</button>
+      <button data-nav="topics" data-href="#/topics"><span class="ico">◈</span> Topik & kategori</button>
+      <button data-nav="search" data-href="#/search"><span class="ico">⌕</span> Pencarian</button>
+      <button data-nav="paths" data-href="#/paths"><span class="ico">↗</span> Learning path</button>
+      <button data-nav="resources" data-href="#/resources"><span class="ico">▣</span> Sumber & istilah</button>
+      <button data-nav="data" data-href="#/data"><span class="ico">⚙</span> Data & pengaturan</button>
+    </nav>
+    <div class="sidebar-foot">
+      <div><span class="local-dot"></span> Data tersimpan lokal di browser</div>
+      <div class="small">Day 1–5 · <span id="sideCount">22</span> sesi</div>
+      <div class="small">v1.0 · <span id="sideDate"></span></div>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+      <div class="topsearch">
+        <span class="sico">⌕</span>
+        <input id="globalSearch" type="text" placeholder="Cari topik, istilah, proses…" autocomplete="off" aria-label="Pencarian global">
+        <kbd>/</kbd>
+      </div>
+      <div class="top-actions">
+        <span class="sync-pill" id="syncPill" title="Status Supabase"><span class="dot"></span> Lokal</span>
+        <span class="save-pill" id="savePill"><span class="dot"></span> Tersimpan</span>
+        <button class="icon-btn" id="searchTopBtn" title="Cari" aria-label="Cari">⌕</button>
+        <button class="icon-btn" id="themeBtn" title="Ganti tema" aria-label="Ganti tema">🌙</button>
+        <button class="icon-btn" id="lockBtn" title="Kunci aplikasi" aria-label="Kunci aplikasi">🔒</button>
+      </div>
+    </header>
+    <main class="content" id="content"></main>
+    <aside class="toc" id="toc"></aside>
+  </div>
+</div>
+<div id="lockScreen" class="lock-screen">
+  <form class="lock-card" id="lockForm" autocomplete="off">
+    <img src="__LOGO__" alt="Jasa Marga">
+    <div class="eyebrow">RESTRICTED LEARNING PORTAL</div>
+    <h1>Jasa Marga Knowledge Hub</h1>
+    <p>Masukkan kata kunci untuk membuka knowledge base.</p>
+    <label for="lockInput">Kata kunci</label>
+    <input id="lockInput" type="password" autocomplete="current-password" placeholder="••••••••••">
+    <button class="btn primary" type="submit">Buka portal</button>
+    <div id="lockError" class="lock-error"></div>
+    <div class="lock-note">Akses ini adalah gerbang UI, bukan enkripsi. Jangan bagikan kata kunci di repositori publik.</div>
+  </form>
+</div>
+<div id="toast" class="toast"></div>
+<script>window.KNOWLEDGE_DATA=__DATA__;</script>
+<script>__JS__</script>
+</body>
+</html>

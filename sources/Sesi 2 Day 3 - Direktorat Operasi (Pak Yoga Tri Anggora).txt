@@ -1,0 +1,227 @@
+Sesi 2 Day 3 - Direktorat Operasi (Pak Yoga Tri Anggora)
+
+Narasumber: Yoga Tri Anggora (Direktur Operasi)
+
+1. Fungsi Direktorat Operasi
+
+Tugasnya mastiin operasional jalan tol jalan baik: pelayanan ke pengguna jalan, kelola informasi lalu lintas, sampai pemanfaatan teknologi buat dukung operasional.
+
+Tiga fungsi utama:
+
+- Pelayanan Jalan Tol: pelayanan ke pengguna jalan, kelancaran lalu lintas, pengelolaan operasional
+- Data dan Pemodelan Lalu Lintas: kelola data lalu lintas, analisis dan pemodelan buat baca kondisi lalu lintas, perkiraan kebutuhan, dan dukung pengambilan keputusan
+- Teknologi Informasi dan Peralatan Operasi: kembangkan dan pakai IT serta peralatan operasional buat naikin efektivitas, efisiensi, dan kualitas layanan jalan tol
+
+2. Tugas Direktorat Operasi
+
+Ruang lingkup tugas utamanya:
+
+- Operasional dan Pemeliharaan: operasional jalan tol sesuai standar, dukung pemeliharaan fasilitas dan infrastruktur operasional
+- Data, Analisis, dan Proyeksi: kumpulkan, olah, analisis, proyeksikan data lalu lintas buat dasar perencanaan dan pengambilan keputusan
+- Keamanan dan Manajemen Risiko: jaga keamanan operasional, identifikasi dan kelola risiko yang bisa mengganggu pelayanan jalan tol
+- Teknologi Informasi dan Inovasi: kembangkan dan implementasikan teknologi buat naikin kualitas pelayanan, keselamatan, dan efisiensi operasional
+
+3. Mekanisme Lelang Konsesi Jalan Tol
+
+BPJT (Badan Pengatur Jalan Tol), di bawah Kementerian Pekerjaan Umum, yang nyelenggarakan lelang konsesi jalan tol.
+
+Beberapa poin:
+
+- Masa Konsesi: rata-rata sekitar 40 tahun. Badan usaha jalan tol dapet hak kelola jalan tol sesuai ketentuan perjanjian konsesi
+- Hak Pengusahaan Tarif: badan usaha jalan tol berhak memungut tarif dari pengguna jalan, bagian dari pengusahaan jalan tol
+- Penyesuaian Tarif: bisa disesuaikan tiap dua tahun berdasarkan inflasi, dengan tetap perhatiin pemenuhan SPM (Standar Pelayanan Minimal)
+- Kompetisi dalam Lelang: salah satu pertimbangannya penawaran tarif tol terendah per kilometer. Jadi salah satu faktor penentu pemenang lelang
+
+Pengusahaan jalan tol tidak cuma soal bangun infrastruktur, tapi juga investasi, pengelolaan konsesi, pelayanan, dan keberlanjutan bisnis.
+
+4. Ruang Lingkup Layanan Jalan Tol
+
+Layanan dibagi berdasarkan jenis pelayanan dan fungsi yang menjalankannya:
+
+- Layanan Lalu Lintas dan Informasi: ranah Direktorat Operasi. Pemantauan kondisi lalu lintas, penyampaian informasi ke pengguna jalan, penanganan kondisi operasional di jalan tol
+- Layanan Preservasi: saat ini di bawah Direktorat Teknik. Pemeliharaan dan penjagaan kondisi infrastruktur jalan tol supaya tetap memenuhi standar pelayanan
+- Layanan Tempat Istirahat: ranah bisnis layanan. Kelola dan kembangkan fasilitas tempat istirahat atau rest area
+- Layanan Transaksi: ranah Direktorat Operasi. Proses pembayaran tarif tol, kelola gerbang tol, naikin kemudahan transaksi pengguna jalan
+
+5. Proses Bisnis Direktorat Operasi
+
+Didukung beberapa entitas di Jasa Marga Group:
+
+- JMTO: dukung kegiatan operasional jalan tol, termasuk kelola transaksi, pelayanan lalu lintas, dan operasional jalan tol
+- JMTM: dukung kegiatan pemeliharaan dan pengelolaan infrastruktur jalan tol
+
+Kolaborasi ini biar kegiatan operasional dan pelayanan jalan tol jalan terintegrasi.
+
+6. Segmentasi Pengguna Jalan dan Pain Points
+
+Biar kualitas layanan naik, JM perlu paham karakter dan kebutuhan tiap kelompok:
+
+- Peak Traveler: perjalanan di periode mobilitas tinggi atau waktu puncak. Tantangannya kepadatan lalu lintas dan butuh info kondisi jalan dengan cepat
+- Daily Commuter: pakai tol secara rutin buat perjalanan sehari-hari, misalnya ke dan pulang dari kerja. Yang dibutuhkan: kelancaran, konsistensi waktu tempuh, keandalan layanan
+- Occasional User: tidak pakai tol secara rutin. Butuh info yang mudah dipahami, petunjuk perjalanan yang jelas, serta kemudahan pakai fasilitas dan layanan tol
+- Leisure Travelers: perjalanan buat rekreasi atau liburan. Kebutuhannya: info kondisi lalu lintas, fasilitas tempat istirahat, kenyamanan perjalanan
+
+Pemahaman segmentasi ini jadi dasar buat identifikasi pain points dan kembangkan layanan yang lebih sesuai kebutuhan pengguna.
+
+7. Arah Visi Pengembangan Jasa Marga
+
+Tiga arah utama:
+
+- Customer Centric: kebutuhan dan pengalaman pengguna jalan jadi salah satu fokus utama pengembangan layanan
+- Data Driven: data jadi dasar analisis, evaluasi, proyeksi, dan pengambilan keputusan operasional
+- Connected Ecosystem: bangun ekosistem yang saling terhubung lewat integrasi sistem, teknologi, informasi, dan berbagai pihak yang terlibat
+
+Ketiganya jadi landasan transformasi operasional jalan tol supaya lebih responsif, terintegrasi, dan berorientasi ke pengguna.
+
+8. Penguatan Teknologi Operasional
+
+JM naikin teknologi lewat pengembangan pusat kendali dan sistem informasi lalu lintas.
+
+8.1 Pusat Kendali
+
+Dua fasilitas yang mendukung pemantauan dan pengelolaan operasional:
+
+- JMTC (Jasa Marga Tollroad Command Center): pusat kendali buat pemantauan dan koordinasi kegiatan operasional jalan tol
+- JM Traffic Information Center: kelola dan sampaikan informasi lalu lintas ke pengguna jalan
+
+Keduanya bantu pemantauan kondisi jalan tol dan koordinasi penanganan berbagai kondisi operasional.
+
+8.2 Platform Intelligent Transportation System (ITS)
+
+JM kembangkan pemanfaatan ITS buat mengintegrasikan teknologi dalam pengelolaan lalu lintas dan operasional jalan tol.
+
+Salah satu platform yang dibahas: JID, bagian dari pengembangan ekosistem teknologi ITS Jasa Marga.
+
+Harapannya, ITS naikin efektivitas pemantauan, pengolahan informasi, dan pengambilan keputusan berdasarkan kondisi lalu lintas.
+
+9. Pengembangan Informasi Lalu Lintas Dinamis
+
+Informasi dinamis dibuat supaya lebih responsif terhadap kondisi aktual di jalan tol.
+
+Beberapa teknologi:
+
+- Dynamic Message Sign (DMS): papan informasi elektronik yang bisa menampilkan info lalu lintas secara dinamis, misalnya kondisi jalan, peringatan, dan informasi perjalanan
+- Dynamic Speed Limit (DSC): pengaturan batas kecepatan yang bisa disesuaikan dengan kondisi lalu lintas dan situasi jalan
+
+Dengan teknologi itu, pengguna dapet info yang lebih relevan dengan kondisi aktual, jadi bisa naikin keselamatan dan bantu kelancaran perjalanan.
+
+10. Peningkatan Keselamatan Jalan
+
+Keselamatan salah satu aspek penting dalam pengelolaan jalan tol. Teknologi dan data dipakai buat identifikasi potensi risiko dan naikin standar keselamatan.
+
+Beberapa teknologi dan pendekatan:
+
+- Weigh In Motion (WIM): ukur berat kendaraan saat kendaraan sedang bergerak, tidak perlu berhenti dulu. Bantu pengawasan kendaraan, terutama soal beban yang melintas
+- iRAP Star Rating: metode penilaian keselamatan infrastruktur jalan berdasarkan tingkat risiko dan fitur keselamatan. Hasilnya dipakai buat cari bagian jalan yang perlu ditingkatkan keselamatannya
+
+Penanganan Kendaraan ODOL
+
+Yang jadi perhatian: kendaraan ODOL (Over Dimension Over Loading), yaitu kendaraan dengan dimensi atau muatan melebihi ketentuan.
+
+Dampaknya: kerusakan infrastruktur jalan, risiko kecelakaan naik, gangguan keselamatan lalu lintas.
+
+Salah satu kemungkinan pendekatan solusi yang sempat dibahas, pakai teknologi:
+
+- LiDAR: dapet data spasial dan identifikasi dimensi kendaraan
+- Machine Learning: pakai data hasil pengukuran dan latih model buat bantu identifikasi serta klasifikasi kendaraan
+
+Catatannya: pendekatan ini masih perlu kajian lanjut, pengujian, dan training data yang memadai sebelum bisa dipakai secara operasional.
+
+11. Layanan Preservasi
+
+Fokusnya pemeliharaan dan pemantauan kondisi infrastruktur jalan tol supaya tetap memenuhi standar pelayanan.
+
+Platform digital dan teknologi yang dipakai:
+
+- JIMMS v2.4: platform digital buat kelola informasi dan kegiatan pemeliharaan infrastruktur
+- TROOPS (Tollroad Real-Time Operational Oversight Performance System): sistem buat pantau kegiatan operasional jalan tol secara real-time dan kasih gambaran kinerja operasional
+- Inspeksi Alat: periksa peralatan buat mastiin kondisi dan kelayakan perangkat yang dipakai di kegiatan operasional
+- Hawkeye: teknologi buat bantu pemeriksaan dan pengumpulan data kondisi jalan lewat perangkat inspeksi
+- Bridge Inspection MOOG: teknologi atau peralatan buat bantu inspeksi dan pemeriksaan kondisi jembatan
+
+Pakai platform digital dan teknologi inspeksi bikin pemantauan kondisi infrastruktur lebih terstruktur, dan keputusan pemeliharaan berbasis data.
+
+11.1 Early Warning System (EWS)
+
+Sistem peringatan dini buat antisipasi kondisi lingkungan yang bisa mengganggu operasional jalan tol.
+
+Yang jadi perhatian:
+
+- EWS Genangan: deteksi potensi genangan air di ruas jalan tol
+- Curah Hujan: pantau intensitas curah hujan buat bantu identifikasi potensi gangguan operasional karena cuaca
+
+Info itu jadi dasar antisipasi dan penanganan lebih awal, sebelum kondisi berkembang jadi gangguan yang lebih besar.
+
+11.2 Otomasi Layanan Preservasi
+
+Selain platform digital, ada pengembangan otomasi buat dukung kegiatan operasional dan pemeliharaan.
+
+Contohnya:
+
+- Road Sweeper: kendaraan atau peralatan otomatis buat bantu bersihin area jalan tol, jadi kebersihan dan kenyamanan tetap terjaga
+- Smart PJU: sistem Penerangan Jalan Umum (PJU) berbasis teknologi pintar buat kelola penerangan lebih efisien
+
+12. Pengembangan Sistem Transaksi Jalan Tol
+
+Beberapa tahapan dan teknologi yang jadi perhatian JM, terutama buat naikin kemudahan transaksi dan mengurangi ketergantungan ke proses manual.
+
+12.1 Single Lane Free Flow (SLFF)
+
+Sistem transaksi yang bikin kendaraan bisa bayar tanpa harus berhenti sepenuhnya di gerbang tol.
+
+Implementasinya masih ada variasi infrastruktur gerbang:
+
+- Gerbang yang masih punya barrier atau palang
+- Gerbang yang sudah tidak pakai barrier atau palang
+
+Jadi SLFF masih bisa ditemukan dalam beberapa konfigurasi infrastruktur yang berbeda.
+
+12.2 Multi Lane Free Flow (MLFF)
+
+Pengembangan sistem transaksi yang bikin kendaraan bisa transaksi tanpa harus berhenti di gerbang tol.
+
+Bedanya dengan SLFF: MLFF dirancang supaya kendaraan bisa lewat beberapa lajur secara bersamaan, tanpa barrier samping maupun palang gerbang.
+
+Arahnya: naikin kelancaran lalu lintas, kurangi antrean transaksi, dan kasih pengalaman perjalanan yang lebih seamless bagi pengguna jalan.
+
+13. Pengembangan Layanan Transaksi
+
+Selain sistem free flow, ada beberapa inovasi dan teknologi buat naikin layanan transaksi jalan tol.
+
+13.1 Transaksi RFID
+
+- RFID (Radio Frequency Identification): teknologi identifikasi kendaraan pakai frekuensi radio buat dukung proses transaksi
+- Travoy Go: layanan transaksi yang pakai teknologi RFID buat kasih kemudahan bayar ke pengguna jalan tol
+
+RFID jadi salah satu upaya sistem transaksi yang lebih praktis dan efisien.
+
+13.2 Otomasi Gerbang Tol
+
+- AVC (Automated Vehicle Classification): sistem klasifikasi kendaraan otomatis berdasarkan karakteristik kendaraan yang lewat
+
+Teknologi ini bantu proses identifikasi golongan kendaraan yang jadi dasar pengenaan tarif tol.
+
+13.3 Layanan Pelanggan
+
+Salah satu bentuk peningkatan layanan pelanggan: resi digital.
+
+Bukti transaksi tersedia dalam bentuk elektronik, jadi lebih mudah buat pengguna dapet dan simpan info transaksi.
+
+13.4 Data dan Analitik
+
+Data transaksi dan operasional juga dipakai buat dukung analisis serta evaluasi layanan.
+
+Yang jadi perhatian:
+
+- Waktu Tempuh: olah data buat tahu durasi perjalanan pengguna tol di ruas atau rute tertentu
+- Data Warehouse: kelola dan simpan data secara terstruktur buat kebutuhan analisis, pelaporan, dan pengambilan keputusan
+
+Pakai data itu kasih gambaran performa operasional, pola perjalanan pengguna, dan potensi peningkatan kualitas layanan.
+
+14. TROOPS (Tollroad Real-Time Operational Oversight Performance System)
+
+TROOPS dibahas dalam konteks digitalisasi pemantauan dan pengawasan kinerja operasional jalan tol.
+
+Sistem ini pantau kegiatan operasional secara real-time, jadi kondisi operasional bisa diketahui dan dievaluasi dari informasi yang tersedia.
+
+Pemanfaatannya jadi bagian dari upaya naikin visibilitas kegiatan operasional, bantu koordinasi, dan dukung evaluasi kinerja layanan jalan tol.

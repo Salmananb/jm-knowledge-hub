@@ -1,0 +1,282 @@
+Sesi 3 Day 5 - Procurement & Fixed Asset Group (PFA)
+
+Sesi ini soal peran PFA dalam pengadaan barang dan jasa serta pengelolaan aset JM. Mulai dari identifikasi kebutuhan sampai serah terima, regulasi, e-procurement, DRJM, dan metode pemilihan penyedia.
+
+1. Peran Procurement & Fixed Asset (PFA)
+
+Lima peran utama:
+
+1. Perencanaan dan Kebijakan Pengadaan
+- Susun rencana pengadaan berdasarkan kebutuhan perusahaan
+- Tetapkan kebijakan dan prosedur biar proses efektif, transparan, dan sesuai regulasi
+- Pastikan pengadaan selaras dengan anggaran dan prioritas
+
+2. Pelaksana Pemilihan Penyedia
+- Jalankan proses pemilihan vendor
+- Pastikan dipilih berdasarkan kualifikasi, kompetensi, harga, dan persyaratan
+- Jaga proses tetap kompetitif, objektif, akuntabel
+
+3. Monitoring, Evaluasi, dan Pengelolaan Data Penyedia
+- Pantau proses dan evaluasi kinerja penyedia
+- Kelola database penyedia JM
+- Pastikan info penyedia selalu mutakhir, termasuk status administrasi dan kualifikasi
+
+4. Pengelolaan dan Pengamanan Aset
+- Kelola aset supaya dimanfaatkan optimal
+- Pastikan aset tercatat, terinventarisasi, dan terdokumentasi jelas
+- Amankan aset dari kehilangan, penyalahgunaan, atau kerusakan
+
+5. Pengelolaan Sarana Prasarana, Logistik, Inventaris, dan Arsip
+- Kelola fasilitas dan sarana prasarana kantor
+- Atur distribusi serta ketersediaan logistik
+- Kelola inventaris dan administrasi arsip biar tertata
+
+2. Hubungan procurement dengan unit kerja
+
+- Unit Kerja Pengguna: yang butuh barang atau jasa buat dukung operasional dan bisnis. Menentukan spesifikasi dan kebutuhan
+- Unit Kerja Inisiator: yang menginisiasi atau mengusulkan kebutuhan pengadaan, lalu menyampaikannya ke fungsi terkait
+- Fungsi Procurement: kelola proses pengadaan dan pemilihan penyedia. Pastikan sesuai prosedur, regulasi, dan prinsip pengadaan
+- Fungsi Keuangan: pastikan anggaran tersedia dan pembiayaan sesuai, dukung administrasi pembayaran ke penyedia
+- Penyedia (Vendor): pihak eksternal yang sediakan barang atau jasa. Bertanggung jawab penuhi persyaratan, spesifikasi, dan kontrak
+
+Alurnya:
+
+Identifikasi kebutuhan -> Inisiasi pengadaan -> Procurement pilih penyedia -> Penyedia kerjakan -> Keuangan proses pembayaran
+
+3. Landasan dan regulasi pengadaan
+
+A. Regulasi eksternal: PER-2/MBU/03/2023
+
+Peraturan Menteri BUMN yang jadi landasan tata kelola dan kegiatan korporasi signifikan BUMN, termasuk pengadaan barang dan jasa.
+
+Tujuannya:
+
+- Pastikan proses sesuai Good Corporate Governance
+- Dorong transparansi dan akuntabilitas
+- Pastikan pengadaan efektif, efisien, dan beri nilai optimal
+
+B. Regulasi internal: SK 110/KPTS/2023
+
+Pedoman pelaksanaan pengadaan di lingkungan JM. Fungsinya:
+
+- Jabarkan ketentuan pengadaan di perusahaan
+- Atur prosedur dan mekanisme pemilihan penyedia
+- Tentukan tanggung jawab masing-masing pihak
+- Beri pedoman biar pelaksanaan konsisten dan terkontrol
+
+C. Implementasi
+
+Regulasi dipakai di semua tahapan: perencanaan, persiapan, pemilihan penyedia, pelaksanaan kontrak, serah terima, dan pembayaran.
+
+4. End-to-End (E2E) Procurement Process
+
+Enam tahapan:
+
+1. Identifikasi Kebutuhan: lihat barang atau jasa yang dibutuhkan dari kebutuhan operasional dan bisnis
+2. Perencanaan Pengadaan: susun rencana, tentukan anggaran, spesifikasi awal, jadwal, dan metode
+3. Persiapan Pengadaan: siapkan dokumen, spesifikasi teknis, persyaratan administrasi, dan ketentuan pemilihan
+4. Pemilihan Penyedia: seleksi atau tender buat dapet penyedia yang memenuhi syarat dan kasih penawaran terbaik
+5. Pelaksanaan dan Pengendalian Kontrak: pastikan kerja sesuai ruang lingkup, spesifikasi, jadwal, dan kontrak
+6. Serah Terima dan Pembayaran: pastikan barang atau jasa diterima sesuai syarat, dokumentasikan serah terima, proses pembayaran
+
+Contoh pengadaan komputer kantor: identifikasi kebutuhan -> tentukan jumlah, spesifikasi, anggaran, jadwal -> siapkan dokumen dan syarat teknis -> seleksi penyedia -> tetapkan penyedia dan tanda tangan kontrak -> periksa perangkat yang diterima, lalu bayar.
+
+5. Value for Money (VfM)
+
+Prinsip pengadaan buat dapet nilai terbaik dengan perhatikan biaya, kualitas, manfaat, dan risiko sepanjang siklus.
+
+Bukan sekadar cari harga termurah, tapi solusi yang kasih manfaat paling optimal terhadap biaya yang dikeluarkan.
+
+Tiga konsep:
+
+- Economy (ekonomis): dapet barang atau jasa dengan biaya wajar dan sesuai kebutuhan; hindari pengeluaran tidak perlu
+- Efficiency (efisiensi): maksimalin output dengan sumber daya yang ada; proses tidak buang waktu, biaya, dan tenaga
+- Effectiveness (efektivitas): hasil benar-benar penuhi kebutuhan dan tujuan; barang atau jasa bisa dipakai dan kasih manfaat sesuai tujuan
+
+Contoh: butuh 100 komputer. Vendor A lebih murah tapi kualitas dan garansinya lebih rendah. Vendor B sedikit lebih mahal, tapi spesifikasi lebih baik, garansi lebih panjang, biaya pemeliharaan lebih rendah. Di perspektif VfM, Vendor B bisa lebih baik karena nilai jangka panjangnya lebih optimal.
+
+Intinya: harga termurah belum tentu terbaik. Yang dicari kombinasi terbaik biaya, kualitas, manfaat, dan risiko.
+
+6. E-Procurement Jasa Marga
+
+Sistem pengadaan elektronik biar proses lebih transparan, efisien, terdokumentasi, dan mudah dipantau.
+
+Alurnya:
+
+1. DRJM – Daftar Rekanan Jasa Marga: database penyedia yang sudah daftar dan lewat verifikasi serta kualifikasi
+2. RUP – Rencana Umum Pengadaan: info rencana kebutuhan pengadaan perusahaan
+3. Tender: pemilihan penyedia lewat kompetisi sesuai metode dan ketentuan
+4. E-Catalogue: katalog elektronik berisi spesifikasi dan harga barang atau jasa
+5. E-Invoice: sistem elektronik buat pengajuan dan administrasi tagihan penyedia
+6. E-Dashboard: sarana pantau informasi dan perkembangan proses pengadaan secara terintegrasi
+
+Sistem ini dukung digitalisasi procurement dari pengelolaan penyedia, perencanaan, pemilihan, transaksi, sampai monitoring.
+
+7. DRJM (Daftar Rekanan Jasa Marga)
+
+A. Pengertian
+
+Database penyedia barang dan jasa yang terdaftar di sistem pengadaan JM. Instrumen buat pastikan akses ke penyedia yang memenuhi syarat administrasi, teknis, dan kualifikasi sesuai bidang usahanya.
+
+Penyedia yang mau ikut pengadaan harus lewat pendaftaran dan pemeriksaan sesuai ketentuan.
+
+B. Fungsi utama
+
+1. Database terpusat penyedia: pusat info penyedia terdaftar, mudahkan cari berdasarkan bidang, spesialisasi, dan kualifikasi; hindari data vendor tersebar di tiap unit
+2. Verifikasi identitas dan legalitas: pastikan identitas penyedia bisa dipertanggungjawabkan, periksa dokumen legalitas dan administrasi, kurangi risiko kerja sama dengan pihak tanpa legalitas
+3. Evaluasi kualifikasi: pastikan kemampuan sesuai pekerjaan, pertimbangkan pengalaman, kompetensi, kapasitas, dan bidang usaha
+4. Permudah pemilihan penyedia: beri referensi yang sudah terdaftar dan memenuhi syarat, percepat administrasi dan pemeriksaan awal
+5. Monitoring dan evaluasi kinerja vendor: kelola info status penyedia, evaluasi performa, jadi referensi kelayakan pengadaan berikutnya
+6. Mitigasi risiko pengadaan: kurangi risiko administrasi dan legalitas, identifikasi penyedia bermasalah, dukung pengendalian bagi yang kena pembatasan atau sanksi
+
+C. Kenapa penting
+
+Kualitas penyedia berdampak langsung ke keberhasilan pengadaan dan operasional.
+
+- Reliability: pastikan kerja sama dengan penyedia yang kualifikasinya sesuai
+- Transparency: dukung transparansi administrasi dan info penyedia
+- Efficiency: kurangi waktu pemeriksaan awal vendor
+- Risk Management: kurangi risiko penyedia tidak memenuhi syarat atau gagal menyelesaikan pekerjaan
+- Accountability: sediakan rekam info penyedia buat evaluasi dan pertanggungjawaban
+
+Contoh: JM butuh kontraktor pemeliharaan jalan tol. Dengan DRJM, bisa cari penyedia yang klasifikasi usaha dan pengalamannya relevan di konstruksi atau pemeliharaan jalan. Identifikasi kandidat jadi lebih terarah.
+
+D. Landasan SK 110/KPTS/2023: Pasal 107 dan 112
+
+Pengelolaan DRJM berkaitan dengan Pasal 107 dan Pasal 112. Kedua pasal jadi rujukan ketentuan pengelolaan dan administrasi penyedia.
+
+Substansi spesifik tiap pasal perlu dicocokkan dengan dokumen SK 110/KPTS/2023 yang berlaku, supaya tidak salah interpretasi.
+
+E. Tahapan pendaftaran dan pengelolaan DRJM
+
+1. Pendaftaran Penyedia: registrasi dan sampaikan info serta dokumen persyaratan
+2. Verifikasi dan Kualifikasi: periksa legalitas, administrasi, dan kemampuan
+3. Klarifikasi Penyedia: minta penjelasan atau dokumen tambahan kalau ada yang belum jelas
+4. Evaluasi: nilai kesesuaian berdasarkan syarat dan kualifikasi
+5. Pemutakhiran Data: perbarui info dan status biar database tetap akurat
+
+F. Status penyedia
+
+- In Process: masih dalam proses pendaftaran, pemeriksaan, atau verifikasi
+- Verified: data dan dokumen sudah diverifikasi
+- Active: aktif di database DRJM sesuai ketentuan
+- Suspend: status ditangguhkan sementara, ada pembatasan
+- Blacklist: masuk daftar hitam karena pelanggaran yang memenuhi syarat sanksi
+
+Catatan: Verified dan Active tidak otomatis berarti menang tender atau pasti memenuhi seluruh syarat tiap pekerjaan. Kualifikasi tetap disesuaikan dengan kebutuhan pengadaan.
+
+8. RUP (Rencana Umum Pengadaan)
+
+A. Pengertian
+
+Dokumen atau informasi berisi rencana pengadaan barang dan jasa dalam periode tertentu. Beri gambaran ruang lingkup, anggaran, dan metode pengadaan.
+
+Perannya pastikan pengadaan tidak mendadak atau tanpa perencanaan.
+
+B. Tahapan pengusulan RUP
+
+1. Identifikasi Kebutuhan: unit kerja lihat barang atau jasa yang dibutuhkan buat operasional dan target
+2. Penetapan Cara Pengadaan: tentukan metode sesuai karakteristik, nilai, dan ketentuan
+3. Penyesuaian Usulan Program: selaraskan dengan program kerja dan prioritas perusahaan
+4. Penyusunan RAB: susun Rencana Anggaran Biaya buat estimasi dana
+5. Penetapan dan Usulan RUP: unit kerja tetapkan kebutuhan yang diusulkan
+6. Penyusunan RUP oleh Unit Pengadaan: fungsi pengadaan konsolidasikan usulan unit
+7. Pengesahan dan Pengumuman RUP: setelah disetujui, disahkan dan diumumkan sesuai mekanisme
+
+C. Kenapa penting
+
+- Transparansi rencana pengadaan
+- Bantu atur prioritas kebutuhan
+- Pastikan anggaran tersedia sebelum pengadaan jalan
+- Hindari pengadaan tidak terencana
+- Bantu procurement susun jadwal dan strategi
+- Mudahkan monitoring dan evaluasi realisasi
+
+Contoh: unit kerja butuh perangkat IT tahun depan. Idealnya sudah diidentifikasi dan masuk perencanaan, supaya anggaran dan pemilihan penyedia bisa disiapkan lebih awal.
+
+9. Metode pengadaan barang dan jasa
+
+Pemilihan metode disesuaikan dengan karakteristik kebutuhan, kompleksitas, nilai, kondisi pasar, dan ketentuan.
+
+A. Tender Umum / Seleksi Umum
+
+Penyedia yang memenuhi syarat boleh ikut secara terbuka.
+
+- Cari persaingan kompetitif
+- Penawaran sesuai dokumen pengadaan
+- Evaluasi administrasi, teknis, dan harga
+- Tujuannya dapet penyedia paling sesuai
+
+Contoh: pengadaan jasa konstruksi atau pemeliharaan tol dengan spesifikasi sudah ditentukan.
+
+B. Tender Terbatas / Seleksi Terbatas
+
+Pesuratnya dibatasi pada penyedia tertentu yang memenuhi kualifikasi atau syarat khusus.
+
+- Dipakai kalau butuh kompetensi atau spesialisasi tertentu
+- Peserta dipilih berdasarkan kriteria kualifikasi relevan
+- Evaluasi tetap dilakukan
+
+Contoh: pekerjaan dengan teknologi khusus yang hanya bisa dikerjakan penyedia dengan kompetensi tertentu.
+
+C. Penunjukan Langsung
+
+Tunjuk penyedia tertentu berdasarkan kondisi dan alasan yang diperbolehkan ketentuan.
+
+- Tidak lewat kompetisi tender umum
+- Harus punya dasar dan justifikasi yang bisa dipertanggungjawabkan
+- Tetap perhatikan kewajaran harga, kualifikasi, dan kontrak
+
+Contoh: kondisi yang butuh penyedia khusus atau penanganan segera sesuai kriteria perusahaan.
+
+D. Pengadaan Langsung
+
+Pengadaan langsung ke penyedia tanpa tender umum.
+
+- Umumnya buat kebutuhan dengan karakteristik atau nilai tertentu sesuai batasan regulasi
+- Administrasi dan evaluasi lebih sederhana
+- Tetap penuhi syarat dan prinsip pengadaan
+
+Contoh: beli barang atau jasa dengan nilai relatif kecil sesuai batasan pengadaan langsung.
+
+E. Penetapan Langsung
+
+Istilah ini tercatat di materi sebagai salah satu metode. Secara umum, penetapan langsung berarti penetapan penyedia berdasarkan ketentuan dan kriteria tertentu tanpa kompetisi tender umum.
+
+Yang perlu dibedakan: penetapan langsung dan penunjukan langsung tidak boleh dianggap identik tanpa lihat definisi resmi di SK 110/KPTS/2023.
+
+10. Perbandingan metode pengadaan
+
+- Tender Umum: kompetisi terbuka bagi penyedia yang memenuhi syarat
+- Tender Terbatas: kompetisi dengan peserta dibatasi berdasarkan kualifikasi
+- Penunjukan Langsung: tunjuk penyedia tertentu berdasarkan alasan yang diperbolehkan
+- Pengadaan Langsung: proses langsung dengan mekanisme lebih sederhana
+- Penetapan Langsung: penetapan penyedia lewat mekanisme khusus sesuai ketentuan
+
+Pemilihan metode tidak cuma berdasarkan kemudahan proses, tapi harus perhatikan tata kelola, transparansi, efisiensi, dan kepentingan perusahaan.
+
+11. Prinsip-prinsip penting dalam procurement
+
+1. Efisien: optimalkan sumber daya, waktu, dan biaya
+2. Efektif: hasil sesuai kebutuhan perusahaan
+3. Transparan: beri kejelasan info dan proses
+4. Terbuka dan kompetitif: kasih kesempatan ke penyedia yang memenuhi syarat sesuai metode
+5. Adil dan tidak diskriminatif: perlakukan penyedia objektif dan setara
+6. Akuntabel: seluruh proses bisa dipertanggungjawabkan
+
+12. Kesimpulan sesi
+
+PFA berperan penting dukung keberlangsungan operasional JM lewat pengadaan dan pengelolaan aset.
+
+Procurement bukan sekadar beli barang atau pilih vendor. Ini proses terintegrasi: identifikasi kebutuhan -> perencanaan anggaran -> pemilihan penyedia -> pengendalian kontrak -> serah terima dan pembayaran.
+
+Poin penting:
+
+- DRJM: database penyedia terverifikasi dan berkualifikasi sesuai kebutuhan
+- RUP: kebutuhan direncanakan sejak awal dan selaras dengan program serta anggaran
+- E-Procurement: dukung digitalisasi, transparansi, dan monitoring
+- Value for Money: cari manfaat optimal, bukan sekadar harga termurah
+- Regulasi: proses sesuai ketentuan eksternal dan internal
+- Fixed Asset: aset dikelola, diinventarisasi, dimanfaatkan, dan diamankan
+
+Insight utama: procurement itu fungsi strategis, karena keputusannya berdampak langsung ke efisiensi biaya, kualitas operasional, pengelolaan risiko, dan keberlanjutan bisnis JM.

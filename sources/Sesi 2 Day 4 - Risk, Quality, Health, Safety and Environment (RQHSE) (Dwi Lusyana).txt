@@ -1,0 +1,113 @@
+Sesi 2 Day 4 - Risk, Quality, Health, Safety and Environment (RQHSE) (Dwi Lusyana)
+
+Narasumber: Dwi Lusyana, Group Head.
+
+1. Struktur dan ruang lingkup RQHSE
+
+Empat departemen di lingkup fungsi RQHSE:
+
+1. Risk Strategy and Business Department
+2. Risk Planning and Reporting Department
+3. QHSE Management Department
+4. Internal Control over Financial Reporting (ICOFR)
+
+Fungsinya: mastiin risiko perusahaan teridentifikasi, dikelola, dan dikendalikan, sekaligus jaga kualitas, kesehatan, keselamatan, dan lingkungan kerja.
+
+2. Understanding Risk
+
+"Risk comes from not knowing what you're doing."
+
+Risiko juga dipahami sebagai:
+
+"Uncertainty that matters."
+
+Artinya: ketidakpastian yang bisa pengaruhi pencapaian tujuan perusahaan. Tidak semua ketidakpastian punya dampak sama, jadi perlu diidentifikasi dan diprioritaskan berdasarkan tingkat kepentingannya.
+
+3. Natural Process of Risk Management
+
+Manajemen risiko itu proses berkelanjutan, enam pertanyaan dasar:
+
+1. What am I trying to achieve? — apa tujuan yang mau dicapai
+2. What might affect me? — faktor apa yang bisa pengaruhi tujuan itu
+3. Which one is the most important? — risiko mana yang paling penting dan harus diprioritaskan
+4. What should I do? — tindakan apa yang harus dilakukan
+5. Did it work? — apakah mitigasinya sudah efektif
+6. What's new? — ada perubahan atau risiko baru yang perlu diperhatikan
+
+Ini siklus continuous improvement, bukan kegiatan yang cuma dilakukan sekali.
+
+4. Balancing Risk
+
+Perusahaan perlu seimbang antara berani ambil risiko dan kemampuan menanggung konsekuensinya.
+
+Tiga konsep:
+
+- Risk Appetite: tingkat risiko yang bersedia diambil perusahaan buat capai tujuan bisnis
+- Risk Tolerance: batas variasi atau penyimpangan risiko yang masih bisa diterima
+- Risk Capacity: kemampuan maksimum menanggung risiko tanpa ancam keberlangsungan bisnis
+
+Ketiganya harus selaras, biar perusahaan tetap bisa ambil peluang tanpa lewat dari batas kemampuan dan toleransi risikonya.
+
+5. Risk Owner (pemilik risiko)
+
+Manajemen risiko tanggung jawab bersama di semua tingkatan, bukan cuma departemen manajemen risiko.
+
+Tingkatannya:
+
+1. Corporate Level
+2. Division Level
+3. Department Level
+4. Section Level
+5. Individual Level
+
+Tiap tingkatan bertanggung jawab identifikasi, kelola, dan kendalikan risiko sesuai kewenangannya.
+
+6. Budaya sadar risiko (Risk Awareness Culture)
+
+Empat elemen yang tercatat:
+
+1. Commitment from the Tone at the Top: komitmen dan keteladanan pimpinan dalam menerapkan manajemen risiko
+2. Risk-Based Decision Management: tiap keputusan mempertimbangkan risiko yang mungkin muncul
+3. Early Awareness and Prevention: bangun kesadaran dini dan lakukan pencegahan sebelum risiko jadi masalah
+4. Open Communication: dorong komunikasi terbuka soal risiko, masalah, dan potensi ancaman
+
+Catatan: dua elemen lainnya belum tercatat di catatan sesi.
+
+7. Issue dan Black Swan
+
+- Issue: permasalahan yang pernah terjadi sebelumnya. Kejadian berikutnya tidak harus punya kondisi atau karakteristik yang sama persis
+- Black Swan: peristiwa sangat tidak terduga, di luar ekspektasi umum, dan dampaknya signifikan
+
+Pengalaman masa lalu bisa jadi referensi mengelola risiko, tapi tidak jamin kejadian berikutnya bakal mengikuti pola yang sama.
+
+8. Internal Control over Financial Reporting (ICOFR)
+
+Sistem pengendalian internal biar proses pelaporan keuangan jalan andal, akurat, dan sesuai ketentuan.
+
+Tahapan yang dibahas:
+
+1. Identifikasi Risiko (Risk Identification)
+2. Penilaian Risiko (Risk Assessment)
+3. Mitigasi Risiko (Risk Mitigation)
+4. Monitoring dan Evaluasi (Monitoring and Evaluation) — kemungkinan tahap keempat, perlu dikonfirmasi lagi dari materi presentasi
+
+9. Disaster Management
+
+Pengelolaan risiko dan penanganan keadaan darurat secara berkelanjutan.
+
+Siklusnya (disaster management cycle):
+
+1. Mitigation: kurangi potensi dampak bencana
+2. Preparedness: siapkan sumber daya, prosedur, dan kesiapan menghadapi bencana
+3. Response: tindakan saat bencana terjadi
+4. Recovery: pulihkan kondisi dan operasional setelah bencana
+
+Siklusnya berulang, biar kesiapan dan ketahanan organisasi naik terus.
+
+10. SIAP (Sadar, Ingatkan, Panggil)
+
+Pengingat sederhana buat bangun budaya keselamatan:
+
+- Sadar: punya kesadaran terhadap kondisi lingkungan dan potensi bahaya di sekitar
+- Ingatkan: ingatkan orang lain kalau lihat tindakan atau kondisi yang bisa membahayakan
+- Panggil: panggil bantuan atau lapor ke pihak terkait kalau ada kondisi berbahaya atau keadaan darurat

@@ -1,0 +1,102 @@
+Sesi 4 Day 4 - Customer Experience Management Group (Pak Ari)
+
+Narasumber: Pak Ari.
+
+1. Fungsi utama
+
+Customer Experience Management Group punya tiga fungsi utama:
+
+1. Pengelolaan Pengalaman Pengguna Jalan Tol (Customer Experience): kelola dan naikin pengalaman pengguna jalan tol saat pakai layanan Jasa Marga
+2. Pengelolaan Inovasi (Innovation Management): dorong pengembangan inovasi buat naikin kualitas layanan, efektivitas operasional, dan daya saing perusahaan
+3. Pengelolaan Marketing Komersial (Commercial Marketing Management): kelola strategi pemasaran komersial dan optimalkan potensi aset serta layanan komersial Jasa Marga Group
+
+2. Strategi transformasi layanan dan mitigasi
+
+Konsep utamanya:
+
+Melayani Sepenuh Hati
+
+Transformasi pengalaman lewat tahapan:
+
+EX -> CX -> BX -> MX -> TX
+
+- EX (Employee Experience): pengalaman karyawan bekerja dan kasih pelayanan
+- CX (Customer Experience): pengalaman pelanggan atau pengguna jalan tol
+- BX (Business Experience): pengalaman dalam proses dan layanan bisnis
+- MX (Multiple Experience): integrasi pengalaman lewat berbagai ekosistem dan interaksi
+- TX (Total Experience): pengalaman menyeluruh yang mengintegrasikan semuanya
+
+3. Strategi Total Excellence
+
+Fokusnya naikin kualitas pengalaman secara menyeluruh lewat empat pendekatan:
+
+1. EX – Employee Experience: peningkatan Human Capital Department secara end-to-end biar pengalaman karyawan lebih baik
+2. CX – Customer Experience: naikin pengalaman dan keterlibatan pelanggan pakai layanan perusahaan
+3. BX – Business Experience: naikin kualitas layanan dan pengalaman dalam proses bisnis
+4. MX – Multiple Experience: integrasi pengalaman lewat kolaborasi lintas ekosistem (cross ecosystem)
+
+Keempatnya jadi fondasi buat wujudkan Total Experience (TX).
+
+4. Rangkuman program kerja
+
+Program kerja Customer Experience Management Group:
+
+1. Transformasi ekosistem layanan
+2. Pengembangan dan pengelolaan inovasi
+3. Strategi komersial
+4. Pengembangan roadmap Travoy
+
+5. Customer Journey Map
+
+Dipakai buat paham seluruh tahapan perjalanan pengguna jalan tol, dari sebelum masuk tol sampai habis perjalanan.
+
+Alur perjalannya:
+
+1. Pre-Journey: tahap sebelum pengguna mulai perjalanan
+2. Masuk Jalan Tol: pengguna mulai masuk ruas tol
+3. Tap In Gerbang Tol: transaksi masuk di gerbang
+4. Perjalanan Dimulai: pengguna lanjut jalan di tol
+5. Istirahat di Rest Area: pakai fasilitas tempat istirahat
+6. Meminta Bantuan Petugas: pengguna hubungi atau minta bantuan pas kena kendala
+7. Mendapatkan Bantuan Petugas: petugas kasih bantuan sesuai kebutuhan
+8. Tap Out Gerbang Tol: transaksi keluar
+9. Keluar Jalan Tol: pengguna selesaikan perjalanan di ruas tol
+10. Post-Journey: tahap setelah perjalanan selesai, termasuk evaluasi pengalaman pengguna
+
+6. CX100
+
+Indikator buat ukur pengalaman pelanggan lewat tiga aspek:
+
+- Ease: kemudahan pengguna akses dan pakai layanan
+- Emotion: perasaan dan respons emosional pengguna selama dapat layanan
+- Effectiveness: efektivitas layanan dalam penuhi kebutuhan dan selesaikan masalah pengguna
+
+Ketiganya bantu evaluasi kualitas pengalaman pengguna lebih menyeluruh.
+
+7. Innovation Management Department
+
+Berperan dorong pengembangan inovasi lewat kompetisi dan kolaborasi di berbagai tingkatan.
+
+Wadah kompetisi inovasi:
+
+1. JMIC (Jasa Marga Innovation Competition) – Internal
+   Kompetisi inovasi di lingkungan internal JM. Inovasi terbaik berkesempatan lanjut ke kompetisi nasional
+2. TKMPN (Temu Karya Mutu dan Produktivitas Nasional) – Nasional
+   Kompetisi inovasi tingkat nasional. Pencapaian yang dicatat: Diamond sampai tingkat internasional
+3. Internasional (Global)
+   Pengembangan inovasi lewat inkubasi. Replikasi inovasi biar bisa diterapkan lebih luas
+4. I2RI (Indonesia Infrastructure Research and Innovation Institute)
+   Wadah riset dan inovasi di bidang infrastruktur Indonesia
+
+8. Overview Commercial Management
+
+Fokusnya kembangkan potensi komersial dan optimalkan aset perusahaan, terutama di rest area dan layanan digital.
+
+Ruang lingkup kerja:
+
+1. Pedoman Standardisasi Pelayanan dan Desain Rest Area JM Group
+   Susun pedoman standardisasi pelayanan dan desain rest area di lingkungan JM Group. Jaga konsistensi kualitas fasilitas dan pelayanan
+2. Kajian Strategi dan Optimalisasi Aset Komersial pada Rest Area
+   Kaji potensi aset komersial. Optimalkan pemanfaatan aset buat naikin nilai bisnis perusahaan
+3. Pengembangan Marketing Komersial Travoy Apps
+   Kembangkan strategi pemasaran komersial lewat aplikasi Travoy. Manfaatkan ekosistem digital buat dukung layanan dan potensi komersial

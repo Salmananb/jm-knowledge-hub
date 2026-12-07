@@ -1,0 +1,66 @@
+Sesi 1 Day 2 - Concession Business Planning (Pak Fahmi)
+
+Group Head: Hendra Gunawan
+
+Arah dan fokus bisnis Jasa Marga
+
+- Amanah dari Danantara: Jasa Marga fokus mengambil alih jalan tol eksisting, alias brownfield.
+- Greenfield makin sulit karena banyak proyek tidak feasible secara bisnis dalam kondisi ekonomi sekarang.
+- Struktur organisasi Jasa Marga relatif lebih kecil dibanding perusahaan lain. Koordinasi antar divisi bisa lebih intens, dan ini membuka ruang pembelajaran lintas divisi.
+
+Fungsi dan lingkup tugas
+
+- Kinerja dan optimalisasi bisnis.
+- Administrasi korporasi.
+- Monitoring kinerja operasi dan konstruksi.
+- Investasi brownfield.
+
+Kompensasi tarif dan kebijakan pemerintah
+
+- Kementerian Keuangan bisa meminta kompensasi di luar ketentuan PPJT.
+- Contohnya akses jalan tol Summarecon Sentul. Kalau ada kebijakan atau permintaan dari pemerintah, kompensasi tarif bisa diajukan.
+- Kenaikan tarif tol dilakukan setiap dua tahun dan harus memenuhi Standar Pelayanan Minimum (SPM).
+
+Portofolio konsesi
+
+- 13 ruas tol dengan masa konsesi berakhir tahun 2044.
+
+Optimalisasi gerbang tol dan dynamic pricing
+
+Di ruas Trans Jawa ada gerbang tol penghubung ke ruas yang bukan milik Jasa Marga. Saat peak season atau peak hour, gerbang ini berpotensi bikin macet dan butuh tambahan personel operasional.
+
+Pertanyaannya, apakah gerbang itu bisa dihilangkan tanpa mengurangi pendapatan perusahaan?
+
+Masalah yang diangkat: bagaimana menentukan kendaraan yang mampu membayar tarif normal, yang hanya mampu kalau mendapat diskon, dan yang butuh skema tarif khusus lewat dynamic pricing.
+
+Ini butuh kolaborasi antara Marketing, IT, dan Bisnis.
+
+Konsep pribadi: dynamic pricing berbasis registrasi kendaraan
+
+- Mengadopsi konsep subsidi seperti yang diterapkan Pertamina. Pengguna tol bisa mendaftarkan nomor polisi lewat aplikasi Travoy.
+- Validasinya bisa otomatis atau manual, dengan melampirkan data pendukung untuk membuktikan kelayakan mendapat tarif khusus.
+- Data pendukung bisa berupa SKTM, slip gaji, atau dokumen lain yang relevan. Nilai pasar kendaraan juga berpotensi jadi indikator tambahan untuk menilai kemampuan ekonomi pengguna.
+- Nomor polisi yang sudah terdaftar bisa dikenali lewat CCTV, lalu sistem menerapkan tarif khusus otomatis dan langsung mendebit saldo sesuai tarif yang berlaku.
+
+Potensi kendala dan alternatif solusi
+
+- CCTV untuk membaca dan memvalidasi nomor polisi berpotensi menambah response time (RT) transaksi di gerbang tol.
+- Alternatif pertama: stiker RFID yang ditempelkan ke kendaraan, supaya identifikasi bisa dilakukan sebelum kendaraan mencapai titik transaksi.
+- Alternatif kedua: hubungkan registrasi nomor polisi dengan kartu e-Toll yang dipakai, dengan validasi satu kartu hanya untuk kendaraan yang sudah didaftarkan.
+- Perlu evaluasi response time eksisting sebagai baseline, lalu bandingkan dengan response time dari tiap alternatif.
+- Evaluasi juga perlu mempertimbangkan apakah manfaat dynamic pricing sebanding dengan tambahan waktu transaksi dan potensi antrean.
+- Perlu studi implementasi Electronic Toll Collection (ETC) di Jepang sebagai referensi pengembangan sistem.
+
+Karakteristik siklus bisnis jalan tol
+
+- Construction: tahap pembangunan dengan arus kas negatif (negative cash flow).
+- Payback Period: tahap pengembalian investasi.
+- Mature Period: jalan tol sudah mencapai kondisi bisnis yang matang dan menghasilkan arus kas lebih stabil.
+
+Penilaian potensi akuisisi saham
+
+Beberapa indikator yang dipakai:
+
+- EBITDA Margin > 50%.
+- Interest Coverage Ratio (ICR) > 1x.
+- Net Debt to EBITDA < 15x.

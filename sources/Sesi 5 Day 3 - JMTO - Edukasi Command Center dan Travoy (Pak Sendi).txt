@@ -1,0 +1,127 @@
+Sesi 5 Day 3 - JMTO - Edukasi Command Center dan Travoy (Pak Sendi)
+
+Narasumber: Pak Sendi
+
+Materi: peran JMTO dalam operasional jalan tol lewat teknologi, integrasi data lalu lintas, Command Center, AI, dan penyampaian informasi perjalanan lewat Travoy.
+
+1. Jasa Marga Tollroad Operator (JMTO)
+
+JMTO bagian dari Jasa Marga Group yang dukung kegiatan operasional jalan tol.
+
+Salah satu hal pentingnya: pakai teknologi buat pantau lalu lintas, kelola informasi, dan dukung koordinasi penanganan kondisi di lapangan.
+
+Di sini Command Center jadi pusat pengumpulan dan pengolahan informasi operasional, yang dipakai buat dukung pengambilan keputusan.
+
+2. Jasa Marga Tollroad Command Center (JMTC)
+
+JMTC itu pusat informasi dan pengendalian lalu lintas yang terintegrasi.
+
+Julukannya:
+
+"The Eye of Tollroad"
+
+Julukan itu gambarin perannya sebagai pusat pemantauan kondisi jalan tol dari berbagai sumber informasi dan teknologi pengawasan.
+
+Beberapa fungsi utama:
+
+- Pantau kondisi lalu lintas lewat CCTV dan perangkat pendukung lain
+- Kumpulkan informasi dari berbagai sumber data operasional
+- Olah informasi buat tahu kondisi aktual jalan tol
+- Dukung pengambilan keputusan dan koordinasi penanganan gangguan
+- Sediakan informasi yang bisa diteruskan ke pengguna lewat berbagai kanal layanan
+
+Dengan JMTC, informasi dari berbagai ruas tol bisa dikumpulkan dan dikelola lebih terintegrasi.
+
+3. Pemanfaatan Artificial Intelligence pada CCTV
+
+Salah satu pengembangan teknologi yang dibahas: pakai AI di sistem CCTV buat bantu pantau kondisi jalan tol.
+
+Pakai computer vision dan pengolahan video, CCTV tidak cuma jadi alat pantau visual, tapi juga bisa deteksi berbagai kondisi secara otomatis.
+
+Delapan kemampuan AI CCTV:
+
+1. Incident Detection: deteksi kejadian atau insiden di jalan tol yang bisa ganggu operasional maupun keselamatan
+2. Traffic Jam Detection: identifikasi kondisi kepadatan atau macet dari kendaraan yang terpantau
+3. Motorcycle Detection: deteksi keberadaan sepeda motor di area jalan tol
+4. Traffic Counting: hitung jumlah kendaraan yang lewat buat dapet data volume lalu lintas
+5. Plate Number Recognition: kenali nomor polisi lewat teknologi pengenalan karakter di gambar atau video
+6. Illegal Parking Recognition: identifikasi kendaraan yang berhenti atau parkir tidak semestinya di area tol
+7. People Detection: deteksi orang atau pejalan kaki di area tol yang bisa bikin risiko keselamatan
+8. Pothole Detection: deteksi lubang atau kerusakan permukaan jalan yang bisa bahayain pengguna
+
+AI ini bantu kurangi ketergantungan ke pemantauan CCTV manual. Sistem kasih informasi awal pas ada kondisi tertentu, terus petugas yang verifikasi dan tentukan tindakannya.
+
+4. Advanced Traveler Information System (ATIS)
+
+ATIS itu pendekatan kasih informasi perjalanan ke pengguna jalan dengan memanfaatkan teknologi dan integrasi data lalu lintas.
+
+Tujuannya: mastiin pengguna dapet informasi yang relevan buat bantu rencanakan dan jalanin perjalanan.
+
+Latar belakang pengembangannya:
+
+- Informasi Rute Perjalanan: pengguna butuh info kondisi rute yang bakal dilalui, termasuk lalu lintas dan potensi hambatan
+- Kebutuhan Informasi yang Meningkat: mobilitas masyarakat makin tinggi, jadi kebutuhan info perjalanan yang cepat dan akurat juga naik
+- Efektivitas Penyampaian Informasi Lalu Lintas: info harus disampaikan lewat kanal yang mudah diakses dan bisa jangkau pengguna
+- Peringatan Dini: info soal potensi bahaya, insiden, maupun gangguan operasional bantu pengguna antisipasi risiko kecelakaan dan hambatan
+
+Dengan ATIS, info lalu lintas tidak cuma dipakai petugas operasional, tapi juga langsung bisa dimanfaatkan pengguna jalan.
+
+5. Integrasi data dan informasi operasional
+
+Konsep utamanya: berbagai sumber data operasional dikumpulkan, diproses, terus disampaikan lagi ke pengguna jalan.
+
+Tiga tahapannya:
+
+INPUT - Pengumpulan Data
+
+Berbagai sumber dikumpulkan biar dapet gambaran kondisi aktual jalan tol:
+
+- CCTV: visual kondisi jalan
+- Radar: data pemantauan kendaraan
+- ITA: data dari sistem atau perangkat terkait lalu lintas
+- GPS: informasi posisi dan pergerakan kendaraan
+
+PROCESS - JMTC, Pengolahan Informasi
+
+Data dari berbagai sumber dikumpulkan dan diolah jadi info kondisi lalu lintas, dipakai buat pemantauan, analisis, dan koordinasi operasional.
+
+OUTCOME - Travoy, Penyampaian Informasi
+
+Info yang sudah diolah disampaikan ke pengguna lewat Travoy, salah satu kanal layanan informasi perjalanan.
+
+Ringkasannya:
+
+Input -> Process -> Outcome
+
+- Input: CCTV, Radar, ITA, dan GPS
+- Process: pengumpulan dan pengolahan data lewat JMTC
+- Outcome: informasi perjalanan yang disampaikan lewat Travoy
+
+Konsep ini nunjukin pentingnya integrasi antara perangkat pemantauan, pusat pengolahan informasi, dan aplikasi yang dipakai masyarakat.
+
+6. Travoy sebagai kanal informasi pengguna jalan
+
+Travoy itu aplikasi layanan digital Jasa Marga, salah satu media penyampaian informasi ke pengguna jalan tol.
+
+Aplikasi ini bagian dari ekosistem layanan informasi perjalanan yang didukung data operasional dan pemantauan lalu lintas.
+
+Dalam hubungannya dengan JMTC, Travoy jadi salah satu kanal penyampaian info ke pengguna.
+
+Ini penting karena data yang dikumpulkan dan diolah pusat kendali bakal lebih berguna kalau bisa diterjemahkan jadi informasi yang mudah dipahami dan dipakai masyarakat.
+
+Jadi integrasi JMTC dan Travoy nyambungkan kebutuhan internal perusahaan buat pantau operasional dengan kebutuhan eksternal pengguna buat dapet info perjalanan.
+
+7. One Call Center 133
+
+One Call Center 133 itu pusat komunikasi Jasa Marga buat layani kebutuhan informasi dan komunikasi pengguna jalan tol.
+
+Jadi salah satu kanal komunikasi langsung antara pengguna dan pengelola jalan tol.
+
+Beberapa prinsip utamanya:
+
+- Jaminan Service Excellent: kasih pelayanan baik ke pengguna lewat respons dan penanganan kebutuhan secara profesional
+- Percakapan Terekam: komunikasi direkam buat dukung evaluasi, pengawasan kualitas pelayanan, dan penelusuran kalau diperlukan
+- Jaminan Akurasi Informasi: info yang disampaikan harus akurat dan sesuai kondisi serta data operasional yang ada
+- Omnichannel: integrasikan berbagai kanal komunikasi, biar pengguna dapet layanan lewat media berbeda dengan pengalaman pelayanan yang konsisten
+
+Omnichannel bikin proses pelayanan tidak cuma bergantung ke satu media. Berbagai kanal jadi bagian dari sistem pelayanan yang saling terhubung.
