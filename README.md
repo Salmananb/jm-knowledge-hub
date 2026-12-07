@@ -16,7 +16,19 @@ A single-file, offline-capable knowledge platform built from the Kejasamargaan t
 
 The portal opens with a passphrase gate. Only a SHA-256 hash is stored in `app.js`; the passphrase itself is not in the repository. This is a **UI gate**, not encryption: the knowledge data is embedded in the HTML, so anyone with the file can read it. Do not use this as a substitute for real access control.
 
+## Learning flow
+
+- **Dashboard:** one button (`Mulai belajar` / `Lanjutkan`) opens the session you are reading, or the next unfinished one.
+- **Learning path:** sessions opened from a path keep that context (`?path=<id>`): step n/N, previous/next in path order, and the next step highlighted on the path page. Without a path, order is day then session number.
+- **Reading:** a progress bar in the top bar, and `Lanjut dari: <topic>` when you reopen an unfinished session. The page never scrolls there by itself.
+- **Closing a session:** `Cek pemahaman` asks you to recall before opening the key takeaways, then `Tandai selesai & lanjut ke: …`.
+- **Status:** `Belum` / `Dibaca` / `Selesai`, filterable on `Semua sesi`.
+
+Progress, reading position, and preferences stay in this browser's localStorage.
+
 ## Editing content
+
+Session pages open in reading mode. Turn on `Mode edit` (remembered per browser) to show the editing controls below. Anyone can turn it on.
 
 - **Session metadata:** `Edit sesi` on a session page.
 - **Topic content:** click `✎` or `✎ Edit konten` under a topic.

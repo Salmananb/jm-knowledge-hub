@@ -2,7 +2,7 @@
 "use strict";
 const EMBEDDED = window.KNOWLEDGE_DATA;
 const LOCK_HASH="e89b49685f3364ec27cd51c1771dd671b7b066256b4d3d9dbaa2c3bb95f6aed7";
-const DATA_KEY="jmhub.data.v1", PROG_KEY="jmhub.progress.v1", RECENT_KEY="jmhub.recent.v1", THEME_KEY="jmhub.theme", SAVED_KEY="jmhub.savedAt";
+const DATA_KEY="jmhub.data.v1", PROG_KEY="jmhub.progress.v1", RECENT_KEY="jmhub.recent.v1", THEME_KEY="jmhub.theme", SAVED_KEY="jmhub.savedAt", POS_KEY="jmhub.pos.v1", EDIT_KEY="jmhub.editMode";
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const clone=o=>JSON.parse(JSON.stringify(o));
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -30,6 +30,9 @@ const state={
   data:loaded,
   progress:getStore(PROG_KEY,{}),
   recent:getStore(RECENT_KEY,[]),
+  pos:getStore(POS_KEY,{}),
+  editMode:getStore(EDIT_KEY,false)===true,
+  rendered:null, resume:null,
   theme:storageOK?(localStorage.getItem(THEME_KEY)||"light"):"light",
   route:null, lastSessionRoute:null,
   search:{q:"",cat:"",sid:""},
@@ -43,6 +46,39 @@ const sessions=()=>state.data.sessions;
 const sessionById=id=>sessions().find(s=>s.id===id);
 const categories=()=>state.data.categories||[...new Set(sessions().map(s=>s.category))];
 const allTopics=s=>s.topics.reduce((n,t)=>n+1+t.children.length,0);
+const shortTitle=s=>s.title.replace(/^Sesi \d+ Day \d+ - /,"");
+const dayLabel=s=>`Day ${s.day}${s.number?" · Sesi "+s.number:""}`;
+// Data bawaan memakai `takeaways`; editor menyimpan ke `keyTakeaways` lalu membuang `takeaways`.
+// Jadi `keyTakeaways` kosong yang masih punya `takeaways` berasal dari data lama, bukan dihapus pengguna.
+const takeawaysOf=s=>[s.keyTakeaways,s.takeaways].find(a=>Array.isArray(a)&&a.length)||[];
+
+/* ---------- learning order & progress ---------- */
+const pathById=id=>(state.data.paths||[]).find(p=>p.id===id);
+const pathFor=(sid,pathId)=>{const p=pathById(pathId);return p&&p.sessions.includes(sid)?p:null};
+// Urutan path bila ada; selain itu day lalu nomor sesi.
+function learningOrder(path){
+  if(path)return path.sessions.filter(sessionById);
+  return [...sessions()].sort((a,b)=>a.day-b.day||(a.number||0)-(b.number||0)).map(s=>s.id);
+}
+// Sesi belum selesai berikutnya setelah currentId (memutar ke awal), atau null.
+function nextUnfinished(order,currentId){
+  const i=order.indexOf(currentId);
+  return [...order.slice(i+1),...order.slice(0,i+1)].find(id=>id!==currentId&&!state.progress[id])||null;
+}
+// Sesi untuk tombol "Lanjutkan": yang sedang dibaca, atau berikutnya yang belum selesai.
+function continueTarget(){
+  const last=state.recent.find(r=>sessionById(r.sid));
+  const path=last?pathFor(last.sid,last.path):null;
+  if(last&&!state.progress[last.sid])return{id:last.sid,path};
+  const inPath=path&&nextUnfinished(learningOrder(path),last.sid);
+  if(inPath)return{id:inPath,path};
+  const id=nextUnfinished(learningOrder(),last&&last.sid);
+  return id?{id,path:null}:null;
+}
+const sessionHref=(sid,path,tid)=>esc("#/session/"+sid+(tid?"/"+tid:"")+(path?"?path="+encodeURIComponent(path.id):""));
+const STATUS={belum:"Belum",dibaca:"Dibaca",selesai:"Selesai"};
+const statusOf=sid=>state.progress[sid]?"selesai":(sid in state.pos||state.recent.some(r=>r.sid===sid))?"dibaca":"belum";
+function setPos(sid,tid){if(state.pos[sid]===tid)return;state.pos[sid]=tid;setStore(POS_KEY,state.pos)}
 
 /* ---------- glossary term linking ---------- */
 let TERM_RE=null, TERM_MAP={};
@@ -57,7 +93,7 @@ function linkTerms(txt){
   if(!TERM_RE)return txt;
   return txt.replace(TERM_RE,m=>{
     const d=TERM_MAP[m.toLowerCase()]||"";
-    return `<span class="term" title="${esc(d)}">${m}</span>`;
+    return `<span class="term" tabindex="0" title="${esc(d)}" data-def="${esc(d)}">${m}</span>`;
   });
 }
 
@@ -157,19 +193,28 @@ function route(){
   else if(p[0]==="data")view="data";
   render(view,p,r.q);
 }
+function setSidebar(open){$("#sidebar").classList.toggle("open",open);$("#menuBtn").setAttribute("aria-expanded",String(open))}
 function setNav(view){
   $$("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.nav===view));
-  const sb=$("#sidebar");if(sb)sb.classList.remove("open");
+  setSidebar(false);
 }
 
 /* ---------- render root ---------- */
 function render(view,parts,q){
   setNav(view==="session"?"sessions":view==="path"?"paths":view);
   const c=$("#content"),toc=$("#toc");
+  // Render ulang halaman yang sama (tandai selesai, simpan edit, sinkron) tidak menggeser posisi baca.
+  const same=state.rendered===location.hash, y=same?window.scrollY:0;
+  const openIds=same?$$("#content details[open]").map(d=>d.id):[];
+  state.rendered=location.hash;
+  if(spy)spy.disconnect();
   toc.classList.remove("show");toc.innerHTML="";
+  const s=view==="session"?sessionById(parts[1]):null;
+  const path=s?pathFor(s.id,q.get("path")):null;
+  if(s&&!same)state.resume=parts[2]?null:(state.pos[s.id]||null);
   if(view==="dashboard")c.innerHTML=viewDashboard();
-  else if(view==="sessions")c.innerHTML=viewSessions();
-  else if(view==="session"){const s=sessionById(parts[1]);c.innerHTML=s?viewSession(s,parts[2]):emptyView("Sesi tidak ditemukan","Kembali ke daftar sesi",`#/sessions`)}
+  else if(view==="sessions")c.innerHTML=viewSessions(q);
+  else if(view==="session")c.innerHTML=s?viewSession(s,path):emptyView("Sesi tidak ditemukan","Kembali ke daftar sesi",`#/sessions`);
   else if(view==="map")c.innerHTML=viewMap();
   else if(view==="topics")c.innerHTML=viewTopics();
   else if(view==="search")c.innerHTML=viewSearch(q);
@@ -177,11 +222,16 @@ function render(view,parts,q){
   else if(view==="path")c.innerHTML=viewPath(parts[1]);
   else if(view==="resources")c.innerHTML=viewResources();
   else if(view==="data")c.innerHTML=viewData();
-  window.scrollTo({top:0});
-  if(view==="session"){
-    const s=sessionById(parts[1]);
-    if(s){renderTOC(s);recordRecent(s.id,parts[2]);const target=parts[2]?document.getElementById("topic-"+parts[2]):null;if(target)setTimeout(()=>target.scrollIntoView({block:"start"}),40);setupSpy()}
+  openIds.forEach(id=>{const d=document.getElementById(id);if(d)d.open=true});
+  window.scrollTo({top:y});
+  if(s){
+    renderTOC(s,path);recordRecent(s.id,parts[2],path);
+    if(!(s.id in state.pos))setPos(s.id,"");
+    const target=!same&&parts[2]?document.getElementById("topic-"+parts[2]):null;
+    if(target)setTimeout(()=>target.scrollIntoView({block:"start"}),40);
+    setupSpy(s.id);
   }
+  updateReadBar();
   if(view==="map")afterMap(true);
   if(view==="data")loadAnalytics();
   if(view==="search")setupSearchView(q);
@@ -196,140 +246,181 @@ function viewDashboard(){
   const done=ss.filter(s=>state.progress[s.id]).length;
   const pct=ss.length?Math.round(done/ss.length*100):0;
   const recent=[...ss].sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt))).slice(0,5);
-  const last=state.recent[0]?sessionById(state.recent[0].sid):null;
+  const target=continueTarget(), ts=target&&sessionById(target.id);
+  const started=done>0||state.recent.some(r=>sessionById(r.sid));
   const catCount={};ss.forEach(s=>catCount[s.category]=(catCount[s.category]||0)+1);
-  return `
-  <section class="hero">
-    <div class="eyebrow">Corporate Learning Knowledge Platform</div>
-    <h1>Jasa Marga Knowledge Hub</h1>
-    <p>Pengetahuan dari ${ss.length} sesi Kejasamargaan Day 1–Day 5, dirapikan menjadi satu platform yang bisa dicari, dijelajahi lewat mind map, dan diperbarui sendiri.</p>
-    <div class="hero-actions">
-      <a class="btn primary" href="#/sessions">Jelajahi sesi</a>
-      <a class="btn ghost" href="#/map">Buka mind map</a>
-      <a class="btn ghost" href="#/paths">Learning path</a>
-    </div>
-  </section>
-  <div class="stats">
-    <div class="stat accent"><div class="n">${ss.length}</div><div class="l">Sesi</div></div>
-    <div class="stat"><div class="n">${topics}</div><div class="l">Topik</div></div>
-    <div class="stat"><div class="n">${subtopics}</div><div class="l">Subtopik</div></div>
-    <div class="stat"><div class="n">${(state.data.glossary||[]).length}</div><div class="l">Istilah</div></div>
-    <div class="stat"><div class="n">${(state.data.sources||[]).length}</div><div class="l">Sumber</div></div>
-    <div class="stat"><div class="n">${wordCount.toLocaleString("id-ID")}</div><div class="l">Kata</div></div>
-  </div>
-  <div class="banner ${storageOK?"info":""}">
+  const banner=`<div class="banner ${storageOK?"info":""}">
     <span>${storageOK?"ℹ️":"⚠️"}</span>
     <span>${storageOK?(state.remote.cfg.url?"Data awal tertanam di file ini. Perubahan disimpan lokal dan <b>disinkronkan ke Supabase</b> untuk semua pengguna (mode editor terbuka).":"Data awal tertanam di file ini. Perubahan disimpan otomatis di <b>browser ini</b>."):"Penyimpanan browser tidak tersedia. Perubahan hanya bertahan selama tab ini terbuka — segera ekspor JSON sebagai backup."}</span>
-  </div>
+  </div>`;
+  return `
+  <section class="hero">
+    <div class="eyebrow">Jasa Marga Knowledge Hub</div>
+    <h1>${ts?(started?"Lanjutkan belajar":"Mulai belajar"):"Semua sesi selesai"}</h1>
+    <p>${ts?`${esc(dayLabel(ts))}${target.path?" · "+esc(target.path.title):""}<br><b>${esc(shortTitle(ts))}</b>`:`Anda sudah menandai ${ss.length} sesi selesai. Pilih sesi mana pun untuk mengulas.`}</p>
+    <div class="hero-progress"><div class="progress" role="progressbar" aria-label="Progres belajar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div><span>${done}/${ss.length} sesi selesai · ${pct}%</span></div>
+    <div class="hero-actions">
+      ${ts?`<a class="btn primary" href="${sessionHref(ts.id,target.path)}">${started?"Lanjutkan":"Mulai belajar"} →</a>`:`<a class="btn primary" href="#/sessions">Ulas sesi</a>`}
+      <a class="btn ghost" href="#/paths">Learning path</a>
+      <a class="btn ghost" href="#/sessions">Semua sesi</a>
+      <a class="btn ghost" href="#/map">Mind map</a>
+    </div>
+  </section>
+  ${storageOK?"":banner}
+  <h2>Learning path</h2>
+  <div class="path-grid">${state.data.paths.map(p=>pathCard(p)).join("")}</div>
   <div class="grid-2">
     <div class="card">
-      <h3>Progres belajar <span class="chip">${done}/${ss.length} sesi</span></h3>
-      <div class="progress"><i style="width:${pct}%"></i></div>
-      <div class="small muted" style="margin-top:8px">${pct}% sesi ditandai selesai.</div>
-      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
-        ${last?`<a class="btn primary" href="#/session/${last.id}">Lanjutkan: ${esc(short(last.title,42))}</a>`:""}
-        <a class="btn" href="#/paths">Lihat learning path</a>
-      </div>
+      <h3>Terakhir dijelajahi</h3>
+      ${state.recent.length?`<div class="list">${state.recent.slice(0,5).map(r=>{const s=sessionById(r.sid);if(!s)return"";const t=r.tid?findTopic(s,r.tid):null;return `<a href="${sessionHref(s.id,pathFor(s.id,r.path),r.tid)}"><span>${esc(short(shortTitle(s),48))}<div class="mini">${t?esc(t.title)+" · ":""}${STATUS[statusOf(s.id)]} · ${fmtDate(r.ts)}</div></span></a>`}).join("")}</div>`:`<p class="muted small">Belum ada. Buka salah satu sesi untuk mulai.</p>`}
     </div>
     <div class="card">
       <h3>Baru diperbarui</h3>
-      <div class="list">${recent.map(s=>`<a href="#/session/${s.id}"><span class="mini">D${s.day}</span><span>${esc(short(s.title.replace(/^Sesi \d+ Day \d+ - /,""),52))}<div class="mini">${s.category} · ${fmtDate(s.updatedAt)}</div></span></a>`).join("")}</div>
+      <div class="list">${recent.map(s=>`<a href="${sessionHref(s.id)}"><span class="mini">D${esc(s.day)}</span><span>${esc(short(shortTitle(s),52))}<div class="mini">${esc(s.category)} · ${fmtDate(s.updatedAt)}</div></span></a>`).join("")}</div>
     </div>
   </div>
-  <div class="grid-2">
-    <div class="card">
-      <h3>Kategori</h3>
-      <div class="chips">${Object.entries(catCount).sort().map(([c,n])=>`<a class="chip cat" href="#/topics?cat=${encodeURIComponent(c)}">${esc(c)} <b>${n}</b></a>`).join("")}</div>
-    </div>
-    <div class="card">
-      <h3>Terakhir dijelajahi</h3>
-      ${state.recent.length?`<div class="list">${state.recent.slice(0,5).map(r=>{const s=sessionById(r.sid);if(!s)return"";const t=r.tid?(s.topics.find(x=>x.id===r.tid)||s.topics.find(x=>x.children.some(c=>c.id===r.tid))):null;return `<a href="#/session/${s.id}${r.tid?"/"+r.tid:""}"><span>${esc(short(s.title.replace(/^Sesi \d+ Day \d+ - /,""),48))}<div class="mini">${t?esc(t.title)+" · ":""}${fmtDate(r.ts)}</div></span></a>`}).join("")}</div>`:`<p class="muted small">Belum ada. Buka salah satu sesi untuk mulai.</p>`}
-    </div>
+  <div class="card" style="margin-top:18px">
+    <h3>Kategori</h3>
+    <div class="chips">${Object.entries(catCount).sort().map(([c,n])=>`<a class="chip cat" href="#/topics?cat=${encodeURIComponent(c)}">${esc(c)} <b>${n}</b></a>`).join("")}</div>
+    <p class="small muted" style="margin:14px 0 0">${ss.length} sesi · ${topics} topik · ${subtopics} subtopik · ${(state.data.glossary||[]).length} istilah · ${(state.data.sources||[]).length} sumber · ${wordCount.toLocaleString("id-ID")} kata</p>
   </div>
-  <h2>Learning path</h2>
-  <div class="path-grid">${state.data.paths.map(p=>pathCard(p)).join("")}</div>`;
+  ${storageOK?banner:""}`;
 }
 function pathCard(p){
-  const done=p.sessions.filter(id=>state.progress[id]).length;
-  const pct=p.sessions.length?Math.round(done/p.sessions.length*100):0;
-  return `<a class="path-card" href="#/path/${p.id}"><div class="icon">${p.icon||"•"}</div><h3>${esc(p.title)}</h3><div class="small muted">${esc(p.description)}</div><div class="progress"><i style="width:${pct}%"></i></div><div class="steps">${done}/${p.sessions.length} sesi selesai</div></a>`;
+  const order=learningOrder(p);
+  const done=order.filter(id=>state.progress[id]).length;
+  const pct=order.length?Math.round(done/order.length*100):0;
+  return `<a class="path-card" href="#/path/${esc(p.id)}"><div class="icon">${esc(p.icon||"•")}</div><h3>${esc(p.title)}</h3><div class="small muted">${esc(p.description)}</div><div class="progress"><i style="width:${pct}%"></i></div><div class="steps">${done}/${order.length} sesi selesai${order.length&&done===order.length?` <span class="chip ok">✓ Path selesai</span>`:""}</div></a>`;
 }
 function short(s,n){s=String(s||"");return s.length>n?s.slice(0,n-1)+"…":s}
 function emptyView(title,sub,href){return `<div class="empty"><b>${esc(title)}</b><div>${esc(sub||"")}</div>${href?`<p style="margin-top:12px"><a class="btn" href="${href}">Kembali</a></p>`:""}</div>`}
 
 /* ---------- sessions list ---------- */
-function viewSessions(){
-  const days=[...new Set(sessions().map(s=>s.day))].sort((a,b)=>a-b);
+function viewSessions(q){
+  const filter=Object.prototype.hasOwnProperty.call(STATUS,q.get("status"))?q.get("status"):"";
+  const count=k=>sessions().filter(s=>statusOf(s.id)===k).length;
+  const shown=sessions().filter(s=>!filter||statusOf(s.id)===filter);
+  const days=[...new Set(shown.map(s=>s.day))].sort((a,b)=>a-b);
+  const tab=(k,label,n)=>`<a class="chip ${filter===k?"cat":""}" ${filter===k?'aria-current="true"':""} href="#/sessions${k?"?status="+k:""}">${label} <b>${n}</b></a>`;
   return `<div class="breadcrumb">Knowledge Hub / Semua sesi</div><h1>Semua sesi</h1>
   <p class="muted">${sessions().length} sesi dari Day 1 sampai Day 5. Klik untuk membuka materi lengkap.</p>
+  <nav class="chips filters" aria-label="Filter status">${tab("","Semua",sessions().length)}${Object.entries(STATUS).map(([k,l])=>tab(k,l,count(k))).join("")}</nav>
+  ${shown.length?"":`<div class="empty"><b>Tidak ada sesi berstatus ${STATUS[filter]}</b><div><a href="#/sessions">Tampilkan semua sesi</a></div></div>`}
   ${days.map(d=>{
-    const ss=sessions().filter(s=>s.day===d).sort((a,b)=>(a.number||0)-(b.number||0));
-    return `<div class="day-head"><span class="badge">Day ${d}</span><h2>${ss.length} sesi</h2></div>
-    <div class="sessions">${ss.map(s=>`<a class="scard" href="#/session/${s.id}">${state.progress[s.id]?`<span class="done">✓</span>`:""}
-      <div class="top"><span class="chip day">D${s.day}${s.number?" · S"+s.number:""}</span><span class="chip cat">${esc(s.category)}</span></div>
-      <h3>${esc(s.title.replace(/^Sesi \d+ Day \d+ - /,""))}</h3>
+    const ss=shown.filter(s=>s.day===d).sort((a,b)=>(a.number||0)-(b.number||0));
+    return `<div class="day-head"><span class="badge">Day ${esc(d)}</span><h2>${ss.length} sesi</h2></div>
+    <div class="sessions">${ss.map(s=>{const st=statusOf(s.id);return `<a class="scard" href="${sessionHref(s.id)}">${st==="selesai"?`<span class="done">✓</span>`:""}
+      <div class="top"><span class="chip day">D${esc(s.day)}${s.number?" · S"+esc(s.number):""}</span><span class="chip cat">${esc(s.category)}</span></div>
+      <h3>${esc(shortTitle(s))}</h3>
       <div class="meta"><span>${esc(s.speaker||"Narasumber tidak dicatat")}</span><span>${allTopics(s)} topik</span></div>
-      <div class="foot"><span class="small muted">${fmtDate(s.updatedAt)}</span><span class="chip">${state.progress[s.id]?"Selesai":"Belum"}</span></div></a>`).join("")}</div>`;
+      <div class="foot"><span class="small muted">${fmtDate(s.updatedAt)}</span><span class="chip ${st==="selesai"?"ok":st==="dibaca"?"warn":""}">${STATUS[st]}</span></div></a>`}).join("")}</div>`;
   }).join("")}`;
 }
 
 /* ---------- session view ---------- */
-function viewSession(s,topicId){
-  const idx=sessions().findIndex(x=>x.id===s.id);
-  const prev=sessions()[idx-1],next=sessions()[idx+1];
+function findTopic(s,id){
+  for(const t of s.topics){if(t.id===id)return t;const c=t.children.find(x=>x.id===id);if(c)return c}
+  return null;
+}
+function viewSession(s,path){
+  const order=learningOrder(path), idx=order.indexOf(s.id);
+  const prev=sessionById(order[idx-1]),next=sessionById(order[idx+1]);
   const overview=s.overview||(s.topics[0]?blocksToText(s.topics[0].blocks).slice(0,360):"");
-  return `<div class="breadcrumb"><a href="#/dashboard">Dashboard</a> / <a href="#/sessions">Semua sesi</a> / Day ${s.day}${s.number?" · Sesi "+s.number:""}</div>
+  const done=!!state.progress[s.id];
+  const resume=!done&&state.resume&&s.topics[0]&&state.resume!==s.topics[0].id?findTopic(s,state.resume):null;
+  return `<div class="breadcrumb">${path?`<a href="#/paths">Learning path</a> / <a href="#/path/${esc(path.id)}">${esc(path.title)}</a>`:`<a href="#/dashboard">Dashboard</a> / <a href="#/sessions">Semua sesi</a>`} / ${esc(dayLabel(s))}</div>
   <section class="session-head">
-    <div class="chips"><span class="chip day">Day ${s.day}${s.number?" · Sesi "+s.number:""}</span><span class="chip cat">${esc(s.category)}</span>${state.progress[s.id]?`<span class="chip ok">✓ Selesai</span>`:""}</div>
+    <div class="chips"><span class="chip day">${esc(dayLabel(s))}</span><span class="chip cat">${esc(s.category)}</span>${done?`<span class="chip ok">✓ Selesai</span>`:""}</div>
     <h1>${esc(s.title)}</h1>
     <div class="sub">${esc(s.speaker||"Narasumber tidak dicatat")}${s.role?" · "+esc(s.role):""}${s.date?" · "+esc(s.date):""}</div>
+    ${path?`<div class="path-ctx"><a href="#/path/${esc(path.id)}">${esc(path.title)}</a> · langkah ${idx+1}/${order.length}</div>`:""}
     <div class="actions">
-      <button class="btn primary" data-act="toggle-done" data-sid="${s.id}">${state.progress[s.id]?"Tandai belum selesai":"Tandai selesai"}</button>
-      <button class="btn" data-act="edit-session" data-sid="${s.id}">Edit sesi</button>
-      <button class="btn" data-act="add-topic" data-sid="${s.id}">Tambah topik</button>
-      ${prev?`<a class="btn" href="#/session/${prev.id}">← Sebelumnya</a>`:""}
-      ${next?`<a class="btn" href="#/session/${next.id}">Berikutnya →</a>`:""}
+      ${prev?`<a class="btn" href="${sessionHref(prev.id,path)}" title="${esc(shortTitle(prev))}">← Sebelumnya</a>`:""}
+      ${next?`<a class="btn" href="${sessionHref(next.id,path)}" title="${esc(shortTitle(next))}">Berikutnya →</a>`:""}
+      <button class="btn" data-act="toggle-done" data-sid="${esc(s.id)}">${done?"Tandai belum selesai":"Tandai selesai"}</button>
+      <button class="btn edit-toggle" data-act="edit-mode" aria-pressed="${state.editMode}">✎ Mode edit</button>
+      <button class="btn edit-only" data-act="edit-session" data-sid="${esc(s.id)}">Edit sesi</button>
+      <button class="btn edit-only" data-act="add-topic" data-sid="${esc(s.id)}">Tambah topik</button>
     </div>
   </section>
+  ${resume?`<button class="btn resume" data-act="resume" data-target="topic-${esc(resume.id)}">↓ Lanjut dari: ${esc(short(resume.title,60))}</button>`:""}
+  ${s.topics.length?`<details class="toc-inline" id="tocInline"><summary>Daftar isi · ${s.topics.length} topik</summary><nav>${tocLinks(s,path)}</nav></details>`:""}
   ${s.objectives&&s.objectives.length?`<div class="objectives"><b>Tujuan pembelajaran</b><ul>${s.objectives.map(o=>`<li>${esc(o)}</li>`).join("")}</ul></div>`:""}
   ${overview?`<div class="card"><h3 style="margin-top:0">Ringkasan</h3>${renderBlocks(s.overviewBlocks&&s.overviewBlocks.length?s.overviewBlocks:[{type:"p",text:overview}])}</div>`:""}
   <h2>Materi</h2>
-  ${s.topics.length?s.topics.map((t,i)=>topicHtml(s,t,i)).join(""):`<div class="empty"><b>Belum ada topik</b><div>Tambahkan topik pertama untuk sesi ini.</div></div>`}
-  ${s.keyTakeaways&&s.keyTakeaways.length?`<div class="takeaways"><h3>Key takeaways</h3><ul>${s.keyTakeaways.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
-  ${s.related&&s.related.length?`<h2>Sesi terkait</h2><div class="related">${s.related.map(id=>{const r=sessionById(id);return r?`<a href="#/session/${r.id}"><b>${esc(short(r.title.replace(/^Sesi \d+ Day \d+ - /,""),52))}</b><span>Day ${r.day}${r.number?" · Sesi "+r.number:""} · ${esc(r.category)}</span></a>`:""}).join("")}</div>`:""}
+  ${s.topics.length?s.topics.map((t,i)=>topicHtml(s,t,i)).join(""):`<div class="empty"><b>Belum ada topik</b><div>Nyalakan Mode edit untuk menambah topik pertama.</div></div>`}
+  ${checkHtml(s)}
+  ${finishHtml(s,path,order)}
+  ${s.related&&s.related.length?`<h2>Sesi terkait</h2><div class="related">${s.related.map(id=>{const r=sessionById(id);return r?`<a href="${sessionHref(r.id)}"><b>${esc(short(shortTitle(r),52))}</b><span>${esc(dayLabel(r))} · ${esc(r.category)}</span></a>`:""}).join("")}</div>`:""}
   <div class="source">Sumber: <b>${esc(s.sourceFile||s.sourceLabel||"-")}</b>${s.date?" · "+esc(s.date):""} · Terakhir diperbarui ${fmtDate(s.updatedAt)}</div>`;
 }
+function checkHtml(s){
+  const take=takeawaysOf(s);if(!take.length)return"";
+  const obj=s.objectives||[];
+  return `<section class="check card"><h2>Cek pemahaman</h2>
+    <p class="muted">Sebelum membuka jawaban, coba sebutkan sendiri poin utama sesi ini${obj.length?". Pakai tujuan pembelajaran sebagai pemandu:":"."}</p>
+    ${obj.length?`<ul>${obj.map(o=>`<li>${esc(o)}</li>`).join("")}</ul>`:""}
+    <details class="takeaways" id="takeaways"><summary>Buka key takeaways</summary><ul>${take.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>
+  </section>`;
+}
+function finishHtml(s,path,order){
+  const done=!!state.progress[s.id];
+  const nid=nextUnfinished(order,s.id), n=nid&&sessionById(nid);
+  const undo=`<button class="btn" data-act="toggle-done" data-sid="${esc(s.id)}">Tandai belum selesai</button>`;
+  let body;
+  if(n&&!done)body=`<button class="btn primary" data-act="finish" data-sid="${esc(s.id)}" data-href="${sessionHref(n.id,path)}">✓ Tandai selesai & lanjut ke: ${esc(shortTitle(n))}</button>`;
+  else if(n)body=`<a class="btn primary" href="${sessionHref(n.id,path)}">Lanjut ke: ${esc(shortTitle(n))} →</a>${undo}`;
+  else if(!done)body=`<button class="btn primary" data-act="toggle-done" data-sid="${esc(s.id)}">✓ Tandai selesai</button>`;
+  else body=`<div class="finish-done"><b>🎉 ${path?"Learning path selesai: "+esc(path.title):"Semua sesi sudah selesai"}</b></div><a class="btn primary" href="#/paths">${path?"Pilih path lain":"Lihat learning path"}</a>${undo}`;
+  return `<div class="finish" id="finish">${body}</div>`;
+}
 function topicHtml(s,t,i){
-  return `<section class="topic" id="topic-${t.id}">
+  const sid=esc(s.id),tid=esc(t.id);
+  return `<section class="topic" id="topic-${tid}">
     <h3><span class="num">${String(i+1).padStart(2,"0")}</span><span>${esc(t.title)}</span>
-      <span class="topic-actions">
-        <button title="Naikkan" data-act="move-topic" data-sid="${s.id}" data-tid="${t.id}" data-dir="-1">↑</button>
-        <button title="Turunkan" data-act="move-topic" data-sid="${s.id}" data-tid="${t.id}" data-dir="1">↓</button>
-        <button title="Tambah subtopik" data-act="add-subtopic" data-sid="${s.id}" data-tid="${t.id}">+</button>
-        <button title="Edit konten topik" data-act="edit-topic" data-sid="${s.id}" data-tid="${t.id}">✎</button>
+      <span class="topic-actions edit-only">
+        <button title="Naikkan" data-act="move-topic" data-sid="${sid}" data-tid="${tid}" data-dir="-1">↑</button>
+        <button title="Turunkan" data-act="move-topic" data-sid="${sid}" data-tid="${tid}" data-dir="1">↓</button>
+        <button title="Tambah subtopik" data-act="add-subtopic" data-sid="${sid}" data-tid="${tid}">+</button>
+        <button title="Edit konten topik" data-act="edit-topic" data-sid="${sid}" data-tid="${tid}">✎</button>
       </span></h3>
     <div class="body">${renderBlocks(t.blocks)}
-      <div class="topic-edit-row"><button class="btn sm" data-act="edit-topic" data-sid="${s.id}" data-tid="${t.id}">✎ Edit konten</button></div>
-      ${t.children.map(c=>`<div class="subtopic" id="topic-${c.id}"><h4>${esc(c.title)} <span style="float:right;font-weight:400"><button class="mini-btn" data-act="edit-subtopic" data-sid="${s.id}" data-tid="${c.id}" data-parent="${t.id}">Edit</button> <button class="mini-btn danger" data-act="del-subtopic" data-sid="${s.id}" data-tid="${c.id}">Hapus</button></span></h4>${renderBlocks(c.blocks)}</div>`).join("")}
+      <div class="topic-edit-row edit-only"><button class="btn sm" data-act="edit-topic" data-sid="${sid}" data-tid="${tid}">✎ Edit konten</button></div>
+      ${t.children.map(c=>`<div class="subtopic" id="topic-${esc(c.id)}"><h4>${esc(c.title)} <span class="edit-only" style="float:right;font-weight:400"><button class="mini-btn" data-act="edit-subtopic" data-sid="${sid}" data-tid="${esc(c.id)}" data-parent="${tid}">Edit</button> <button class="mini-btn danger" data-act="del-subtopic" data-sid="${sid}" data-tid="${esc(c.id)}">Hapus</button></span></h4>${renderBlocks(c.blocks)}</div>`).join("")}
     </div>
   </section>`;
 }
-function renderTOC(s){
-  const toc=$("#toc");toc.classList.add("show");
-  toc.innerHTML=`<h4>Daftar isi</h4>${s.topics.map((t,i)=>`<a href="#/session/${s.id}/${t.id}" data-toc="topic-${t.id}">${i+1}. ${esc(short(t.title,42))}</a>${t.children.map(c=>`<a class="sub" href="#/session/${s.id}/${c.id}" data-toc="topic-${c.id}">${esc(short(c.title,38))}</a>`).join("")}`).join("")}`;
-  toc.onclick=e=>{const a=e.target.closest("a[data-toc]");if(!a)return;e.preventDefault();const el=document.getElementById(a.dataset.toc);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});};
+function tocLinks(s,path){
+  const a=(t,label,cls)=>`<a ${cls?`class="${cls}"`:""} href="${sessionHref(s.id,path,t.id)}" data-toc="topic-${esc(t.id)}">${label}</a>`;
+  return s.topics.map((t,i)=>a(t,`${i+1}. ${esc(short(t.title,42))}`)+t.children.map(c=>a(c,esc(short(c.title,38)),"sub")).join("")).join("");
 }
+function renderTOC(s,path){
+  const toc=$("#toc");toc.classList.add("show");
+  toc.innerHTML=`<h4>Daftar isi</h4>${tocLinks(s,path)}`;
+}
+function scrollToId(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})}
 let spy=null;
-function setupSpy(){
-  if(spy)spy.disconnect();
+function setupSpy(sid){
   const els=$$(".topic,.subtopic");if(!els.length)return;
-  spy=new IntersectionObserver(entries=>{entries.forEach(en=>{if(en.isIntersecting){$$("#toc a").forEach(a=>a.classList.toggle("active",a.dataset.toc===en.target.id))}})},{rootMargin:"-20% 0px -70% 0px"});
+  spy=new IntersectionObserver(entries=>{entries.forEach(en=>{
+    if(!en.isIntersecting)return;
+    $$("a[data-toc]").forEach(a=>a.classList.toggle("active",a.dataset.toc===en.target.id));
+    // Di puncak halaman belum ada yang "dibaca"; jangan timpa posisi tersimpan.
+    if(window.scrollY>200)setPos(sid,en.target.id.slice("topic-".length));
+  })},{rootMargin:"-20% 0px -70% 0px"});
   els.forEach(el=>spy.observe(el));
 }
-function recordRecent(sid,tid){
-  if(state.lastSessionRoute===sid+"/"+(tid||""))return;
-  state.lastSessionRoute=sid+"/"+(tid||"");
-  state.recent=[{sid,tid:tid||null,ts:new Date().toISOString()},...state.recent.filter(r=>!(r.sid===sid&&r.tid===(tid||null)))].slice(0,8);
+function updateReadBar(){
+  const bar=$("#readBar"),end=$("#finish");if(!bar)return;
+  bar.hidden=!end;if(!end)return;
+  const total=end.getBoundingClientRect().bottom+window.scrollY-window.innerHeight;
+  bar.firstElementChild.style.width=(total>0?Math.min(100,window.scrollY/total*100):100)+"%";
+}
+function recordRecent(sid,tid,path){
+  const pid=path?path.id:null, key=sid+"/"+(tid||"")+"/"+(pid||"");
+  if(state.lastSessionRoute===key)return;
+  state.lastSessionRoute=key;
+  state.recent=[{sid,tid:tid||null,path:pid,ts:new Date().toISOString()},...state.recent.filter(r=>!(r.sid===sid&&r.tid===(tid||null)))].slice(0,8);
   setStore(RECENT_KEY,state.recent);
 }
 
@@ -348,7 +439,7 @@ function buildIndex(){
   if(state.indexPath)return state.indexPath;
   const arr=[];
   sessions().forEach(s=>{
-    arr.push({type:"session",sid:s.id,title:s.title,text:[s.speaker,s.role,s.category,s.overview,(s.objectives||[]).join(" "),(s.keyTakeaways||[]).join(" ")].join(" ")});
+    arr.push({type:"session",sid:s.id,title:s.title,text:[s.speaker,s.role,s.category,s.overview,(s.objectives||[]).join(" "),takeawaysOf(s).join(" ")].join(" ")});
     s.topics.forEach(t=>{
       arr.push({type:"topic",sid:s.id,tid:t.id,title:t.title,text:blocksToText(t.blocks)});
       t.children.forEach(c=>arr.push({type:"subtopic",sid:s.id,tid:c.id,parent:t.id,title:c.title,text:blocksToText(c.blocks)}));
@@ -424,11 +515,16 @@ function viewPaths(){
   <div class="path-grid">${state.data.paths.map(p=>pathCard(p)).join("")}</div>`;
 }
 function viewPath(id){
-  const p=state.data.paths.find(x=>x.id===id);if(!p)return emptyView("Path tidak ditemukan","",`#/paths`);
-  const done=p.sessions.filter(sid=>state.progress[sid]).length;
+  const p=pathById(id);if(!p)return emptyView("Path tidak ditemukan","",`#/paths`);
+  const order=learningOrder(p);
+  const done=order.filter(sid=>state.progress[sid]).length;
+  const nextId=order.find(sid=>!state.progress[sid]);
+  const complete=order.length>0&&done===order.length;
   return `<div class="breadcrumb"><a href="#/paths">Learning path</a> / ${esc(p.title)}</div><div class="path-detail">
-  <h1>${esc(p.title)}</h1><p class="muted">${esc(p.description)}</p><div class="progress"><i style="width:${Math.round(done/p.sessions.length*100)}%"></i></div><div class="small muted" style="margin:6px 0 16px">${done}/${p.sessions.length} sesi selesai</div>
-  ${p.sessions.map((sid,i)=>{const s=sessionById(sid);if(!s)return"";return `<div class="pstep ${state.progress[sid]?"done":""}"><div class="no">${state.progress[sid]?"✓":i+1}</div><div style="flex:1"><a href="#/session/${s.id}" style="font-weight:600">${esc(s.title.replace(/^Sesi \d+ Day \d+ - /,""))}</a><div class="small muted">Day ${s.day}${s.number?" · Sesi "+s.number:""} · ${esc(s.category)} · ${allTopics(s)} topik</div></div><button class="btn sm" data-act="toggle-done" data-sid="${s.id}">${state.progress[sid]?"Batalkan":"Selesai"}</button></div>`}).join("")}
+  <h1>${esc(p.title)}</h1><p class="muted">${esc(p.description)}</p><div class="progress"><i style="width:${order.length?Math.round(done/order.length*100):0}%"></i></div><div class="small muted" style="margin:6px 0 16px">${done}/${order.length} sesi selesai</div>
+  ${complete?`<div class="banner ok"><span>🎉</span><span><b>Path selesai.</b> Semua ${order.length} sesi sudah ditandai selesai. <a href="#/paths">Pilih path lain</a> atau buka sesi mana pun untuk mengulas.</span></div>`:""}
+  ${nextId?`<p><a class="btn primary" href="${sessionHref(nextId,p)}">${done?"Lanjutkan":"Mulai"}: langkah ${order.indexOf(nextId)+1} →</a></p>`:""}
+  ${order.map((sid,i)=>{const s=sessionById(sid),d=!!state.progress[sid];return `<div class="pstep ${d?"done":""} ${sid===nextId?"next":""}"><div class="no">${d?"✓":i+1}</div><div style="flex:1;min-width:0"><a href="${sessionHref(s.id,p)}" style="font-weight:600">${esc(shortTitle(s))}</a>${sid===nextId?` <span class="chip warn">Berikutnya</span>`:""}<div class="small muted">${esc(dayLabel(s))} · ${esc(s.category)} · ${allTopics(s)} topik · ${STATUS[statusOf(sid)]}</div></div><button class="btn sm" data-act="toggle-done" data-sid="${esc(s.id)}">${d?"Batalkan":"Selesai"}</button></div>`}).join("")}
   </div>`;
 }
 
@@ -554,6 +650,13 @@ function fitMap(animate){
 
 /* ---------- actions ---------- */
 document.addEventListener("click",e=>{
+  if($("#sidebar").classList.contains("open")&&!e.target.closest("#sidebar,#menuBtn"))setSidebar(false);
+  const toc=e.target.closest("a[data-toc]");
+  if(toc){
+    e.preventDefault();const d=toc.closest("details");if(d)d.open=false;scrollToId(toc.dataset.toc);
+    // daftar isi yang menutup menyembunyikan link terfokus: pindahkan fokus ke topiknya
+    const el=d&&document.getElementById(toc.dataset.toc);if(el){el.tabIndex=-1;el.focus({preventScroll:true})}
+    return}
   const t=e.target.closest("[data-act]");if(t){handleAction(t);return}
   if(e.target.closest("[data-close]"))closeModal();
   if(e.target.id==="modalBack")closeModal();
@@ -561,6 +664,9 @@ document.addEventListener("click",e=>{
 function handleAction(el){
   const a=el.dataset.act, sid=el.dataset.sid;
   if(a==="toggle-done"){state.progress[sid]=!state.progress[sid];setStore(PROG_KEY,state.progress);route();return}
+  if(a==="finish"){state.progress[sid]=true;setStore(PROG_KEY,state.progress);go(el.dataset.href);return}
+  if(a==="resume"){const id=el.dataset.target;state.resume=null;el.remove();scrollToId(id);return}
+  if(a==="edit-mode"){state.editMode=!state.editMode;setStore(EDIT_KEY,state.editMode);el.setAttribute("aria-pressed",state.editMode);applyEditMode();return}
   if(a==="edit-session"){openSessionForm(sid);return}
   if(a==="new-session"){openSessionForm(null);return}
   if(a==="add-topic"){openTopicForm(sid,null,null);return}
@@ -598,7 +704,7 @@ function openModal(html,ctx){
 }
 function closeModal(){const m=$("#modalBack");if(m)m.remove();state.modal=null;state.draft=null}
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape")closeModal();
+  if(e.key==="Escape"){closeModal();setSidebar(false);if(e.target.classList?.contains("term"))e.target.blur()}
   if(e.key==="/"&&!e.target.matches("input,textarea,select")){e.preventDefault();$("#globalSearch")?.focus()}
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();saveNow();toast("Data disimpan")}
 });
@@ -619,7 +725,7 @@ function openSessionForm(sid){
   </div>
   <div class="field"><label>Ringkasan</label><textarea id="fOverview" style="min-height:90px">${v("overview")}</textarea></div>
   <div class="form-grid"><div class="field"><label>Tujuan pembelajaran (satu per baris)</label><textarea id="fObj">${esc((s&&s.objectives||[]).join("\n"))}</textarea></div>
-  <div class="field"><label>Key takeaways (satu per baris)</label><textarea id="fTake">${esc((s&&s.keyTakeaways||[]).join("\n"))}</textarea></div></div>
+  <div class="field"><label>Key takeaways (satu per baris)</label><textarea id="fTake">${esc((s?takeawaysOf(s):[]).join("\n"))}</textarea></div></div>
   <div class="field"><label>ID sesi terkait (pisahkan koma)</label><input id="fRelated" value="${esc((s&&s.related||[]).join(", "))}" placeholder="d2-1, d3-2"></div>
   ${s?`<div class="banner"><span>⚠️</span><span>Menghapus sesi juga menghapus seluruh topik di dalamnya. Tindakan ini tidak bisa dibatalkan.</span></div>`:""}`;
   const foot=`${s?`<button class="btn danger" data-act="delete-session" data-sid="${s.id}">Hapus sesi</button>`:""}<span style="flex:1"></span><button class="btn" data-close>Batal</button><button class="btn primary" data-act="save-session" data-sid="${sid||""}">Simpan</button>`;
@@ -638,6 +744,7 @@ function saveSessionForm(sid){
     state.data.sessions.push({id,day,number:num,title:val("fTitle"),speaker:val("fSpeaker"),role:val("fRole"),date:val("fDate")||null,category:val("fCat")||"Lainnya",sourceFile:val("fSource")||"input manual",sourceLabel:val("fSource")||"input manual",overview:val("fOverview"),metaLines:[],objectives:obj,keyTakeaways:take,related:rel,topics:[],updatedAt:new Date().toISOString()});
   }else{
     Object.assign(s,{day,number:num,title:val("fTitle"),speaker:val("fSpeaker"),role:val("fRole"),date:val("fDate")||null,category:val("fCat")||"Lainnya",sourceFile:val("fSource")||s.sourceFile,overview:val("fOverview"),objectives:obj,keyTakeaways:take,related:rel,updatedAt:new Date().toISOString()});
+    delete s.takeaways;
   }
   state.data.categories=[...new Set(sessions().map(x=>x.category))].sort();
   commit();closeModal();route();toast("Sesi disimpan");
@@ -911,11 +1018,12 @@ function pickImport(){
 function resetData(){
   if(!confirm("Reset ke data awal? Semua perubahan lokal akan hilang."))return;
   if(!confirm("Konfirmasi terakhir: perubahan yang belum diekspor tidak bisa dikembalikan."))return;
-  state.data=clone(EMBEDDED);state.progress={};setStore(PROG_KEY,{});commit();go("#/dashboard");toast("Data direset");
+  state.data=clone(EMBEDDED);state.progress={};state.pos={};state.recent=[];state.lastSessionRoute=null;setStore(PROG_KEY,{});setStore(POS_KEY,{});setStore(RECENT_KEY,[]);commit();go("#/dashboard");toast("Data direset");
 }
 
 /* ---------- theme / init ---------- */
 function applyTheme(){document.documentElement.dataset.theme=state.theme;$("#themeBtn").textContent=state.theme==="dark"?"☀️":"🌙"}
+function applyEditMode(){document.body.classList.toggle("editing",state.editMode)}
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2400)}
 async function sha256hex(s){
   const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));
@@ -939,17 +1047,20 @@ function init(){
   if(sessionStorage.getItem("jmhub.unlocked")==="1")document.body.classList.remove("locked");else document.body.classList.add("locked");
   $("#lockForm")?.addEventListener("submit",tryUnlock);
   $("#lockBtn")?.addEventListener("click",lockApp);
-  initTerms();applyTheme();updateSavePill();updateSyncPill();
+  initTerms();applyTheme();applyEditMode();updateSavePill();updateSyncPill();
   const countEl=$('#nav button[data-nav="sessions"] .count');if(countEl)countEl.textContent=sessions().length;
   const sideCount=$("#sideCount");if(sideCount)sideCount.textContent=sessions().length;
   const sd=$("#sideDate");if(sd&&state.data.meta.builtAt)sd.textContent=fmtDate(state.data.meta.builtAt);
   $("#themeBtn").onclick=()=>{state.theme=state.theme==="dark"?"light":"dark";if(storageOK)localStorage.setItem(THEME_KEY,state.theme);applyTheme()};
-  $("#menuBtn").onclick=()=>$("#sidebar").classList.toggle("open");
+  $("#menuBtn").onclick=()=>setSidebar(!$("#sidebar").classList.contains("open"));
   $("#globalSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){go("#/search?q="+encodeURIComponent(e.target.value.trim()))}});
   $("#globalSearch").addEventListener("input",e=>{});
   $("#searchTopBtn").onclick=()=>go("#/search?q="+encodeURIComponent($("#globalSearch").value.trim()));
-  $("#nav").addEventListener("click",e=>{const b=e.target.closest("button[data-nav]");if(b)go(b.dataset.href||("#/"+b.dataset.nav))});
+  $("#nav").addEventListener("click",e=>{const b=e.target.closest("button[data-nav]");if(b){setSidebar(false);go(b.dataset.href||("#/"+b.dataset.nav))}});
   window.addEventListener("hashchange",route);
+  window.addEventListener("scroll",updateReadBar,{passive:true});
+  window.addEventListener("resize",updateReadBar);
+  window.addEventListener("beforeprint",()=>{const d=$("#takeaways");if(d)d.open=true});
   const su=state.data.meta.supabase||{};
   if((!state.remote.cfg.url||!state.remote.cfg.key)&&su.url&&su.key)state.remote.cfg={url:su.url,key:su.key};
   if(sessionStorage.getItem("jmhub.unlocked")==="1")startTracking();
@@ -957,6 +1068,6 @@ function init(){
   route();
   setInterval(()=>{if(state.dirty)saveNow()},5000);
 }
-window.JMHub={state,sessions,sessionById,openTopicForm,renderBlockList,sbPush,sbPull};
+window.JMHub={state,sessions,sessionById,openTopicForm,renderBlockList,sbPush,sbPull,learningOrder,nextUnfinished,continueTarget,takeawaysOf};
 document.addEventListener("DOMContentLoaded",init);
 })();
