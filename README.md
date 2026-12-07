@@ -44,7 +44,7 @@ If browser storage is blocked (private mode / policy), the app still runs but ch
 GitHub Pages alone is static. This deployment uses Supabase as the shared state store in **open editor mode**: every visitor can edit, and edits sync through one row (`public.hub_state.id = 'main'`).
 
 1. Create a Supabase project.
-2. Run `supabase_schema.sql` in **SQL Editor**. It creates the table, enables RLS, allows public read, and allows insert/update with the publishable key.
+2. Run `supabase_schema.sql` and `supabase_analytics.sql` in **SQL Editor**. The first creates the shared state table with RLS; the second creates visit/presence tables, masked analytics views, and the `touch_presence` RPC.
 3. Set the public config at build time with repository variables `SUPABASE_URL` and `SUPABASE_ANON_KEY` (or enter it once through the console/devtools). The site embeds only the publishable key.
 4. The app pulls the remote row on load, polls every 8 seconds, and pushes after local saves. Conflicts are last-write-wins.
 
@@ -56,6 +56,17 @@ GitHub Pages alone is static. This deployment uses Supabase as the shared state 
 - If a secret key has been shared in chat or a screenshot, **rotate it** in Supabase → Project Settings → API.
 - RLS must stay enabled.
 - The static site cannot provide true WebSocket real-time collaboration without a backend. Polling (8 s) is the current implementation.
+
+### Visitor analytics
+
+`Data & pengaturan → Akses & pengunjung` shows:
+
+- active now (presence heartbeat within 2 minutes)
+- unique visitors and unique IPs
+- visits in the last 24 hours and total visits
+- recent visits with masked IP, device, page, language/timezone, and screen size
+
+Raw visit/presence tables are not readable with the publishable key. The browser only reads aggregate and masked views. IP addresses and user agents are stored for internal usage analytics; inform users if that matters for your policy.
 
 ## Deploy to GitHub Pages
 
