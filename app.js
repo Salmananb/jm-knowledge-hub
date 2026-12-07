@@ -36,7 +36,8 @@ const state={
   map:{expanded:{},zoom:1,px:20,py:20,fitted:false},
   draft:null, modal:null, dirty:false, savedAt:getStore(SAVED_KEY,null),
   indexPath:null,
-  remote:{cfg:getStore("jmhub.remote",{url:"",key:""}),token:sessionStorage.getItem("jmhub.sb.token")||"",email:storageOK?(localStorage.getItem("jmhub.sb.email")||""):"",status:"off",rev:null,timer:null}
+  remote:{cfg:getStore("jmhub.remote",{url:"",key:""}),token:sessionStorage.getItem("jmhub.sb.token")||"",email:storageOK?(localStorage.getItem("jmhub.sb.email")||""):"",status:"off",rev:null,timer:null},
+  tracked:false
 };
 const sessions=()=>state.data.sessions;
 const sessionById=id=>sessions().find(s=>s.id===id);
@@ -182,6 +183,7 @@ function render(view,parts,q){
     if(s){renderTOC(s);recordRecent(s.id,parts[2]);const target=parts[2]?document.getElementById("topic-"+parts[2]):null;if(target)setTimeout(()=>target.scrollIntoView({block:"start"}),40);setupSpy()}
   }
   if(view==="map")afterMap(true);
+  if(view==="data")loadAnalytics();
   if(view==="search")setupSearchView(q);
   if(view==="resources")setupGlossaryFilter();
 }
@@ -450,6 +452,10 @@ function viewData(){
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn primary" data-act="export">Export JSON</button><button class="btn" data-act="backup">Backup</button><button class="btn" data-act="import">Import JSON</button><button class="btn" data-act="new-session">Sesi baru</button></div>
   </div>
   <div class="card"><h3>Distribusi & versi</h3><p class="small muted">Untuk membagikan versi terbaru, ekspor JSON lalu gabungkan ke HTML dengan build script, atau kirim file HTML ini beserta JSON-nya. Data yang diimpor akan menggantikan data di browser ini.</p><div class="field"><label>Versi data</label><input readonly value="${esc(state.data.meta.version||"1.0.0")}"></div><div class="field"><label>Dibangun</label><input readonly value="${esc(state.data.meta.builtAt||"-")}"></div></div></div>
+  <div class="card"><h3>Akses & pengunjung <span class="chip">live</span></h3>
+    <p class="small muted">Ringkasan kunjungan dari Supabase. “Aktif sekarang” dihitung dari heartbeat 2 menit terakhir. IP disamarkan.</p>
+    <div id="analyticsBody"><p class="small muted">Memuat…</p></div>
+  </div>
   <div class="danger-zone"><h3>Zona berbahaya</h3><p class="small">Reset akan menghapus perubahan lokal dan memuat kembali data awal yang tertanam di file HTML. Ekspor backup dulu bila ragu.</p><button class="btn danger" data-act="reset">Reset ke data awal</button></div>`;
 }
 
@@ -571,6 +577,7 @@ function handleAction(el){
   if(a==="sb-pull"){sbPull(true);return}
   if(a==="sb-push"){sbPush(false);return}
   if(a==="sb-logout"){sbLogout();return}
+  if(a==="analytics-refresh"){loadAnalytics();return}
   if(a==="reset"){resetData();return}
   if(a==="map-zoom"){zoomMap(state.map.zoom*(Number(el.dataset.dir)>0?1.15:0.87),$("#mapCanvas").clientWidth/2,$("#mapCanvas").clientHeight/2);return}
   if(a==="map-fit"){fitMap();return}
@@ -826,6 +833,69 @@ function startRemote(){
   sbPull(false);
 }
 
+/* ---------- visitor analytics ---------- */
+function visitorId(){
+  let v=null;try{v=localStorage.getItem("jmhub.visitor")}catch(e){}
+  if(!v){v=(crypto.randomUUID?crypto.randomUUID():uid("v"));try{localStorage.setItem("jmhub.visitor",v)}catch(e){}}
+  return v;
+}
+function sessionId(){let s=sessionStorage.getItem("jmhub.session");if(!s){s=uid("s");sessionStorage.setItem("jmhub.session",s)}return s}
+function deviceLabel(ua){
+  ua=ua||"";const b=/Edg\//.test(ua)?"Edge":/Chrome\//.test(ua)?"Chrome":/Firefox\//.test(ua)?"Firefox":/Safari\//.test(ua)?"Safari":"Browser";
+  const o=/Windows/.test(ua)?"Windows":/Android/.test(ua)?"Android":/iPhone|iPad|iOS/.test(ua)?"iOS":/Mac OS X/.test(ua)?"macOS":/Linux/.test(ua)?"Linux":"?";
+  return b+" · "+o;
+}
+async function publicIP(){
+  let ip=sessionStorage.getItem("jmhub.ip");if(ip)return ip;
+  try{const r=await fetch("https://api.ipify.org?format=json",{cache:"no-store"});const j=await r.json();ip=j.ip;sessionStorage.setItem("jmhub.ip",ip)}catch(e){ip=null}
+  return ip;
+}
+async function trackVisit(kind){
+  const cfg=state.remote.cfg||{};if(!cfg.url||!cfg.key)return;
+  const ip=await publicIP();
+  const body={visitor_id:visitorId(),session_id:sessionId(),ip,ua:navigator.userAgent,path:location.hash||"#/dashboard",referrer:document.referrer||null,lang:navigator.language||null,tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||null),screen:`${innerWidth}x${innerHeight}`};
+  const h={apikey:cfg.key,Authorization:"Bearer "+cfg.key,"Content-Type":"application/json"};
+  try{
+    if(kind==="open")await fetch(cfg.url.replace(/\/+$/,"")+"/rest/v1/hub_visits",{method:"POST",headers:h,body:JSON.stringify(body)});
+    await fetch(cfg.url.replace(/\/+$/,"")+"/rest/v1/hub_presence?on_conflict=visitor_id",{method:"POST",headers:{...h,Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({...body,last_seen:new Date().toISOString()})});
+  }catch(e){}
+}
+function startTracking(){
+  if(state.tracked)return;state.tracked=true;
+  trackVisit("open");
+  setInterval(()=>{if(document.visibilityState==="visible")trackVisit("heartbeat")},60000);
+}
+async function loadAnalytics(){
+  const box=$("#analyticsBody");if(!box)return;
+  const cfg=state.remote.cfg||{};
+  if(!cfg.url||!cfg.key){box.innerHTML=`<p class="small muted">Aktifkan Supabase untuk melihat statistik akses.</p>`;return}
+  box.innerHTML=`<p class="small muted">Memuat statistik…</p>`;
+  const h={apikey:cfg.key,Authorization:"Bearer "+cfg.key};
+  try{
+    const base=cfg.url.replace(/\/+$/,"");
+    const [sr,rr]=await Promise.all([
+      fetch(base+"/rest/v1/hub_stats?select=*",{headers:h}),
+      fetch(base+"/rest/v1/hub_recent?select=*&order=created_at.desc&limit=30",{headers:h})
+    ]);
+    if(!sr.ok)throw new Error(await sr.text());
+    const s=(await sr.json())[0]||{};
+    const rows=rr.ok?await rr.json():[];
+    const n=v=>Number(v||0).toLocaleString("id-ID");
+    box.innerHTML=`<div class="analytics-grid">
+      <div class="stat"><div class="n">${n(s.active_now)}</div><div class="l">Aktif sekarang (±2 mnt)</div></div>
+      <div class="stat"><div class="n">${n(s.unique_visitors)}</div><div class="l">Pengunjung unik</div></div>
+      <div class="stat"><div class="n">${n(s.unique_ips)}</div><div class="l">IP unik</div></div>
+      <div class="stat"><div class="n">${n(s.visits_24h)}</div><div class="l">Kunjungan 24 jam</div></div>
+      <div class="stat"><div class="n">${n(s.total_visits)}</div><div class="l">Total kunjungan</div></div>
+    </div>
+    <div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>Waktu</th><th>IP</th><th>Perangkat</th><th>Halaman</th><th>Bahasa / TZ</th><th>Layar</th></tr></thead><tbody>
+    ${rows.length?rows.map(r=>`<tr><td>${new Date(r.created_at).toLocaleString("id-ID")}</td><td class="mono">${esc(r.ip_masked||"-")}</td><td>${esc(deviceLabel(r.ua))}</td><td class="mono">${esc(r.path||"-")}</td><td>${esc(r.lang||"-")}<br><span class="small muted">${esc(r.tz||"")}</span></td><td>${esc(r.screen||"-")}</td></tr>`).join(""):`<tr><td colspan="6" class="muted">Belum ada kunjungan tercatat.</td></tr>`}
+    </tbody></table></div>
+    <div class="hint">IP disamarkan. Data mentah tidak dapat dibaca dari browser; hanya view agregat dan daftar terbaru yang diekspos.</div>
+    <div style="margin-top:8px"><button class="btn sm" data-act="analytics-refresh">Refresh statistik</button></div>`;
+  }catch(e){box.innerHTML=`<p class="small" style="color:var(--danger)">Gagal memuat analitik: ${esc(e.message)}</p>`}
+}
+
 /* ---------- import / export ---------- */
 function download(name,obj){
   const blob=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
@@ -861,7 +931,7 @@ async function tryUnlock(e){
   const input=$("#lockInput"),err=$("#lockError");
   try{
     const h=await sha256hex(input.value);
-    if(h===LOCK_HASH){document.body.classList.remove("locked");sessionStorage.setItem("jmhub.unlocked","1");err.textContent=""}
+    if(h===LOCK_HASH){document.body.classList.remove("locked");sessionStorage.setItem("jmhub.unlocked","1");err.textContent="";startTracking()}
     else{err.textContent="Kata kunci salah.";input.select()}
   }catch(x){err.textContent="Browser ini tidak mendukung verifikasi kata kunci."}
 }
@@ -882,6 +952,7 @@ function init(){
   window.addEventListener("hashchange",route);
   const su=state.data.meta.supabase||{};
   if((!state.remote.cfg.url||!state.remote.cfg.key)&&su.url&&su.key)state.remote.cfg={url:su.url,key:su.key};
+  if(sessionStorage.getItem("jmhub.unlocked")==="1")startTracking();
   startRemote();
   route();
   setInterval(()=>{if(state.dirty)saveNow()},5000);
