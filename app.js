@@ -119,11 +119,11 @@ function saveNow(){
 }
 function updateSyncPill(){
   const el=$("#syncPill");if(!el)return;
-  const cfg=state.remote.cfg||{};
+  const cfg=state.remote.cfg||{};const foot=$("#footSync");
   el.className="sync-pill";
-  if(!cfg.url||!cfg.key){el.innerHTML='<span class="dot"></span> Lokal';el.title="Tidak terhubung ke Supabase. Data hanya di browser ini.";return}
-  if(String(state.remote.status).startsWith("Gagal")){el.classList.add("err");el.innerHTML='<span class="dot"></span> Supabase · error';el.title=state.remote.status;return}
-  el.classList.add("on");el.innerHTML='<span class="dot"></span> Supabase · editor';el.title=state.remote.status||"Edit terbuka untuk semua pengguna"
+  if(!cfg.url||!cfg.key){el.innerHTML='<span class="dot"></span> Lokal';el.title="Tidak terhubung ke Supabase. Data hanya di browser ini.";if(foot)foot.textContent="Data tersimpan lokal di browser";return}
+  if(String(state.remote.status).startsWith("Gagal")){el.classList.add("err");el.innerHTML='<span class="dot"></span> Supabase · error';el.title=state.remote.status;if(foot)foot.textContent="Supabase error — data lokal";return}
+  el.classList.add("on");el.innerHTML='<span class="dot"></span> Supabase · editor';el.title=state.remote.status||"Edit terbuka untuk semua pengguna";if(foot)foot.textContent="Tersinkron ke Supabase"
 }
 function updateSavePill(){
   const el=$("#savePill");if(!el)return;
@@ -217,7 +217,7 @@ function viewDashboard(){
   </div>
   <div class="banner ${storageOK?"info":""}">
     <span>${storageOK?"ℹ️":"⚠️"}</span>
-    <span>${storageOK?"Data awal tertanam di file ini. Perubahan yang Anda buat disimpan otomatis di <b>browser ini</b> dan tidak otomatis tersinkron ke pengguna lain.":"Penyimpanan browser tidak tersedia (mode privat/file restriction). Perubahan hanya bertahan selama tab ini terbuka — segera ekspor JSON sebagai backup."}</span>
+    <span>${storageOK?(state.remote.cfg.url?"Data awal tertanam di file ini. Perubahan disimpan lokal dan <b>disinkronkan ke Supabase</b> untuk semua pengguna (mode editor terbuka).":"Data awal tertanam di file ini. Perubahan disimpan otomatis di <b>browser ini</b>."):"Penyimpanan browser tidak tersedia. Perubahan hanya bertahan selama tab ini terbuka — segera ekspor JSON sebagai backup."}</span>
   </div>
   <div class="grid-2">
     <div class="card">
@@ -444,7 +444,7 @@ function setupGlossaryFilter(){
 function viewData(){
   const bytes=storageOK?(localStorage.getItem(DATA_KEY)||"").length:0;
   return `<div class="breadcrumb">Knowledge Hub / Data</div><h1>Data & pengaturan</h1>
-  <div class="banner ${storageOK?"info":""}"><span>${storageOK?"💾":"⚠️"}</span><span>${storageOK?"Perubahan disimpan otomatis di <b>browser ini</b>. Ini bukan sinkronisasi online: pengguna lain tidak melihat perubahan Anda sampai Anda membagikan file HTML/JSON terbaru.":"Penyimpanan browser tidak tersedia. Gunakan ekspor JSON sebelum menutup tab."}</span></div>
+  <div class="banner ${storageOK?"info":""}"><span>${storageOK?"💾":"⚠️"}</span><span>${storageOK?(state.remote.cfg.url?"Perubahan disimpan otomatis di <b>browser ini</b> dan disinkronkan ke <b>Supabase</b> setiap kali menyimpan. Semua pengunjung dapat mengedit (mode editor terbuka).":"Perubahan disimpan otomatis di <b>browser ini</b>."):"Penyimpanan browser tidak tersedia. Gunakan ekspor JSON sebelum menutup tab."}</span></div>
   <div class="grid-2"><div class="card"><h3>Status penyimpanan</h3>
     <div class="list small"><div>Penyimpanan: <b>${storageOK?"localStorage tersedia":"tidak tersedia"}</b></div><div>Ukuran data: <b>${(bytes/1024).toFixed(1)} KB</b></div><div>Terakhir disimpan: <b>${state.savedAt?new Date(state.savedAt).toLocaleString("id-ID"):"-"}</b></div><div>Sesi: <b>${sessions().length}</b> · Topik: <b>${sessions().reduce((n,s)=>n+s.topics.length,0)}</b> · Subtopik: <b>${sessions().reduce((n,s)=>n+s.topics.reduce((m,t)=>m+t.children.length,0),0)}</b></div></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn primary" data-act="export">Export JSON</button><button class="btn" data-act="backup">Backup</button><button class="btn" data-act="import">Import JSON</button><button class="btn" data-act="new-session">Sesi baru</button></div>
