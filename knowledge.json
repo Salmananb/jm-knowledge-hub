@@ -3,7 +3,7 @@
   "title": "Jasa Marga Knowledge Hub",
   "subtitle": "Corporate Learning Knowledge Platform",
   "version": "1.0.0",
-  "builtAt": "2026-12-07T21:43:43.325945",
+  "builtAt": "2026-12-07T21:51:15.189383",
   "description": "Knowledge hub dari 22 catatan sesi Kejasamargaan Day 1–Day 5.",
   "sourceCount": 22,
   "supabase": {
@@ -1026,7 +1026,6 @@
    "takeaways": [
     "JM fokus mengambil alih jalan tol eksisting (brownfield) karena greenfield makin sulit feasible.",
     "Kenaikan tarif tiap dua tahun harus memenuhi SPM; kompensasi bisa diajukan bila ada kebijakan pemerintah.",
-    "Dynamic pricing berbasis registrasi kendaraan berpotensi jadi solusi, tapi response time gerbang harus dievaluasi.",
     "Indikator akuisisi: EBITDA margin > 50%, ICR > 1x, Net Debt/EBITDA < 15x."
    ],
    "related": [
@@ -1116,30 +1115,6 @@
     },
     {
      "id": "d2-1-t5",
-     "title": "Optimalisasi gerbang tol dan dynamic pricing",
-     "content": "Di ruas Trans Jawa ada gerbang tol penghubung ke ruas yang bukan milik Jasa Marga. Saat peak season atau peak hour, gerbang ini berpotensi bikin macet dan butuh tambahan personel operasional.\n\nPertanyaannya, apakah gerbang itu bisa dihilangkan tanpa mengurangi pendapatan perusahaan?\n\nMasalah yang diangkat: bagaimana menentukan kendaraan yang mampu membayar tarif normal, yang hanya mampu kalau mendapat diskon, dan yang butuh skema tarif khusus lewat dynamic pricing.\n\nIni butuh kolaborasi antara Marketing, IT, dan Bisnis.",
-     "blocks": [
-      {
-       "type": "p",
-       "text": "Di ruas Trans Jawa ada gerbang tol penghubung ke ruas yang bukan milik Jasa Marga. Saat peak season atau peak hour, gerbang ini berpotensi bikin macet dan butuh tambahan personel operasional."
-      },
-      {
-       "type": "p",
-       "text": "Pertanyaannya, apakah gerbang itu bisa dihilangkan tanpa mengurangi pendapatan perusahaan?"
-      },
-      {
-       "type": "p",
-       "text": "Masalah yang diangkat: bagaimana menentukan kendaraan yang mampu membayar tarif normal, yang hanya mampu kalau mendapat diskon, dan yang butuh skema tarif khusus lewat dynamic pricing."
-      },
-      {
-       "type": "p",
-       "text": "Ini butuh kolaborasi antara Marketing, IT, dan Bisnis."
-      }
-     ],
-     "children": []
-    },
-    {
-     "id": "d2-1-t6",
      "title": "Karakteristik siklus bisnis jalan tol",
      "content": "- Construction: tahap pembangunan dengan arus kas negatif (negative cash flow).\n- Payback Period: tahap pengembalian investasi.\n- Mature Period: jalan tol sudah mencapai kondisi bisnis yang matang dan menghasilkan arus kas lebih stabil.",
      "blocks": [
@@ -1155,7 +1130,7 @@
      "children": []
     },
     {
-     "id": "d2-1-t7",
+     "id": "d2-1-t6",
      "title": "Penilaian potensi akuisisi saham",
      "content": "Beberapa indikator yang dipakai:\n\n- EBITDA Margin > 50%.\n- Interest Coverage Ratio (ICR) > 1x.\n- Net Debt to EBITDA < 15x.",
      "blocks": [
@@ -1175,7 +1150,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-07T21:41:03.232206"
+   "updatedAt": "2026-12-07T21:49:35.529641"
   },
   {
    "id": "d2-2",
@@ -9448,8 +9423,8 @@
   {
    "file": "Sesi 1 Day 2 - Concession Business Planning (Pak Fahmi).txt",
    "sessionId": "d2-1",
-   "bytes": 2133,
-   "modified": "2026-12-07 21:41"
+   "bytes": 1550,
+   "modified": "2026-12-07 21:49"
   },
   {
    "file": "Sesi 1 Day 3 - Jasa Marga Learning Institute (JMLI).txt",

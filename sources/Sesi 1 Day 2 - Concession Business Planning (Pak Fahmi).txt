@@ -25,16 +25,6 @@ Portofolio konsesi
 
 - 13 ruas tol dengan masa konsesi berakhir tahun 2044.
 
-Optimalisasi gerbang tol dan dynamic pricing
-
-Di ruas Trans Jawa ada gerbang tol penghubung ke ruas yang bukan milik Jasa Marga. Saat peak season atau peak hour, gerbang ini berpotensi bikin macet dan butuh tambahan personel operasional.
-
-Pertanyaannya, apakah gerbang itu bisa dihilangkan tanpa mengurangi pendapatan perusahaan?
-
-Masalah yang diangkat: bagaimana menentukan kendaraan yang mampu membayar tarif normal, yang hanya mampu kalau mendapat diskon, dan yang butuh skema tarif khusus lewat dynamic pricing.
-
-Ini butuh kolaborasi antara Marketing, IT, dan Bisnis.
-
 Karakteristik siklus bisnis jalan tol
 
 - Construction: tahap pembangunan dengan arus kas negatif (negative cash flow).

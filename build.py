@@ -26,7 +26,6 @@ META = {
               "Mengenali indikator penilaian akuisisi saham."],
   takeaways=["JM fokus mengambil alih jalan tol eksisting (brownfield) karena greenfield makin sulit feasible.",
              "Kenaikan tarif tiap dua tahun harus memenuhi SPM; kompensasi bisa diajukan bila ada kebijakan pemerintah.",
-             "Dynamic pricing berbasis registrasi kendaraan berpotensi jadi solusi, tapi response time gerbang harus dievaluasi.",
              "Indikator akuisisi: EBITDA margin > 50%, ICR > 1x, Net Debt/EBITDA < 15x."],
   related=["d2-2","d2-3","d4-5"]),
 "Sesi 2 Day 2 - Trans Jawa Toll (JTT) (Pak Deri).txt": dict(
@@ -337,7 +336,6 @@ MANUAL = {
  "Fungsi dan lingkup tugas",
  "Kompensasi tarif dan kebijakan pemerintah",
  "Portofolio konsesi",
- "Optimalisasi gerbang tol dan dynamic pricing",
  "Karakteristik siklus bisnis jalan tol",
  "Penilaian potensi akuisisi saham",
 ],
