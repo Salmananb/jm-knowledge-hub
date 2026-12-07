@@ -115,7 +115,7 @@ function saveNow(){
   state.dirty=false;state.savedAt=new Date().toISOString();
   if(storageOK)setStore(SAVED_KEY,state.savedAt);
   state.indexPath=null;initTerms();updateSavePill();
-  if(state.remote.token&&!state.remote.suspendPush)setTimeout(()=>sbPush(true),1000);
+  if(state.remote.cfg.url&&state.remote.cfg.key&&!state.remote.suspendPush)setTimeout(()=>sbPush(true),1000);
 }
 function updateSyncPill(){
   const el=$("#syncPill");if(!el)return;
@@ -123,8 +123,7 @@ function updateSyncPill(){
   el.className="sync-pill";
   if(!cfg.url||!cfg.key){el.innerHTML='<span class="dot"></span> Lokal';el.title="Tidak terhubung ke Supabase. Data hanya di browser ini.";return}
   if(String(state.remote.status).startsWith("Gagal")){el.classList.add("err");el.innerHTML='<span class="dot"></span> Supabase · error';el.title=state.remote.status;return}
-  if(state.remote.token){el.classList.add("on");el.innerHTML='<span class="dot"></span> Supabase · editor';el.title=state.remote.status||"Login editor aktif"}
-  else{el.classList.add("ro");el.innerHTML='<span class="dot"></span> Supabase · read-only';el.title="Terhubung untuk membaca. Login editor untuk menulis."}
+  el.classList.add("on");el.innerHTML='<span class="dot"></span> Supabase · editor';el.title=state.remote.status||"Edit terbuka untuk semua pengguna"
 }
 function updateSavePill(){
   const el=$("#savePill");if(!el)return;
@@ -451,16 +450,6 @@ function viewData(){
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn primary" data-act="export">Export JSON</button><button class="btn" data-act="backup">Backup</button><button class="btn" data-act="import">Import JSON</button><button class="btn" data-act="new-session">Sesi baru</button></div>
   </div>
   <div class="card"><h3>Distribusi & versi</h3><p class="small muted">Untuk membagikan versi terbaru, ekspor JSON lalu gabungkan ke HTML dengan build script, atau kirim file HTML ini beserta JSON-nya. Data yang diimpor akan menggantikan data di browser ini.</p><div class="field"><label>Versi data</label><input readonly value="${esc(state.data.meta.version||"1.0.0")}"></div><div class="field"><label>Dibangun</label><input readonly value="${esc(state.data.meta.builtAt||"-")}"></div></div></div>
-  <div class="card"><h3>Sinkronisasi Supabase <span class="chip">opsional</span></h3>
-    <p class="small muted">Publishable key boleh ada di browser. <b>Secret/service key tidak pernah dipakai di aplikasi ini.</b> Pengunjung hanya bisa membaca; menulis wajib login editor dengan RLS Supabase.</p>
-    <div class="form-grid"><div class="field"><label>Supabase URL</label><input id="sbUrl" value="${esc(state.remote.cfg.url||"")}" placeholder="https://xxxx.supabase.co"></div>
-    <div class="field"><label>Publishable / anon key</label><input id="sbKey" value="${esc(state.remote.cfg.key||"")}" placeholder="sb_publishable_…"></div>
-    <div class="field"><label>Email editor</label><input id="sbEmail" value="${esc(state.remote.email||"")}" autocomplete="username"></div>
-    <div class="field"><label>Password editor</label><input id="sbPass" type="password" autocomplete="current-password" placeholder="tidak disimpan"></div></div>
-    <div id="sbStatus" class="small" style="margin:6px 0 12px" data-ok="${state.remote.status.includes("Gagal")?"0":"1"}">${esc(state.remote.status==="off"?"Belum terhubung":state.remote.status)}</div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="sb-save">Simpan config & tarik</button><button class="btn primary" data-act="sb-login">Login editor</button><button class="btn" data-act="sb-push">Kirim sekarang</button><button class="btn" data-act="sb-logout">Logout</button></div>
-    <div class="hint" style="margin-top:10px">Tabel: <span class="mono">public.hub_state</span> · baris <span class="mono">id='main'</span>. Auto-pull tiap 8 detik; data lokal tidak ditimpa saat ada perubahan belum tersimpan.</div>
-  </div>
   <div class="danger-zone"><h3>Zona berbahaya</h3><p class="small">Reset akan menghapus perubahan lokal dan memuat kembali data awal yang tertanam di file HTML. Ekspor backup dulu bila ragu.</p><button class="btn danger" data-act="reset">Reset ke data awal</button></div>`;
 }
 
@@ -804,7 +793,7 @@ async function sbPull(explicit){
   }catch(e){sbStatus("Gagal menarik: "+e.message,false);if(explicit)alert(e.message)}
 }
 async function sbPush(silent){
-  if(!sbBase()||!state.remote.cfg.key||!state.remote.token){if(!silent)toast("Login editor dulu untuk mengirim");return false}
+  if(!sbBase()||!state.remote.cfg.key){if(!silent)toast("Supabase belum dikonfigurasi");return false}
   try{
     sbStatus("Mengirim…");
     const body=[{id:"main",data:state.data,updated_at:new Date().toISOString()}];
@@ -834,7 +823,7 @@ function startRemote(){
   if(!cfg.url||!cfg.key)return;
   clearInterval(state.remote.timer);
   state.remote.timer=setInterval(()=>{if(!state.dirty)sbPull(false)},8000);
-  if(state.remote.token)sbPull(false);
+  sbPull(false);
 }
 
 /* ---------- import / export ---------- */
@@ -897,6 +886,6 @@ function init(){
   route();
   setInterval(()=>{if(state.dirty)saveNow()},5000);
 }
-window.JMHub={state,sessions,sessionById,openTopicForm,renderBlockList};
+window.JMHub={state,sessions,sessionById,openTopicForm,renderBlockList,sbPush,sbPull};
 document.addEventListener("DOMContentLoaded",init);
 })();

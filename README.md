@@ -39,28 +39,23 @@ If browser storage is blocked (private mode / policy), the app still runs but ch
 - `knowledge.json` is the source of truth for rebuilds. Edit it, then run `python build.py` to regenerate `index.html`.
 - `data.js` is a browser-loadable copy of the same data.
 
-## Supabase shared editing (optional)
+## Supabase shared editing
 
-GitHub Pages alone is static: edits are local per browser. For shared updates, connect Supabase.
+GitHub Pages alone is static. This deployment uses Supabase as the shared state store in **open editor mode**: every visitor can edit, and edits sync through one row (`public.hub_state.id = 'main'`).
 
 1. Create a Supabase project.
-2. Run `supabase_schema.sql` in **SQL Editor**. It creates `public.hub_state`, enables RLS, allows public read, and allows writes only to authenticated users.
-3. In **Authentication → Users**, create an editor account (email + password).
-4. Open the site → **Data & pengaturan** → **Sinkronisasi Supabase**:
-   - URL: `https://YOUR-PROJECT.supabase.co`
-   - Publishable/anon key: safe to expose in a browser.
-   - Editor email/password: used to obtain a session; the password is not stored.
-5. Click **Simpan config & tarik**, then **Login editor**, then **Kirim sekarang**.
-6. The app polls the remote row every 8 seconds and pushes after local saves. This is near-real-time, not a WebSocket feed. Conflicts are last-write-wins.
+2. Run `supabase_schema.sql` in **SQL Editor**. It creates the table, enables RLS, allows public read, and allows insert/update with the publishable key.
+3. Set the public config at build time with repository variables `SUPABASE_URL` and `SUPABASE_ANON_KEY` (or enter it once through the console/devtools). The site embeds only the publishable key.
+4. The app pulls the remote row on load, polls every 8 seconds, and pushes after local saves. Conflicts are last-write-wins.
 
 ### Security rules
 
 - **Never** put the `service_role` / secret key in `index.html`, `app.js`, `knowledge.json`, Git, or the browser. It bypasses RLS.
 - Only the publishable/anon key is allowed client-side.
-- Keep the secret key in a server or GitHub Actions secret if a future admin job needs it.
+- Open editor mode means anyone who can open the site can change the shared data. Use it only for an internal/trusted audience. For stricter control, change the insert/update policies to `to authenticated` and require login.
 - If a secret key has been shared in chat or a screenshot, **rotate it** in Supabase → Project Settings → API.
-- RLS must stay enabled. Public read + authenticated write is the intended policy.
-- The static site cannot provide true real-time collaboration without a backend. Polling (8 s) is the current implementation.
+- RLS must stay enabled.
+- The static site cannot provide true WebSocket real-time collaboration without a backend. Polling (8 s) is the current implementation.
 
 ## Deploy to GitHub Pages
 
