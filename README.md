@@ -61,9 +61,9 @@ GitHub Pages alone is static. This deployment uses Supabase as the shared state 
 
 `Data & pengaturan → Akses & pengunjung` shows:
 
-- active now (presence heartbeat within 2 minutes)
+- active now (presence heartbeat within 2 minutes, counted per IP)
 - unique visitors and unique IPs
-- visits in the last 24 hours and total visits
+- visits in the last 24 hours and total visits (one visit per visitor per day)
 - recent visits with masked IP, device, page, language/timezone, and screen size
 
 Raw visit/presence tables are not readable with the publishable key. The browser only reads aggregate and masked views. IP addresses and user agents are stored for internal usage analytics; inform users if that matters for your policy.

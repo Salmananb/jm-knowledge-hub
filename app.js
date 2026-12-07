@@ -856,7 +856,7 @@ async function trackVisit(kind){
   const body={visitor_id:visitorId(),session_id:sessionId(),ip,ua:navigator.userAgent,path:location.hash||"#/dashboard",referrer:document.referrer||null,lang:navigator.language||null,tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||null),screen:`${innerWidth}x${innerHeight}`};
   const h={apikey:cfg.key,Authorization:"Bearer "+cfg.key,"Content-Type":"application/json"};
   try{
-    if(kind==="open")await fetch(cfg.url.replace(/\/+$/,"")+"/rest/v1/hub_visits",{method:"POST",headers:h,body:JSON.stringify(body)});
+    if(kind==="open")await fetch(cfg.url.replace(/\/+$/,"")+"/rest/v1/hub_visits?on_conflict=visitor_id,visit_day",{method:"POST",headers:{...h,Prefer:"resolution=ignore-duplicates,return=minimal"},body:JSON.stringify(body)});
     await fetch(cfg.url.replace(/\/+$/,"")+"/rest/v1/rpc/touch_presence",{method:"POST",headers:h,body:JSON.stringify({p_visitor_id:body.visitor_id,p_session_id:body.session_id,p_ip:body.ip,p_ua:body.ua,p_path:body.path,p_lang:body.lang,p_tz:body.tz,p_screen:body.screen})});
   }catch(e){}
 }
