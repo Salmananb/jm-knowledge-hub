@@ -3,7 +3,7 @@
   "title": "Jasa Marga Knowledge Hub",
   "subtitle": "Corporate Learning Knowledge Platform",
   "version": "1.0.0",
-  "builtAt": "2026-12-07T21:38:44.380710",
+  "builtAt": "2026-12-07T21:41:17.136672",
   "description": "Knowledge hub dari 22 catatan sesi Kejasamargaan Day 1–Day 5.",
   "sourceCount": 22,
   "supabase": {
@@ -1117,7 +1117,7 @@
     {
      "id": "d2-1-t5",
      "title": "Optimalisasi gerbang tol dan dynamic pricing",
-     "content": "Di ruas Trans Jawa ada gerbang tol penghubung ke ruas yang bukan milik Jasa Marga. Saat peak season atau peak hour, gerbang ini berpotensi bikin macet dan butuh tambahan personel operasional.\n\nPertanyaannya, apakah gerbang itu bisa dihilangkan tanpa mengurangi pendapatan perusahaan?\n\nMasalah yang diangkat: bagaimana menentukan kendaraan yang mampu membayar tarif normal, yang hanya mampu kalau mendapat diskon, dan yang butuh skema tarif khusus lewat dynamic pricing.\n\nIni butuh kolaborasi antara Marketing, IT, dan Bisnis.\n\nKonsep pribadi: dynamic pricing berbasis registrasi kendaraan\n\n- Mengadopsi konsep subsidi seperti yang diterapkan Pertamina. Pengguna tol bisa mendaftarkan nomor polisi lewat aplikasi Travoy.\n- Validasinya bisa otomatis atau manual, dengan melampirkan data pendukung untuk membuktikan kelayakan mendapat tarif khusus.\n- Data pendukung bisa berupa SKTM, slip gaji, atau dokumen lain yang relevan. Nilai pasar kendaraan juga berpotensi jadi indikator tambahan untuk menilai kemampuan ekonomi pengguna.\n- Nomor polisi yang sudah terdaftar bisa dikenali lewat CCTV, lalu sistem menerapkan tarif khusus otomatis dan langsung mendebit saldo sesuai tarif yang berlaku.\n\nPotensi kendala dan alternatif solusi\n\n- CCTV untuk membaca dan memvalidasi nomor polisi berpotensi menambah response time (RT) transaksi di gerbang tol.\n- Alternatif pertama: stiker RFID yang ditempelkan ke kendaraan, supaya identifikasi bisa dilakukan sebelum kendaraan mencapai titik transaksi.\n- Alternatif kedua: hubungkan registrasi nomor polisi dengan kartu e-Toll yang dipakai, dengan validasi satu kartu hanya untuk kendaraan yang sudah didaftarkan.\n- Perlu evaluasi response time eksisting sebagai baseline, lalu bandingkan dengan response time dari tiap alternatif.\n- Evaluasi juga perlu mempertimbangkan apakah manfaat dynamic pricing sebanding dengan tambahan waktu transaksi dan potensi antrean.\n- Perlu studi implementasi Electronic Toll Collection (ETC) di Jepang sebagai referensi pengembangan sistem.",
+     "content": "Di ruas Trans Jawa ada gerbang tol penghubung ke ruas yang bukan milik Jasa Marga. Saat peak season atau peak hour, gerbang ini berpotensi bikin macet dan butuh tambahan personel operasional.\n\nPertanyaannya, apakah gerbang itu bisa dihilangkan tanpa mengurangi pendapatan perusahaan?\n\nMasalah yang diangkat: bagaimana menentukan kendaraan yang mampu membayar tarif normal, yang hanya mampu kalau mendapat diskon, dan yang butuh skema tarif khusus lewat dynamic pricing.\n\nIni butuh kolaborasi antara Marketing, IT, dan Bisnis.",
      "blocks": [
       {
        "type": "p",
@@ -1134,34 +1134,6 @@
       {
        "type": "p",
        "text": "Ini butuh kolaborasi antara Marketing, IT, dan Bisnis."
-      },
-      {
-       "type": "p",
-       "text": "Konsep pribadi: dynamic pricing berbasis registrasi kendaraan"
-      },
-      {
-       "type": "ul",
-       "items": [
-        "Mengadopsi konsep subsidi seperti yang diterapkan Pertamina. Pengguna tol bisa mendaftarkan nomor polisi lewat aplikasi Travoy.",
-        "Validasinya bisa otomatis atau manual, dengan melampirkan data pendukung untuk membuktikan kelayakan mendapat tarif khusus.",
-        "Data pendukung bisa berupa SKTM, slip gaji, atau dokumen lain yang relevan. Nilai pasar kendaraan juga berpotensi jadi indikator tambahan untuk menilai kemampuan ekonomi pengguna.",
-        "Nomor polisi yang sudah terdaftar bisa dikenali lewat CCTV, lalu sistem menerapkan tarif khusus otomatis dan langsung mendebit saldo sesuai tarif yang berlaku."
-       ]
-      },
-      {
-       "type": "p",
-       "text": "Potensi kendala dan alternatif solusi"
-      },
-      {
-       "type": "ul",
-       "items": [
-        "CCTV untuk membaca dan memvalidasi nomor polisi berpotensi menambah response time (RT) transaksi di gerbang tol.",
-        "Alternatif pertama: stiker RFID yang ditempelkan ke kendaraan, supaya identifikasi bisa dilakukan sebelum kendaraan mencapai titik transaksi.",
-        "Alternatif kedua: hubungkan registrasi nomor polisi dengan kartu e-Toll yang dipakai, dengan validasi satu kartu hanya untuk kendaraan yang sudah didaftarkan.",
-        "Perlu evaluasi response time eksisting sebagai baseline, lalu bandingkan dengan response time dari tiap alternatif.",
-        "Evaluasi juga perlu mempertimbangkan apakah manfaat dynamic pricing sebanding dengan tambahan waktu transaksi dan potensi antrean.",
-        "Perlu studi implementasi Electronic Toll Collection (ETC) di Jepang sebagai referensi pengembangan sistem."
-       ]
       }
      ],
      "children": []
@@ -1203,7 +1175,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-02T20:33:05.098358"
+   "updatedAt": "2026-12-07T21:41:03.232206"
   },
   {
    "id": "d2-2",
@@ -9491,8 +9463,8 @@
   {
    "file": "Sesi 1 Day 2 - Concession Business Planning (Pak Fahmi).txt",
    "sessionId": "d2-1",
-   "bytes": 3567,
-   "modified": "2026-12-02 20:33"
+   "bytes": 2133,
+   "modified": "2026-12-07 21:41"
   },
   {
    "file": "Sesi 1 Day 3 - Jasa Marga Learning Institute (JMLI).txt",

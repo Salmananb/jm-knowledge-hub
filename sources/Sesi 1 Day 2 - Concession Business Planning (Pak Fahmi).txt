@@ -35,22 +35,6 @@ Masalah yang diangkat: bagaimana menentukan kendaraan yang mampu membayar tarif 
 
 Ini butuh kolaborasi antara Marketing, IT, dan Bisnis.
 
-Konsep pribadi: dynamic pricing berbasis registrasi kendaraan
-
-- Mengadopsi konsep subsidi seperti yang diterapkan Pertamina. Pengguna tol bisa mendaftarkan nomor polisi lewat aplikasi Travoy.
-- Validasinya bisa otomatis atau manual, dengan melampirkan data pendukung untuk membuktikan kelayakan mendapat tarif khusus.
-- Data pendukung bisa berupa SKTM, slip gaji, atau dokumen lain yang relevan. Nilai pasar kendaraan juga berpotensi jadi indikator tambahan untuk menilai kemampuan ekonomi pengguna.
-- Nomor polisi yang sudah terdaftar bisa dikenali lewat CCTV, lalu sistem menerapkan tarif khusus otomatis dan langsung mendebit saldo sesuai tarif yang berlaku.
-
-Potensi kendala dan alternatif solusi
-
-- CCTV untuk membaca dan memvalidasi nomor polisi berpotensi menambah response time (RT) transaksi di gerbang tol.
-- Alternatif pertama: stiker RFID yang ditempelkan ke kendaraan, supaya identifikasi bisa dilakukan sebelum kendaraan mencapai titik transaksi.
-- Alternatif kedua: hubungkan registrasi nomor polisi dengan kartu e-Toll yang dipakai, dengan validasi satu kartu hanya untuk kendaraan yang sudah didaftarkan.
-- Perlu evaluasi response time eksisting sebagai baseline, lalu bandingkan dengan response time dari tiap alternatif.
-- Evaluasi juga perlu mempertimbangkan apakah manfaat dynamic pricing sebanding dengan tambahan waktu transaksi dan potensi antrean.
-- Perlu studi implementasi Electronic Toll Collection (ETC) di Jepang sebagai referensi pengembangan sistem.
-
 Karakteristik siklus bisnis jalan tol
 
 - Construction: tahap pembangunan dengan arus kas negatif (negative cash flow).
