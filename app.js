@@ -45,7 +45,9 @@ const state={
 const sessions=()=>state.data.sessions;
 const sessionById=id=>sessions().find(s=>s.id===id);
 const categories=()=>state.data.categories||[...new Set(sessions().map(s=>s.category))];
-const allTopics=s=>s.topics.reduce((n,t)=>n+1+t.children.length,0);
+// Jumlah dari data bersama masuk ke HTML: `length` milik non-array bisa berisi markup.
+const len=a=>Array.isArray(a)?a.length:0;
+const allTopics=s=>s.topics.reduce((n,t)=>n+1+len(t.children),0);
 const shortTitle=s=>s.title.replace(/^Sesi \d+ Day \d+ - /,"");
 const dayLabel=s=>`Day ${s.day}${s.number?" · Sesi "+s.number:""}`;
 // Data bawaan memakai `takeaways`; editor menyimpan ke `keyTakeaways` lalu membuang `takeaways`.
@@ -241,7 +243,7 @@ function render(view,parts,q){
 /* ---------- dashboard ---------- */
 function viewDashboard(){
   const ss=sessions();const topics=ss.reduce((n,s)=>n+s.topics.length,0);
-  const subtopics=ss.reduce((n,s)=>n+s.topics.reduce((m,t)=>m+t.children.length,0),0);
+  const subtopics=ss.reduce((n,s)=>n+s.topics.reduce((m,t)=>m+len(t.children),0),0);
   const wordCount=ss.reduce((n,s)=>n+s.topics.reduce((m,t)=>m+words(blocksToText(t.blocks))+(t.children.reduce((k,c)=>k+words(blocksToText(c.blocks)),0)),0),0);
   const done=ss.filter(s=>state.progress[s.id]).length;
   const pct=ss.length?Math.round(done/ss.length*100):0;
@@ -282,7 +284,7 @@ function viewDashboard(){
   <div class="card" style="margin-top:18px">
     <h3>Kategori</h3>
     <div class="chips">${Object.entries(catCount).sort().map(([c,n])=>`<a class="chip cat" href="#/topics?cat=${encodeURIComponent(c)}">${esc(c)} <b>${n}</b></a>`).join("")}</div>
-    <p class="small muted" style="margin:14px 0 0">${ss.length} sesi · ${topics} topik · ${subtopics} subtopik · ${(state.data.glossary||[]).length} istilah · ${(state.data.sources||[]).length} sumber · ${wordCount.toLocaleString("id-ID")} kata</p>
+    <p class="small muted" style="margin:14px 0 0">${ss.length} sesi · ${topics} topik · ${subtopics} subtopik · ${len(state.data.glossary)} istilah · ${len(state.data.sources)} sumber · ${wordCount.toLocaleString("id-ID")} kata</p>
   </div>
   ${storageOK?banner:""}`;
 }
@@ -431,7 +433,7 @@ function viewTopics(){
   return `<div class="breadcrumb">Knowledge Hub / Topik & kategori</div><h1>Topik & kategori</h1>
   <div class="chips" style="margin:12px 0 18px"><a class="chip ${!cat?"cat":""}" href="#/topics">Semua</a>${list.map(c=>`<a class="chip ${cat===c?"cat":""}" href="#/topics?cat=${encodeURIComponent(c)}">${esc(c)}</a>`).join("")}</div>
   ${list.filter(c=>!cat||c===cat).map(c=>`<div class="day-head"><span class="badge" style="background:var(--accent)">${esc(c)}</span><h2>${sessions().filter(s=>s.category===c).length} sesi</h2></div>
-    <div class="card">${sessions().filter(s=>s.category===c).map(s=>`<div style="margin:10px 0 16px"><a href="#/session/${s.id}" style="font-weight:600">${esc(s.title.replace(/^Sesi \d+ Day \d+ - /,""))}</a><div class="small muted">Day ${s.day}${s.number?" · Sesi "+s.number:""}</div><div class="chips" style="margin-top:6px">${s.topics.map(t=>`<a class="chip" href="#/session/${s.id}/${t.id}">${esc(short(t.title,36))}</a>`).join("")}</div></div>`).join("")}</div>`).join("")}`;
+    <div class="card">${sessions().filter(s=>s.category===c).map(s=>`<div style="margin:10px 0 16px"><a href="${sessionHref(s.id)}" style="font-weight:600">${esc(s.title.replace(/^Sesi \d+ Day \d+ - /,""))}</a><div class="small muted">${esc(dayLabel(s))}</div><div class="chips" style="margin-top:6px">${s.topics.map(t=>`<a class="chip" href="${sessionHref(s.id,null,t.id)}">${esc(short(t.title,36))}</a>`).join("")}</div></div>`).join("")}</div>`).join("")}`;
 }
 
 /* ---------- search ---------- */
@@ -479,8 +481,8 @@ function snippet(text,q){
 }
 function resultHTML(r,q){
   const s=r.session;const label=r.type==="session"?"Sesi":r.type==="topic"?"Topik":r.type==="subtopic"?"Subtopik":"Istilah";
-  const href=r.type==="session"?`#/session/${r.sid}`:r.type==="term"?"#/resources":`#/session/${r.sid}/${r.tid}`;
-  return `<a class="result" href="${href}"><div class="r-top"><span class="chip">${label}</span>${s?`<span class="chip cat">${esc(s.category)}</span><span class="small muted">Day ${s.day}${s.number?" · Sesi "+s.number:""}</span>`:""}</div><div class="r-title">${highlight(r.title,q)}</div><div class="snippet">${highlight(snippet(r.text,q),q)}</div></a>`;
+  const href=r.type==="session"?sessionHref(r.sid):r.type==="term"?"#/resources":sessionHref(r.sid,null,r.tid);
+  return `<a class="result" href="${href}"><div class="r-top"><span class="chip">${label}</span>${s?`<span class="chip cat">${esc(s.category)}</span><span class="small muted">${esc(dayLabel(s))}</span>`:""}</div><div class="r-title">${highlight(r.title,q)}</div><div class="snippet">${highlight(snippet(r.text,q),q)}</div></a>`;
 }
 function viewSearch(q){
   const params=q||new URLSearchParams();
@@ -532,7 +534,7 @@ function viewPath(id){
 function viewResources(){
   return `<div class="breadcrumb">Knowledge Hub / Sumber & istilah</div><h1>Sumber & istilah</h1>
   <div class="grid-2"><div class="card"><h3>Glosarium</h3><input id="glossaryFilter" class="field" style="width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text)" placeholder="Cari istilah…"><div id="glossaryList" class="glossary" style="margin-top:12px">${(state.data.glossary||[]).map(g=>`<div class="gterm" data-term="${esc(g.term.toLowerCase())}"><b>${esc(g.term)}</b><span>${esc(g.definition)}</span></div>`).join("")}</div></div>
-  <div class="card"><h3>Perpustakaan sumber</h3><p class="small muted">${(state.data.sources||[]).length} file sumber. Semua konten awal berasal dari file ini.</p><div class="table-wrap"><table><thead><tr><th>File</th><th>Sesi</th><th>Ukuran</th></tr></thead><tbody>${(state.data.sources||[]).map(x=>{const s=sessionById(x.sessionId);return `<tr><td class="mono">${esc(x.file)}</td><td>${s?`<a href="#/session/${s.id}">${esc(s.id)}</a>`:"-"}</td><td>${Math.round(x.bytes/1024)} KB</td></tr>`}).join("")}</tbody></table></div></div></div>`;
+  <div class="card"><h3>Perpustakaan sumber</h3><p class="small muted">${len(state.data.sources)} file sumber. Semua konten awal berasal dari file ini.</p><div class="table-wrap"><table><thead><tr><th>File</th><th>Sesi</th><th>Ukuran</th></tr></thead><tbody>${(state.data.sources||[]).map(x=>{const s=sessionById(x.sessionId);return `<tr><td class="mono">${esc(x.file)}</td><td>${s?`<a href="${sessionHref(s.id)}">${esc(s.id)}</a>`:"-"}</td><td>${Math.round(x.bytes/1024)} KB</td></tr>`}).join("")}</tbody></table></div></div></div>`;
 }
 function setupGlossaryFilter(){
   const f=$("#glossaryFilter");if(!f)return;f.addEventListener("input",()=>{const q=f.value.toLowerCase();$$("#glossaryList .gterm").forEach(el=>el.style.display=el.dataset.term.includes(q)?"":"none")});
@@ -544,7 +546,7 @@ function viewData(){
   return `<div class="breadcrumb">Knowledge Hub / Data</div><h1>Data & pengaturan</h1>
   <div class="banner ${storageOK?"info":""}"><span>${storageOK?"💾":"⚠️"}</span><span>${storageOK?(state.remote.cfg.url?"Perubahan disimpan otomatis di <b>browser ini</b> dan disinkronkan ke <b>Supabase</b> setiap kali menyimpan. Semua pengunjung dapat mengedit (mode editor terbuka).":"Perubahan disimpan otomatis di <b>browser ini</b>."):"Penyimpanan browser tidak tersedia. Gunakan ekspor JSON sebelum menutup tab."}</span></div>
   <div class="grid-2"><div class="card"><h3>Status penyimpanan</h3>
-    <div class="list small"><div>Penyimpanan: <b>${storageOK?"localStorage tersedia":"tidak tersedia"}</b></div><div>Ukuran data: <b>${(bytes/1024).toFixed(1)} KB</b></div><div>Terakhir disimpan: <b>${state.savedAt?new Date(state.savedAt).toLocaleString("id-ID"):"-"}</b></div><div>Sesi: <b>${sessions().length}</b> · Topik: <b>${sessions().reduce((n,s)=>n+s.topics.length,0)}</b> · Subtopik: <b>${sessions().reduce((n,s)=>n+s.topics.reduce((m,t)=>m+t.children.length,0),0)}</b></div></div>
+    <div class="list small"><div>Penyimpanan: <b>${storageOK?"localStorage tersedia":"tidak tersedia"}</b></div><div>Ukuran data: <b>${(bytes/1024).toFixed(1)} KB</b></div><div>Terakhir disimpan: <b>${state.savedAt?new Date(state.savedAt).toLocaleString("id-ID"):"-"}</b></div><div>Sesi: <b>${sessions().length}</b> · Topik: <b>${sessions().reduce((n,s)=>n+s.topics.length,0)}</b> · Subtopik: <b>${sessions().reduce((n,s)=>n+s.topics.reduce((m,t)=>m+len(t.children),0),0)}</b></div></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn primary" data-act="export">Export JSON</button><button class="btn" data-act="backup">Backup</button><button class="btn" data-act="import">Import JSON</button><button class="btn" data-act="new-session">Sesi baru</button></div>
   </div>
   <div class="card"><h3>Distribusi & versi</h3><p class="small muted">Untuk membagikan versi terbaru, ekspor JSON lalu gabungkan ke HTML dengan build script, atau kirim file HTML ini beserta JSON-nya. Data yang diimpor akan menggantikan data di browser ini.</p><div class="field"><label>Versi data</label><input readonly value="${esc(state.data.meta.version||"1.0.0")}"></div><div class="field"><label>Dibangun</label><input readonly value="${esc(state.data.meta.builtAt||"-")}"></div></div></div>
@@ -607,11 +609,11 @@ function afterMap(refit){
    nodes.map(n=>{
      const w=n.type==="root"?200:190,h=NH;
      const trunc=(s,l)=>String(s||"").length>l?String(s).slice(0,l-1)+"…":String(s||"");
-     return `<g class="map-node type-${n.type}" data-node="${n.id}" transform="translate(${n.x},${n.y-h/2})">
+     return `<g class="map-node type-${n.type}" data-node="${esc(n.id)}" transform="translate(${n.x},${n.y-h/2})">
        <rect width="${w}" height="${h}" rx="9"></rect><rect class="bar" width="4" height="${h}" rx="2"></rect>
        <text x="13" y="19">${esc(trunc(n.label,n.type==="day"?16:27))}</text>
        <text class="sub" x="13" y="34">${esc(trunc(n.sub,32))}</text>
-       ${n.hasKids?`<g class="caret-wrap" data-toggle="${n.id}" transform="translate(${w-16},${h/2})"><circle class="caret" r="9"></circle><text class="caret-t" x="0" y="4" text-anchor="middle">${n.children&&n.children.length?"−":"+"}</text></g>`:""}
+       ${n.hasKids?`<g class="caret-wrap" data-toggle="${esc(n.id)}" transform="translate(${w-16},${h/2})"><circle class="caret" r="9"></circle><text class="caret-t" x="0" y="4" text-anchor="middle">${n.children&&n.children.length?"−":"+"}</text></g>`:""}
      </g>`
    }).join("");
   $("#mapCanvas").onwheel=e=>{e.preventDefault();const z=state.map.zoom*(e.deltaY>0?0.9:1.1);zoomMap(Math.max(.3,Math.min(2.2,z)),e.offsetX,e.offsetY)};
@@ -716,8 +718,8 @@ function openSessionForm(sid){
   const html=`<div class="form-grid">
     <div class="field"><label>Judul sesi</label><input id="fTitle" value="${v("title")}" placeholder="Sesi X Day Y - ..."></div>
     <div class="field"><label>Kategori</label><input id="fCat" list="catList" value="${v("category")}"><datalist id="catList">${categories().map(c=>`<option>${esc(c)}</option>`).join("")}</datalist></div>
-    <div class="field"><label>Day</label><input id="fDay" type="number" min="1" max="9" value="${s?s.day:5}"></div>
-    <div class="field"><label>Nomor sesi</label><input id="fNum" type="number" min="1" max="20" value="${s&&s.number?s.number:""}" placeholder="kosongkan bila tidak ada"></div>
+    <div class="field"><label>Day</label><input id="fDay" type="number" min="1" max="9" value="${esc(s?s.day:5)}"></div>
+    <div class="field"><label>Nomor sesi</label><input id="fNum" type="number" min="1" max="20" value="${esc(s&&s.number?s.number:"")}" placeholder="kosongkan bila tidak ada"></div>
     <div class="field"><label>Narasumber</label><input id="fSpeaker" value="${v("speaker")}"></div>
     <div class="field"><label>Jabatan / peran</label><input id="fRole" value="${v("role")}"></div>
     <div class="field"><label>Tanggal</label><input id="fDate" value="${v("date")}" placeholder="contoh: 7 Desember 2026"></div>
@@ -728,7 +730,7 @@ function openSessionForm(sid){
   <div class="field"><label>Key takeaways (satu per baris)</label><textarea id="fTake">${esc((s?takeawaysOf(s):[]).join("\n"))}</textarea></div></div>
   <div class="field"><label>ID sesi terkait (pisahkan koma)</label><input id="fRelated" value="${esc((s&&s.related||[]).join(", "))}" placeholder="d2-1, d3-2"></div>
   ${s?`<div class="banner"><span>⚠️</span><span>Menghapus sesi juga menghapus seluruh topik di dalamnya. Tindakan ini tidak bisa dibatalkan.</span></div>`:""}`;
-  const foot=`${s?`<button class="btn danger" data-act="delete-session" data-sid="${s.id}">Hapus sesi</button>`:""}<span style="flex:1"></span><button class="btn" data-close>Batal</button><button class="btn primary" data-act="save-session" data-sid="${sid||""}">Simpan</button>`;
+  const foot=`${s?`<button class="btn danger" data-act="delete-session" data-sid="${esc(s.id)}">Hapus sesi</button>`:""}<span style="flex:1"></span><button class="btn" data-close>Batal</button><button class="btn primary" data-act="save-session" data-sid="${esc(sid||"")}">Simpan</button>`;
   openModal(html,{title:s?"Edit sesi":"Sesi baru",foot});
 }
 function saveSessionForm(sid){
@@ -775,7 +777,7 @@ function openTopicForm(sid,tid,parentTid){
     <button class="btn sm" data-bact="add" data-btype="flow">+ Alur</button>
     <button class="btn sm" data-bact="add" data-btype="quote">+ Kutipan</button>
   </div>`;
-  const foot=`${t?`<button class="btn danger" data-act="delete-topic" data-sid="${sid}" data-tid="${tid}" data-parent="${parentTid||""}">Hapus</button>`:""}<span style="flex:1"></span><button class="btn" data-close>Batal</button><button class="btn primary" data-act="save-topic">Simpan</button>`;
+  const foot=`${t?`<button class="btn danger" data-act="delete-topic" data-sid="${esc(sid)}" data-tid="${esc(tid)}" data-parent="${esc(parentTid||"")}">Hapus</button>`:""}<span style="flex:1"></span><button class="btn" data-close>Batal</button><button class="btn primary" data-act="save-topic">Simpan</button>`;
   openModal(html,{title:t?"Edit "+(parentTid?"subtopik":"topik"):"Tambah "+(parentTid?"subtopik":"topik"),foot});
   state.draft=draft;
   renderBlockList();
@@ -805,7 +807,7 @@ function blockCard(b,i){
     const nodes=b.nodes||[];
     body=`<div class="field" style="margin-bottom:6px"><label>Label struktur</label><input data-bi="${i}" data-bf="label" value="${esc(b.label||"")}"></div>
     <div class="hint">Atur induk (parent) untuk membentuk hierarki. Satu node tanpa induk menjadi akar.</div>
-    ${nodes.map((n,ni)=>`<div class="org-editor-row"><input data-bi="${i}" data-n="${ni}" data-nf="label" value="${esc(n.label)}" placeholder="Nama"><input data-bi="${i}" data-n="${ni}" data-nf="sub" value="${esc(n.sub||"")}" placeholder="Jabatan/keterangan"><select data-bi="${i}" data-n="${ni}" data-np="1">${`<option value="">— akar —</option>`+nodes.filter(x=>x.id!==n.id).map(x=>`<option value="${x.id}" ${n.parent===x.id?"selected":""}>${esc(x.label)}</option>`).join("")}</select><button class="mini-btn danger" data-bact="del-node" data-bi="${i}" data-n="${ni}">×</button></div>`).join("")}
+    ${nodes.map((n,ni)=>`<div class="org-editor-row"><input data-bi="${i}" data-n="${ni}" data-nf="label" value="${esc(n.label)}" placeholder="Nama"><input data-bi="${i}" data-n="${ni}" data-nf="sub" value="${esc(n.sub||"")}" placeholder="Jabatan/keterangan"><select data-bi="${i}" data-n="${ni}" data-np="1">${`<option value="">— akar —</option>`+nodes.filter(x=>x.id!==n.id).map(x=>`<option value="${esc(x.id)}" ${n.parent===x.id?"selected":""}>${esc(x.label)}</option>`).join("")}</select><button class="mini-btn danger" data-bact="del-node" data-bi="${i}" data-n="${ni}">×</button></div>`).join("")}
     <button class="mini-btn" data-bact="add-node" data-bi="${i}">+ Node</button>`;
   }
   return `<div class="block-card" data-block="${i}"><div class="block-card-head"><select data-btype="${i}">${[["p","Paragraf"],["ul","Daftar bullet"],["ol","Daftar nomor"],["table","Tabel"],["org","Struktur organisasi"],["flow","Alur proses"],["quote","Kutipan"],["callout","Catatan"]].map(([v,l])=>`<option value="${v}" ${b.type===v?"selected":""}>${l}</option>`).join("")}</select><span class="spacer"></span><button class="mini-btn" data-bact="up" data-bi="${i}">↑</button><button class="mini-btn" data-bact="down" data-bi="${i}">↓</button><button class="mini-btn danger" data-bact="del" data-bi="${i}">Hapus</button></div><div class="block-body">${body}</div></div>`;
