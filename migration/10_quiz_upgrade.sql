@@ -442,6 +442,13 @@ insert into public.quiz_questions (id, session_id, question, correct_answer, exp
     array['New Comment saja', 'Compare Documents sebelum ada revisi', 'Different First Page'])
 on conflict (id) do nothing;
 
+-- Two keys in 9_quiz.sql contradict the session material (sources, Sesi 4 Day 4: BX is
+-- Business Experience, MX is Multiple Experience). Only unedited rows are corrected.
+update public.quiz_questions set correct_answer = 'Business Experience', explanation = 'BX adalah pengalaman dalam proses dan layanan bisnis.', distractors = null
+  where id = 'd4-4-q11' and correct_answer = 'Brand Experience';
+update public.quiz_questions set correct_answer = 'Multiple Experience', explanation = 'MX adalah integrasi pengalaman lewat berbagai ekosistem dan interaksi.', distractors = null
+  where id = 'd4-4-q12' and correct_answer = 'Market Experience';
+
 -- Curated distractors for the 9_quiz bank. Only filled when still empty and the correct
 -- answer is unchanged, so edited questions never get stale options.
 update public.quiz_questions q set distractors = v.distractors
@@ -1036,10 +1043,10 @@ from (values
     array['External Experience atau pengalaman mitra luar', 'Ecosystem Experience atau pengalaman lintas mitra', 'Excellence Experience atau pengalaman layanan unggul']),
   ('d4-4-q10', 'Melayani Sepenuh Hati',
     array['Melayani Secepat Mungkin', 'Melayani Tanpa Hambatan', 'Tumbuh Bersama Pelanggan']),
-  ('d4-4-q11', 'Brand Experience',
-    array['Beyond Experience', 'Behavior Experience', 'Booking Experience']),
-  ('d4-4-q12', 'Market Experience',
-    array['Management Experience', 'Mobility Experience', 'Merchant Experience']),
+  ('d4-4-q11', 'Business Experience',
+    array['Beyond Experience', 'Behavior Experience', 'Brand Experience']),
+  ('d4-4-q12', 'Multiple Experience',
+    array['Management Experience', 'Mobility Experience', 'Market Experience']),
   ('d4-4-q13', 'Total Experience',
     array['Toll Experience', 'Transformation Experience', 'Transaction Experience']),
   ('d4-4-q14', 'Memetakan tahapan dan titik interaksi pengguna dengan layanan',
