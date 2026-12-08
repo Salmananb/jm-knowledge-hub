@@ -3,9 +3,9 @@
   "title": "Jasa Marga Knowledge Hub",
   "subtitle": "Corporate Learning Knowledge Platform",
   "version": "1.0.0",
-  "builtAt": "2026-12-07T21:51:15.189383",
-  "description": "Knowledge hub dari 22 catatan sesi Kejasamargaan Day 1–Day 5.",
-  "sourceCount": 22,
+  "builtAt": "2026-12-08T18:40:45.875479",
+  "description": "Knowledge hub dari 23 catatan sesi Kejasamargaan Day 1–Day 5.",
+  "sourceCount": 23,
   "supabase": {
    "url": "https://dqeldbwpvbujrpqnecws.supabase.co",
    "key": "sb_publishable_J6aSq9sZY0QHA70VVY9IgA_ZKMmENgi"
@@ -14,6 +14,7 @@
  "categories": [
   "Bisnis & Portofolio",
   "Keuangan & Pajak",
+  "Microsoft Office",
   "Operasional & Preservasi",
   "Pelanggan & Komersial",
   "Pengadaan & Aset",
@@ -9076,6 +9077,537 @@
     }
    ],
    "updatedAt": "2026-12-07T20:12:38.372869"
+  },
+  {
+   "id": "d6-1",
+   "day": 6,
+   "number": 1,
+   "title": "Pelatihan Microsoft Office Intermediate",
+   "speaker": "GAPC Consulting Company",
+   "role": "AI, Data Analytics & Digital Technology Training Series",
+   "date": "10–11 Desember 2026",
+   "category": "Microsoft Office",
+   "objectives": [
+    "Memahami pengelolaan, pembersihan, dan analisis data di Excel tingkat intermediate.",
+    "Menguasai fungsi logika, Lookup, Pivot Table, forecasting, dan dashboard interaktif.",
+    "Menyusun dokumen profesional di Word serta mengelola kolaborasi digital."
+   ],
+   "takeaways": [
+    "Program dua hari: Excel Intermediate (Day 1) dan Word Intermediate (Day 2).",
+    "Excel mencakup Data Cleaning, Logical Functions, Lookup/INDEX MATCH, Pivot Table, Forecasting, dan Interactive Dashboard.",
+    "Word mencakup formatting, dokumen profesional, daftar/tabel, Mail Merge, Track Changes, OneDrive, dan SharePoint.",
+    "Peserta adalah calon karyawan JM melalui Jet Roadster Learning Journey."
+   ],
+   "related": [
+    "d3-1",
+    "d2-6"
+   ],
+   "sourceFile": "Pelatihan Microsoft Office Intermediate.txt",
+   "sourceLabel": "Pelatihan Microsoft Office Intermediate",
+   "overview": "Penyelenggara: GAPC Consulting Company\nProgram: AI, Data Analytics & Digital Technology Training Series\nPeserta: calon karyawan PT Jasa Marga (Persero) Tbk melalui Jet Roadster Learning Journey\nJadwal: Day 1 Kamis, 10 Desember 2026; Day 2 Jumat, 11 Desember 2026",
+   "overviewBlocks": [
+    {
+     "type": "p",
+     "text": "Penyelenggara: GAPC Consulting Company\nProgram: AI, Data Analytics & Digital Technology Training Series\nPeserta: calon karyawan PT Jasa Marga (Persero) Tbk melalui Jet Roadster Learning Journey\nJadwal: Day 1 Kamis, 10 Desember 2026; Day 2 Jumat, 11 Desember 2026",
+     "pre": true
+    }
+   ],
+   "metaLines": [],
+   "topics": [
+    {
+     "id": "d6-1-t1",
+     "title": "Deskripsi program",
+     "content": "Perkembangan teknologi digital dan kebutuhan akan efektivitas serta efisiensi operasional menuntut SDM memiliki kompetensi dalam memanfaatkan perangkat teknologi pendukung kerja, khususnya Microsoft Office.\n\nMicrosoft Excel dan Microsoft Word banyak digunakan dalam aktivitas kerja sehari-hari: pengolahan dan analisis data, penyusunan laporan, administrasi, pengelolaan dokumen, serta penyajian informasi untuk mendukung pengambilan keputusan.\n\nNamun pemanfaatannya sering masih terbatas pada fungsi dasar. Fitur yang dapat meningkatkan produktivitas, akurasi, otomatisasi pekerjaan, dan efektivitas kolaborasi belum dimanfaatkan secara optimal.\n\nProgram ini merupakan bagian dari pengembangan kompetensi calon karyawan PT Jasa Marga (Persero) Tbk melalui Jet Roadster Learning Journey. GAPC Consulting Company merancang pembelajaran yang menggabungkan pemahaman konsep, demonstrasi, praktik langsung, dan studi kasus yang relevan dengan pekerjaan.",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Perkembangan teknologi digital dan kebutuhan akan efektivitas serta efisiensi operasional menuntut SDM memiliki kompetensi dalam memanfaatkan perangkat teknologi pendukung kerja, khususnya Microsoft Office."
+      },
+      {
+       "type": "p",
+       "text": "Microsoft Excel dan Microsoft Word banyak digunakan dalam aktivitas kerja sehari-hari: pengolahan dan analisis data, penyusunan laporan, administrasi, pengelolaan dokumen, serta penyajian informasi untuk mendukung pengambilan keputusan."
+      },
+      {
+       "type": "p",
+       "text": "Namun pemanfaatannya sering masih terbatas pada fungsi dasar. Fitur yang dapat meningkatkan produktivitas, akurasi, otomatisasi pekerjaan, dan efektivitas kolaborasi belum dimanfaatkan secara optimal."
+      },
+      {
+       "type": "p",
+       "text": "Program ini merupakan bagian dari pengembangan kompetensi calon karyawan PT Jasa Marga (Persero) Tbk melalui Jet Roadster Learning Journey. GAPC Consulting Company merancang pembelajaran yang menggabungkan pemahaman konsep, demonstrasi, praktik langsung, dan studi kasus yang relevan dengan pekerjaan."
+      }
+     ],
+     "children": []
+    },
+    {
+     "id": "d6-1-t2",
+     "title": "Tujuan pelatihan",
+     "content": "Meningkatkan kompetensi peserta dalam menggunakan Microsoft Excel dan Microsoft Word pada tingkat intermediate untuk mendukung pengolahan dan analisis data, otomatisasi pekerjaan, pengelolaan dokumen profesional, serta kolaborasi kerja.\n\nSetelah mengikuti pelatihan, peserta diharapkan mampu:\n\n1. Melakukan pembersihan, penataan, dan pengelolaan data mentah menggunakan berbagai fungsi Microsoft Excel\n2. Menggunakan fungsi logika IF dan Lookup untuk mendukung otomatisasi perhitungan dan pengambilan keputusan\n3. Merangkum, mengolah, dan menganalisis data menggunakan Pivot Table\n4. Melakukan analisis tren dan peramalan sederhana menggunakan fitur forecasting pada Microsoft Excel\n5. Menyajikan informasi dan hasil analisis data dalam bentuk interactive dashboard\n6. Menyusun dan mengelola dokumen profesional menggunakan Styles, Table of Contents, Footnotes, dan Captions\n7. Mengotomatisasi penyusunan dokumen menggunakan fitur Mail Merge\n8. Mengelola proses review, revisi, dan kolaborasi dokumen menggunakan Track Changes, Master Document, OneDrive, dan SharePoint\n9. Menerapkan keterampilan Microsoft Excel dan Microsoft Word dalam aktivitas administrasi, operasional, serta pelaporan perusahaan",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Meningkatkan kompetensi peserta dalam menggunakan Microsoft Excel dan Microsoft Word pada tingkat intermediate untuk mendukung pengolahan dan analisis data, otomatisasi pekerjaan, pengelolaan dokumen profesional, serta kolaborasi kerja."
+      },
+      {
+       "type": "p",
+       "text": "Setelah mengikuti pelatihan, peserta diharapkan mampu:"
+      },
+      {
+       "type": "ol",
+       "items": [
+        "Melakukan pembersihan, penataan, dan pengelolaan data mentah menggunakan berbagai fungsi Microsoft Excel",
+        "Menggunakan fungsi logika IF dan Lookup untuk mendukung otomatisasi perhitungan dan pengambilan keputusan",
+        "Merangkum, mengolah, dan menganalisis data menggunakan Pivot Table",
+        "Melakukan analisis tren dan peramalan sederhana menggunakan fitur forecasting pada Microsoft Excel",
+        "Menyajikan informasi dan hasil analisis data dalam bentuk interactive dashboard",
+        "Menyusun dan mengelola dokumen profesional menggunakan Styles, Table of Contents, Footnotes, dan Captions",
+        "Mengotomatisasi penyusunan dokumen menggunakan fitur Mail Merge",
+        "Mengelola proses review, revisi, dan kolaborasi dokumen menggunakan Track Changes, Master Document, OneDrive, dan SharePoint",
+        "Menerapkan keterampilan Microsoft Excel dan Microsoft Word dalam aktivitas administrasi, operasional, serta pelaporan perusahaan"
+       ]
+      }
+     ],
+     "children": []
+    },
+    {
+     "id": "d6-1-t3",
+     "title": "Aspek kompetensi sasaran",
+     "content": "- Digital Literacy: meningkatnya kemampuan penggunaan Microsoft Office pada tingkat intermediate\n- Data Management: kemampuan membersihkan, menata, dan mengelola data secara sistematis dan akurat\n- Data Analytics: kemampuan mengolah, menganalisis, dan menginterpretasikan data\n- Data Visualization: kemampuan menyajikan informasi melalui grafik dan interactive dashboard\n- Office Automation: kemampuan mengotomatisasi pekerjaan administratif yang berulang\n- Document Management: kemampuan menghasilkan dokumen dan laporan yang profesional, konsisten, dan terstruktur\n- Digital Collaboration: kemampuan melakukan review dan kolaborasi dokumen secara efektif\n- Work Productivity: meningkatnya efisiensi, akurasi, dan efektivitas penyelesaian pekerjaan\n- Learning Growth: terukurnya peningkatan pengetahuan peserta melalui pre-test dan post-test",
+     "blocks": [
+      {
+       "type": "ul",
+       "items": [
+        "Digital Literacy: meningkatnya kemampuan penggunaan Microsoft Office pada tingkat intermediate",
+        "Data Management: kemampuan membersihkan, menata, dan mengelola data secara sistematis dan akurat",
+        "Data Analytics: kemampuan mengolah, menganalisis, dan menginterpretasikan data",
+        "Data Visualization: kemampuan menyajikan informasi melalui grafik dan interactive dashboard",
+        "Office Automation: kemampuan mengotomatisasi pekerjaan administratif yang berulang",
+        "Document Management: kemampuan menghasilkan dokumen dan laporan yang profesional, konsisten, dan terstruktur",
+        "Digital Collaboration: kemampuan melakukan review dan kolaborasi dokumen secara efektif",
+        "Work Productivity: meningkatnya efisiensi, akurasi, dan efektivitas penyelesaian pekerjaan",
+        "Learning Growth: terukurnya peningkatan pengetahuan peserta melalui pre-test dan post-test"
+       ]
+      }
+     ],
+     "children": []
+    },
+    {
+     "id": "d6-1-t4",
+     "title": "Sasaran pelatihan (outcomes)",
+     "content": "Program diarahkan untuk menghasilkan calon karyawan yang memiliki kompetensi digital, mampu mengelola data dan dokumen secara profesional, serta dapat menerapkan keterampilan Microsoft Office untuk mendukung aktivitas pekerjaan.",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Program diarahkan untuk menghasilkan calon karyawan yang memiliki kompetensi digital, mampu mengelola data dan dokumen secara profesional, serta dapat menerapkan keterampilan Microsoft Office untuk mendukung aktivitas pekerjaan."
+      }
+     ],
+     "children": []
+    },
+    {
+     "id": "d6-1-t5",
+     "title": "Manfaat pelatihan",
+     "content": "",
+     "blocks": [],
+     "children": [
+      {
+       "id": "d6-1-t5-1",
+       "title": "Manfaat bagi individu",
+       "content": "1. Meningkatkan kompetensi penggunaan Microsoft Excel dan Microsoft Word\n2. Meningkatkan produktivitas, efisiensi, dan akurasi pekerjaan\n3. Meningkatkan kemampuan pengolahan, analisis, dan visualisasi data\n4. Meningkatkan kemampuan penyusunan dokumen dan laporan profesional\n5. Mengoptimalkan otomatisasi pekerjaan dan kolaborasi digital",
+       "blocks": [
+        {
+         "type": "ol",
+         "items": [
+          "Meningkatkan kompetensi penggunaan Microsoft Excel dan Microsoft Word",
+          "Meningkatkan produktivitas, efisiensi, dan akurasi pekerjaan",
+          "Meningkatkan kemampuan pengolahan, analisis, dan visualisasi data",
+          "Meningkatkan kemampuan penyusunan dokumen dan laporan profesional",
+          "Mengoptimalkan otomatisasi pekerjaan dan kolaborasi digital"
+         ]
+        }
+       ],
+       "children": []
+      },
+      {
+       "id": "d6-1-t5-2",
+       "title": "Manfaat bagi perusahaan",
+       "content": "1. Meningkatkan produktivitas SDM dan efisiensi operasional\n2. Mendukung pengambilan keputusan berbasis data (data-driven decision-making)\n3. Meningkatkan kualitas dan standardisasi dokumen serta pelaporan\n4. Mengurangi risiko kesalahan dalam pengolahan data dan administrasi\n5. Meningkatkan efektivitas kolaborasi dan mendukung transformasi digital perusahaan",
+       "blocks": [
+        {
+         "type": "ol",
+         "items": [
+          "Meningkatkan produktivitas SDM dan efisiensi operasional",
+          "Mendukung pengambilan keputusan berbasis data (data-driven decision-making)",
+          "Meningkatkan kualitas dan standardisasi dokumen serta pelaporan",
+          "Mengurangi risiko kesalahan dalam pengolahan data dan administrasi",
+          "Meningkatkan efektivitas kolaborasi dan mendukung transformasi digital perusahaan"
+         ]
+        }
+       ],
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "d6-1-t6",
+     "title": "Kriteria peserta",
+     "content": "Peserta sudah memiliki pengetahuan dan keterampilan dasar Microsoft Office serta ingin meningkatkan kompetensinya.\n\n1. Mampu mengoperasikan komputer dan mengelola file digital\n2. Menguasai fungsi dan fitur dasar Microsoft Excel dan Microsoft Word\n3. Memahami dasar pengolahan data, formula sederhana, dan penyusunan dokumen\n4. Membutuhkan peningkatan keterampilan pengolahan data, analisis, penyusunan laporan, pengelolaan dokumen, dan otomatisasi pekerjaan\n5. Memiliki motivasi meningkatkan kompetensi digital dan produktivitas kerja\n6. Bersedia mengikuti seluruh rangkaian pelatihan, termasuk praktik langsung, diskusi, pre-test, dan post-test\n7. Menggunakan laptop dengan aplikasi Microsoft Office yang mendukung materi",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Peserta sudah memiliki pengetahuan dan keterampilan dasar Microsoft Office serta ingin meningkatkan kompetensinya."
+      },
+      {
+       "type": "ol",
+       "items": [
+        "Mampu mengoperasikan komputer dan mengelola file digital",
+        "Menguasai fungsi dan fitur dasar Microsoft Excel dan Microsoft Word",
+        "Memahami dasar pengolahan data, formula sederhana, dan penyusunan dokumen",
+        "Membutuhkan peningkatan keterampilan pengolahan data, analisis, penyusunan laporan, pengelolaan dokumen, dan otomatisasi pekerjaan",
+        "Memiliki motivasi meningkatkan kompetensi digital dan produktivitas kerja",
+        "Bersedia mengikuti seluruh rangkaian pelatihan, termasuk praktik langsung, diskusi, pre-test, dan post-test",
+        "Menggunakan laptop dengan aplikasi Microsoft Office yang mendukung materi"
+       ]
+      }
+     ],
+     "children": []
+    },
+    {
+     "id": "d6-1-t7",
+     "title": "Day 1 - Microsoft Excel Intermediate",
+     "content": "Data Management, Analytics, Automation & Interactive Dashboard\n\nPeserta mempelajari fitur dan fungsi Microsoft Excel tingkat intermediate untuk pengelolaan, pengolahan, analisis, dan visualisasi data, serta otomatisasi pekerjaan pendukung pengambilan keputusan berbasis data.",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Data Management, Analytics, Automation & Interactive Dashboard"
+      },
+      {
+       "type": "p",
+       "text": "Peserta mempelajari fitur dan fungsi Microsoft Excel tingkat intermediate untuk pengelolaan, pengolahan, analisis, dan visualisasi data, serta otomatisasi pekerjaan pendukung pengambilan keputusan berbasis data."
+      }
+     ],
+     "children": [
+      {
+       "id": "d6-1-t7-1",
+       "title": "Data Cleaning Functions",
+       "content": "Teknik membersihkan, menata, memperbaiki, dan melakukan standardisasi data menggunakan fungsi teks serta fitur pengelolaan data pada Microsoft Excel.",
+       "blocks": [
+        {
+         "type": "p",
+         "text": "Teknik membersihkan, menata, memperbaiki, dan melakukan standardisasi data menggunakan fungsi teks serta fitur pengelolaan data pada Microsoft Excel."
+        }
+       ],
+       "children": []
+      },
+      {
+       "id": "d6-1-t7-2",
+       "title": "Logical Functions",
+       "content": "Penggunaan fungsi IF, Nested IF, AND, OR, dan IFERROR untuk mendukung perhitungan, klasifikasi data, serta pengambilan keputusan secara otomatis.",
+       "blocks": [
+        {
+         "type": "p",
+         "text": "Penggunaan fungsi IF, Nested IF, AND, OR, dan IFERROR untuk mendukung perhitungan, klasifikasi data, serta pengambilan keputusan secara otomatis."
+        }
+       ],
+       "children": []
+      },
+      {
+       "id": "d6-1-t7-3",
+       "title": "Data Lookup & INDEX MATCH",
+       "content": "Teknik pencarian, pengambilan, dan pengintegrasian data dari berbagai tabel menggunakan VLOOKUP, HLOOKUP, XLOOKUP, INDEX, dan MATCH.",
+       "blocks": [
+        {
+         "type": "p",
+         "text": "Teknik pencarian, pengambilan, dan pengintegrasian data dari berbagai tabel menggunakan VLOOKUP, HLOOKUP, XLOOKUP, INDEX, dan MATCH."
+        }
+       ],
+       "children": []
+      },
+      {
+       "id": "d6-1-t7-4",
+       "title": "Pivot Table",
+       "content": "Teknik merangkum, mengelompokkan, mengolah, dan menganalisis data secara dinamis menggunakan Pivot Table dan Pivot Chart.",
+       "blocks": [
+        {
+         "type": "p",
+         "text": "Teknik merangkum, mengelompokkan, mengolah, dan menganalisis data secara dinamis menggunakan Pivot Table dan Pivot Chart."
+        }
+       ],
+       "children": []
+      },
+      {
+       "id": "d6-1-t7-5",
+       "title": "Basic Forecasting in Excel",
+       "content": "Pengenalan teknik analisis tren dan peramalan sederhana berdasarkan data historis untuk mendukung perencanaan dan pengambilan keputusan.",
+       "blocks": [
+        {
+         "type": "p",
+         "text": "Pengenalan teknik analisis tren dan peramalan sederhana berdasarkan data historis untuk mendukung perencanaan dan pengambilan keputusan."
+        }
+       ],
+       "children": []
+      },
+      {
+       "id": "d6-1-t7-6",
+       "title": "Basic Interactive Dashboard",
+       "content": "Teknik penyajian informasi, indikator kinerja, dan hasil analisis data melalui grafik, Pivot Chart, Slicer, serta dashboard interaktif sederhana.",
+       "blocks": [
+        {
+         "type": "p",
+         "text": "Teknik penyajian informasi, indikator kinerja, dan hasil analisis data melalui grafik, Pivot Chart, Slicer, serta dashboard interaktif sederhana."
+        }
+       ],
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "d6-1-t8",
+     "title": "Day 2 - Microsoft Word Intermediate",
+     "content": "Professional Document Management, Office Automation & Digital Collaboration\n\nPeserta mempelajari fitur Microsoft Word tingkat intermediate untuk penyusunan, pemformatan, dan pengelolaan dokumen profesional, otomatisasi pembuatan dokumen, serta kolaborasi digital.",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Professional Document Management, Office Automation & Digital Collaboration"
+      },
+      {
+       "type": "p",
+       "text": "Peserta mempelajari fitur Microsoft Word tingkat intermediate untuk penyusunan, pemformatan, dan pengelolaan dokumen profesional, otomatisasi pembuatan dokumen, serta kolaborasi digital."
+      }
+     ],
+     "children": [
+      {
+       "id": "d6-1-t8-1",
+       "title": "Document Formatting & Management",
+       "content": "Teknik pengaturan tata letak halaman, paragraf, Section Break, Header & Footer, penomoran halaman, serta penggunaan Styles untuk menghasilkan dokumen yang konsisten.",
+       "blocks": [
+        {
+         "type": "p",
+         "text": "Teknik pengaturan tata letak halaman, paragraf, Section Break, Header & Footer, penomoran halaman, serta penggunaan Styles untuk menghasilkan dokumen yang konsisten."
+        }
+       ],
+       "children": []
+      },
+      {
+       "id": "d6-1-t8-2",
+       "title": "Professional Document Development",
+       "content": "Teknik penyusunan dokumen profesional menggunakan Heading Styles, Multilevel Numbering, daftar isi otomatis (TOC), Footnotes, Captions, dan Cross-References.",
+       "blocks": [
+        {
+         "type": "p",
+         "text": "Teknik penyusunan dokumen profesional menggunakan Heading Styles, Multilevel Numbering, daftar isi otomatis (TOC), Footnotes, Captions, dan Cross-References."
+        }
+       ],
+       "children": []
+      },
+      {
+       "id": "d6-1-t8-3",
+       "title": "Lists & Tables Management",
+       "content": "Teknik pengelolaan daftar, penomoran bertingkat, serta pembuatan dan pemformatan tabel untuk menyajikan informasi secara sistematis dan profesional.",
+       "blocks": [
+        {
+         "type": "p",
+         "text": "Teknik pengelolaan daftar, penomoran bertingkat, serta pembuatan dan pemformatan tabel untuk menyajikan informasi secara sistematis dan profesional."
+        }
+       ],
+       "children": []
+      },
+      {
+       "id": "d6-1-t8-4",
+       "title": "Mail Merge",
+       "content": "Teknik otomatisasi pembuatan surat, label, dan dokumen massal yang dipersonalisasi menggunakan sumber data Microsoft Excel dan Merge Fields.",
+       "blocks": [
+        {
+         "type": "p",
+         "text": "Teknik otomatisasi pembuatan surat, label, dan dokumen massal yang dipersonalisasi menggunakan sumber data Microsoft Excel dan Merge Fields."
+        }
+       ],
+       "children": []
+      },
+      {
+       "id": "d6-1-t8-5",
+       "title": "Professional Documentation & Collaboration",
+       "content": "Teknik review dan revisi dokumen menggunakan Track Changes dan Comments, pengenalan Master Document, serta kolaborasi digital melalui OneDrive dan SharePoint.",
+       "blocks": [
+        {
+         "type": "p",
+         "text": "Teknik review dan revisi dokumen menggunakan Track Changes dan Comments, pengenalan Master Document, serta kolaborasi digital melalui OneDrive dan SharePoint."
+        }
+       ],
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "d6-1-t9",
+     "title": "Rundown Day 1 - Kamis, 10 Desember 2026",
+     "content": "Waktu (WIB)    Durasi    Agenda / Materi\n08.00 - 08.30  30        Registrasi\n08.30 - 09.15  45        Pembukaan & pre-test\n09.15 - 10.30  75        Modul A: Data Cleaning Functions\n10.30 - 10.45  15        Rehat\n10.45 - 11.30  45        Modul A: Fungsi Logika IF\n11.30 - 12.00  30        Modul A: Lookup Data & INDEX MATCH\n12.00 - 13.00  60        Ishoma\n13.00 - 14.15  75        Modul B: Pivot Table\n14.15 - 15.10  55        Modul B: Basic Forecasting in Excel\n15.10 - 15.30  20        Rehat\n15.30 - 17.00  90        Modul B: Basic Interactive Dashboard dan penutupan hari 1",
+     "blocks": [
+      {
+       "type": "table",
+       "headers": [
+        "Waktu (WIB)",
+        "Durasi",
+        "Agenda / Materi"
+       ],
+       "rows": [
+        [
+         "08.00 - 08.30",
+         "30",
+         "Registrasi"
+        ],
+        [
+         "08.30 - 09.15",
+         "45",
+         "Pembukaan & pre-test"
+        ],
+        [
+         "09.15 - 10.30",
+         "75",
+         "Modul A: Data Cleaning Functions"
+        ],
+        [
+         "10.30 - 10.45",
+         "15",
+         "Rehat"
+        ],
+        [
+         "10.45 - 11.30",
+         "45",
+         "Modul A: Fungsi Logika IF"
+        ],
+        [
+         "11.30 - 12.00",
+         "30",
+         "Modul A: Lookup Data & INDEX MATCH"
+        ],
+        [
+         "12.00 - 13.00",
+         "60",
+         "Ishoma"
+        ],
+        [
+         "13.00 - 14.15",
+         "75",
+         "Modul B: Pivot Table"
+        ],
+        [
+         "14.15 - 15.10",
+         "55",
+         "Modul B: Basic Forecasting in Excel"
+        ],
+        [
+         "15.10 - 15.30",
+         "20",
+         "Rehat"
+        ],
+        [
+         "15.30 - 17.00",
+         "90",
+         "Modul B: Basic Interactive Dashboard dan penutupan hari 1"
+        ]
+       ]
+      }
+     ],
+     "children": []
+    },
+    {
+     "id": "d6-1-t10",
+     "title": "Rundown Day 2 - Jumat, 11 Desember 2026",
+     "content": "Waktu (WIB)    Durasi    Agenda / Materi\n08.00 - 08.30  30        Registrasi\n08.30 - 08.50  20        Pembukaan\n08.50 - 10.00  70        Modul C: Format & Pengelolaan Dokumen\n10.00 - 10.15  15        Rehat\n10.15 - 12.00  105       Modul C: Penyusunan Dokumen Profesional\n12.00 - 13.00  60        Ishoma\n13.00 - 14.15  75        Modul D: Pengelolaan Daftar & Tabel\n14.15 - 15.00  45        Modul D: Mail Merge\n15.00 - 15.30  30        Rehat\n15.30 - 17.00  90        Modul D: Dokumentasi Profesional & Kolaborasi\n17.00 - selesai          Penutupan & post-test",
+     "blocks": [
+      {
+       "type": "table",
+       "headers": [
+        "Waktu (WIB)",
+        "Durasi",
+        "Agenda / Materi"
+       ],
+       "rows": [
+        [
+         "08.00 - 08.30",
+         "30",
+         "Registrasi"
+        ],
+        [
+         "08.30 - 08.50",
+         "20",
+         "Pembukaan"
+        ],
+        [
+         "08.50 - 10.00",
+         "70",
+         "Modul C: Format & Pengelolaan Dokumen"
+        ],
+        [
+         "10.00 - 10.15",
+         "15",
+         "Rehat"
+        ],
+        [
+         "10.15 - 12.00",
+         "105",
+         "Modul C: Penyusunan Dokumen Profesional"
+        ],
+        [
+         "12.00 - 13.00",
+         "60",
+         "Ishoma"
+        ],
+        [
+         "13.00 - 14.15",
+         "75",
+         "Modul D: Pengelolaan Daftar & Tabel"
+        ],
+        [
+         "14.15 - 15.00",
+         "45",
+         "Modul D: Mail Merge"
+        ],
+        [
+         "15.00 - 15.30",
+         "30",
+         "Rehat"
+        ],
+        [
+         "15.30 - 17.00",
+         "90",
+         "Modul D: Dokumentasi Profesional & Kolaborasi"
+        ],
+        [
+         "17.00 - selesai",
+         "Penutupan & post-test",
+         ""
+        ]
+       ]
+      }
+     ],
+     "children": []
+    },
+    {
+     "id": "d6-1-t11",
+     "title": "Metode pengajaran",
+     "content": "Pelatihan dilaksanakan secara tatap muka (Instructor-Led Classroom Training) dengan pendekatan interaktif dan aplikatif yang mengutamakan praktik langsung.\n\n- Interactive Lecturing: penyampaian konsep dan materi secara interaktif oleh trainer\n- Live Demonstration: demonstrasi langsung penggunaan fitur dan fungsi Microsoft Office\n- Hands-on Practice: praktik langsung menggunakan aplikasi dan file latihan\n- Case-Based Learning: penerapan materi melalui studi kasus yang relevan dengan pekerjaan\n- Class Discussion & Q&A: diskusi, tanya jawab, dan pemecahan masalah\n- Guided Practice: pendampingan praktik oleh trainer dan assistant trainer\n- Learning Assessment: pengukuran peningkatan pemahaman melalui pre-test dan post-test",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Pelatihan dilaksanakan secara tatap muka (Instructor-Led Classroom Training) dengan pendekatan interaktif dan aplikatif yang mengutamakan praktik langsung."
+      },
+      {
+       "type": "ul",
+       "items": [
+        "Interactive Lecturing: penyampaian konsep dan materi secara interaktif oleh trainer",
+        "Live Demonstration: demonstrasi langsung penggunaan fitur dan fungsi Microsoft Office",
+        "Hands-on Practice: praktik langsung menggunakan aplikasi dan file latihan",
+        "Case-Based Learning: penerapan materi melalui studi kasus yang relevan dengan pekerjaan",
+        "Class Discussion & Q&A: diskusi, tanya jawab, dan pemecahan masalah",
+        "Guided Practice: pendampingan praktik oleh trainer dan assistant trainer",
+        "Learning Assessment: pengukuran peningkatan pemahaman melalui pre-test dan post-test"
+       ]
+      }
+     ],
+     "children": []
+    }
+   ],
+   "updatedAt": "2026-12-08T18:39:39.856504"
   }
  ],
  "paths": [
@@ -9149,6 +9681,15 @@
     "d4-2"
    ],
    "icon": "05"
+  },
+  {
+   "id": "path-office",
+   "title": "Microsoft Office Intermediate",
+   "description": "Excel data management, analytics, dashboard, dan Word professional documents.",
+   "sessions": [
+    "d6-1"
+   ],
+   "icon": "06"
   }
  ],
  "glossary": [
@@ -9419,6 +9960,12 @@
    "sessionId": "d1-1",
    "bytes": 5710,
    "modified": "2026-12-01 21:18"
+  },
+  {
+   "file": "Pelatihan Microsoft Office Intermediate.txt",
+   "sessionId": "d6-1",
+   "bytes": 9891,
+   "modified": "2026-12-08 18:39"
   },
   {
    "file": "Sesi 1 Day 2 - Concession Business Planning (Pak Fahmi).txt",

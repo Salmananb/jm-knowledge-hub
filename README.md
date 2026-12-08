@@ -2,7 +2,7 @@
 
 A single-file, offline-capable knowledge platform built from the Kejasamargaan training notes (Day 1–Day 5).
 
-- **25 sessions**, **199 topics**, **92 subtopics**, **22 source files**, ~17,900 words.
+- **26 sessions**, **209 topics**, **105 subtopics**, **23 source files**, ~18,700 words.
 - Search, mind map, learning paths, glossary, editable blocks (paragraphs, lists, tables, org charts, flows), JSON import/export, light/dark theme.
 - `index.html` is standalone: CSS, JavaScript, data, and the Jasa Marga logo are embedded. It works when opened directly in a browser.
 
@@ -120,6 +120,7 @@ python build.py
 - Day 3: 6 sessions (JMLI, Operasi, ATA, OMM, JMTO, JMTM).
 - Day 4: 5 sessions (Keuangan/Risiko, RQHSE, HC & 7 Habits, CX, CFI).
 - Day 5: 4 sessions (HCD, HCS, PFA, Legal & Compliance).
+- Program tambahan: Microsoft Office Intermediate (Excel & Word, tanpa VBA).
 
 ## Known limitations
 

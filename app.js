@@ -49,7 +49,8 @@ const categories=()=>state.data.categories||[...new Set(sessions().map(s=>s.cate
 const len=a=>Array.isArray(a)?a.length:0;
 const allTopics=s=>s.topics.reduce((n,t)=>n+1+len(t.children),0);
 const shortTitle=s=>s.title.replace(/^Sesi \d+ Day \d+ - /,"");
-const dayLabel=s=>`Day ${s.day}${s.number?" · Sesi "+s.number:""}`;
+const dayLabel=s=>{const d=typeof s==="number"?s:s.day,n=typeof s==="number"?null:s.number;return d===6?`Pelatihan${n?" · Sesi "+n:""}`:`Day ${d}${n?" · Sesi "+n:""}`};
+const dayShort=d=>d===6?"PEL":"D"+d;
 // Data bawaan memakai `takeaways`; editor menyimpan ke `keyTakeaways` lalu membuang `takeaways`.
 // Jadi `keyTakeaways` kosong yang masih punya `takeaways` berasal dari data lama, bukan dihapus pengguna.
 const takeawaysOf=s=>[s.keyTakeaways,s.takeaways].find(a=>Array.isArray(a)&&a.length)||[];
@@ -278,7 +279,7 @@ function viewDashboard(){
     </div>
     <div class="card">
       <h3>Baru diperbarui</h3>
-      <div class="list">${recent.map(s=>`<a href="${sessionHref(s.id)}"><span class="mini">D${esc(s.day)}</span><span>${esc(short(shortTitle(s),52))}<div class="mini">${esc(s.category)} · ${fmtDate(s.updatedAt)}</div></span></a>`).join("")}</div>
+      <div class="list">${recent.map(s=>`<a href="${sessionHref(s.id)}"><span class="mini">${dayShort(s.day)}</span><span>${esc(short(shortTitle(s),52))}<div class="mini">${esc(s.category)} · ${fmtDate(s.updatedAt)}</div></span></a>`).join("")}</div>
     </div>
   </div>
   <div class="card" style="margin-top:18px">
@@ -305,14 +306,14 @@ function viewSessions(q){
   const days=[...new Set(shown.map(s=>s.day))].sort((a,b)=>a-b);
   const tab=(k,label,n)=>`<a class="chip ${filter===k?"cat":""}" ${filter===k?'aria-current="true"':""} href="#/sessions${k?"?status="+k:""}">${label} <b>${n}</b></a>`;
   return `<div class="breadcrumb">Knowledge Hub / Semua sesi</div><h1>Semua sesi</h1>
-  <p class="muted">${sessions().length} sesi dari Day 1 sampai Day 5. Klik untuk membuka materi lengkap.</p>
+  <p class="muted">${sessions().length} sesi dari Day 1 sampai Day 5 plus Pelatihan Microsoft Office. Klik untuk membuka materi lengkap.</p>
   <nav class="chips filters" aria-label="Filter status">${tab("","Semua",sessions().length)}${Object.entries(STATUS).map(([k,l])=>tab(k,l,count(k))).join("")}</nav>
   ${shown.length?"":`<div class="empty"><b>Tidak ada sesi berstatus ${STATUS[filter]}</b><div><a href="#/sessions">Tampilkan semua sesi</a></div></div>`}
   ${days.map(d=>{
     const ss=shown.filter(s=>s.day===d).sort((a,b)=>(a.number||0)-(b.number||0));
-    return `<div class="day-head"><span class="badge">Day ${esc(d)}</span><h2>${ss.length} sesi</h2></div>
+    return `<div class="day-head"><span class="badge">${dayLabel(d)}</span><h2>${ss.length} sesi</h2></div>
     <div class="sessions">${ss.map(s=>{const st=statusOf(s.id);return `<a class="scard" href="${sessionHref(s.id)}">${st==="selesai"?`<span class="done">✓</span>`:""}
-      <div class="top"><span class="chip day">D${esc(s.day)}${s.number?" · S"+esc(s.number):""}</span><span class="chip cat">${esc(s.category)}</span></div>
+      <div class="top"><span class="chip day">${dayShort(s.day)}${s.number?" · S"+esc(s.number):""}</span><span class="chip cat">${esc(s.category)}</span></div>
       <h3>${esc(shortTitle(s))}</h3>
       <div class="meta"><span>${esc(s.speaker||"Narasumber tidak dicatat")}</span><span>${allTopics(s)} topik</span></div>
       <div class="foot"><span class="small muted">${fmtDate(s.updatedAt)}</span><span class="chip ${st==="selesai"?"ok":st==="dibaca"?"warn":""}">${STATUS[st]}</span></div></a>`}).join("")}</div>`;
@@ -562,7 +563,7 @@ function mapTree(){
   const ex=state.map.expanded;
   const days=[...new Set(sessions().map(s=>s.day))].sort((a,b)=>a-b);
   const sessNode=s=>{
-    const node={id:"s-"+s.id,type:"session",label:s.title.replace(/^Sesi \d+ Day \d+ - /,""),sub:`D${s.day}${s.number?" · S"+s.number:""} · ${s.category}`,sid:s.id,hasKids:s.topics.length>0,children:[]};
+    const node={id:"s-"+s.id,type:"session",label:s.title.replace(/^Sesi \d+ Day \d+ - /,""),sub:`${dayShort(s.day)}${s.number?" · S"+s.number:""} · ${s.category}`,sid:s.id,hasKids:s.topics.length>0,children:[]};
     if(ex[node.id])node.children=s.topics.map(t=>topicNode(t,s.id));
     return node;
   };
@@ -573,7 +574,7 @@ function mapTree(){
   };
   const root={id:"root",type:"root",label:"Jasa Marga Knowledge Hub",sub:`${sessions().length} sesi · ${sessions().reduce((n,s)=>n+allTopics(s),0)} topik`,hasKids:true,children:[]};
   root.children=days.map(d=>{
-    const node={id:"day-"+d,type:"day",label:"Day "+d,sub:`${sessions().filter(s=>s.day===d).length} sesi`,hasKids:true,children:[]};
+    const node={id:"day-"+d,type:"day",label:dayLabel(d),sub:`${sessions().filter(s=>s.day===d).length} sesi`,hasKids:true,children:[]};
     if(ex[node.id]===true)node.children=sessions().filter(s=>s.day===d).sort((a,b)=>(a.number||0)-(b.number||0)).map(sessNode);
     return node;
   });

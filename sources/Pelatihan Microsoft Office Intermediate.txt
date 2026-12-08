@@ -1,0 +1,176 @@
+Pelatihan Microsoft Office Intermediate
+
+Penyelenggara: GAPC Consulting Company
+Program: AI, Data Analytics & Digital Technology Training Series
+Peserta: calon karyawan PT Jasa Marga (Persero) Tbk melalui Jet Roadster Learning Journey
+Jadwal: Day 1 Kamis, 10 Desember 2026; Day 2 Jumat, 11 Desember 2026
+
+1. Deskripsi program
+
+Perkembangan teknologi digital dan kebutuhan akan efektivitas serta efisiensi operasional menuntut SDM memiliki kompetensi dalam memanfaatkan perangkat teknologi pendukung kerja, khususnya Microsoft Office.
+
+Microsoft Excel dan Microsoft Word banyak digunakan dalam aktivitas kerja sehari-hari: pengolahan dan analisis data, penyusunan laporan, administrasi, pengelolaan dokumen, serta penyajian informasi untuk mendukung pengambilan keputusan.
+
+Namun pemanfaatannya sering masih terbatas pada fungsi dasar. Fitur yang dapat meningkatkan produktivitas, akurasi, otomatisasi pekerjaan, dan efektivitas kolaborasi belum dimanfaatkan secara optimal.
+
+Program ini merupakan bagian dari pengembangan kompetensi calon karyawan PT Jasa Marga (Persero) Tbk melalui Jet Roadster Learning Journey. GAPC Consulting Company merancang pembelajaran yang menggabungkan pemahaman konsep, demonstrasi, praktik langsung, dan studi kasus yang relevan dengan pekerjaan.
+
+2. Tujuan pelatihan
+
+Meningkatkan kompetensi peserta dalam menggunakan Microsoft Excel dan Microsoft Word pada tingkat intermediate untuk mendukung pengolahan dan analisis data, otomatisasi pekerjaan, pengelolaan dokumen profesional, serta kolaborasi kerja.
+
+Setelah mengikuti pelatihan, peserta diharapkan mampu:
+
+1. Melakukan pembersihan, penataan, dan pengelolaan data mentah menggunakan berbagai fungsi Microsoft Excel
+2. Menggunakan fungsi logika IF dan Lookup untuk mendukung otomatisasi perhitungan dan pengambilan keputusan
+3. Merangkum, mengolah, dan menganalisis data menggunakan Pivot Table
+4. Melakukan analisis tren dan peramalan sederhana menggunakan fitur forecasting pada Microsoft Excel
+5. Menyajikan informasi dan hasil analisis data dalam bentuk interactive dashboard
+6. Menyusun dan mengelola dokumen profesional menggunakan Styles, Table of Contents, Footnotes, dan Captions
+7. Mengotomatisasi penyusunan dokumen menggunakan fitur Mail Merge
+8. Mengelola proses review, revisi, dan kolaborasi dokumen menggunakan Track Changes, Master Document, OneDrive, dan SharePoint
+9. Menerapkan keterampilan Microsoft Excel dan Microsoft Word dalam aktivitas administrasi, operasional, serta pelaporan perusahaan
+
+3. Aspek kompetensi sasaran
+
+- Digital Literacy: meningkatnya kemampuan penggunaan Microsoft Office pada tingkat intermediate
+- Data Management: kemampuan membersihkan, menata, dan mengelola data secara sistematis dan akurat
+- Data Analytics: kemampuan mengolah, menganalisis, dan menginterpretasikan data
+- Data Visualization: kemampuan menyajikan informasi melalui grafik dan interactive dashboard
+- Office Automation: kemampuan mengotomatisasi pekerjaan administratif yang berulang
+- Document Management: kemampuan menghasilkan dokumen dan laporan yang profesional, konsisten, dan terstruktur
+- Digital Collaboration: kemampuan melakukan review dan kolaborasi dokumen secara efektif
+- Work Productivity: meningkatnya efisiensi, akurasi, dan efektivitas penyelesaian pekerjaan
+- Learning Growth: terukurnya peningkatan pengetahuan peserta melalui pre-test dan post-test
+
+4. Sasaran pelatihan (outcomes)
+
+Program diarahkan untuk menghasilkan calon karyawan yang memiliki kompetensi digital, mampu mengelola data dan dokumen secara profesional, serta dapat menerapkan keterampilan Microsoft Office untuk mendukung aktivitas pekerjaan.
+
+5. Manfaat pelatihan
+
+A. Manfaat bagi individu
+
+1. Meningkatkan kompetensi penggunaan Microsoft Excel dan Microsoft Word
+2. Meningkatkan produktivitas, efisiensi, dan akurasi pekerjaan
+3. Meningkatkan kemampuan pengolahan, analisis, dan visualisasi data
+4. Meningkatkan kemampuan penyusunan dokumen dan laporan profesional
+5. Mengoptimalkan otomatisasi pekerjaan dan kolaborasi digital
+
+B. Manfaat bagi perusahaan
+
+1. Meningkatkan produktivitas SDM dan efisiensi operasional
+2. Mendukung pengambilan keputusan berbasis data (data-driven decision-making)
+3. Meningkatkan kualitas dan standardisasi dokumen serta pelaporan
+4. Mengurangi risiko kesalahan dalam pengolahan data dan administrasi
+5. Meningkatkan efektivitas kolaborasi dan mendukung transformasi digital perusahaan
+
+6. Kriteria peserta
+
+Peserta sudah memiliki pengetahuan dan keterampilan dasar Microsoft Office serta ingin meningkatkan kompetensinya.
+
+1. Mampu mengoperasikan komputer dan mengelola file digital
+2. Menguasai fungsi dan fitur dasar Microsoft Excel dan Microsoft Word
+3. Memahami dasar pengolahan data, formula sederhana, dan penyusunan dokumen
+4. Membutuhkan peningkatan keterampilan pengolahan data, analisis, penyusunan laporan, pengelolaan dokumen, dan otomatisasi pekerjaan
+5. Memiliki motivasi meningkatkan kompetensi digital dan produktivitas kerja
+6. Bersedia mengikuti seluruh rangkaian pelatihan, termasuk praktik langsung, diskusi, pre-test, dan post-test
+7. Menggunakan laptop dengan aplikasi Microsoft Office yang mendukung materi
+
+7. Day 1 - Microsoft Excel Intermediate
+
+Data Management, Analytics, Automation & Interactive Dashboard
+
+Peserta mempelajari fitur dan fungsi Microsoft Excel tingkat intermediate untuk pengelolaan, pengolahan, analisis, dan visualisasi data, serta otomatisasi pekerjaan pendukung pengambilan keputusan berbasis data.
+
+7.1 Data Cleaning Functions
+
+Teknik membersihkan, menata, memperbaiki, dan melakukan standardisasi data menggunakan fungsi teks serta fitur pengelolaan data pada Microsoft Excel.
+
+7.2 Logical Functions
+
+Penggunaan fungsi IF, Nested IF, AND, OR, dan IFERROR untuk mendukung perhitungan, klasifikasi data, serta pengambilan keputusan secara otomatis.
+
+7.3 Data Lookup & INDEX MATCH
+
+Teknik pencarian, pengambilan, dan pengintegrasian data dari berbagai tabel menggunakan VLOOKUP, HLOOKUP, XLOOKUP, INDEX, dan MATCH.
+
+7.4 Pivot Table
+
+Teknik merangkum, mengelompokkan, mengolah, dan menganalisis data secara dinamis menggunakan Pivot Table dan Pivot Chart.
+
+7.5 Basic Forecasting in Excel
+
+Pengenalan teknik analisis tren dan peramalan sederhana berdasarkan data historis untuk mendukung perencanaan dan pengambilan keputusan.
+
+7.6 Basic Interactive Dashboard
+
+Teknik penyajian informasi, indikator kinerja, dan hasil analisis data melalui grafik, Pivot Chart, Slicer, serta dashboard interaktif sederhana.
+
+8. Day 2 - Microsoft Word Intermediate
+
+Professional Document Management, Office Automation & Digital Collaboration
+
+Peserta mempelajari fitur Microsoft Word tingkat intermediate untuk penyusunan, pemformatan, dan pengelolaan dokumen profesional, otomatisasi pembuatan dokumen, serta kolaborasi digital.
+
+8.1 Document Formatting & Management
+
+Teknik pengaturan tata letak halaman, paragraf, Section Break, Header & Footer, penomoran halaman, serta penggunaan Styles untuk menghasilkan dokumen yang konsisten.
+
+8.2 Professional Document Development
+
+Teknik penyusunan dokumen profesional menggunakan Heading Styles, Multilevel Numbering, daftar isi otomatis (TOC), Footnotes, Captions, dan Cross-References.
+
+8.3 Lists & Tables Management
+
+Teknik pengelolaan daftar, penomoran bertingkat, serta pembuatan dan pemformatan tabel untuk menyajikan informasi secara sistematis dan profesional.
+
+8.4 Mail Merge
+
+Teknik otomatisasi pembuatan surat, label, dan dokumen massal yang dipersonalisasi menggunakan sumber data Microsoft Excel dan Merge Fields.
+
+8.5 Professional Documentation & Collaboration
+
+Teknik review dan revisi dokumen menggunakan Track Changes dan Comments, pengenalan Master Document, serta kolaborasi digital melalui OneDrive dan SharePoint.
+
+9. Rundown Day 1 - Kamis, 10 Desember 2026
+
+Waktu (WIB)    Durasi    Agenda / Materi
+08.00 - 08.30  30        Registrasi
+08.30 - 09.15  45        Pembukaan & pre-test
+09.15 - 10.30  75        Modul A: Data Cleaning Functions
+10.30 - 10.45  15        Rehat
+10.45 - 11.30  45        Modul A: Fungsi Logika IF
+11.30 - 12.00  30        Modul A: Lookup Data & INDEX MATCH
+12.00 - 13.00  60        Ishoma
+13.00 - 14.15  75        Modul B: Pivot Table
+14.15 - 15.10  55        Modul B: Basic Forecasting in Excel
+15.10 - 15.30  20        Rehat
+15.30 - 17.00  90        Modul B: Basic Interactive Dashboard dan penutupan hari 1
+
+10. Rundown Day 2 - Jumat, 11 Desember 2026
+
+Waktu (WIB)    Durasi    Agenda / Materi
+08.00 - 08.30  30        Registrasi
+08.30 - 08.50  20        Pembukaan
+08.50 - 10.00  70        Modul C: Format & Pengelolaan Dokumen
+10.00 - 10.15  15        Rehat
+10.15 - 12.00  105       Modul C: Penyusunan Dokumen Profesional
+12.00 - 13.00  60        Ishoma
+13.00 - 14.15  75        Modul D: Pengelolaan Daftar & Tabel
+14.15 - 15.00  45        Modul D: Mail Merge
+15.00 - 15.30  30        Rehat
+15.30 - 17.00  90        Modul D: Dokumentasi Profesional & Kolaborasi
+17.00 - selesai          Penutupan & post-test
+
+11. Metode pengajaran
+
+Pelatihan dilaksanakan secara tatap muka (Instructor-Led Classroom Training) dengan pendekatan interaktif dan aplikatif yang mengutamakan praktik langsung.
+
+- Interactive Lecturing: penyampaian konsep dan materi secara interaktif oleh trainer
+- Live Demonstration: demonstrasi langsung penggunaan fitur dan fungsi Microsoft Office
+- Hands-on Practice: praktik langsung menggunakan aplikasi dan file latihan
+- Case-Based Learning: penerapan materi melalui studi kasus yang relevan dengan pekerjaan
+- Class Discussion & Q&A: diskusi, tanya jawab, dan pemecahan masalah
+- Guided Practice: pendampingan praktik oleh trainer dan assistant trainer
+- Learning Assessment: pengukuran peningkatan pemahaman melalui pre-test dan post-test

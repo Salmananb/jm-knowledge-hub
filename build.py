@@ -248,6 +248,17 @@ META = {
              "Enam bentuk fraud: korupsi, penipuan/manipulasi, kecurangan laporan, penyalahgunaan aset, pembocoran rahasia, perbuatan setara.",
              "5 NO's + pelaporan gratifikasi maksimal 30 hari kerja lewat WBS/formulir."],
   related=["d4-2","d5-3","d4-1"]),
+"Pelatihan Microsoft Office Intermediate.txt": dict(
+  id="d6-1", day=6, number=1, title="Pelatihan Microsoft Office Intermediate",
+  speaker="GAPC Consulting Company", role="AI, Data Analytics & Digital Technology Training Series", date="10–11 Desember 2026", category="Microsoft Office",
+  objectives=["Memahami pengelolaan, pembersihan, dan analisis data di Excel tingkat intermediate.",
+              "Menguasai fungsi logika, Lookup, Pivot Table, forecasting, dan dashboard interaktif.",
+              "Menyusun dokumen profesional di Word serta mengelola kolaborasi digital."],
+  takeaways=["Program dua hari: Excel Intermediate (Day 1) dan Word Intermediate (Day 2).",
+             "Excel mencakup Data Cleaning, Logical Functions, Lookup/INDEX MATCH, Pivot Table, Forecasting, dan Interactive Dashboard.",
+             "Word mencakup formatting, dokumen profesional, daftar/tabel, Mail Merge, Track Changes, OneDrive, dan SharePoint.",
+             "Peserta adalah calon karyawan JM melalui Jet Roadster Learning Journey."],
+  related=["d3-1","d2-6"]),
 }
 
 # Day 1 is one raw file with several speakers; split it into sessions.
@@ -726,6 +737,7 @@ def build():
       {"id":"path-operations","title":"Operasi, Preservasi & Teknologi","description":"Dari command center dan transaksi sampai pemeliharaan jalan tol.","sessions":["d2-6","d3-2","d3-4","d3-5","d3-6","d4-4"],"icon":"03"},
       {"id":"path-finance-risk","title":"Keuangan, Risiko & Kepatuhan","description":"Akuntansi, pajak, manajemen risiko, pengadaan, dan legal compliance.","sessions":["d3-3","d4-1","d4-2","d5-3","d5-4"],"icon":"04"},
       {"id":"path-people","title":"People, Culture & Leadership","description":"HC ecosystem, layanan karyawan, talenta, dan 7 Habits.","sessions":["d3-1","d5-1","d5-2","d4-3","d4-2"],"icon":"05"},
+      {"id":"path-office","title":"Microsoft Office Intermediate","description":"Excel data management, analytics, dashboard, dan Word professional documents.","sessions":["d6-1"],"icon":"06"},
     ]
 
     supa_url=os.environ.get("SUPABASE_URL","").strip()
