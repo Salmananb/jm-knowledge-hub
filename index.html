@@ -439,7 +439,7 @@ body:not(.locked) .lock-screen{display:none}
   </form>
 </div>
 <div id="toast" class="toast"></div>
-<script>window.KNOWLEDGE_DATA={"meta": {"title": "Jasa Marga Knowledge Hub", "subtitle": "Corporate Learning Knowledge Platform", "version": "1.0.0", "builtAt": "2026-12-08T20:16:22.108129", "description": "Knowledge hub dari 23 catatan sesi Kejasamargaan Day 1–Day 5.", "sourceCount": 23, "supabase": {"url": "https://dqeldbwpvbujrpqnecws.supabase.co", "key": "sb_publishable_J6aSq9sZY0QHA70VVY9IgA_ZKMmENgi"}}, "categories": [], "sessions": [], "paths": [], "glossary": [], "cheatsheets": [], "sources": []};</script>
+<script>window.KNOWLEDGE_DATA={"meta": {"title": "Jasa Marga Knowledge Hub", "subtitle": "Corporate Learning Knowledge Platform", "version": "1.0.0", "builtAt": "2026-12-08T20:19:22.952424", "description": "Knowledge hub dari 23 catatan sesi Kejasamargaan Day 1–Day 5.", "sourceCount": 23, "supabase": {"url": "https://dqeldbwpvbujrpqnecws.supabase.co", "key": "sb_publishable_J6aSq9sZY0QHA70VVY9IgA_ZKMmENgi"}}, "categories": [], "sessions": [], "paths": [], "glossary": [], "cheatsheets": [], "sources": []};</script>
 <script>(function(){
 "use strict";
 const EMBEDDED = window.KNOWLEDGE_DATA;
@@ -966,7 +966,7 @@ function setupSearchView(q){
 
 /* ---------- paths ---------- */
 function viewPaths(){
-  return `<div class="breadcrumb">Knowledge Hub / Learning path</div><h1>Learning path</h1><p class="muted">Urutan belajar yang disusun dari fondasi ke topik lanjutan. Progres tersimpan di browser ini.</p>
+  return `<div class="breadcrumb">Knowledge Hub / Learning path</div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h1 style="margin:0">Learning path</h1><button class="btn primary" data-act="new-path">+ Path baru</button></div><p class="muted">Urutan belajar yang disusun dari fondasi ke topik lanjutan. Progres tersimpan di browser ini.</p>
   <div class="path-grid">${state.data.paths.map(p=>pathCard(p)).join("")}</div>`;
 }
 function viewPath(id){
@@ -976,7 +976,7 @@ function viewPath(id){
   const nextId=order.find(sid=>!state.progress[sid]);
   const complete=order.length>0&&done===order.length;
   return `<div class="breadcrumb"><a href="#/paths">Learning path</a> / ${esc(p.title)}</div><div class="path-detail">
-  <h1>${esc(p.title)}</h1><p class="muted">${esc(p.description)}</p><div class="progress"><i style="width:${order.length?Math.round(done/order.length*100):0}%"></i></div><div class="small muted" style="margin:6px 0 16px">${done}/${order.length} sesi selesai</div>
+  <h1>${esc(p.title)}</h1><p class="muted">${esc(p.description)}</p><div class="actions" style="margin:0 0 12px"><button class="btn" data-act="edit-path" data-pid="${esc(p.id)}">Edit path</button><button class="btn danger" data-act="delete-path" data-pid="${esc(p.id)}">Hapus path</button></div><div class="progress"><i style="width:${order.length?Math.round(done/order.length*100):0}%"></i></div><div class="small muted" style="margin:6px 0 16px">${done}/${order.length} sesi selesai</div>
   ${complete?`<div class="banner ok"><span>🎉</span><span><b>Path selesai.</b> Semua ${order.length} sesi sudah ditandai selesai. <a href="#/paths">Pilih path lain</a> atau buka sesi mana pun untuk mengulas.</span></div>`:""}
   ${nextId?`<p><a class="btn primary" href="${sessionHref(nextId,p)}">${done?"Lanjutkan":"Mulai"}: langkah ${order.indexOf(nextId)+1} →</a></p>`:""}
   ${order.map((sid,i)=>{const s=sessionById(sid),d=!!state.progress[sid];return `<div class="pstep ${d?"done":""} ${sid===nextId?"next":""}"><div class="no">${d?"✓":i+1}</div><div style="flex:1;min-width:0"><a href="${sessionHref(s.id,p)}" style="font-weight:600">${esc(shortTitle(s))}</a>${sid===nextId?` <span class="chip warn">Berikutnya</span>`:""}<div class="small muted">${esc(dayLabel(s))} · ${esc(s.category)} · ${allTopics(s)} topik · ${STATUS[statusOf(sid)]}</div></div><button class="btn sm" data-act="toggle-done" data-sid="${esc(s.id)}">${d?"Batalkan":"Selesai"}</button></div>`}).join("")}
@@ -984,6 +984,35 @@ function viewPath(id){
 }
 
 /* ---------- resources ---------- */
+function openPathEditor(id){
+  if(!passOK()){lockApp();toast("Masukkan kata kunci dulu");return}
+  const p=id?(state.data.paths||[]).find(x=>x.id===id):null;
+  state.pathEditId=id||null;
+  const cur=p?p.sessions:[];
+  openModal(`<div class="form-grid"><div class="field"><label>Judul path</label><input id="pathTitle" value="${esc(p?p.title:"Path baru")}"></div><div class="field"><label>Ikon (2 karakter)</label><input id="pathIcon" maxlength="3" value="${esc(p?p.icon||"":"07")}"></div></div>
+  <div class="field"><label>Deskripsi</label><textarea id="pathDesc" style="min-height:70px">${esc(p?p.description||"":"")}</textarea></div>
+  <div class="field"><label>Pilih sesi (urutkan dengan checkbox; urutan mengikuti daftar)</label><div id="pathSessions" style="max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:8px">${learningOrder(null).map(sid=>{const s=sessionById(sid);return `<label style="display:flex;gap:8px;align-items:flex-start;padding:4px 2px"><input type="checkbox" value="${esc(sid)}" ${cur.includes(sid)?"checked":""}><span>${esc(shortTitle(s))}<span class="small muted"> ${esc(dayLabel(s))}</span></span></label>`}).join("")}</div></div>`,
+  {title:id?"Edit learning path":"Learning path baru",foot:`${id?`<button class="btn danger" data-act="delete-path" data-pid="${esc(id)}">Hapus</button>`:""}<span style="flex:1"></span><button class="btn" data-close>Batal</button><button class="btn primary" data-act="save-path">Simpan</button>`});
+}
+function savePathEditor(){
+  if(!passOK()){lockApp();return}
+  const title=$("#pathTitle")?.value.trim(),description=$("#pathDesc")?.value.trim()||"",icon=$("#pathIcon")?.value.trim()||"07";
+  const sessions=$$("#pathSessions input:checked").map(x=>x.value);
+  if(!title){toast("Judul path wajib diisi");return}
+  if(!sessions.length){toast("Pilih minimal satu sesi");return}
+  state.data.paths=state.data.paths||[];
+  const id=state.pathEditId||uid("path");
+  const p={id,title,description,sessions,icon};
+  const idx=state.data.paths.findIndex(x=>x.id===id);
+  if(idx>=0)state.data.paths[idx]=p;else state.data.paths.push(p);
+  commit();closeModal();go("#/path/"+id);toast("Path disimpan");
+}
+function deletePath(id){
+  if(!passOK()){lockApp();return}
+  if(!confirm("Hapus learning path ini?"))return;
+  state.data.paths=(state.data.paths||[]).filter(x=>x.id!==id);
+  commit();closeModal();go("#/paths");toast("Path dihapus");
+}
 function viewCheatsheets(){
   const list=(state.data.cheatsheets||[]).slice().sort((a,b)=>{
     if(a.sessionId==="d6-1")return -1;if(b.sessionId==="d6-1")return 1;
@@ -1077,9 +1106,31 @@ document.addEventListener("change",e=>{
   syncCheatDraft();const type=e.target.value;const def=type==="table"?{heading:state.cheatDraft.sections[i].heading,type,headers:["Kolom 1","Kolom 2"],rows:[["",""]]}:type==="p"?{heading:state.cheatDraft.sections[i].heading,type,text:""}:{heading:state.cheatDraft.sections[i].heading,type,items:[""]};
   state.cheatDraft.sections[i]=def;renderCheatSections();
 });
+function openTermEditor(i){
+  if(!passOK()){lockApp();toast("Masukkan kata kunci dulu");return}
+  const g=i>=0?(state.data.glossary||[])[i]:{term:"",definition:""};
+  state.termEditIndex=i;
+  openModal(`<div class="field"><label>Istilah</label><input id="termName" value="${esc(g.term)}"></div><div class="field"><label>Definisi</label><textarea id="termDef" style="min-height:100px">${esc(g.definition)}</textarea></div>`,
+  {title:i>=0?"Edit istilah":"Istilah baru",small:true,foot:`${i>=0?`<button class="btn danger" data-act="delete-term">Hapus</button>`:""}<span style="flex:1"></span><button class="btn" data-close>Batal</button><button class="btn primary" data-act="save-term">Simpan</button>`});
+}
+function saveTermEditor(){
+  if(!passOK()){lockApp();return}
+  const term=$("#termName")?.value.trim(),definition=$("#termDef")?.value.trim()||"";
+  if(!term){toast("Istilah wajib diisi");return}
+  const g={term,definition};
+  state.data.glossary=state.data.glossary||[];
+  if(state.termEditIndex>=0)state.data.glossary[state.termEditIndex]=g;else state.data.glossary.push(g);
+  commit();closeModal();route();toast("Istilah disimpan");
+}
+function deleteTerm(){
+  if(!passOK()){lockApp();return}
+  if(!confirm("Hapus istilah ini?"))return;
+  state.data.glossary=(state.data.glossary||[]).filter((_,i)=>i!==state.termEditIndex);
+  commit();closeModal();route();toast("Istilah dihapus");
+}
 function viewResources(){
   return `<div class="breadcrumb">Knowledge Hub / Sumber & istilah</div><h1>Sumber & istilah</h1>
-  <div class="grid-2"><div class="card"><h3>Glosarium</h3><input id="glossaryFilter" class="field" style="width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text)" placeholder="Cari istilah…"><div id="glossaryList" class="glossary" style="margin-top:12px">${(state.data.glossary||[]).map(g=>`<div class="gterm" data-term="${esc(g.term.toLowerCase())}"><b>${esc(g.term)}</b><span>${esc(g.definition)}</span></div>`).join("")}</div></div>
+  <div class="grid-2"><div class="card"><h3 style="display:flex;align-items:center;gap:8px">Glosarium <button class="btn sm" data-act="new-term">+ Istilah</button></h3><input id="glossaryFilter" class="field" style="width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text)" placeholder="Cari istilah…"><div id="glossaryList" class="glossary" style="margin-top:12px">${(state.data.glossary||[]).map((g,i)=>`<div class="gterm" data-term="${esc(g.term.toLowerCase())}"><b>${esc(g.term)} <button class="mini-btn" data-act="edit-term" data-gi="${i}">Edit</button></b><span>${esc(g.definition)}</span></div>`).join("")}</div></div>
   <div class="card"><h3>Perpustakaan sumber</h3><p class="small muted">${len(state.data.sources)} file sumber. Semua konten awal berasal dari file ini.</p><div class="table-wrap"><table><thead><tr><th>File</th><th>Sesi</th><th>Ukuran</th></tr></thead><tbody>${(state.data.sources||[]).map(x=>{const s=sessionById(x.sessionId);return `<tr><td class="mono">${esc(x.file)}</td><td>${s?`<a href="${sessionHref(s.id)}">${esc(s.id)}</a>`:"-"}</td><td>${Math.round(x.bytes/1024)} KB</td></tr>`}).join("")}</tbody></table></div></div></div>`;
 }
 function setupCheatFilter(){
@@ -1223,6 +1274,14 @@ function handleAction(el){
   if(a==="auth-setpass"){setPassword();return}
   if(a==="edit-cheat"){openCheatEditor(el.dataset.id);return}
   if(a==="new-cheat"){openCheatEditor(null);return}
+  if(a==="new-path"){openPathEditor(null);return}
+  if(a==="edit-path"){openPathEditor(el.dataset.pid);return}
+  if(a==="save-path"){savePathEditor();return}
+  if(a==="delete-path"){deletePath(el.dataset.pid);return}
+  if(a==="new-term"){openTermEditor(-1);return}
+  if(a==="edit-term"){openTermEditor(Number(el.dataset.gi));return}
+  if(a==="save-term"){saveTermEditor();return}
+  if(a==="delete-term"){deleteTerm();return}
   if(a==="delete-cheat"){deleteCheat(el.dataset.id);return}
   if(a==="save-cheat"){saveCheatEditor();return}
   if(a==="toggle-done"){state.progress[sid]=!state.progress[sid];setStore(PROG_KEY,state.progress);route();return}
