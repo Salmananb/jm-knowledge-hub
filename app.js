@@ -110,6 +110,7 @@ function blocksToText(bs){
     if(b.type==="flow")return (b.steps||[]).join(" -> ");
     if(b.type==="table")return [(b.headers||[]).join(" "),(b.rows||[]).map(r=>r.join(" ")).join(" ")].join(" ");
     if(b.type==="org")return (b.nodes||[]).map(n=>n.label+" "+(n.sub||"")).join(" ");
+    if(b.type==="image")return [b.label||"",b.caption||""].join(" ");
     return "";
   }).join("\n");
 }
@@ -130,6 +131,7 @@ function renderBlocks(bs){
       return `<div class="table-wrap"><table>${hs.length?`<thead><tr>${hs.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead>`:""}<tbody>${rs.map(r=>`<tr>${r.map(c=>`<td>${linkTerms(esc(c))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
     }
     if(b.type==="org")return renderOrg(b);
+    if(b.type==="image")return `<figure class="img-block">${b.label?`<figcaption class="img-title">${esc(b.label)}</figcaption>`:""}<a href="${esc(b.src)}" target="_blank" rel="noopener" title="Buka gambar ukuran penuh"><img src="${esc(b.src)}" alt="${esc(b.label||"Gambar")}" loading="lazy"></a>${b.caption?`<div class="img-cap">${esc(b.caption)}</div>`:""}</figure>`;
     return "";
   }).join("");
 }

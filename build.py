@@ -535,6 +535,24 @@ ORG = {
  ]},
 }
 
+ORG_IMG = {
+ ("d1-4","Sharing Session Ricky Ricardo"): {
+   "src":"assets/org/org_cpp.png",
+   "label":"Struktur Organisasi — Corporate Planning & Portfolio Management Group (CPP)",
+   "caption":"Sumber: Paparan Kejasamargaan MT Jetroadster 2026 (CPP)"
+ },
+ ("d2-1","Fungsi dan lingkup tugas"): {
+   "src":"assets/org/org_cbp.png",
+   "label":"Struktur Organisasi — Concession Business Planning Group (CBP)",
+   "caption":"Sumber: Paparan Kejasamargaan MT Jetroadster 2026 (CBP)"
+ },
+ ("d2-3","Fokus dan lingkup bisnis"): {
+   "src":"assets/org/org_tpd.png",
+   "label":"Struktur Organisasi — Toll Project Development Group (TPD)",
+   "caption":"Sumber: Paparan Kejasamargaan MT Jetroadster 2026 (TPD)"
+ },
+}
+
 def clean_meta(blocks, title):
     out=[]; meta_lines=[]
     patterns=[r"^Narasumber\s*:",r"^Group Head\s*:",r"^Direktur Utama\s*:",r"^Materi\s*:",r"^Tanggal\s*:",r"^Sumber\s*:",r"^Catatan\s*:",r"^Sesi inspiratif\s*:",r"^Transkrip otomatis",r"^Acuan kerja\s*:",r"^Di bawah"]
@@ -622,6 +640,9 @@ def finalize_session(meta, topics, intro, fn, path, meta_lines):
         for (sid,tkey),org in ORG.items():
             if sid==meta["id"] and t["title"].lower().startswith(tkey.lower()):
                 blocks.insert(0,{"type":"org","label":org["label"],"nodes":org["nodes"]})
+        for (sid,tkey),img in ORG_IMG.items():
+            if sid==meta["id"] and t["title"].lower().startswith(tkey.lower()):
+                blocks.insert(0,{"type":"image","src":img["src"],"label":img["label"],"caption":img["caption"]})
         clean_topics.append({"id":f'{meta["id"]}-t{i+1}',"title":t["title"],
                              "content":content,"blocks":blocks,"children":ch})
     overview=""
@@ -944,9 +965,10 @@ def build():
     # Supabase only after authentication; knowledge.json in the repo is allowed
     # to remain public (the content itself is not sensitive).
     shell={"meta":data["meta"],"categories":[],"sessions":[],"paths":[],"glossary":[],"cheatsheets":[],"sources":[]}
+    embedded=shell if (supa_url and supa_key) else data
     html=(tmpl.replace("__CSS__",css).replace("__JS__",js)
           .replace("__LOGO__","data:image/png;base64,"+logo64)
-          .replace("__DATA__",json.dumps(shell,ensure_ascii=False)))
+          .replace("__DATA__",json.dumps(embedded,ensure_ascii=False)))
     with open(os.path.join(BASE,"index.html"),"w",encoding="utf-8") as f: f.write(html)
     # stats report
     stats={

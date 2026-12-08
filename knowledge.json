@@ -3,12 +3,12 @@
   "title": "Jasa Marga Knowledge Hub",
   "subtitle": "Corporate Learning Knowledge Platform",
   "version": "1.0.0",
-  "builtAt": "2026-12-08T20:19:22.952424",
+  "builtAt": "2026-12-08T20:45:50.543116",
   "description": "Knowledge hub dari 23 catatan sesi Kejasamargaan Day 1–Day 5.",
   "sourceCount": 23,
   "supabase": {
-   "url": "https://dqeldbwpvbujrpqnecws.supabase.co",
-   "key": "sb_publishable_J6aSq9sZY0QHA70VVY9IgA_ZKMmENgi"
+   "url": "",
+   "key": ""
   }
  },
  "categories": [
@@ -299,7 +299,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-01T21:18:43.191551"
+   "updatedAt": "2026-12-08T20:32:07.117232"
   },
   {
    "id": "d1-2",
@@ -594,7 +594,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-01T21:18:43.191551"
+   "updatedAt": "2026-12-08T20:32:07.117232"
   },
   {
    "id": "d1-3",
@@ -755,7 +755,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-01T21:18:43.191551"
+   "updatedAt": "2026-12-08T20:32:07.117232"
   },
   {
    "id": "d1-4",
@@ -805,6 +805,12 @@
      "title": "Sharing Session Ricky Ricardo (Group Head Corporate Planning) CPP",
      "content": "Mengenal bisnis dan arah masa depan JM\n\nBisnis dan portofolio\n\nArah strategis\n\nOutlook\n\nSkala jaringan Indonesia: ujung barat (Medan), Kalimantan (Balikpapan), Sulawesi (Manado), Bali\n\n+- 1736 KM hak konsesi (hak untuk memelihara jalan tol), total 36 ruas\n\n5 yang belum jadi\n\n- Jogja-Solo\n- Jogja-Bawen\n- Japek II Selatan\n- Prosiwangi\n- Patimban\n\nSatu ekosistem\n\nKonsesi\n\nOperasi dan preservasi\n\nBisnis prospektif\n\nInvest hari ini\n\nKajian -> konstruksi -> Operasi -> Optimisasi",
      "blocks": [
+      {
+       "type": "image",
+       "src": "assets/org/org_cpp.png",
+       "label": "Struktur Organisasi — Corporate Planning & Portfolio Management Group (CPP)",
+       "caption": "Sumber: Paparan Kejasamargaan MT Jetroadster 2026 (CPP)"
+      },
       {
        "type": "p",
        "text": "Mengenal bisnis dan arah masa depan JM"
@@ -1008,7 +1014,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-01T21:18:43.191551"
+   "updatedAt": "2026-12-08T20:32:07.117232"
   },
   {
    "id": "d2-1",
@@ -1072,6 +1078,12 @@
      "title": "Fungsi dan lingkup tugas",
      "content": "- Kinerja dan optimalisasi bisnis.\n- Administrasi korporasi.\n- Monitoring kinerja operasi dan konstruksi.\n- Investasi brownfield.",
      "blocks": [
+      {
+       "type": "image",
+       "src": "assets/org/org_cbp.png",
+       "label": "Struktur Organisasi — Concession Business Planning Group (CBP)",
+       "caption": "Sumber: Paparan Kejasamargaan MT Jetroadster 2026 (CBP)"
+      },
       {
        "type": "ul",
        "items": [
@@ -1151,7 +1163,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-07T21:49:35.529641"
+   "updatedAt": "2026-12-08T20:32:07.119234"
   },
   {
    "id": "d2-2",
@@ -1297,7 +1309,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-02T20:55:27.183520"
+   "updatedAt": "2026-12-08T20:32:07.121236"
   },
   {
    "id": "d2-3",
@@ -1345,6 +1357,12 @@
      "title": "Fokus dan lingkup bisnis",
      "content": "- TPD berfokus pada pengembangan jalan tol baru (Greenfield).\n- Memiliki market share terbesar dalam kegiatan pengembangan proyek jalan tol.\n- Pengembangan bisnis tidak hanya mencakup pembangunan jalan tol, tapi juga potensi bisnis yang ada di dalam maupun di sekitar jalan tol.\n- Pengembangan proyek mempertimbangkan aspek teknis, ekonomi, komersial, hukum, lingkungan, dan investasi.",
      "blocks": [
+      {
+       "type": "image",
+       "src": "assets/org/org_tpd.png",
+       "label": "Struktur Organisasi — Toll Project Development Group (TPD)",
+       "caption": "Sumber: Paparan Kejasamargaan MT Jetroadster 2026 (TPD)"
+      },
       {
        "type": "ul",
        "items": [
@@ -1600,7 +1618,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-02T21:10:57.365241"
+   "updatedAt": "2026-12-08T20:32:07.123235"
   },
   {
    "id": "d2-4",
@@ -1810,7 +1828,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-02T21:19:21.799949"
+   "updatedAt": "2026-12-08T20:32:07.126232"
   },
   {
    "id": "d2-5",
@@ -1998,7 +2016,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-02T21:27:09.663252"
+   "updatedAt": "2026-12-08T20:32:07.128232"
   },
   {
    "id": "d2-6",
@@ -2301,7 +2319,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-02T21:34:35.826910"
+   "updatedAt": "2026-12-08T20:32:07.130231"
   },
   {
    "id": "d3-1",
@@ -2706,7 +2724,7 @@
      ]
     }
    ],
-   "updatedAt": "2026-12-03T19:46:09.111481"
+   "updatedAt": "2026-12-08T20:32:07.119234"
   },
   {
    "id": "d3-2",
@@ -3326,7 +3344,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-07T21:43:34.351575"
+   "updatedAt": "2026-12-08T20:32:07.122235"
   },
   {
    "id": "d3-3",
@@ -3730,7 +3748,7 @@
      ]
     }
    ],
-   "updatedAt": "2026-12-03T20:25:59.127001"
+   "updatedAt": "2026-12-08T20:32:07.124232"
   },
   {
    "id": "d3-4",
@@ -4335,7 +4353,7 @@
      ]
     }
    ],
-   "updatedAt": "2026-12-03T20:43:23.733342"
+   "updatedAt": "2026-12-08T20:32:07.127233"
   },
   {
    "id": "d3-5",
@@ -4648,7 +4666,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-03T20:49:36.968969"
+   "updatedAt": "2026-12-08T20:32:07.129233"
   },
   {
    "id": "d3-6",
@@ -5137,7 +5155,7 @@
      ]
     }
    ],
-   "updatedAt": "2026-12-03T20:59:43.606752"
+   "updatedAt": "2026-12-08T20:32:07.130231"
   },
   {
    "id": "d4-1",
@@ -5354,7 +5372,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-04T20:33:38.162987"
+   "updatedAt": "2026-12-08T20:32:07.120233"
   },
   {
    "id": "d4-2",
@@ -5689,7 +5707,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-04T20:48:30.858845"
+   "updatedAt": "2026-12-08T20:32:07.122235"
   },
   {
    "id": "d4-3",
@@ -6757,7 +6775,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-04T20:30:22.438610"
+   "updatedAt": "2026-12-08T20:32:07.125233"
   },
   {
    "id": "d4-4",
@@ -7038,7 +7056,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-04T21:01:56.332549"
+   "updatedAt": "2026-12-08T20:32:07.127233"
   },
   {
    "id": "d4-5",
@@ -7305,7 +7323,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-04T21:13:04.539533"
+   "updatedAt": "2026-12-08T20:32:07.129233"
   },
   {
    "id": "d5-1",
@@ -7541,7 +7559,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-07T19:50:31.700644"
+   "updatedAt": "2026-12-08T20:32:07.121236"
   },
   {
    "id": "d5-2",
@@ -7894,7 +7912,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-07T19:57:19.129873"
+   "updatedAt": "2026-12-08T20:32:07.123235"
   },
   {
    "id": "d5-3",
@@ -8613,7 +8631,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-07T20:09:11.182698"
+   "updatedAt": "2026-12-08T20:32:07.126232"
   },
   {
    "id": "d5-4",
@@ -9087,7 +9105,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-07T20:12:38.372869"
+   "updatedAt": "2026-12-08T20:32:07.128232"
   },
   {
    "id": "d6-1",
@@ -10282,7 +10300,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-08T20:09:05.988343"
+   "updatedAt": "2026-12-08T20:32:07.118235"
   }
  ],
  "paths": [
@@ -10963,7 +10981,8 @@
       "Greenfield: Pengembangan jalan tol baru dari nol.",
       "Brownfield: Akuisisi atau pengambilalihan jalan tol yang sudah ada.",
       "ROW: Right of Way: ruang/bidang tanah yang diperlukan untuk jalan tol.",
-      "ATA: Accounting & Tax Group."
+      "ATA: Accounting & Tax Group.",
+      "MT: Management Trainee."
      ]
     },
     {
@@ -11051,7 +11070,8 @@
       "ROW: Right of Way: ruang/bidang tanah yang diperlukan untuk jalan tol.",
       "EBITDA: Earnings Before Interest, Taxes, Depreciation, and Amortization.",
       "ICR: Interest Coverage Ratio; indikator kemampuan membayar bunga.",
-      "ATA: Accounting & Tax Group."
+      "ATA: Accounting & Tax Group.",
+      "MT: Management Trainee."
      ]
     },
     {
@@ -13456,140 +13476,140 @@
   {
    "file": "Day 1 - Kejasamargaan.txt",
    "sessionId": "d1-1",
-   "bytes": 5710,
-   "modified": "2026-12-01 21:18"
+   "bytes": 6056,
+   "modified": "2026-12-08 20:32"
   },
   {
    "file": "Pelatihan Microsoft Office Intermediate.txt",
    "sessionId": "d6-1",
    "bytes": 27233,
-   "modified": "2026-12-08 20:09"
+   "modified": "2026-12-08 20:32"
   },
   {
    "file": "Sesi 1 Day 2 - Concession Business Planning (Pak Fahmi).txt",
    "sessionId": "d2-1",
    "bytes": 1550,
-   "modified": "2026-12-07 21:49"
+   "modified": "2026-12-08 20:32"
   },
   {
    "file": "Sesi 1 Day 3 - Jasa Marga Learning Institute (JMLI).txt",
    "sessionId": "d3-1",
-   "bytes": 5426,
-   "modified": "2026-12-03 19:46"
+   "bytes": 5550,
+   "modified": "2026-12-08 20:32"
   },
   {
    "file": "Sesi 1 Day 4 - Direktur Keuangan dan Manajemen Risiko (Pak Sigit Prastowo).txt",
    "sessionId": "d4-1",
-   "bytes": 3155,
-   "modified": "2026-12-04 20:33"
+   "bytes": 3232,
+   "modified": "2026-12-08 20:32"
   },
   {
    "file": "Sesi 1 Day 5 - Human Capital Development (HCD) (Bu April).txt",
    "sessionId": "d5-1",
-   "bytes": 3844,
-   "modified": "2026-12-07 19:50"
+   "bytes": 3930,
+   "modified": "2026-12-08 20:32"
   },
   {
    "file": "Sesi 2 Day 2 - Trans Jawa Toll (JTT) (Pak Deri).txt",
    "sessionId": "d2-2",
-   "bytes": 1594,
-   "modified": "2026-12-02 20:55"
+   "bytes": 1635,
+   "modified": "2026-12-08 20:32"
   },
   {
    "file": "Sesi 2 Day 3 - Direktorat Operasi (Pak Yoga Tri Anggora).txt",
    "sessionId": "d3-2",
    "bytes": 11939,
-   "modified": "2026-12-07 21:43"
+   "modified": "2026-12-08 20:32"
   },
   {
    "file": "Sesi 2 Day 4 - Risk, Quality, Health, Safety and Environment (RQHSE) (Dwi Lusyana).txt",
    "sessionId": "d4-2",
-   "bytes": 4490,
-   "modified": "2026-12-04 20:48"
+   "bytes": 4603,
+   "modified": "2026-12-08 20:32"
   },
   {
    "file": "Sesi 2 Day 5 - Human Capital Services (HCS) (Bu Windharti).txt",
    "sessionId": "d5-2",
-   "bytes": 5956,
-   "modified": "2026-12-07 19:57"
+   "bytes": 6097,
+   "modified": "2026-12-08 20:32"
   },
   {
    "file": "Sesi 3 Day 2 Tollroad Project Development (TPD).txt",
    "sessionId": "d2-3",
-   "bytes": 6248,
-   "modified": "2026-12-02 21:10"
+   "bytes": 6376,
+   "modified": "2026-12-08 20:32"
   },
   {
    "file": "Sesi 3 Day 3 - Accounting & Tax Group (ATA).txt",
    "sessionId": "d3-3",
-   "bytes": 6934,
-   "modified": "2026-12-03 20:25"
+   "bytes": 7084,
+   "modified": "2026-12-08 20:32"
   },
   {
    "file": "Sesi 3 Day 4 - Human Capital dan The 7 Habits of Highly Effective People (Pak Riksa Prakoso).txt",
    "sessionId": "d4-3",
-   "bytes": 19560,
-   "modified": "2026-12-04 20:30"
+   "bytes": 20008,
+   "modified": "2026-12-08 20:32"
   },
   {
    "file": "Sesi 3 Day 5 - Procurement & Fixed Asset Group (PFA).txt",
    "sessionId": "d5-3",
-   "bytes": 14289,
-   "modified": "2026-12-07 20:09"
+   "bytes": 14571,
+   "modified": "2026-12-08 20:32"
   },
   {
    "file": "Sesi 4 Day 2 - Jasa Marga Related Business (JMRB) (Mba Ria Allo).txt",
    "sessionId": "d2-4",
-   "bytes": 4355,
-   "modified": "2026-12-02 21:19"
+   "bytes": 4428,
+   "modified": "2026-12-08 20:32"
   },
   {
    "file": "Sesi 4 Day 3 - Operation & Maintenance Management Group (OMM) (Pak I Ketut Adiputra Karang).txt",
    "sessionId": "d3-4",
-   "bytes": 10117,
-   "modified": "2026-12-03 20:43"
+   "bytes": 10331,
+   "modified": "2026-12-08 20:32"
   },
   {
    "file": "Sesi 4 Day 4 - Customer Experience Management Group (Pak Ari).txt",
    "sessionId": "d4-4",
-   "bytes": 4572,
-   "modified": "2026-12-04 21:01"
+   "bytes": 4674,
+   "modified": "2026-12-08 20:32"
   },
   {
    "file": "Sesi 4 Day 5 - Legal and Compliance Group.txt",
    "sessionId": "d5-4",
-   "bytes": 8553,
-   "modified": "2026-12-07 20:12"
+   "bytes": 8732,
+   "modified": "2026-12-08 20:32"
   },
   {
    "file": "Sesi 5 Day 2 - Non-Concession Business Management and Investment Group (NCB) (Syafira).txt",
    "sessionId": "d2-5",
-   "bytes": 3285,
-   "modified": "2026-12-02 21:27"
+   "bytes": 3339,
+   "modified": "2026-12-08 20:32"
   },
   {
    "file": "Sesi 5 Day 3 - JMTO - Edukasi Command Center dan Travoy (Pak Sendi).txt",
    "sessionId": "d3-5",
-   "bytes": 6386,
-   "modified": "2026-12-03 20:49"
+   "bytes": 6513,
+   "modified": "2026-12-08 20:32"
   },
   {
    "file": "Sesi 5 Day 4 - Corporate Finance and Investor Relations Group (CFI) (Mba Hanif).txt",
    "sessionId": "d4-5",
-   "bytes": 3355,
-   "modified": "2026-12-04 21:13"
+   "bytes": 3433,
+   "modified": "2026-12-08 20:32"
   },
   {
    "file": "Sesi 6 Day 2 - IT Group (Dept Head Bu Ayu).txt",
    "sessionId": "d2-6",
-   "bytes": 5281,
-   "modified": "2026-12-02 21:34"
+   "bytes": 5386,
+   "modified": "2026-12-08 20:32"
   },
   {
    "file": "Sesi 6 Day 3 - JMTM (Jasa Marga Tollroad Maintenance) (Cindo Riswina).txt",
    "sessionId": "d3-6",
-   "bytes": 8548,
-   "modified": "2026-12-03 20:59"
+   "bytes": 8755,
+   "modified": "2026-12-08 20:32"
   }
  ]
 }
