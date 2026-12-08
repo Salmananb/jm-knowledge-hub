@@ -1,5 +1,7 @@
 -- Quiz upgrade: curated distractors, the Office session, per-question practice checks,
 -- and editor support for distractors. Additive and safe to run again.
+-- Edits survive a rerun, but deleted seed questions and emptied distractors come back,
+-- so after this file has been applied, make further changes in a new numbered file.
 -- Depends on 9_quiz.sql. Rerunning 9 restores its older get_quiz_questions; run this file
 -- again afterwards.
 
@@ -13,6 +15,27 @@ on conflict (id) do nothing;
 
 -- 2. Curated wrong answers.
 alter table public.quiz_questions add column if not exists distractors text[];
+
+-- Distractors were written for one correct answer. Changing it without new distractors
+-- (the seven-argument editor RPC) clears them, and the quiz falls back for that question.
+create or replace function public.quiz_clear_stale_distractors()
+returns trigger
+language plpgsql
+set search_path = public, pg_temp
+as $$
+begin
+  if lower(btrim(new.correct_answer)) <> lower(btrim(old.correct_answer))
+     and new.distractors is not distinct from old.distractors then
+    new.distractors := null;
+  end if;
+  return new;
+end;
+$$;
+revoke all on function public.quiz_clear_stale_distractors() from public, anon, authenticated;
+drop trigger if exists quiz_clear_stale_distractors on public.quiz_questions;
+create trigger quiz_clear_stale_distractors
+  before update of correct_answer on public.quiz_questions
+  for each row execute function public.quiz_clear_stale_distractors();
 
 -- 3. Same signature as before. Uses three curated distractors and falls back to other
 --    correct answers of the session when a question has fewer.

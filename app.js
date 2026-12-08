@@ -522,11 +522,11 @@ function viewQuiz(parts,q){
   }).join("");
   const options=question.options.map((option,i)=>{
     const right=checked&&sameAnswer(option,checked.correct_answer),wrong=checked&&!right&&answer===option;
-    return `<label class="quiz-option ${answer===option?"selected":""} ${right?"is-correct":wrong?"is-incorrect":""}"><input type="radio" name="quiz-answer" value="${esc(option)}" data-act="quiz-answer" data-qid="${esc(id)}" ${answer===option?"checked":""} ${checked||busy||quiz.submitting?"disabled":""}><span class="quiz-option-letter">${String.fromCharCode(65+i)}</span><span class="quiz-option-text">${esc(option)}</span>${right?`<span class="quiz-mark">✓ Benar</span>`:wrong?`<span class="quiz-mark">✗ Pilihan Anda</span>`:""}</label>`;
+    return `<label class="quiz-option ${answer===option?"selected":""} ${right?"is-correct":wrong?"is-incorrect":""}"><input type="radio" name="quiz-answer" value="${esc(option)}" data-act="quiz-answer" data-qid="${esc(id)}" ${answer===option?"checked":""} ${checked||quiz.checking||quiz.submitting?"disabled":""}><span class="quiz-option-letter">${String.fromCharCode(65+i)}</span><span class="quiz-option-text">${esc(option)}</span>${right?`<span class="quiz-mark">✓ Benar</span>`:wrong?`<span class="quiz-mark">✗ Pilihan Anda</span>`:""}</label>`;
   }).join("");
   const primary=(act,text,disabled)=>`<button class="btn primary" data-act="${act}" data-quiz-primary ${disabled?"disabled":""}>${text}</button>`;
   const action=practice
-    ?(!checked?primary("quiz-check",busy?"Memeriksa…":"Periksa jawaban",!answer||busy):last||done===total?primary("quiz-finish","Lihat ringkasan"):primary("quiz-next","Berikutnya →"))
+    ?(!checked?primary("quiz-check",busy?"Memeriksa…":"Periksa jawaban",!answer||!!quiz.checking):last||done===total?primary("quiz-finish","Lihat ringkasan"):primary("quiz-next","Berikutnya →"))
     :(!last?primary("quiz-next","Berikutnya →"):primary("quiz-submit",quiz.submitting?"Menyimpan…":"Kirim jawaban",quiz.submitting));
   return `<div class="quiz-runner"><div class="breadcrumb"><a href="#/quiz">Quiz</a> / ${label} / ${esc(quizScopeName(quiz))}</div>
     <div class="quiz-heading"><div><div class="eyebrow">${label}</div><h1>${esc(quizScopeName(quiz))}</h1></div><span class="chip">Soal ${quiz.index+1} / ${total} · ${done} ${practice?"diperiksa":"terjawab"}</span></div>
@@ -536,7 +536,7 @@ function viewQuiz(parts,q){
       <div class="quiz-question-meta">${esc(question.session_title)}</div>
       <h2 id="quizQuestionTitle" tabindex="-1">${esc(question.question)}</h2>
       <fieldset class="quiz-options"><legend class="sr-only">Pilih satu jawaban</legend>${options}</fieldset>
-      ${checked?`<div class="quiz-feedback ${checked.is_correct?"is-correct":"is-incorrect"}" role="status">
+      ${checked?`<div class="quiz-feedback ${checked.is_correct?"is-correct":"is-incorrect"}" tabindex="-1">
         <b>${checked.is_correct?"Benar":"Belum tepat"}</b>
         ${checked.is_correct?"":`<p>Jawaban benar: ${esc(checked.correct_answer)}</p>`}
         <p>${esc(checked.explanation)}</p>
@@ -549,10 +549,10 @@ function viewQuiz(parts,q){
     <div class="quiz-actions">${back}<span class="quiz-spacer"></span><button class="btn" data-act="quiz-prev" ${quiz.index===0?"disabled":""}>← Sebelumnya</button>${action}</div>
     <p class="small muted quiz-keys">Keyboard: 1–4 memilih jawaban, Enter ${practice?"memeriksa lalu lanjut":"lanjut atau kirim"}.</p></div>`;
 }
-async function quizRpc(name,payload){
+async function quizRpc(name,payload,signal){
   if(!sbBase()||!state.remote.cfg.key)throw new Error("Supabase belum dikonfigurasi.");
-  const response=await fetch(sbBase()+"/rest/v1/rpc/"+name,{method:"POST",headers:sbHeaders(false),body:JSON.stringify(payload)});
-  if(!response.ok)throw new Error(await response.text()||"Supabase RPC "+name+" gagal ("+response.status+").");
+  const response=await fetch(sbBase()+"/rest/v1/rpc/"+name,{method:"POST",headers:sbHeaders(false),body:JSON.stringify(payload),signal});
+  if(!response.ok)throw Object.assign(new Error(await response.text()||"Supabase RPC "+name+" gagal ("+response.status+")."),{status:response.status});
   return response.json();
 }
 async function loadQuizQuestions(sessionId,token){
@@ -579,13 +579,15 @@ async function checkQuizAnswer(){
   if(!answer||quiz.checked[id])return;
   quiz.checking=id;quiz.checkError="";route();
   try{
-    const result=await quizRpc("check_quiz_answer",{p_question_id:id,p_answer:answer});
+    const result=await quizRpc("check_quiz_answer",{p_question_id:id,p_answer:answer},AbortSignal.timeout?.(15000));
     if(!result||result.question_id!==id||typeof result.is_correct!=="boolean"||typeof result.correct_answer!=="string"||typeof result.explanation!=="string")throw new Error("Respons penilaian tidak valid.");
     quiz.checked[id]=result;
-  }catch(error){quiz.checkError="Gagal memeriksa jawaban: "+(error.message||"kesalahan tidak diketahui")}
+  }catch(error){
+    if(quiz.questions[quiz.index].question_id===id)quiz.checkError=error.status===404?"Mode Latihan belum tersedia karena database quiz belum diperbarui. Pakai mode Ujian.":"Gagal memeriksa jawaban: "+(error.message||"kesalahan tidak diketahui");
+  }
   quiz.checking="";
   if(state.quiz!==quiz||!onQuizRun())return;
-  route();$("[data-quiz-primary]")?.focus({preventScroll:true});
+  route();$(".quiz-feedback")?.focus();
 }
 function showQuizQuestion(index){
   const quiz=state.quiz;if(!quiz||!quiz.questions.length)return;
@@ -706,10 +708,11 @@ async function loadQuizEditorQuestions(sessionId,token){
     if(!Array.isArray(rows)||rows.some(row=>!row.id||!row.session_id||typeof row.question!=="string"||typeof row.correct_answer!=="string"||typeof row.explanation!=="string"||typeof row.source_ref!=="string"||typeof row.active!=="boolean"))throw new Error("Format bank soal tidak valid.");
     if(state.quizEditor!==editor||editor.token!==token)return;
     // Tanpa migrasi 10 RPC ini belum ada: editor tetap jalan tanpa kolom pengecoh.
-    let distractors=null;
-    try{const list=await quizRpc("list_quiz_distractors",{p_session_id:sessionId});if(Array.isArray(list))distractors=new Map(list.map(item=>[item.id,Array.isArray(item.distractors)?item.distractors.filter(text=>typeof text==="string"):[]]))}catch(error){}
+    let distractors=null,warning="";
+    try{const list=await quizRpc("list_quiz_distractors",{p_session_id:sessionId});if(Array.isArray(list))distractors=new Map(list.map(item=>[item.id,Array.isArray(item.distractors)?item.distractors.filter(text=>typeof text==="string"):[]]))}
+    catch(error){if(error.status!==404)warning="Pengecoh gagal dimuat. Muat ulang sebelum menyunting soal; mengubah jawaban benar sekarang akan mengosongkan pengecohnya."}
     if(state.quizEditor!==editor||editor.token!==token)return;
-    editor.rows=rows;editor.distractors=distractors;editor.loading=false;editor.error="";
+    editor.rows=rows;editor.distractors=distractors;editor.loading=false;editor.error=warning;
   }catch(error){
     if(state.quizEditor!==editor||editor.token!==token)return;
     editor.loading=false;editor.error="Gagal memuat bank soal: "+(error.message||"kesalahan tidak diketahui");
