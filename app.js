@@ -708,6 +708,7 @@ function handleAction(el){
   if(a==="auth-login"){loginPassword();return}
   if(a==="auth-magic"){sendMagicLink();return}
   if(a==="auth-logout"){logoutAuth();closeModal();return}
+  if(a==="auth-setpass"){setPassword();return}
   if(a==="toggle-done"){state.progress[sid]=!state.progress[sid];setStore(PROG_KEY,state.progress);route();return}
   if(a==="finish"){state.progress[sid]=true;setStore(PROG_KEY,state.progress);go(el.dataset.href);return}
   if(a==="resume"){const id=el.dataset.target;state.resume=null;el.remove();scrollToId(id);return}
@@ -984,8 +985,22 @@ function openAuthModal(){
   {title:"Masuk ke Knowledge Hub",small:true,foot:`<button class="btn" data-act="auth-magic">Kirim magic link</button><button class="btn primary" data-act="auth-login">Login</button>`});
 }
 function openAccountModal(){
-  openModal(`<div class="list small"><div>Email: <b>${esc(authEmail())}</b></div><div>Peran: <b>${esc(authRole()||"editor")}</b></div><div>Perangkat: <b>${esc(deviceLabel(navigator.userAgent))}</b></div><div class="muted">Perangkat dan sesi ini diingat di browser. IP dan user-agent dicatat untuk keamanan.</div></div>`,
-  {title:"Akun & perangkat",small:true,foot:`<button class="btn danger" data-act="auth-logout">Logout</button>`});
+  openModal(`<div class="list small"><div>Email: <b>${esc(authEmail())}</b></div><div>Peran: <b>${esc(authRole()||"editor")}</b></div><div>Perangkat: <b>${esc(deviceLabel(navigator.userAgent))}</b></div><div class="muted">Perangkat dan sesi ini diingat di browser. IP dan user-agent dicatat untuk keamanan.</div></div>
+  <div class="field" style="margin-top:14px"><label>Atur / ganti password</label><input id="newPass" type="password" placeholder="minimal 6 karakter" autocomplete="new-password"></div>
+  <div id="newPassMsg" class="small muted"></div>`,
+  {title:"Akun & perangkat",small:true,foot:`<button class="btn" data-act="auth-setpass">Simpan password</button><button class="btn danger" data-act="auth-logout">Logout</button>`});
+}
+async function setPassword(){
+  const pass=$("#newPass")?.value||"",msg=$("#newPassMsg");
+  if(pass.length<6){if(msg)msg.textContent="Password minimal 6 karakter.";return}
+  const cfg=state.remote.cfg||{};
+  try{
+    if(msg)msg.textContent="Menyimpan…";
+    const r=await fetch(cfg.url.replace(/\/+$/,"")+"/auth/v1/user",{method:"PUT",headers:{apikey:cfg.key,Authorization:"Bearer "+state.auth.access_token,"Content-Type":"application/json"},body:JSON.stringify({password:pass})});
+    if(!r.ok){const j=await r.json();throw new Error(j.msg||j.error_description||"Gagal menyimpan")}
+    if(msg)msg.textContent="Password tersimpan. Login berikutnya bisa langsung pakai password.";
+    toast("Password disimpan");
+  }catch(e){if(msg)msg.textContent=e.message}
 }
 async function sendMagicLink(){
   const email=$("#authEmail")?.value.trim();if(!email){toast("Isi email dulu");return}
@@ -1013,7 +1028,7 @@ async function authInit(){
   if(raw.includes("access_token=")){
     const p=new URLSearchParams(raw);
     const at=p.get("access_token"),rt=p.get("refresh_token");
-    if(at){authSave({access_token:at,refresh_token:rt,expires_in:Number(p.get("expires_in")||3600)},p.get("email")||"",p.get("user_id")||"",true);history.replaceState(null,"",location.pathname+location.search)}
+    if(at){authSave({access_token:at,refresh_token:rt,expires_in:Number(p.get("expires_in")||3600)},p.get("email")||"",p.get("user_id")||"",true);state.justMagic=true;history.replaceState(null,"",location.pathname+location.search)}
   }
   if(state.auth&&!state.auth.started_at){state.auth.started_at=Date.now();setStore("jmhub.auth",state.auth)}
   if(state.auth&&sessionExpired()){state.auth=null;state.remote.token="";try{localStorage.removeItem("jmhub.auth")}catch(e){}}
@@ -1177,11 +1192,9 @@ function passOK(){try{return localStorage.getItem("jmhub.unlocked")==="1"}catch(
 function lockApp(){
   document.body.classList.add("locked");
   try{localStorage.removeItem("jmhub.unlocked")}catch(e){}
-  const a=$("#lockAuth");if(a)a.style.display="none";
   const i=$("#lockInput");if(i){i.value="";i.focus()}
 }
 function showLockAuth(msg){
-  const a=$("#lockAuth");if(a)a.style.display="block";
   const m=$("#lockAuthMsg");if(m)m.textContent=msg||"";
   const em=$("#lockEmail");if(em&&!em.value)em.value=authEmail();
   const e=$("#lockEmail");if(e)setTimeout(()=>e.focus(),30);
@@ -1201,8 +1214,8 @@ async function tryUnlock(e){
   }catch(x){err.textContent="Browser ini tidak mendukung verifikasi kata kunci."}
 }
 async function lockSendMagic(){
-  if(!passOK()){toast("Masukkan kata kunci dulu");return}
   const email=$("#lockEmail")?.value.trim(),msg=$("#lockAuthMsg");
+  if(!passOK()){if(msg)msg.textContent="Masukkan kata kunci dan klik Lanjut dulu.";return}
   if(!email){if(msg)msg.textContent="Isi email dulu.";return}
   const cfg=state.remote.cfg||{};
   try{
@@ -1213,8 +1226,8 @@ async function lockSendMagic(){
   }catch(e){if(msg)msg.textContent=e.message}
 }
 async function lockLogin(){
-  if(!passOK()){toast("Masukkan kata kunci dulu");return}
   const email=$("#lockEmail")?.value.trim(),pass=$("#lockPass")?.value||"",msg=$("#lockAuthMsg");
+  if(!passOK()){if(msg)msg.textContent="Masukkan kata kunci dan klik Lanjut dulu.";return}
   if(!email||!pass){if(msg)msg.textContent="Isi email dan password.";return}
   const cfg=state.remote.cfg||{};
   try{
@@ -1255,6 +1268,7 @@ async function init(){
   else document.body.classList.add("locked");
   startRemote();
   route();
+  if(state.justMagic){state.justMagic=false;setTimeout(()=>toast("Login magic link berhasil. Atur password di menu Akun agar login berikutnya langsung."),700)}
   setInterval(()=>{if(state.dirty)saveNow()},5000);
   setInterval(async()=>{
     if(!state.auth)return;
