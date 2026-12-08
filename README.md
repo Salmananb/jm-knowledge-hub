@@ -64,8 +64,8 @@ If browser storage is blocked (private mode / policy), the app still runs but ch
 GitHub Pages alone is static. Supabase is used for real email auth, remembered devices, and the shared knowledge row (`public.hub_state.id = 'main'`).
 
 1. Create a Supabase project.
-2. Run the SQL migrations in order: `migration/1_schema.sql` through `migration/8_open_edit.sql` (or use the migration workflow).
-3. Run `supabase_quiz.sql` in the Supabase **SQL Editor** to create and seed the quiz question bank and RPC functions.
+2. Run the SQL migrations in order: `migration/1_schema.sql` through `migration/9_quiz.sql` (or use the migration workflow).
+3. Migration `9_quiz.sql` creates and seeds the quiz question bank and RPC functions. No SQL file should live outside `migration/`.
 4. Set the public config at build time with repository variables `SUPABASE_URL` and `SUPABASE_ANON_KEY`. The site embeds only the publishable key.
 5. Owner account: `pepsimanps4@gmail.com`. Login supports **magic link** and **password**. A session lasts **24 hours**; the access token refreshes automatically each hour, so the user only needs a magic link once per 24 hours. Device ID is remembered; IP/user-agent are stored in `devices`. Set the Supabase **Site URL** and redirect allowlist to `https://mobs3288.github.io/jm-knowledge-hub/` or magic links fall back to `localhost:3000`.
 6. **Temporary mode:** passphrase grants full edit; `hub_state` insert/update currently allow the publishable key (migration 8). Email login is optional. To re-enable authenticated-only editing, apply a new migration that restores `to authenticated` policies and revoke anon writes.
@@ -75,7 +75,7 @@ GitHub Pages alone is static. Supabase is used for real email auth, remembered d
 
 The **Quiz** page loads questions from Supabase without exposing answer keys during the quiz. The overall quiz selects one random question per learning session (25 questions); a session quiz selects 10 random questions. Every attempt is saved, including the score and answer review. Users register a JET number with a separate 10–72 character password on their first attempt, then use both values to view all attempts for that number. The database stores a bcrypt hash of the password, not the password itself. Forgotten passwords cannot currently be reset.
 
-1. Run (or rerun when upgrading) `supabase_quiz.sql` in the Supabase **SQL Editor** to create/seed the question bank and install quiz, result-history, and editor RPC functions.
+1. Run (or rerun when upgrading) `migration/9_quiz.sql` in the Supabase **SQL Editor** to create/seed the question bank and install quiz, result-history, and editor RPC functions.
 2. Configure `SUPABASE_URL` and `SUPABASE_ANON_KEY` as for the shared knowledge base. The local app reads the same saved Supabase connection from **Data & pengaturan**.
 3. Open **Quiz**, enter a JET number and password, choose all sessions or one session, and start. Use **Riwayat** to view all saved attempts after re-entering those credentials.
 4. **Edit Quiz** is intentionally public, as requested: any visitor can add, edit, deactivate, or delete questions, and can view the answer keys in the editor. Edits affect the shared bank immediately. RPC validation prevents reducing a session below 10 active questions or 4 distinct correct answers, but it does not prevent vandalism or preserve quiz secrecy. If public editing is no longer desired, restrict the editor RPCs to authenticated users before deployment.
@@ -123,7 +123,8 @@ KnowledgeHub/
 │   ├── 5_protect_content.sql   authenticated-only content read
 │   ├── 6_editor_role.sql       every non-owner is an editor
 │   ├── 7_public_read.sql       passphrase-only read access
-│   └── 8_open_edit.sql         temporary open editing
+│   ├── 8_open_edit.sql         temporary open editing
+│   └── 9_quiz.sql              quiz bank, attempts, editor RPC
 ├── scripts/apply_migrations.py applies pending SQL once
 ├── .github/workflows/
 │   ├── pages.yml               build + deploy GitHub Pages
