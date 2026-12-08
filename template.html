@@ -63,9 +63,20 @@
     <p>Masukkan kata kunci untuk membuka knowledge base.</p>
     <label for="lockInput">Kata kunci</label>
     <input id="lockInput" type="password" autocomplete="current-password" placeholder="••••••••••">
-    <button class="btn primary" type="submit">Buka portal</button>
+    <button class="btn primary" type="submit">Lanjut</button>
     <div id="lockError" class="lock-error"></div>
-    <div class="lock-note">Akses ini adalah gerbang UI, bukan enkripsi. Jangan bagikan kata kunci di repositori publik.</div>
+    <div id="lockAuth" style="display:none;text-align:left;margin-top:6px">
+      <label for="lockEmail">Email login</label>
+      <input id="lockEmail" type="email" autocomplete="username" placeholder="nama@email.com">
+      <label for="lockPass" style="margin-top:8px">Password (opsional)</label>
+      <input id="lockPass" type="password" autocomplete="current-password" placeholder="••••••••">
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn" type="button" id="lockMagic" style="flex:1">Kirim magic link</button>
+        <button class="btn" type="button" id="lockLogin" style="flex:1">Login password</button>
+      </div>
+      <div id="lockAuthMsg" class="lock-error"></div>
+    </div>
+    <div class="lock-note">Akses membutuhkan kata kunci dan login email. Magic link harus diarahkan ke URL publik ini; atur Site URL di Supabase Auth.</div>
   </form>
 </div>
 <div id="toast" class="toast"></div>

@@ -1169,23 +1169,64 @@ async function sha256hex(s){
   const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));
   return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
 }
+function passOK(){try{return localStorage.getItem("jmhub.unlocked")==="1"}catch(e){return false}}
 function lockApp(){
   document.body.classList.add("locked");
-  sessionStorage.removeItem("jmhub.unlocked");
+  try{localStorage.removeItem("jmhub.unlocked")}catch(e){}
+  const a=$("#lockAuth");if(a)a.style.display="none";
   const i=$("#lockInput");if(i){i.value="";i.focus()}
+}
+function showLockAuth(msg){
+  const a=$("#lockAuth");if(a)a.style.display="block";
+  const m=$("#lockAuthMsg");if(m)m.textContent=msg||"";
+  const em=$("#lockEmail");if(em&&!em.value)em.value=authEmail();
+  const e=$("#lockEmail");if(e)setTimeout(()=>e.focus(),30);
 }
 async function tryUnlock(e){
   e.preventDefault();
   const input=$("#lockInput"),err=$("#lockError");
   try{
     const h=await sha256hex(input.value);
-    if(h===LOCK_HASH){document.body.classList.remove("locked");sessionStorage.setItem("jmhub.unlocked","1");err.textContent="";startTracking()}
+    if(h===LOCK_HASH){
+      try{localStorage.setItem("jmhub.unlocked","1")}catch(x){}
+      err.textContent="";
+      if(state.auth){document.body.classList.remove("locked");startTracking()}
+      else showLockAuth("Kata kunci benar. Kirim magic link atau login dengan password.")
+    }
     else{err.textContent="Kata kunci salah.";input.select()}
   }catch(x){err.textContent="Browser ini tidak mendukung verifikasi kata kunci."}
 }
+async function lockSendMagic(){
+  if(!passOK()){toast("Masukkan kata kunci dulu");return}
+  const email=$("#lockEmail")?.value.trim(),msg=$("#lockAuthMsg");
+  if(!email){if(msg)msg.textContent="Isi email dulu.";return}
+  const cfg=state.remote.cfg||{};
+  try{
+    if(msg)msg.textContent="Mengirim magic link…";
+    const r=await fetch(cfg.url.replace(/\/+$/,"")+"/auth/v1/otp",{method:"POST",headers:{apikey:cfg.key,"Content-Type":"application/json"},body:JSON.stringify({email,create_user:true,options:{email_redirect_to:location.origin+location.pathname}})});
+    const j=await r.json();if(!r.ok)throw new Error(j.msg||j.error_description||"Gagal mengirim");
+    if(msg)msg.textContent="Cek email. Setelah klik link, portal akan terbuka.";
+  }catch(e){if(msg)msg.textContent=e.message}
+}
+async function lockLogin(){
+  if(!passOK()){toast("Masukkan kata kunci dulu");return}
+  const email=$("#lockEmail")?.value.trim(),pass=$("#lockPass")?.value||"",msg=$("#lockAuthMsg");
+  if(!email||!pass){if(msg)msg.textContent="Isi email dan password.";return}
+  const cfg=state.remote.cfg||{};
+  try{
+    if(msg)msg.textContent="Login…";
+    const r=await fetch(cfg.url.replace(/\/+$/,"")+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:cfg.key,"Content-Type":"application/json"},body:JSON.stringify({email,password:pass})});
+    const j=await r.json();if(!r.ok)throw new Error(j.error_description||j.msg||"Login gagal");
+    authSave(j,email,j.user?.id);await loadProfile();await registerDevice();updateAuthUI();
+    if(passOK()){document.body.classList.remove("locked");startTracking()}
+    toast("Login berhasil");
+  }catch(e){if(msg)msg.textContent=e.message}
+}
 async function init(){
-  if(sessionStorage.getItem("jmhub.unlocked")==="1")document.body.classList.remove("locked");else document.body.classList.add("locked");
+  if(passOK())document.body.classList.remove("locked");else document.body.classList.add("locked");
   $("#lockForm")?.addEventListener("submit",tryUnlock);
+  $("#lockMagic")?.addEventListener("click",lockSendMagic);
+  $("#lockLogin")?.addEventListener("click",lockLogin);
   $("#lockBtn")?.addEventListener("click",lockApp);
   initTerms();applyTheme();applyEditMode();updateSavePill();updateSyncPill();
   const countEl=$('#nav button[data-nav="sessions"] .count');if(countEl)countEl.textContent=sessions().length;
@@ -1204,8 +1245,10 @@ async function init(){
   window.addEventListener("beforeprint",()=>{const d=$("#takeaways");if(d)d.open=true});
   const su=state.data.meta.supabase||{};
   if((!state.remote.cfg.url||!state.remote.cfg.key)&&su.url&&su.key)state.remote.cfg={url:su.url,key:su.key};
-  if(sessionStorage.getItem("jmhub.unlocked")==="1")startTracking();
   await authInit();
+  if(passOK()&&state.auth){document.body.classList.remove("locked");startTracking()}
+  else if(passOK()){document.body.classList.add("locked");showLockAuth("Kata kunci benar. Kirim magic link atau login dengan password.")}
+  else document.body.classList.add("locked");
   startRemote();
   route();
   setInterval(()=>{if(state.dirty)saveNow()},5000);
