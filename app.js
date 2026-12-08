@@ -565,17 +565,20 @@ function viewCheatsheet(id){
     return `<ul>${(sec.items||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
   };
   return `<div class="breadcrumb"><a href="#/cheatsheet">Cheat sheet</a> / ${esc(c.title)}</div>
-  <div class="session-head"><div class="chips">${s?`<span class="chip day">${esc(dayLabel(s))}</span><span class="chip cat">${esc(s.category)}</span>`:""}<span class="chip">${c.sections.length} bagian</span></div><h1>${esc(c.title)}</h1><div class="sub">${esc(c.subtitle||"")}</div><div class="actions"><button class="btn primary" data-act="print">Cetak / PDF</button><button class="btn" data-act="edit-cheat" data-id="${esc(c.id)}">Edit cheat sheet</button>${s?`<a class="btn" href="#/session/${s.id}">Buka sesi</a>`:""}<a class="btn" href="#/cheatsheet">Semua cheat sheet</a></div></div>
+  <div class="session-head"><div class="chips">${s?`<span class="chip day">${esc(dayLabel(s))}</span><span class="chip cat">${esc(s.category)}</span>`:""}<span class="chip">${c.sections.length} bagian</span></div><h1>${esc(c.title)}</h1><div class="sub">${esc(c.subtitle||"")}</div><div class="actions"><button class="btn primary" data-act="print">Cetak / PDF</button><button class="btn" data-act="edit-cheat" data-id="${esc(c.id)}">Edit cheat sheet</button><button class="btn danger" data-act="delete-cheat" data-id="${esc(c.id)}">Hapus</button>${s?`<a class="btn" href="#/session/${s.id}">Buka sesi</a>`:""}<a class="btn" href="#/cheatsheet">Semua cheat sheet</a></div></div>
   <div class="cheatsheet card" style="margin-top:16px">${c.sections.map(x=>`<section class="cheat-sec"><h2>${esc(x.heading)}</h2>${sec(x)}</section>`).join("")}</div>`;
 }
 function openCheatEditor(id){
   if(!passOK()){lockApp();toast("Masukkan kata kunci dulu");return}
-  const c=(state.data.cheatsheets||[]).find(x=>x.id===id);if(!c)return;
-  state.cheatDraft=clone(c);state.cheatId=id;
-  openModal(`<div class="form-grid"><div class="field"><label>Judul</label><input id="cheatTitle" value="${esc(c.title)}"></div><div class="field"><label>Subjudul</label><input id="cheatSubtitle" value="${esc(c.subtitle||"")}"></div></div>
+  const c=id?(state.data.cheatsheets||[]).find(x=>x.id===id):null;
+  if(id&&!c)return;
+  state.cheatDraft=c?clone(c):{id:uid("cs"),sessionId:"",title:"Cheat sheet baru",subtitle:"",sections:[{heading:"Bagian baru",type:"ul",items:[""]}]};
+  state.cheatId=id||null;
+  openModal(`<div class="form-grid"><div class="field"><label>Judul</label><input id="cheatTitle" value="${esc(state.cheatDraft.title)}"></div><div class="field"><label>Subjudul</label><input id="cheatSubtitle" value="${esc(state.cheatDraft.subtitle||"")}"></div></div>
+    <div class="field"><label>Sesi terkait (opsional)</label><select id="cheatSession"><option value="">— tidak terkait —</option>${sessions().map(s=>`<option value="${esc(s.id)}" ${state.cheatDraft.sessionId===s.id?"selected":""}>${esc(shortTitle(s))}</option>`).join("")}</select></div>
     <div id="cheatSections"></div>
     <button class="btn sm" data-cact="add">+ Tambah bagian</button>`,
-    {title:"Edit cheat sheet",foot:`<button class="btn" data-close>Batal</button><button class="btn primary" data-act="save-cheat">Simpan</button>`});
+    {title:id?"Edit cheat sheet":"Cheat sheet baru",foot:`<button class="btn" data-close>Batal</button><button class="btn primary" data-act="save-cheat">Simpan</button>`});
   renderCheatSections();
 }
 function cheatSectionBody(sec,i){
@@ -605,10 +608,18 @@ function saveCheatEditor(){
   if(!passOK()){lockApp();return}
   state.cheatDraft.title=$("#cheatTitle")?.value.trim()||"Cheat sheet";
   state.cheatDraft.subtitle=$("#cheatSubtitle")?.value.trim()||"";
+  state.cheatDraft.sessionId=$("#cheatSession")?.value||"";
   syncCheatDraft();
   const idx=(state.data.cheatsheets||[]).findIndex(x=>x.id===state.cheatId);
   if(idx>=0)state.data.cheatsheets[idx]=state.cheatDraft;
+  else state.data.cheatsheets=(state.data.cheatsheets||[]).concat(state.cheatDraft);
   commit();closeModal();route();toast("Cheat sheet disimpan");
+}
+function deleteCheat(id){
+  if(!passOK()){lockApp();toast("Masukkan kata kunci dulu");return}
+  if(!confirm("Hapus cheat sheet ini?"))return;
+  state.data.cheatsheets=(state.data.cheatsheets||[]).filter(x=>x.id!==id);
+  commit();go("#/cheatsheet");toast("Cheat sheet dihapus");
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-cact]");if(!b||!state.cheatDraft)return;
