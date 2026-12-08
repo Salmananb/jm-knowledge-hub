@@ -439,7 +439,7 @@ body:not(.locked) .lock-screen{display:none}
   </form>
 </div>
 <div id="toast" class="toast"></div>
-<script>window.KNOWLEDGE_DATA={"meta": {"title": "Jasa Marga Knowledge Hub", "subtitle": "Corporate Learning Knowledge Platform", "version": "1.0.0", "builtAt": "2026-12-08T20:03:51.220956", "description": "Knowledge hub dari 23 catatan sesi Kejasamargaan Day 1–Day 5.", "sourceCount": 23, "supabase": {"url": "https://dqeldbwpvbujrpqnecws.supabase.co", "key": "sb_publishable_J6aSq9sZY0QHA70VVY9IgA_ZKMmENgi"}}, "categories": [], "sessions": [], "paths": [], "glossary": [], "cheatsheets": [], "sources": []};</script>
+<script>window.KNOWLEDGE_DATA={"meta": {"title": "Jasa Marga Knowledge Hub", "subtitle": "Corporate Learning Knowledge Platform", "version": "1.0.0", "builtAt": "2026-12-08T20:09:14.629930", "description": "Knowledge hub dari 23 catatan sesi Kejasamargaan Day 1–Day 5.", "sourceCount": 23, "supabase": {"url": "https://dqeldbwpvbujrpqnecws.supabase.co", "key": "sb_publishable_J6aSq9sZY0QHA70VVY9IgA_ZKMmENgi"}}, "categories": [], "sessions": [], "paths": [], "glossary": [], "cheatsheets": [], "sources": []};</script>
 <script>(function(){
 "use strict";
 const EMBEDDED = window.KNOWLEDGE_DATA;
@@ -1007,9 +1007,65 @@ function viewCheatsheet(id){
     return `<ul>${(sec.items||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
   };
   return `<div class="breadcrumb"><a href="#/cheatsheet">Cheat sheet</a> / ${esc(c.title)}</div>
-  <div class="session-head"><div class="chips">${s?`<span class="chip day">${esc(dayLabel(s))}</span><span class="chip cat">${esc(s.category)}</span>`:""}<span class="chip">${c.sections.length} bagian</span></div><h1>${esc(c.title)}</h1><div class="sub">${esc(c.subtitle||"")}</div><div class="actions"><button class="btn primary" data-act="print">Cetak / PDF</button>${s?`<a class="btn" href="#/session/${s.id}">Buka sesi</a>`:""}<a class="btn" href="#/cheatsheet">Semua cheat sheet</a></div></div>
+  <div class="session-head"><div class="chips">${s?`<span class="chip day">${esc(dayLabel(s))}</span><span class="chip cat">${esc(s.category)}</span>`:""}<span class="chip">${c.sections.length} bagian</span></div><h1>${esc(c.title)}</h1><div class="sub">${esc(c.subtitle||"")}</div><div class="actions"><button class="btn primary" data-act="print">Cetak / PDF</button><button class="btn" data-act="edit-cheat" data-id="${esc(c.id)}">Edit cheat sheet</button>${s?`<a class="btn" href="#/session/${s.id}">Buka sesi</a>`:""}<a class="btn" href="#/cheatsheet">Semua cheat sheet</a></div></div>
   <div class="cheatsheet card" style="margin-top:16px">${c.sections.map(x=>`<section class="cheat-sec"><h2>${esc(x.heading)}</h2>${sec(x)}</section>`).join("")}</div>`;
 }
+function openCheatEditor(id){
+  if(!passOK()){lockApp();toast("Masukkan kata kunci dulu");return}
+  const c=(state.data.cheatsheets||[]).find(x=>x.id===id);if(!c)return;
+  state.cheatDraft=clone(c);state.cheatId=id;
+  openModal(`<div class="form-grid"><div class="field"><label>Judul</label><input id="cheatTitle" value="${esc(c.title)}"></div><div class="field"><label>Subjudul</label><input id="cheatSubtitle" value="${esc(c.subtitle||"")}"></div></div>
+    <div id="cheatSections"></div>
+    <button class="btn sm" data-cact="add">+ Tambah bagian</button>`,
+    {title:"Edit cheat sheet",foot:`<button class="btn" data-close>Batal</button><button class="btn primary" data-act="save-cheat">Simpan</button>`});
+  renderCheatSections();
+}
+function cheatSectionBody(sec,i){
+  if(sec.type==="table")return `<div class="field"><label>Header kolom (pisahkan dengan |)</label><input data-cf="headers" value="${esc((sec.headers||[]).join(" | "))}"></div><div class="field"><label>Baris (satu baris per record, pisahkan sel dengan |)</label><textarea data-cf="rows" style="min-height:90px">${esc((sec.rows||[]).map(r=>r.join(" | ")).join("\n"))}</textarea></div>`;
+  if(sec.type==="p")return `<div class="field"><textarea data-cf="text" style="min-height:100px">${esc(sec.text||"")}</textarea></div>`;
+  return `<div class="field"><label>Item (satu per baris)</label><textarea data-cf="items" style="min-height:100px">${esc((sec.items||[]).join("\n"))}</textarea></div>`;
+}
+function renderCheatSections(){
+  const wrap=$("#cheatSections");if(!wrap||!state.cheatDraft)return;
+  wrap.innerHTML=state.cheatDraft.sections.map((sec,i)=>`<div class="block-card cheat-edit" data-ci="${i}"><div class="block-card-head"><input data-cf="heading" value="${esc(sec.heading)}" style="flex:1;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text)"><select data-cf="type">${[["ul","Daftar"],["ol","Langkah bernomor"],["p","Paragraf"],["table","Tabel"]].map(([v,l])=>`<option value="${v}" ${sec.type===v?"selected":""}>${l}</option>`).join("")}</select><button class="mini-btn" data-cact="up" data-ci="${i}">↑</button><button class="mini-btn" data-cact="down" data-ci="${i}">↓</button><button class="mini-btn danger" data-cact="del" data-ci="${i}">Hapus</button></div><div class="block-body">${cheatSectionBody(sec,i)}</div></div>`).join("");
+}
+function syncCheatDraft(){
+  if(!state.cheatDraft)return;
+  state.cheatDraft.sections=$$("#cheatSections .cheat-edit").map(el=>{
+    const heading=el.querySelector('[data-cf="heading"]')?.value||"";
+    const type=el.querySelector('[data-cf="type"]')?.value||"ul";
+    const sec={heading,type};
+    if(type==="table"){
+      sec.headers=(el.querySelector('[data-cf="headers"]')?.value||"").split("|").map(x=>x.trim()).filter(Boolean);
+      sec.rows=(el.querySelector('[data-cf="rows"]')?.value||"").split("\n").map(l=>l.split("|").map(x=>x.trim())).filter(r=>r.some(Boolean));
+    }else if(type==="p")sec.text=el.querySelector('[data-cf="text"]')?.value||"";
+    else sec.items=(el.querySelector('[data-cf="items"]')?.value||"").split("\n").map(x=>x.trim()).filter(Boolean);
+    return sec;
+  });
+}
+function saveCheatEditor(){
+  if(!passOK()){lockApp();return}
+  state.cheatDraft.title=$("#cheatTitle")?.value.trim()||"Cheat sheet";
+  state.cheatDraft.subtitle=$("#cheatSubtitle")?.value.trim()||"";
+  syncCheatDraft();
+  const idx=(state.data.cheatsheets||[]).findIndex(x=>x.id===state.cheatId);
+  if(idx>=0)state.data.cheatsheets[idx]=state.cheatDraft;
+  commit();closeModal();route();toast("Cheat sheet disimpan");
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-cact]");if(!b||!state.cheatDraft)return;
+  syncCheatDraft();const i=Number(b.dataset.ci),a=b.dataset.cact;
+  if(a==="add"){state.cheatDraft.sections.push({heading:"Bagian baru",type:"ul",items:[""]});renderCheatSections();return}
+  if(a==="del"){state.cheatDraft.sections.splice(i,1);renderCheatSections();return}
+  if(a==="up"&&i>0){[state.cheatDraft.sections[i-1],state.cheatDraft.sections[i]]=[state.cheatDraft.sections[i],state.cheatDraft.sections[i-1]];renderCheatSections();return}
+  if(a==="down"&&i<state.cheatDraft.sections.length-1){[state.cheatDraft.sections[i+1],state.cheatDraft.sections[i]]=[state.cheatDraft.sections[i],state.cheatDraft.sections[i+1]];renderCheatSections();return}
+});
+document.addEventListener("change",e=>{
+  if(!state.cheatDraft||!e.target.matches('[data-cf="type"]'))return;
+  const el=e.target.closest(".cheat-edit"),i=Number(el.dataset.ci);
+  syncCheatDraft();const type=e.target.value;const def=type==="table"?{heading:state.cheatDraft.sections[i].heading,type,headers:["Kolom 1","Kolom 2"],rows:[["",""]]}:type==="p"?{heading:state.cheatDraft.sections[i].heading,type,text:""}:{heading:state.cheatDraft.sections[i].heading,type,items:[""]};
+  state.cheatDraft.sections[i]=def;renderCheatSections();
+});
 function viewResources(){
   return `<div class="breadcrumb">Knowledge Hub / Sumber & istilah</div><h1>Sumber & istilah</h1>
   <div class="grid-2"><div class="card"><h3>Glosarium</h3><input id="glossaryFilter" class="field" style="width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text)" placeholder="Cari istilah…"><div id="glossaryList" class="glossary" style="margin-top:12px">${(state.data.glossary||[]).map(g=>`<div class="gterm" data-term="${esc(g.term.toLowerCase())}"><b>${esc(g.term)}</b><span>${esc(g.definition)}</span></div>`).join("")}</div></div>
@@ -1154,6 +1210,8 @@ function handleAction(el){
   if(a==="auth-magic"){sendMagicLink();return}
   if(a==="auth-logout"){logoutAuth();closeModal();return}
   if(a==="auth-setpass"){setPassword();return}
+  if(a==="edit-cheat"){openCheatEditor(el.dataset.id);return}
+  if(a==="save-cheat"){saveCheatEditor();return}
   if(a==="toggle-done"){state.progress[sid]=!state.progress[sid];setStore(PROG_KEY,state.progress);route();return}
   if(a==="finish"){state.progress[sid]=true;setStore(PROG_KEY,state.progress);go(el.dataset.href);return}
   if(a==="resume"){const id=el.dataset.target;state.resume=null;el.remove();scrollToId(id);return}
