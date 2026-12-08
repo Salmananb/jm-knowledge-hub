@@ -1,5 +1,5 @@
 -- JM Knowledge Hub — auth profiles, remembered devices, and write lock
--- Run after supabase_schema.sql and supabase_analytics.sql.
+-- Run after migration/1_schema.sql and migration/2_analytics.sql.
 -- Owner account: pepsimanps4@gmail.com
 --
 -- Quiz is intentionally NOT part of this app. Contributors will create
@@ -78,10 +78,3 @@ create policy "hub_state_update"
   on public.hub_state for update to authenticated using (true) with check (true);
 
 revoke insert, update on public.hub_state from anon;
-
--- 4. Seed owner profile if the auth user already exists --------------------
-insert into public.profiles(id,email,role,display_name)
-select id,email,'owner',coalesce(raw_user_meta_data->>'full_name',split_part(email,'@',1))
-from auth.users
-where lower(email) = 'pepsimanps4@gmail.com'
-on conflict (id) do update set role='owner', email=excluded.email;

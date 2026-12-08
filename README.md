@@ -60,7 +60,7 @@ If browser storage is blocked (private mode / policy), the app still runs but ch
 GitHub Pages alone is static. Supabase is used for real email auth, remembered devices, and the shared knowledge row (`public.hub_state.id = 'main'`).
 
 1. Create a Supabase project.
-2. Run `supabase_schema.sql`, `supabase_analytics.sql`, and `supabase_seed.sql` in **SQL Editor**.
+2. Run the SQL migrations in order: `migration/1_schema.sql`, `migration/2_analytics.sql`, `migration/3_auth_devices.sql`, then `migration/4_seed_owner.sql`.
 3. Set the public config at build time with repository variables `SUPABASE_URL` and `SUPABASE_ANON_KEY`. The site embeds only the publishable key.
 4. Owner account: `pepsimanps4@gmail.com`. Login supports **magic link** and **password**. Sessions and a device ID are remembered in the browser; IP/user-agent are stored in `devices`.
 5. Only authenticated users can edit and push to the shared row. Visitors can read.

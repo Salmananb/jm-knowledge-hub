@@ -1,5 +1,5 @@
 -- JM Knowledge Hub — visitor analytics
--- Run in Supabase SQL Editor after supabase_schema.sql.
+-- Run in Supabase SQL Editor after migration/1_schema.sql.
 -- Raw tables are not readable by anon; only aggregate/masked views are exposed.
 
 create table if not exists public.hub_visits (
