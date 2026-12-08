@@ -934,12 +934,14 @@ function deleteTopic(sid,tid,parent){
 /* ---------- Supabase Auth + remembered device ---------- */
 function authEmail(){return state.auth?.email||""}
 function authRole(){return state.auth?.role||""}
-function authSave(j,email,uid){
+const AUTH_TTL=24*60*60*1000;
+function authSave(j,email,uid,fresh){
   const prev=state.auth||{};
-  state.auth={access_token:j.access_token,refresh_token:j.refresh_token||prev.refresh_token||"",expires_at:Date.now()+((j.expires_in||3600)*1000),email:email||j.user?.email||prev.email||"",uid:uid||j.user?.id||prev.uid||"",role:prev.role||""};
+  state.auth={access_token:j.access_token,refresh_token:j.refresh_token||prev.refresh_token||"",expires_at:Date.now()+((j.expires_in||3600)*1000),started_at:(fresh||!prev.started_at)?Date.now():prev.started_at,email:email||j.user?.email||prev.email||"",uid:uid||j.user?.id||prev.uid||"",role:prev.role||""};
   setStore("jmhub.auth",state.auth);
   state.remote.token=state.auth.access_token;
 }
+function sessionExpired(){return !!(state.auth?.started_at&&(Date.now()-state.auth.started_at)>AUTH_TTL)}
 async function authRefreshIfNeeded(){
   if(!state.auth?.refresh_token)return;
   if(state.auth.expires_at&&state.auth.expires_at>Date.now()+60000)return;
@@ -1003,7 +1005,7 @@ async function loginPassword(){
     if(st)st.textContent="Login…";
     const r=await fetch(cfg.url.replace(/\/+$/,"")+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:cfg.key,"Content-Type":"application/json"},body:JSON.stringify({email,password:pass})});
     const j=await r.json();if(!r.ok)throw new Error(j.error_description||j.msg||"Login gagal");
-    authSave(j,email,j.user?.id);await loadProfile();await registerDevice();updateAuthUI();closeModal();route();toast("Login berhasil");
+    authSave(j,email,j.user?.id,true);await loadProfile();await registerDevice();updateAuthUI();closeModal();route();toast("Login berhasil");
   }catch(e){if(st)st.textContent=e.message}
 }
 async function authInit(){
@@ -1011,8 +1013,9 @@ async function authInit(){
   if(raw.includes("access_token=")){
     const p=new URLSearchParams(raw);
     const at=p.get("access_token"),rt=p.get("refresh_token");
-    if(at){authSave({access_token:at,refresh_token:rt,expires_in:Number(p.get("expires_in")||3600)},p.get("email")||"",p.get("user_id")||"");history.replaceState(null,"",location.pathname+location.search)}
+    if(at){authSave({access_token:at,refresh_token:rt,expires_in:Number(p.get("expires_in")||3600)},p.get("email")||"",p.get("user_id")||"",true);history.replaceState(null,"",location.pathname+location.search)}
   }
+  if(state.auth&&sessionExpired()){state.auth=null;state.remote.token="";try{localStorage.removeItem("jmhub.auth")}catch(e){}}
   await authRefreshIfNeeded();
   if(state.auth){state.remote.token=state.auth.access_token;await loadProfile();await registerDevice()}
   updateAuthUI();
@@ -1217,7 +1220,7 @@ async function lockLogin(){
     if(msg)msg.textContent="Login…";
     const r=await fetch(cfg.url.replace(/\/+$/,"")+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:cfg.key,"Content-Type":"application/json"},body:JSON.stringify({email,password:pass})});
     const j=await r.json();if(!r.ok)throw new Error(j.error_description||j.msg||"Login gagal");
-    authSave(j,email,j.user?.id);await loadProfile();await registerDevice();updateAuthUI();
+    authSave(j,email,j.user?.id,true);await loadProfile();await registerDevice();updateAuthUI();
     if(passOK()){document.body.classList.remove("locked");startTracking()}
     toast("Login berhasil");
   }catch(e){if(msg)msg.textContent=e.message}
@@ -1252,6 +1255,15 @@ async function init(){
   startRemote();
   route();
   setInterval(()=>{if(state.dirty)saveNow()},5000);
+  setInterval(async()=>{
+    if(!state.auth)return;
+    await authRefreshIfNeeded();
+    if(sessionExpired()){
+      state.auth=null;state.remote.token="";
+      try{localStorage.removeItem("jmhub.auth")}catch(e){}
+      updateAuthUI();lockApp();showLockAuth("Sesi 24 jam berakhir. Masukkan kata kunci, lalu kirim magic link lagi.");
+    }
+  },10*60*1000);
 }
 window.JMHub={state,sessions,sessionById,openTopicForm,renderBlockList,sbPush,sbPull,learningOrder,nextUnfinished,continueTarget,takeawaysOf,viewCheatsheet};
 document.addEventListener("DOMContentLoaded",init);

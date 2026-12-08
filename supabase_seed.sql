@@ -9,7 +9,7 @@
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   email text unique,
-  role text not null default 'contributor' check (role in ('owner','contributor')),
+  role text not null default 'editor' check (role in ('owner','editor')),
   display_name text,
   created_at timestamptz not null default now()
 );
@@ -36,7 +36,7 @@ begin
   values (
     new.id,
     new.email,
-    case when lower(new.email) = 'pepsimanps4@gmail.com' then 'owner' else 'contributor' end,
+    case when lower(new.email) = 'pepsimanps4@gmail.com' then 'owner' else 'editor' end,
     coalesce(new.raw_user_meta_data->>'full_name', split_part(new.email,'@',1))
   )
   on conflict (id) do update set email = excluded.email;
