@@ -39,7 +39,8 @@ const state={
   map:{expanded:{},zoom:1,px:20,py:20,fitted:false},
   draft:null, modal:null, dirty:false, savedAt:getStore(SAVED_KEY,null),
   indexPath:null,
-  remote:{cfg:getStore("jmhub.remote",{url:"",key:""}),token:sessionStorage.getItem("jmhub.sb.token")||"",email:storageOK?(localStorage.getItem("jmhub.sb.email")||""):"",status:"off",rev:null,timer:null},
+  remote:{cfg:getStore("jmhub.remote",{url:"",key:""}),token:"",email:"",status:"off",rev:null,timer:null},
+  auth:getStore("jmhub.auth",null),
   tracked:false
 };
 const sessions=()=>state.data.sessions;
@@ -155,7 +156,7 @@ function saveNow(){
   state.dirty=false;state.savedAt=new Date().toISOString();
   if(storageOK)setStore(SAVED_KEY,state.savedAt);
   state.indexPath=null;initTerms();updateSavePill();
-  if(state.remote.cfg.url&&state.remote.cfg.key&&!state.remote.suspendPush)setTimeout(()=>sbPush(true),1000);
+  if(state.auth&&state.remote.cfg.url&&state.remote.cfg.key&&!state.remote.suspendPush)setTimeout(()=>sbPush(true),1000);
 }
 function updateSyncPill(){
   const el=$("#syncPill");if(!el)return;
@@ -163,7 +164,8 @@ function updateSyncPill(){
   el.className="sync-pill";
   if(!cfg.url||!cfg.key){el.innerHTML='<span class="dot"></span> Lokal';el.title="Tidak terhubung ke Supabase. Data hanya di browser ini.";if(foot)foot.textContent="Data tersimpan lokal di browser";return}
   if(String(state.remote.status).startsWith("Gagal")){el.classList.add("err");el.innerHTML='<span class="dot"></span> Supabase · error';el.title=state.remote.status;if(foot)foot.textContent="Supabase error — data lokal";return}
-  el.classList.add("on");el.innerHTML='<span class="dot"></span> Supabase · editor';el.title=state.remote.status||"Edit terbuka untuk semua pengguna";if(foot)foot.textContent="Tersinkron ke Supabase"
+  if(!state.auth){el.classList.add("ro");el.innerHTML='<span class="dot"></span> Login untuk edit';el.title="Masuk dengan email untuk mengedit data bersama";if(foot)foot.textContent="Masuk untuk mengedit";return}
+  el.classList.add("on");el.innerHTML='<span class="dot"></span> '+(authRole()==="owner"?"Owner":"Editor");el.title=(authEmail()||"")+" · "+(authRole()||"editor");if(foot)foot.textContent="Tersinkron sebagai "+authEmail()
 }
 function updateSavePill(){
   const el=$("#savePill");if(!el)return;
@@ -254,7 +256,7 @@ function viewDashboard(){
   const catCount={};ss.forEach(s=>catCount[s.category]=(catCount[s.category]||0)+1);
   const banner=`<div class="banner ${storageOK?"info":""}">
     <span>${storageOK?"ℹ️":"⚠️"}</span>
-    <span>${storageOK?(state.remote.cfg.url?"Data awal tertanam di file ini. Perubahan disimpan lokal dan <b>disinkronkan ke Supabase</b> untuk semua pengguna (mode editor terbuka).":"Data awal tertanam di file ini. Perubahan disimpan otomatis di <b>browser ini</b>."):"Penyimpanan browser tidak tersedia. Perubahan hanya bertahan selama tab ini terbuka — segera ekspor JSON sebagai backup."}</span>
+    <span>${storageOK?(state.remote.cfg.url?"Data awal tertanam di file ini. Perubahan disimpan lokal dan <b>disinkronkan ke Supabase</b> untuk pengguna yang login.":"Data awal tertanam di file ini. Perubahan disimpan otomatis di <b>browser ini</b>."):"Penyimpanan browser tidak tersedia. Perubahan hanya bertahan selama tab ini terbuka — segera ekspor JSON sebagai backup."}</span>
   </div>`;
   return `
   <section class="hero">
@@ -545,7 +547,7 @@ function setupGlossaryFilter(){
 function viewData(){
   const bytes=storageOK?(localStorage.getItem(DATA_KEY)||"").length:0;
   return `<div class="breadcrumb">Knowledge Hub / Data</div><h1>Data & pengaturan</h1>
-  <div class="banner ${storageOK?"info":""}"><span>${storageOK?"💾":"⚠️"}</span><span>${storageOK?(state.remote.cfg.url?"Perubahan disimpan otomatis di <b>browser ini</b> dan disinkronkan ke <b>Supabase</b> setiap kali menyimpan. Semua pengunjung dapat mengedit (mode editor terbuka).":"Perubahan disimpan otomatis di <b>browser ini</b>."):"Penyimpanan browser tidak tersedia. Gunakan ekspor JSON sebelum menutup tab."}</span></div>
+  <div class="banner ${storageOK?"info":""}"><span>${storageOK?"💾":"⚠️"}</span><span>${storageOK?(state.remote.cfg.url?"Perubahan disimpan otomatis di <b>browser ini</b> dan disinkronkan ke <b>Supabase</b> setiap kali menyimpan. Hanya pengguna yang login yang dapat mengedit.":"Perubahan disimpan otomatis di <b>browser ini</b>."):"Penyimpanan browser tidak tersedia. Gunakan ekspor JSON sebelum menutup tab."}</span></div>
   <div class="grid-2"><div class="card"><h3>Status penyimpanan</h3>
     <div class="list small"><div>Penyimpanan: <b>${storageOK?"localStorage tersedia":"tidak tersedia"}</b></div><div>Ukuran data: <b>${(bytes/1024).toFixed(1)} KB</b></div><div>Terakhir disimpan: <b>${state.savedAt?new Date(state.savedAt).toLocaleString("id-ID"):"-"}</b></div><div>Sesi: <b>${sessions().length}</b> · Topik: <b>${sessions().reduce((n,s)=>n+s.topics.length,0)}</b> · Subtopik: <b>${sessions().reduce((n,s)=>n+s.topics.reduce((m,t)=>m+len(t.children),0),0)}</b></div></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn primary" data-act="export">Export JSON</button><button class="btn" data-act="backup">Backup</button><button class="btn" data-act="import">Import JSON</button><button class="btn" data-act="new-session">Sesi baru</button></div>
@@ -666,6 +668,11 @@ document.addEventListener("click",e=>{
 });
 function handleAction(el){
   const a=el.dataset.act, sid=el.dataset.sid;
+  if(["edit-mode","edit-session","new-session","add-topic","edit-topic","add-subtopic","edit-subtopic","del-subtopic","move-topic"].includes(a)&&!state.auth){openAuthModal();return}
+  if(a==="auth-open"){state.auth?openAccountModal():openAuthModal();return}
+  if(a==="auth-login"){loginPassword();return}
+  if(a==="auth-magic"){sendMagicLink();return}
+  if(a==="auth-logout"){logoutAuth();closeModal();return}
   if(a==="toggle-done"){state.progress[sid]=!state.progress[sid];setStore(PROG_KEY,state.progress);route();return}
   if(a==="finish"){state.progress[sid]=true;setStore(PROG_KEY,state.progress);go(el.dataset.href);return}
   if(a==="resume"){const id=el.dataset.target;state.resume=null;el.remove();scrollToId(id);return}
@@ -735,6 +742,7 @@ function openSessionForm(sid){
   openModal(html,{title:s?"Edit sesi":"Sesi baru",foot});
 }
 function saveSessionForm(sid){
+  if(!state.auth){openAuthModal();return}
   const s=sid?sessionById(sid):null;
   const val=id=>$("#"+id)?.value.trim()||"";
   const day=Number(val("fDay"))||1,num=val("fNum")?Number(val("fNum")):null;
@@ -753,6 +761,7 @@ function saveSessionForm(sid){
   commit();closeModal();route();toast("Sesi disimpan");
 }
 function deleteSession(sid){
+  if(!state.auth){openAuthModal();return}
   if(!confirm("Hapus sesi ini beserta semua topiknya? Tindakan ini tidak bisa dibatalkan."))return;
   state.data.sessions=state.data.sessions.filter(s=>s.id!==sid);commit();closeModal();go("#/sessions");toast("Sesi dihapus");
 }
@@ -862,6 +871,7 @@ document.addEventListener("click",e=>{
   const del=e.target.closest('[data-act="delete-topic"]');if(del){deleteTopic(del.dataset.sid,del.dataset.tid,del.dataset.parent);return}
 });
 function saveTopicForm(){
+  if(!state.auth){openAuthModal();return}
   syncDraft();const d=state.draft?.topic;if(!d)return;
   if(!$("#tTitle")?.value.trim()){toast("Judul topik wajib diisi");return}
   d.title=$("#tTitle").value.trim();d.content=blocksToText(d.blocks);d.blocks=d.blocks.filter(b=>blocksToText([b]).trim()||b.type==="table"||b.type==="org");
@@ -877,12 +887,102 @@ function saveTopicForm(){
   s.updatedAt=new Date().toISOString();commit();closeModal();route();toast("Topik disimpan");
 }
 function deleteTopic(sid,tid,parent){
+  if(!state.auth){openAuthModal();return}
   if(!confirm("Hapus topik ini?"))return;
   const s=sessionById(sid);
   if(parent){const p=s.topics.find(t=>t.id===parent);p.children=p.children.filter(c=>c.id!==tid)}
   else s.topics=s.topics.filter(t=>t.id!==tid);
   s.updatedAt=new Date().toISOString();commit();closeModal();route();toast("Topik dihapus");
 }
+
+/* ---------- Supabase Auth + remembered device ---------- */
+function authEmail(){return state.auth?.email||""}
+function authRole(){return state.auth?.role||""}
+function authSave(j,email,uid){
+  const prev=state.auth||{};
+  state.auth={access_token:j.access_token,refresh_token:j.refresh_token||prev.refresh_token||"",expires_at:Date.now()+((j.expires_in||3600)*1000),email:email||j.user?.email||prev.email||"",uid:uid||j.user?.id||prev.uid||"",role:prev.role||""};
+  setStore("jmhub.auth",state.auth);
+  state.remote.token=state.auth.access_token;
+}
+async function authRefreshIfNeeded(){
+  if(!state.auth?.refresh_token)return;
+  if(state.auth.expires_at&&state.auth.expires_at>Date.now()+60000)return;
+  const cfg=state.remote.cfg||{};
+  if(!cfg.url||!cfg.key)return;
+  try{
+    const r=await fetch(cfg.url.replace(/\/+$/,"")+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:cfg.key,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:state.auth.refresh_token})});
+    const j=await r.json();if(!r.ok)throw new Error(j.error_description||j.msg||"refresh failed");
+    authSave(j,state.auth.email,state.auth.uid);
+  }catch(e){/* keep session; reads still work */}
+}
+async function loadProfile(){
+  if(!state.auth)return;
+  const cfg=state.remote.cfg||{};
+  try{
+    const r=await fetch(cfg.url.replace(/\/+$/,"")+"/rest/v1/profiles?id=eq."+encodeURIComponent(state.auth.uid)+"&select=email,role,display_name",{headers:{apikey:cfg.key,Authorization:"Bearer "+state.auth.access_token}});
+    if(r.ok){const rows=await r.json();if(rows[0]){state.auth.role=rows[0].role;state.auth.email=rows[0].email||state.auth.email;state.auth.name=rows[0].display_name||"";setStore("jmhub.auth",state.auth)}}
+  }catch(e){}
+}
+async function registerDevice(){
+  if(!state.auth)return;
+  const cfg=state.remote.cfg||{};
+  if(!cfg.url||!cfg.key)return;
+  let id=null;try{id=localStorage.getItem("jmhub.device")}catch(e){}
+  if(!id){id="dev-"+uid("d");try{localStorage.setItem("jmhub.device",id)}catch(e){}}
+  const ip=await publicIP();
+  try{
+    await fetch(cfg.url.replace(/\/+$/,"")+"/rest/v1/devices?on_conflict=id",{method:"POST",headers:{apikey:cfg.key,Authorization:"Bearer "+state.auth.access_token,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id,user_id:state.auth.uid,ip,ua:navigator.userAgent,label:deviceLabel(navigator.userAgent),last_seen:new Date().toISOString()})});
+  }catch(e){}
+}
+function updateAuthUI(){
+  const btn=$("#authBtn");if(btn){btn.textContent=state.auth?authEmail().split("@")[0]:"Masuk";btn.title=state.auth?`${authEmail()} · ${authRole()||"user"}`:"Masuk dengan email"}
+  updateSyncPill();
+}
+function openAuthModal(){
+  openModal(`<div class="field"><label>Email</label><input id="authEmail" type="email" value="${esc(authEmail())}" placeholder="nama@email.com" autocomplete="username"></div>
+  <div class="field"><label>Password (opsional jika pakai magic link)</label><input id="authPass" type="password" placeholder="••••••••" autocomplete="current-password"></div>
+  <div id="authStatus" class="small muted" style="min-height:18px"></div>
+  <div class="hint">Magic link dikirim ke email. Sesi dan perangkat ini akan diingat di browser.</div>`,
+  {title:"Masuk ke Knowledge Hub",small:true,foot:`<button class="btn" data-act="auth-magic">Kirim magic link</button><button class="btn primary" data-act="auth-login">Login</button>`});
+}
+function openAccountModal(){
+  openModal(`<div class="list small"><div>Email: <b>${esc(authEmail())}</b></div><div>Peran: <b>${esc(authRole()||"editor")}</b></div><div>Perangkat: <b>${esc(deviceLabel(navigator.userAgent))}</b></div><div class="muted">Perangkat dan sesi ini diingat di browser. IP dan user-agent dicatat untuk keamanan.</div></div>`,
+  {title:"Akun & perangkat",small:true,foot:`<button class="btn danger" data-act="auth-logout">Logout</button>`});
+}
+async function sendMagicLink(){
+  const email=$("#authEmail")?.value.trim();if(!email){toast("Isi email dulu");return}
+  const cfg=state.remote.cfg||{};const st=$("#authStatus");
+  try{
+    if(st)st.textContent="Mengirim link…";
+    const r=await fetch(cfg.url.replace(/\/+$/,"")+"/auth/v1/otp",{method:"POST",headers:{apikey:cfg.key,"Content-Type":"application/json"},body:JSON.stringify({email,create_user:true,options:{email_redirect_to:location.origin+location.pathname}})});
+    const j=await r.json();if(!r.ok)throw new Error(j.msg||j.error_description||"Gagal mengirim");
+    if(st)st.textContent="Cek email untuk link login.";toast("Magic link dikirim");
+  }catch(e){if(st)st.textContent=e.message;toast("Gagal: "+e.message)}
+}
+async function loginPassword(){
+  const email=$("#authEmail")?.value.trim(),pass=$("#authPass")?.value||"";
+  const cfg=state.remote.cfg||{};const st=$("#authStatus");
+  if(!email||!pass){if(st)st.textContent="Isi email dan password.";return}
+  try{
+    if(st)st.textContent="Login…";
+    const r=await fetch(cfg.url.replace(/\/+$/,"")+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:cfg.key,"Content-Type":"application/json"},body:JSON.stringify({email,password:pass})});
+    const j=await r.json();if(!r.ok)throw new Error(j.error_description||j.msg||"Login gagal");
+    authSave(j,email,j.user?.id);await loadProfile();await registerDevice();updateAuthUI();closeModal();route();toast("Login berhasil");
+  }catch(e){if(st)st.textContent=e.message}
+}
+async function authInit(){
+  const raw=location.hash.replace(/^#/,"");
+  if(raw.includes("access_token=")){
+    const p=new URLSearchParams(raw);
+    const at=p.get("access_token"),rt=p.get("refresh_token");
+    if(at){authSave({access_token:at,refresh_token:rt,expires_in:Number(p.get("expires_in")||3600)},p.get("email")||"",p.get("user_id")||"");history.replaceState(null,"",location.pathname+location.search)}
+  }
+  await authRefreshIfNeeded();
+  if(state.auth){state.remote.token=state.auth.access_token;await loadProfile();await registerDevice()}
+  updateAuthUI();
+}
+function logoutAuth(){state.auth=null;state.remote.token="";try{localStorage.removeItem("jmhub.auth")}catch(e){}updateAuthUI();route();toast("Logout")}
+function requireAuth(){if(state.auth)return true;openAuthModal();toast("Login dulu untuk mengedit");return false}
 
 /* ---------- Supabase shared sync (publishable key + authenticated editor) ---------- */
 function sbBase(){return (state.remote.cfg.url||"").replace(/\/+$/,"")}
@@ -911,6 +1011,7 @@ async function sbPull(explicit){
 }
 async function sbPush(silent){
   if(!sbBase()||!state.remote.cfg.key){if(!silent)toast("Supabase belum dikonfigurasi");return false}
+  if(!state.auth){if(!silent)toast("Login dulu untuk menyimpan ke Supabase");return false}
   try{
     sbStatus("Mengirim…");
     const body=[{id:"main",data:state.data,updated_at:new Date().toISOString()}];
@@ -1046,7 +1147,7 @@ async function tryUnlock(e){
     else{err.textContent="Kata kunci salah.";input.select()}
   }catch(x){err.textContent="Browser ini tidak mendukung verifikasi kata kunci."}
 }
-function init(){
+async function init(){
   if(sessionStorage.getItem("jmhub.unlocked")==="1")document.body.classList.remove("locked");else document.body.classList.add("locked");
   $("#lockForm")?.addEventListener("submit",tryUnlock);
   $("#lockBtn")?.addEventListener("click",lockApp);
@@ -1054,6 +1155,7 @@ function init(){
   const countEl=$('#nav button[data-nav="sessions"] .count');if(countEl)countEl.textContent=sessions().length;
   const sideCount=$("#sideCount");if(sideCount)sideCount.textContent=sessions().length;
   const sd=$("#sideDate");if(sd&&state.data.meta.builtAt)sd.textContent=fmtDate(state.data.meta.builtAt);
+  $("#authBtn")?.addEventListener("click",()=>state.auth?openAccountModal():openAuthModal());
   $("#themeBtn").onclick=()=>{state.theme=state.theme==="dark"?"light":"dark";if(storageOK)localStorage.setItem(THEME_KEY,state.theme);applyTheme()};
   $("#menuBtn").onclick=()=>setSidebar(!$("#sidebar").classList.contains("open"));
   $("#globalSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){go("#/search?q="+encodeURIComponent(e.target.value.trim()))}});
@@ -1067,6 +1169,7 @@ function init(){
   const su=state.data.meta.supabase||{};
   if((!state.remote.cfg.url||!state.remote.cfg.key)&&su.url&&su.key)state.remote.cfg={url:su.url,key:su.key};
   if(sessionStorage.getItem("jmhub.unlocked")==="1")startTracking();
+  await authInit();
   startRemote();
   route();
   setInterval(()=>{if(state.dirty)saveNow()},5000);

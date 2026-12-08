@@ -51,20 +51,25 @@ If browser storage is blocked (private mode / policy), the app still runs but ch
 - `knowledge.json` is the source of truth for rebuilds. Edit it, then run `python build.py` to regenerate `index.html`.
 - `data.js` is a browser-loadable copy of the same data.
 
-## Supabase shared editing
+## Supabase auth and shared editing
 
-GitHub Pages alone is static. This deployment uses Supabase as the shared state store in **open editor mode**: every visitor can edit, and edits sync through one row (`public.hub_state.id = 'main'`).
+GitHub Pages alone is static. Supabase is used for real email auth, remembered devices, and the shared knowledge row (`public.hub_state.id = 'main'`).
 
 1. Create a Supabase project.
-2. Run `supabase_schema.sql` and `supabase_analytics.sql` in **SQL Editor**. The first creates the shared state table with RLS; the second creates visit/presence tables, masked analytics views, and the `touch_presence` RPC.
-3. Set the public config at build time with repository variables `SUPABASE_URL` and `SUPABASE_ANON_KEY` (or enter it once through the console/devtools). The site embeds only the publishable key.
-4. The app pulls the remote row on load, polls every 8 seconds, and pushes after local saves. Conflicts are last-write-wins.
+2. Run `supabase_schema.sql`, `supabase_analytics.sql`, and `supabase_seed.sql` in **SQL Editor**.
+3. Set the public config at build time with repository variables `SUPABASE_URL` and `SUPABASE_ANON_KEY`. The site embeds only the publishable key.
+4. Owner account: `pepsimanps4@gmail.com`. Login supports **magic link** and **password**. Sessions and a device ID are remembered in the browser; IP/user-agent are stored in `devices`.
+5. Only authenticated users can edit and push to the shared row. Visitors can read.
+6. The app pulls the remote row on load, polls every 8 seconds, and pushes after local saves. Conflicts are last-write-wins.
+
+**No quiz feature is implemented here.** Contributors will create quizzes elsewhere, for other people.
 
 ### Security rules
 
 - **Never** put the `service_role` / secret key in `index.html`, `app.js`, `knowledge.json`, Git, or the browser. It bypasses RLS.
 - Only the publishable/anon key is allowed client-side.
-- Open editor mode means anyone who can open the site can change the shared data. Use it only for an internal/trusted audience. For stricter control, change the insert/update policies to `to authenticated` and require login.
+- MAC address cannot be read by a browser; device identity is a generated UUID plus IP/user-agent metadata. IP/MAC are not authentication factors.
+- Editing is restricted to authenticated users and the `hub_state` insert/update policies require the authenticated role.
 - If a secret key has been shared in chat or a screenshot, **rotate it** in Supabase → Project Settings → API.
 - RLS must stay enabled.
 - The static site cannot provide true WebSocket real-time collaboration without a backend. Polling (8 s) is the current implementation.
