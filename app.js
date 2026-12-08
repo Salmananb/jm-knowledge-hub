@@ -157,7 +157,7 @@ function saveNow(){
   state.dirty=false;state.savedAt=new Date().toISOString();
   if(storageOK)setStore(SAVED_KEY,state.savedAt);
   state.indexPath=null;initTerms();updateSavePill();
-  if(state.auth&&state.remote.cfg.url&&state.remote.cfg.key&&!state.remote.suspendPush)setTimeout(()=>sbPush(true),1000);
+  if(state.remote.cfg.url&&state.remote.cfg.key&&!state.remote.suspendPush)setTimeout(()=>sbPush(true),1000);
 }
 function updateSyncPill(){
   const el=$("#syncPill");if(!el)return;
@@ -165,7 +165,7 @@ function updateSyncPill(){
   el.className="sync-pill";
   if(!cfg.url||!cfg.key){el.innerHTML='<span class="dot"></span> Lokal';el.title="Tidak terhubung ke Supabase. Data hanya di browser ini.";if(foot)foot.textContent="Data tersimpan lokal di browser";return}
   if(String(state.remote.status).startsWith("Gagal")){el.classList.add("err");el.innerHTML='<span class="dot"></span> Supabase · error';el.title=state.remote.status;if(foot)foot.textContent="Supabase error — data lokal";return}
-  if(!state.auth){el.classList.add("ro");el.innerHTML='<span class="dot"></span> Login untuk edit';el.title="Masuk dengan email untuk mengedit data bersama";if(foot)foot.textContent="Masuk untuk mengedit";return}
+  if(!state.auth){el.classList.add("on");el.innerHTML='<span class="dot"></span> Editor (kata kunci)';el.title="Akses penuh lewat kata kunci. Login email opsional.";if(foot)foot.textContent="Editor lewat kata kunci";return}
   el.classList.add("on");el.innerHTML='<span class="dot"></span> '+(authRole()==="owner"?"Owner":"Editor");el.title=(authEmail()||"")+" · "+(authRole()||"editor");if(foot)foot.textContent="Tersinkron sebagai "+authEmail()
 }
 function updateSavePill(){
@@ -704,7 +704,7 @@ document.addEventListener("click",e=>{
 });
 function handleAction(el){
   const a=el.dataset.act, sid=el.dataset.sid;
-  if(["edit-mode","edit-session","new-session","add-topic","edit-topic","add-subtopic","edit-subtopic","del-subtopic","move-topic"].includes(a)&&!state.auth){openAuthModal();return}
+  if(["edit-mode","edit-session","new-session","add-topic","edit-topic","add-subtopic","edit-subtopic","del-subtopic","move-topic"].includes(a)&&!passOK()){lockApp();toast("Masukkan kata kunci dulu");return}
   if(a==="auth-open"){state.auth?openAccountModal():openAuthModal();return}
   if(a==="auth-login"){loginPassword();return}
   if(a==="auth-magic"){sendMagicLink();return}
@@ -780,7 +780,7 @@ function openSessionForm(sid){
   openModal(html,{title:s?"Edit sesi":"Sesi baru",foot});
 }
 function saveSessionForm(sid){
-  if(!state.auth){openAuthModal();return}
+  if(!passOK()){lockApp();toast("Masukkan kata kunci dulu");return}
   const s=sid?sessionById(sid):null;
   const val=id=>$("#"+id)?.value.trim()||"";
   const day=Number(val("fDay"))||1,num=val("fNum")?Number(val("fNum")):null;
@@ -799,7 +799,7 @@ function saveSessionForm(sid){
   commit();closeModal();route();toast("Sesi disimpan");
 }
 function deleteSession(sid){
-  if(!state.auth){openAuthModal();return}
+  if(!passOK()){lockApp();toast("Masukkan kata kunci dulu");return}
   if(!confirm("Hapus sesi ini beserta semua topiknya? Tindakan ini tidak bisa dibatalkan."))return;
   state.data.sessions=state.data.sessions.filter(s=>s.id!==sid);commit();closeModal();go("#/sessions");toast("Sesi dihapus");
 }
@@ -909,7 +909,7 @@ document.addEventListener("click",e=>{
   const del=e.target.closest('[data-act="delete-topic"]');if(del){deleteTopic(del.dataset.sid,del.dataset.tid,del.dataset.parent);return}
 });
 function saveTopicForm(){
-  if(!state.auth){openAuthModal();return}
+  if(!passOK()){lockApp();toast("Masukkan kata kunci dulu");return}
   syncDraft();const d=state.draft?.topic;if(!d)return;
   if(!$("#tTitle")?.value.trim()){toast("Judul topik wajib diisi");return}
   d.title=$("#tTitle").value.trim();d.content=blocksToText(d.blocks);d.blocks=d.blocks.filter(b=>blocksToText([b]).trim()||b.type==="table"||b.type==="org");
@@ -925,7 +925,7 @@ function saveTopicForm(){
   s.updatedAt=new Date().toISOString();commit();closeModal();route();toast("Topik disimpan");
 }
 function deleteTopic(sid,tid,parent){
-  if(!state.auth){openAuthModal();return}
+  if(!passOK()){lockApp();toast("Masukkan kata kunci dulu");return}
   if(!confirm("Hapus topik ini?"))return;
   const s=sessionById(sid);
   if(parent){const p=s.topics.find(t=>t.id===parent);p.children=p.children.filter(c=>c.id!==tid)}
@@ -1055,7 +1055,6 @@ function sbHeaders(auth){
 function sbStatus(txt,ok){state.remote.status=txt;const el=$("#sbStatus");if(el){el.textContent=txt;el.dataset.ok=ok?"1":"0"}updateSyncPill()}
 async function sbPull(explicit){
   if(!sbBase()||!state.remote.cfg.key){if(explicit)toast("Isi URL dan publishable key dulu");return}
-  if(!state.auth){if(explicit)toast("Login dulu untuk memuat knowledge");return}
   try{
     sbStatus("Menarik data…");
     const r=await fetch(sbBase()+"/rest/v1/hub_state?id=eq.main&select=data,updated_at",{headers:sbHeaders(true)});
@@ -1073,7 +1072,6 @@ async function sbPull(explicit){
 }
 async function sbPush(silent){
   if(!sbBase()||!state.remote.cfg.key){if(!silent)toast("Supabase belum dikonfigurasi");return false}
-  if(!state.auth){if(!silent)toast("Login dulu untuk menyimpan ke Supabase");return false}
   try{
     sbStatus("Mengirim…");
     const body=[{id:"main",data:state.data,updated_at:new Date().toISOString()}];
@@ -1100,7 +1098,7 @@ async function sbLogin(){
 function sbLogout(){state.remote.token="";sessionStorage.removeItem("jmhub.sb.token");sbStatus("Belum terhubung");route()}
 function startRemote(){
   const cfg=state.remote.cfg||{};
-  if(!cfg.url||!cfg.key||!state.auth)return;
+  if(!cfg.url||!cfg.key||!passOK())return;
   clearInterval(state.remote.timer);
   state.remote.timer=setInterval(()=>{if(!state.dirty)sbPull(false)},8000);
   sbPull(false);
@@ -1195,10 +1193,18 @@ async function sha256hex(s){
   const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));
   return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
 }
-function passOK(){try{return localStorage.getItem("jmhub.unlocked")==="1"}catch(e){return false}}
+function passOK(){
+  try{
+    if(localStorage.getItem("jmhub.unlocked")!=="1")return false;
+    const t=Number(localStorage.getItem("jmhub.unlocked_at")||0);
+    if(!t){localStorage.setItem("jmhub.unlocked_at",String(Date.now()));return true}
+    if(Date.now()-t>AUTH_TTL){localStorage.removeItem("jmhub.unlocked");localStorage.removeItem("jmhub.unlocked_at");return false}
+    return true;
+  }catch(e){return false}
+}
 function lockApp(){
   document.body.classList.add("locked");
-  try{localStorage.removeItem("jmhub.unlocked")}catch(e){}
+  try{localStorage.removeItem("jmhub.unlocked");localStorage.removeItem("jmhub.unlocked_at")}catch(e){}
   const i=$("#lockInput");if(i){i.value="";i.focus()}
 }
 function showLockAuth(msg){
@@ -1212,10 +1218,12 @@ async function tryUnlock(e){
   try{
     const h=await sha256hex(input.value);
     if(h===LOCK_HASH){
-      try{localStorage.setItem("jmhub.unlocked","1")}catch(x){}
+      try{localStorage.setItem("jmhub.unlocked","1");localStorage.setItem("jmhub.unlocked_at",String(Date.now()))}catch(x){}
       err.textContent="";
-      if(state.auth){document.body.classList.remove("locked");startTracking()}
-      else showLockAuth("Kata kunci benar. Kirim magic link atau login dengan password.")
+      await sbPull(false);
+      document.body.classList.remove("locked");
+      startTracking();
+      toast("Akses penuh aktif lewat kata kunci. Login email opsional.")
     }
     else{err.textContent="Kata kunci salah.";input.select()}
   }catch(x){err.textContent="Browser ini tidak mendukung verifikasi kata kunci."}
@@ -1271,16 +1279,24 @@ async function init(){
   const su=state.data.meta.supabase||{};
   if((!state.remote.cfg.url||!state.remote.cfg.key)&&su.url&&su.key)state.remote.cfg={url:su.url,key:su.key};
   await authInit();
-  if(state.authError){document.body.classList.add("locked");showLockAuth(state.authError+" Silakan kirim magic link baru.")}
-  else if(passOK()&&state.auth){document.body.classList.remove("locked");startTracking()}
-  else if(passOK()){document.body.classList.add("locked");showLockAuth("Kata kunci benar. Kirim magic link atau login dengan password.")}
-  else document.body.classList.add("locked");
+  if(passOK()){
+    document.body.classList.remove("locked");
+    await sbPull(false);
+    startTracking();
+    if(state.authError)toast(state.authError+" Login tetap opsional; akses baca memakai kata kunci.");
+  }else{
+    document.body.classList.add("locked");
+    if(state.authError)showLockAuth(state.authError+" Silakan kirim magic link baru.");
+  }
   startRemote();
   route();
   if(state.justMagic){state.justMagic=false;setTimeout(()=>toast("Login magic link berhasil. Atur password di menu Akun agar login berikutnya langsung."),700)}
   setInterval(()=>{if(state.dirty)saveNow()},5000);
   setInterval(async()=>{
-    if(!state.auth)return;
+    if(!state.auth){
+      if(!passOK()){lockApp();showLockAuth("Sesi 24 jam berakhir. Masukkan kata kunci lagi.")}
+      return;
+    }
     await authRefreshIfNeeded();
     if(sessionExpired()){
       state.auth=null;state.remote.token="";
