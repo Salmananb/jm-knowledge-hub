@@ -147,7 +147,14 @@ function renderCodeBlock(b){
 }
 function renderBlocks(bs){
   if(!bs||!bs.length)return `<p class="muted">Belum ada konten.</p>`;
-  return bs.map(b=>{
+  // Daftar bernomor yang tersimpan sebagai blok terpisah (mis. latihan modul) tetap bernomor 1, 2, 3.
+  const joined=[];
+  bs.forEach(b=>{
+    const last=joined[joined.length-1];
+    if(b.type==="ol"&&last&&last.type==="ol")joined[joined.length-1]={type:"ol",items:[...(last.items||[]),...(b.items||[])]};
+    else joined.push(b);
+  });
+  return joined.map(b=>{
     if(b.type==="p")return `<p class="${b.pre?"pre":""}">${linkTerms(esc(b.text))}</p>`;
     if(b.type==="ul")return `<ul>${(b.items||[]).map(i=>`<li>${linkTerms(esc(i))}</li>`).join("")}</ul>`;
     if(b.type==="ol")return `<ol>${(b.items||[]).map(i=>`<li>${linkTerms(esc(i))}</li>`).join("")}</ol>`;
@@ -181,9 +188,11 @@ function renderOrg(b){
 const CHART_COLORS=["#0f766e","#d97706","#ca8a04","#2f6f4e","#2f5f9e","#7c3aed"];
 function chartFmt(v){
   const n=Number(v);
-  if(!isFinite(n))return String(v);
+  if(!isFinite(n))return esc(v);
   return n.toLocaleString("id-ID",{maximumFractionDigits:2});
 }
+// Warna dari data bersama masuk ke atribut HTML.
+function chartColor(b,i){return esc((b.colors&&b.colors[i])||CHART_COLORS[i%CHART_COLORS.length])}
 function chartNiceMax(v){
   if(!isFinite(v)||v<=0)return 1;
   if(v<=1)return 1;
@@ -210,7 +219,7 @@ function chartBar(b){
   const W=720,H=360,L=58,R=20,T=28,B=74;
   const a=chartAxes(vals,W,H,L,R,T,B);
   const step=a.pw/Math.max(1,vals.length),bw=Math.min(88,step*0.56);
-  const colors=vals.map((_,i)=>(b.colors&&b.colors[i])||CHART_COLORS[i%CHART_COLORS.length]);
+  const colors=vals.map((_,i)=>chartColor(b,i));
   const bars=vals.map((v,i)=>{
     const x=L+step*i+(step-bw)/2,yy=a.y(v),h=T+a.ph-yy;
     return `<rect x="${x}" y="${yy}" width="${bw}" height="${Math.max(0,h)}" rx="5" fill="${colors[i]}"><title>${esc(labels[i]||"")}: ${chartFmt(v)}</title></rect>`+
@@ -239,7 +248,7 @@ function chartGrouped(b){
   const a=chartAxes(vals,W,H,L,R,T,B);
   const step=a.pw/Math.max(1,groups.length);
   const groupW=step*0.68,barW=Math.min(34,groupW/Math.max(1,series.length));
-  const colors=series.map((_,i)=>(b.colors&&b.colors[i])||CHART_COLORS[i%CHART_COLORS.length]);
+  const colors=series.map((_,i)=>chartColor(b,i));
   const bars=groups.map((g,gi)=>{
     const start=L+step*gi+(step-groupW)/2;
     const items=(g.values||[]).map((v,si)=>{
@@ -255,7 +264,7 @@ function chartDonut(b){
   const labels=b.labels||[],vals=(b.values||[]).map(Number),total=vals.reduce((n,v)=>n+v,0)||1;
   const W=640,H=320,cx=170,cy=160,r=100,sw=42,C=2*Math.PI*r;
   let offset=0;
-  const colors=vals.map((_,i)=>(b.colors&&b.colors[i])||CHART_COLORS[i%CHART_COLORS.length]);
+  const colors=vals.map((_,i)=>chartColor(b,i));
   const arcs=vals.map((v,i)=>{
     const dash=(v/total)*C;
     const seg=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${colors[i]}" stroke-width="${sw}" stroke-dasharray="${dash} ${C-dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})"><title>${esc(labels[i]||"")}: ${chartFmt(v)}</title></circle>`;
@@ -296,7 +305,7 @@ function renderChart(b){
   else if(kind==="grouped-bar")body=chartGrouped(b);
   else if(kind==="heatmap")body=chartHeatmap(b);
   else body=chartBar(b);
-  const legend=b.series&&b.series.length?`<div class="chart-legend">${b.series.map((s,i)=>`<span><i style="background:${(b.colors&&b.colors[i])||CHART_COLORS[i%CHART_COLORS.length]}"></i>${esc(s)}</span>`).join("")}</div>`:"";
+  const legend=b.series&&b.series.length?`<div class="chart-legend">${b.series.map((s,i)=>`<span><i style="background:${chartColor(b,i)}"></i>${esc(s)}</span>`).join("")}</div>`:"";
   const markers=b.kind==="heatmap"&&b.markers&&b.markers.length?`<div class="chart-legend">${b.markers.map((m,i)=>`<span><i style="background:${i?"#0f766e":"#b91c1c"}"></i>${esc(m.label||"")}: ${chartFmt(m.value)}</span>`).join("")}</div>`:"";
   return `<figure class="chart-block"><figcaption class="chart-title">${esc(b.title||"Grafik")}</figcaption>${b.unit?`<div class="chart-unit">${esc(b.unit)}</div>`:""}${body}${legend}${markers}${b.note?`<div class="chart-note">${esc(b.note)}</div>`:""}</figure>`;
 }
@@ -694,7 +703,7 @@ function viewDashboard(){
     </div>
     <div class="card">
       <h3>Baru diperbarui</h3>
-      <div class="list">${recent.map(s=>`<a href="${sessionHref(s.id)}"><span class="mini">${dayShort(s.day)}</span><span>${esc(short(shortTitle(s),52))}<div class="mini">${esc(s.category)} · ${fmtDate(s.updatedAt)}</div></span></a>`).join("")}</div>
+      <div class="list">${recent.map(s=>`<a href="${sessionHref(s.id)}"><span class="mini">${esc(dayShort(s.day))}</span><span>${esc(short(shortTitle(s),52))}<div class="mini">${esc(s.category)} · ${fmtDate(s.updatedAt)}</div></span></a>`).join("")}</div>
     </div>
   </div>
   <div class="card" style="margin-top:18px">
@@ -726,9 +735,9 @@ function viewSessions(q){
   ${shown.length?"":`<div class="empty"><b>Tidak ada sesi berstatus ${STATUS[filter]}</b><div><a href="#/sessions">Tampilkan semua sesi</a></div></div>`}
   ${days.map(d=>{
     const ss=shown.filter(s=>s.day===d).sort((a,b)=>(a.number||0)-(b.number||0));
-    return `<div class="day-head"><span class="badge">${dayLabel(d)}</span><h2>${ss.length} sesi</h2></div>
+    return `<div class="day-head"><span class="badge">${esc(dayLabel(d))}</span><h2>${ss.length} sesi</h2></div>
     <div class="sessions">${ss.map(s=>{const st=statusOf(s.id);return `<a class="scard" href="${sessionHref(s.id)}">${st==="selesai"?`<span class="done">✓</span>`:""}
-      <div class="top"><span class="chip day">${dayShort(s.day)}${s.number?" · S"+esc(s.number):""}</span><span class="chip cat">${esc(s.category)}</span></div>
+      <div class="top"><span class="chip day">${esc(dayShort(s.day))}${s.number?" · S"+esc(s.number):""}</span><span class="chip cat">${esc(s.category)}</span></div>
       <h3>${esc(shortTitle(s))}</h3>
       <div class="meta"><span>${esc(s.speaker||"Narasumber tidak dicatat")}</span><span>${allTopics(s)} topik</span></div>
       <div class="foot"><span class="small muted">${fmtDate(s.updatedAt)}</span><span class="chip ${st==="selesai"?"ok":st==="dibaca"?"warn":""}">${STATUS[st]}</span></div></a>`}).join("")}</div>`;
@@ -899,7 +908,7 @@ function snippet(text,q){
 }
 function resultHTML(r,q){
   const s=r.session;const label=r.type==="session"?"Sesi":r.type==="topic"?"Topik":r.type==="subtopic"?"Subtopik":r.type==="cheat"?"Cheat sheet":"Istilah";
-  const href=r.type==="session"?sessionHref(r.sid):r.type==="term"?"#/resources":r.type==="cheat"?`#/cheatsheet/${r.cheatId}`:sessionHref(r.sid,null,r.tid);
+  const href=r.type==="session"?sessionHref(r.sid):r.type==="term"?"#/resources":r.type==="cheat"?`#/cheatsheet/${esc(r.cheatId)}`:sessionHref(r.sid,null,r.tid);
   return `<a class="result" href="${href}"><div class="r-top"><span class="chip">${label}</span>${s?`<span class="chip cat">${esc(s.category)}</span><span class="small muted">${esc(dayLabel(s))}</span>`:""}</div><div class="r-title">${highlight(r.title,q)}</div><div class="snippet">${highlight(snippet(r.text,q),q)}</div></a>`;
 }
 function viewSearch(q){
@@ -988,7 +997,7 @@ function viewCheatsheets(){
   <p class="muted">Ringkasan belajar untuk semua sesi. Versi Microsoft Office dibuat khusus dan lebih detail: fungsi, contoh, langkah, tips, dan kesalahan umum.</p>
   <div class="searchbox"><input id="cheatFilter" type="text" placeholder="Cari cheat sheet…" autocomplete="off"><button class="btn" data-act="print">Cetak</button><button class="btn primary" data-act="new-cheat">+ Cheat sheet baru</button></div>
   <div id="cheatList" class="path-grid">
-  ${list.map(c=>{const s=sessionById(c.sessionId);const detail=c.sessionId==="d6-1";return `<a class="path-card" href="#/cheatsheet/${c.id}" data-cheat="${esc((c.title+" "+(c.subtitle||"")).toLowerCase())}"><div class="icon">${detail?"XL":"CS"}</div><h3>${esc(c.title.replace(/^Sesi \d+ Day \d+ - /,""))}</h3><div class="small muted">${esc(c.subtitle||"")}</div><div class="chips">${s?`<span class="chip">${esc(dayLabel(s))}</span><span class="chip cat">${esc(s.category)}</span>`:""}${detail?`<span class="chip ok">Detail</span>`:""}</div><div class="steps">${c.sections.length} bagian</div></a>`}).join("")}
+  ${list.map(c=>{const s=sessionById(c.sessionId);const detail=c.sessionId==="d6-1";return `<a class="path-card" href="#/cheatsheet/${esc(c.id)}" data-cheat="${esc((c.title+" "+(c.subtitle||"")).toLowerCase())}"><div class="icon">${detail?"XL":"CS"}</div><h3>${esc(c.title.replace(/^Sesi \d+ Day \d+ - /,""))}</h3><div class="small muted">${esc(c.subtitle||"")}</div><div class="chips">${s?`<span class="chip">${esc(dayLabel(s))}</span><span class="chip cat">${esc(s.category)}</span>`:""}${detail?`<span class="chip ok">Detail</span>`:""}</div><div class="steps">${len(c.sections)} bagian</div></a>`}).join("")}
   </div>`;
 }
 function viewCheatsheet(id){
@@ -1001,7 +1010,7 @@ function viewCheatsheet(id){
     return `<ul>${(sec.items||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
   };
   return `<div class="breadcrumb"><a href="#/cheatsheet">Cheat sheet</a> / ${esc(c.title)}</div>
-  <div class="session-head"><div class="chips">${s?`<span class="chip day">${esc(dayLabel(s))}</span><span class="chip cat">${esc(s.category)}</span>`:""}<span class="chip">${c.sections.length} bagian</span></div><h1>${esc(c.title)}</h1><div class="sub">${esc(c.subtitle||"")}</div><div class="actions"><button class="btn primary" data-act="print">Cetak / PDF</button><button class="btn" data-act="edit-cheat" data-id="${esc(c.id)}">Edit cheat sheet</button><button class="btn danger" data-act="delete-cheat" data-id="${esc(c.id)}">Hapus</button>${s?`<a class="btn" href="#/session/${s.id}">Buka sesi</a>`:""}<a class="btn" href="#/cheatsheet">Semua cheat sheet</a></div></div>
+  <div class="session-head"><div class="chips">${s?`<span class="chip day">${esc(dayLabel(s))}</span><span class="chip cat">${esc(s.category)}</span>`:""}<span class="chip">${len(c.sections)} bagian</span></div><h1>${esc(c.title)}</h1><div class="sub">${esc(c.subtitle||"")}</div><div class="actions"><button class="btn primary" data-act="print">Cetak / PDF</button><button class="btn" data-act="edit-cheat" data-id="${esc(c.id)}">Edit cheat sheet</button><button class="btn danger" data-act="delete-cheat" data-id="${esc(c.id)}">Hapus</button>${s?`<a class="btn" href="#/session/${esc(s.id)}">Buka sesi</a>`:""}<a class="btn" href="#/cheatsheet">Semua cheat sheet</a></div></div>
   <div class="cheatsheet card" style="margin-top:16px">${c.sections.map(x=>`<section class="cheat-sec"><h2>${esc(x.heading)}</h2>${sec(x)}</section>`).join("")}</div>`;
 }
 function openCheatEditor(id){
@@ -1162,7 +1171,7 @@ function viewVisuals(){
   <div style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px"><div><h1 style="margin:0">Grafik &amp; diagram</h1><p class="muted" style="margin:4px 0 0">${charts.length} chart dari Lab Visual dan ${flows.length} alur proses Modul JET Roadster 2026.</p></div></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px"><a class="btn" href="#/map">Buka mind map</a><a class="btn ghost" href="#/sessions">Semua sesi</a></div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px">
-    ${stat(sessions().length,"sesi")}${stat(sessions().reduce((n,s)=>n+topicCount(s),0),"topik & subtopik")}${stat(charts.length,"chart")}${stat(flows.length,"alur proses")}${stat((state.data.glossary||[]).length,"istilah glosarium")}
+    ${stat(sessions().length,"sesi")}${stat(sessions().reduce((n,s)=>n+topicCount(s),0),"topik & subtopik")}${stat(charts.length,"chart")}${stat(flows.length,"alur proses")}${stat(len(state.data.glossary),"istilah glosarium")}
   </div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:18px">
     <div class="card"><h3 style="margin-top:0">Sesi per hari</h3>
@@ -1528,7 +1537,7 @@ function blockCard(b,i){
 }
 function syncDraft(){
   const d=state.draft?.topic;if(!d)return;
-  $$("#blockList [data-bi]").forEach(el=>{
+  $$("#blockList input[data-bi],#blockList textarea[data-bi],#blockList select[data-bi]").forEach(el=>{
     const i=Number(el.dataset.bi),b=d.blocks[i];if(!b)return;
     if(el.dataset.bf){const f=el.dataset.bf;if(f==="itemsText")b.items=el.value.split("\n");else b[f]=el.value}
     else if(el.dataset.h!==undefined){b.headers[Number(el.dataset.h)]=el.value}

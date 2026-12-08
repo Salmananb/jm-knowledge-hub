@@ -25,6 +25,7 @@ function boot(data,appPath=path.join(__dirname,"..","app.js")){
   emit("DOMContentLoaded");
   return{
     html,hub:ctx.JMHub,
+    unlock(){ctx.localStorage.setItem("jmhub.unlocked","1");ctx.localStorage.setItem("jmhub.unlocked_at",String(Date.now()))},
     visit(hash){ctx.location.hash=hash;emit("hashchange")},
     act(dataset){const t={dataset};emit("click",{target:{closest:s=>s==="[data-act]"?t:null},preventDefault(){}})}
   };
@@ -57,8 +58,31 @@ const data={
   glossary:[{term:"zzz",definition:bad("def")}],
   sources:[{file:bad("file"),sessionId:sid,bytes:bad("bytes")}]
 };
+// Blok chart/alur/gambar dan cheat sheet: halaman grafik, cheat sheet, dan pencarian.
+const csid=bad("csid"),color=bad("color"),text=bad("charttext"),value=bad("value");
+const series={title:text,unit:bad("unit"),note:bad("note"),labels:[bad("label")],values:[value],colors:[color],series:[bad("series")],center:bad("center")};
+const charts=[
+  ...["bar","line","donut"].map(kind=>({type:"chart",kind,...series})),
+  {type:"chart",kind:"grouped-bar",...series,groups:[{label:bad("group"),values:[value]}]},
+  {type:"chart",kind:"heatmap",title:text,xLabels:["1",bad("xlabel")],yLabels:["1",bad("ylabel")],rows:[[value]],markers:[{x:"1",y:"1",label:bad("marker"),value}],xLabel:bad("xaxis"),yLabel:bad("yaxis")}
+];
+data.sessions[0].topics[0].blocks.push(...charts,
+  {type:"flow",steps:[bad("step")]},
+  {type:"image",src:bad("src"),label:bad("imglabel"),caption:bad("caption")});
+data.sessions.push({id:"s2",day:1,number:1,title:"s2",category:"c",topics:[]});
+data.cheatsheets=[
+  {id:csid,sessionId:sid,title:"zzz "+bad("cstitle"),subtitle:bad("cssub"),sections:[
+    {heading:bad("heading"),type:"table",headers:[bad("th")],rows:[[bad("td")]]},
+    {heading:"o",type:"ol",items:[bad("li")]},{heading:"p",type:"p",text:bad("cstext")}]},
+  {id:"cs-rusak",sessionId:"s2",title:"zzz rusak",sections:{length:bad("seclen")}}
+];
 const app=boot(data);
+// Mode edit butuh kata kunci; flag-nya disetel langsung supaya form editor ikut dirender.
+app.unlock();
 tour(app,{sid,tid,cid,pid});
+["#/cheatsheet","#/cheatsheet/"+csid,"#/search?q=zzz"].forEach(app.visit);
+app.visit("#/visuals");
+app.act({act:"edit-cheat",id:csid});
 
 // `children`/`sources`/`glossary` yang bukan array tetapi punya `length` berisi markup.
 const state=app.hub.state,topic=state.data.sessions[0].topics[0],kids=topic.children;
@@ -67,13 +91,15 @@ topic.children={length:bad("childlen")};
 topic.children=kids;
 state.data.sources={length:bad("sourcelen")};
 state.data.glossary={length:bad("termlen")};
-app.visit("#/dashboard");
+["#/dashboard","#/visuals"].forEach(app.visit);
 
 const all=app.html.join("\n");
 const found=re=>new Set([...all.matchAll(re)].map(m=>m[1]));
 const leaked=[...found(/<x-([a-z]+)/g)];
 const asText=found(/&lt;x-([a-z]+)/g);
-const missing=["sid","tid","cid","pid","node","day","number","title","cat","speaker","version","built","def","file","icon"].filter(n=>!asText.has(n));
+const missing=["sid","tid","cid","pid","node","day","number","title","cat","speaker","version","built","def","file","icon",
+  "csid","charttext","unit","note","label","value","series","center","group","xlabel","ylabel","marker","xaxis","yaxis","step","imglabel","caption","src",
+  "cstitle","cssub","heading","th","td","li","cstext"].filter(n=>!asText.has(n));
 if(leaked.length||missing.length){
   console.error("GAGAL\n  masuk sebagai markup:",leaked.join(", ")||"-","\n  tidak ikut dirender:",missing.join(", ")||"-");
   process.exit(1);

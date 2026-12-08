@@ -202,7 +202,7 @@ The pages build embeds only `SUPABASE_URL` and `SUPABASE_ANON_KEY`. Never put th
 - `app.js` handles views, search, editor, mind map, auth, analytics, and Supabase sync.
 - `app.css` handles layout, themes, print, and mobile.
 - `template.html` is the shell; placeholders are filled by `build.py`.
-- Run `node --check app.js` before committing.
+- Run `node --check app.js`, `node tests/xss-check.js`, and `node tests/editor-check.js` before committing.
 - `build.py` requires Python 3 and no external packages for the static build.
 
 ### Content rules
@@ -238,7 +238,7 @@ Otherwise the browser keeps showing the previous shared content even though `kno
 - Day 4: 5 sessions (Keuangan/Risiko, RQHSE, HC & 7 Habits, CX, CFI).
 - Day 5: 4 sessions (HCD, HCS, PFA, Legal & Compliance).
 - Program tambahan: Microsoft Office Intermediate (Excel & Word, tanpa VBA).
-- Pengayaan: Modul Kejasamargaan JET Roadster 2026 (116 halaman, 25 bab + sintesis). Bagian B–G (penjelasan tambahan, studi kasus, latihan, visualisasi, panduan praktik, laboratorium visual) ditempelkan sebagai topik **Pendalaman Modul JET 2026** di sesi yang sesuai; tidak membuat sesi/modul terpisah dan tidak menggandakan materi inti.
+- Pengayaan: Modul Kejasamargaan JET Roadster 2026 (116 halaman, 25 bab + sintesis). Bagian B–G (penjelasan tambahan, studi kasus, latihan, visualisasi, panduan praktik, laboratorium visual) ditempelkan sebagai topik **Pendalaman Modul JET 2026** di sesi yang sesuai; tidak membuat sesi/modul terpisah dan tidak menggandakan materi inti. Sel tabel indikator tiap bab disimpan di `sources/modul_indikator.json` karena batas kolom hilang di berkas `.txt`.
 
 ## Known limitations
 
