@@ -125,11 +125,25 @@ function blocksToText(bs){
     if(b.type==="ul"||b.type==="ol")return (b.items||[]).join(" ");
     if(b.type==="flow")return (b.steps||[]).join(" -> ");
     if(b.type==="chart")return [b.title||"",b.unit||"",(b.labels||[]).join(" "),(b.values||[]).join(" "),(b.groups||[]).map(g=>g.label+" "+(g.values||[]).join(" ")).join(" ")].join(" ");
+    if(b.type==="code")return b.text||"";
     if(b.type==="table")return [(b.headers||[]).join(" "),(b.rows||[]).map(r=>r.join(" ")).join(" ")].join(" ");
     if(b.type==="org")return (b.nodes||[]).map(n=>n.label+" "+(n.sub||"")).join(" ");
     if(b.type==="image")return [b.label||"",b.caption||""].join(" ");
     return "";
   }).join("\n");
+}
+function copyBtn(text){
+  return `<button class="mini-btn copy-btn" data-copy="${esc(text)}" title="Salin">Copy</button>`;
+}
+function formulaHtml(text){
+  const s=String(text||"").trim();
+  if(s.length>1&&s.startsWith("=")){
+    return `<span class="formula-cell"><code>${esc(text)}</code>${copyBtn(text)}</span>`;
+  }
+  return linkTerms(esc(text));
+}
+function renderCodeBlock(b){
+  return `<div class="code-block"><div class="code-head"><span class="code-lang">${esc(b.lang||"code")}</span>${copyBtn(b.text||"")}</div><pre><code>${esc(b.text||"")}</code></pre></div>`;
 }
 function renderBlocks(bs){
   if(!bs||!bs.length)return `<p class="muted">Belum ada konten.</p>`;
@@ -139,13 +153,14 @@ function renderBlocks(bs){
     if(b.type==="ol")return `<ol>${(b.items||[]).map(i=>`<li>${linkTerms(esc(i))}</li>`).join("")}</ol>`;
     if(b.type==="quote")return `<blockquote>${linkTerms(esc(b.text))}</blockquote>`;
     if(b.type==="callout")return `<div class="callout">${linkTerms(esc(b.text))}</div>`;
+    if(b.type==="code")return renderCodeBlock(b);
     if(b.type==="flow"){
       const st=(b.steps||[]);
       return `<div class="flow">${st.map((s,i)=>`${i?`<span class="flow-arrow">→</span>`:""}<div class="flow-step"><span>${i+1}</span>${esc(s)}</div>`).join("")}</div>`;
     }
     if(b.type==="table"){
       const hs=b.headers||[],rs=b.rows||[];
-      return `<div class="table-wrap"><table>${hs.length?`<thead><tr>${hs.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead>`:""}<tbody>${rs.map(r=>`<tr>${r.map(c=>`<td>${linkTerms(esc(c))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+      return `<div class="table-wrap"><table>${hs.length?`<thead><tr>${hs.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead>`:""}<tbody>${rs.map(r=>`<tr>${r.map(c=>`<td>${formulaHtml(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
     }
     if(b.type==="org")return renderOrg(b);
     if(b.type==="chart")return renderChart(b);
@@ -1265,6 +1280,19 @@ function fitMap(animate){
 }
 
 /* ---------- actions ---------- */
+async function copyText(text){
+  try{
+    await navigator.clipboard.writeText(text);
+    toast("Disalin ke clipboard");
+  }catch(e){
+    try{
+      const ta=document.createElement("textarea");
+      ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();
+      toast("Disalin ke clipboard");
+    }catch(x){toast("Gagal menyalin")}
+  }
+}
 document.addEventListener("click",e=>{
   if($("#sidebar").classList.contains("open")&&!e.target.closest("#sidebar,#menuBtn"))setSidebar(false);
   const toc=e.target.closest("a[data-toc]");
@@ -1273,6 +1301,8 @@ document.addEventListener("click",e=>{
     // daftar isi yang menutup menyembunyikan link terfokus: pindahkan fokus ke topiknya
     const el=d&&document.getElementById(toc.dataset.toc);if(el){el.tabIndex=-1;el.focus({preventScroll:true})}
     return}
+  const cp=e.target.closest("[data-copy]");
+  if(cp){copyText(cp.dataset.copy);return}
   const t=e.target.closest("[data-act]");if(t){handleAction(t);return}
   if(e.target.closest("[data-close]"))closeModal();
   if(e.target.id==="modalBack")closeModal();
@@ -1456,6 +1486,7 @@ function openTopicForm(sid,tid,parentTid){
     <button class="btn sm" data-bact="add" data-btype="table">+ Tabel</button>
     <button class="btn sm" data-bact="add" data-btype="org">+ Struktur</button>
     <button class="btn sm" data-bact="add" data-btype="flow">+ Alur</button>
+    <button class="btn sm" data-bact="add" data-btype="code">+ Kode</button>
     <button class="btn sm" data-bact="add" data-btype="quote">+ Kutipan</button>
   </div>`;
   const foot=`${t?`<button class="btn danger" data-act="delete-topic" data-sid="${esc(sid)}" data-tid="${esc(tid)}" data-parent="${esc(parentTid||"")}">Hapus</button>`:""}<span style="flex:1"></span><button class="btn" data-close>Batal</button><button class="btn primary" data-act="save-topic">Simpan</button>`;
@@ -1467,6 +1498,7 @@ function defaultBlock(type){
   if(type==="p")return{type:"p",text:""};
   if(type==="ul"||type==="ol")return{type,items:[""]};
   if(type==="flow")return{type,steps:[""]};
+  if(type==="code")return{type,lang:"excel",text:""};
   if(type==="table")return{type,headers:["Kolom 1","Kolom 2"],rows:[["",""]]};
   if(type==="org")return{type,label:"Struktur",nodes:[{id:"n0",parent:null,label:"Puncak",sub:""}]};
   return{type,text:""};
@@ -1480,6 +1512,7 @@ function blockCard(b,i){
   if(b.type==="p"||b.type==="quote"||b.type==="callout")body=`<textarea data-bi="${i}" data-bf="text" placeholder="Tulis teks…">${esc(b.text||"")}</textarea>`;
   else if(b.type==="ul"||b.type==="ol")body=`<textarea data-bi="${i}" data-bf="itemsText" placeholder="Satu item per baris">${esc((b.items||[]).join("\n"))}</textarea>`;
   else if(b.type==="flow")body=`${(b.steps||[]).map((x,si)=>`<div style="display:flex;gap:6px;margin-bottom:5px"><span class="chip">${si+1}</span><input data-bi="${i}" data-si="${si}" value="${esc(x)}" style="flex:1;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text)"><button class="mini-btn" data-bact="del-step" data-bi="${i}" data-si="${si}">×</button></div>`).join("")}<button class="mini-btn" data-bact="add-step" data-bi="${i}">+ Langkah</button>`;
+  else if(b.type==="code")body=`<div style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><input data-bi="${i}" data-bf="lang" value="${esc(b.lang||"excel")}" placeholder="excel" style="width:120px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text)"><span class="small muted">label bahasa / jenis</span></div><textarea class="code-input" data-bi="${i}" data-bf="text" rows="5" spellcheck="false" placeholder="=VLOOKUP(A2,$D$2:$F$100,3,FALSE)">${esc(b.text||"")}</textarea>`;
   else if(b.type==="table"){
     const hs=b.headers||[],rs=b.rows||[];
     body=`<table class="table-editor"><thead><tr>${hs.map((h,ci)=>`<th><input data-bi="${i}" data-h="${ci}" value="${esc(h)}"></th>`).join("")}</tr></thead><tbody>${rs.map((r,ri)=>`<tr>${r.map((c,ci)=>`<td><input data-bi="${i}" data-r="${ri}" data-c="${ci}" value="${esc(c)}"></td>`).join("")}</tr>`).join("")}</tbody></table>
@@ -1491,7 +1524,7 @@ function blockCard(b,i){
     ${nodes.map((n,ni)=>`<div class="org-editor-row"><input data-bi="${i}" data-n="${ni}" data-nf="label" value="${esc(n.label)}" placeholder="Nama"><input data-bi="${i}" data-n="${ni}" data-nf="sub" value="${esc(n.sub||"")}" placeholder="Jabatan/keterangan"><select data-bi="${i}" data-n="${ni}" data-np="1">${`<option value="">— akar —</option>`+nodes.filter(x=>x.id!==n.id).map(x=>`<option value="${esc(x.id)}" ${n.parent===x.id?"selected":""}>${esc(x.label)}</option>`).join("")}</select><button class="mini-btn danger" data-bact="del-node" data-bi="${i}" data-n="${ni}">×</button></div>`).join("")}
     <button class="mini-btn" data-bact="add-node" data-bi="${i}">+ Node</button>`;
   }
-  return `<div class="block-card" data-block="${i}"><div class="block-card-head"><select data-btype="${i}">${[["p","Paragraf"],["ul","Daftar bullet"],["ol","Daftar nomor"],["table","Tabel"],["org","Struktur organisasi"],["flow","Alur proses"],["quote","Kutipan"],["callout","Catatan"]].map(([v,l])=>`<option value="${v}" ${b.type===v?"selected":""}>${l}</option>`).join("")}</select><span class="spacer"></span><button class="mini-btn" data-bact="up" data-bi="${i}">↑</button><button class="mini-btn" data-bact="down" data-bi="${i}">↓</button><button class="mini-btn danger" data-bact="del" data-bi="${i}">Hapus</button></div><div class="block-body">${body}</div></div>`;
+  return `<div class="block-card" data-block="${i}"><div class="block-card-head"><select data-btype="${i}">${[["p","Paragraf"],["ul","Daftar bullet"],["ol","Daftar nomor"],["table","Tabel"],["org","Struktur organisasi"],["flow","Alur proses"],["code","Kode / formula"],["quote","Kutipan"],["callout","Catatan"]].map(([v,l])=>`<option value="${v}" ${b.type===v?"selected":""}>${l}</option>`).join("")}</select><span class="spacer"></span><button class="mini-btn" data-bact="up" data-bi="${i}">↑</button><button class="mini-btn" data-bact="down" data-bi="${i}">↓</button><button class="mini-btn danger" data-bact="del" data-bi="${i}">Hapus</button></div><div class="block-body">${body}</div></div>`;
 }
 function syncDraft(){
   const d=state.draft?.topic;if(!d)return;
