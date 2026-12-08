@@ -3,7 +3,7 @@
   "title": "Jasa Marga Knowledge Hub",
   "subtitle": "Corporate Learning Knowledge Platform",
   "version": "1.0.0",
-  "builtAt": "2026-12-08T21:50:47.731767",
+  "builtAt": "2026-12-08T21:54:44.382651",
   "description": "Knowledge hub dari 24 catatan sesi Kejasamargaan Day 1–Day 5.",
   "sourceCount": 24,
   "supabase": {
@@ -421,20 +421,13 @@
        "content": "Petakan as-is\n\nDesain to-be\n\nKendalikan perubahan\n\nUji manfaat\n\nGambar 03.1 — Peta proses konseptual. Urutan dapat berbeda pada prosedur aktual.\n\n1 As-is\n\nWawancarai pelaksana proses; catat pemicu, dokumen, aplikasi, keputusan, waktu tunggu, dan pengecualian. Verifikasi dengan contoh pekerjaan aktual, bukan hanya prosedur tertulis.\n\n2 To-be\n\nTentukan aktivitas yang dapat disederhanakan, kontrol yang wajib tetap ada, data yang dibutuhkan, dan peran baru. Gunakan RASCI agar keputusan memiliki satu pemilik akuntabilitas yang jelas.\n\n3 Implementasi\n\nTentukan tahapan pilot, rencana komunikasi, pelatihan, migrasi data, SOP, kebutuhan anggaran dan mekanisme eskalasi. RCM harus diperbarui saat kontrol berubah.\n\n4 Manfaat\n\nBandingkan baseline dan hasil pilot, termasuk kualitas serta risiko. Tinjau apakah perubahan hanya memindahkan beban kerja ke unit lain atau memang memberi manfaat bersih.\n\nCara menggunakan peta ini\n\nMulailah dari input yang tersedia, lalu ikuti keputusan, hasil kerja dan bukti pada setiap langkah. Untuk pekerjaan nyata, cocokkan dengan struktur, kewenangan dan ketentuan perusahaan yang berlaku.\n\nIndikator, kasus dan dokumen kerja",
        "blocks": [
         {
-         "type": "p",
-         "text": "Petakan as-is"
-        },
-        {
-         "type": "p",
-         "text": "Desain to-be"
-        },
-        {
-         "type": "p",
-         "text": "Kendalikan perubahan"
-        },
-        {
-         "type": "p",
-         "text": "Uji manfaat"
+         "type": "flow",
+         "steps": [
+          "Petakan as-is",
+          "Desain to-be",
+          "Kendalikan perubahan",
+          "Uji manfaat"
+         ]
         },
         {
          "type": "p",
@@ -1104,20 +1097,13 @@
        "content": "Pemetaan kebutuhan\n\nRancang program\n\nLaksanakan\n\nUkur dampak\n\nGambar 02.1 — Peta proses konseptual. Urutan dapat berbeda pada prosedur aktual.\n\n1 Pemetaan pemangku kepentingan\n\nIdentifikasi masyarakat sekitar, pelanggan, pekerja, pemerintah, tenant dan media. Kelompokkan isu lingkungan, sosial dan tata kelola; jangan menyimpulkan bahwa semua kelompok memiliki kebutuhan yang sama.\n\n2 Perencanaan TJSL\n\nTetapkan baseline, penerima manfaat, kriteria pemilihan, anggaran, output, outcome dan penanggung jawab. Program lingkungan, pendidikan dan pemberdayaan usaha memiliki ukuran hasil yang berbeda.\n\n3 Pelaksanaan dan komunikasi\n\nDokumentasikan penerima manfaat, transaksi anggaran dan bukti kegiatan. Pastikan komunikasi publik tidak melebihkan hasil dan tidak membocorkan informasi pribadi.\n\n4 Evaluasi dampak\n\nBandingkan sebelum-sesudah dan pertimbangkan faktor eksternal, kontribusi mitra, perubahan yang mungkin terjadi tanpa program, serta keberlanjutan manfaat. Laporkan juga keterbatasan data.\n\nCara menggunakan peta ini\n\nMulailah dari input yang tersedia, lalu ikuti keputusan, hasil kerja dan bukti pada setiap langkah. Untuk pekerjaan nyata, cocokkan dengan struktur, kewenangan dan ketentuan perusahaan yang berlaku.\n\nIndikator, kasus dan dokumen kerja",
        "blocks": [
         {
-         "type": "p",
-         "text": "Pemetaan kebutuhan"
-        },
-        {
-         "type": "p",
-         "text": "Rancang program"
-        },
-        {
-         "type": "p",
-         "text": "Laksanakan"
-        },
-        {
-         "type": "p",
-         "text": "Ukur dampak"
+         "type": "flow",
+         "steps": [
+          "Pemetaan kebutuhan",
+          "Rancang program",
+          "Laksanakan",
+          "Ukur dampak"
+         ]
         },
         {
          "type": "p",
@@ -1658,20 +1644,13 @@
        "content": "Identifikasi kebutuhan\n\nUji kelayakan\n\nBangun dan operasikan\n\nEvaluasi nilai\n\nGambar 01.1 — Peta proses konseptual. Urutan dapat berbeda pada prosedur aktual.\n\n1 Kebutuhan konektivitas\n\nPetakan pusat permukiman, industri dan logistik, kebutuhan waktu perjalanan, serta hubungan dengan jaringan jalan yang sudah ada. Bedakan kebutuhan masyarakat dari peluang pendapatan.\n\n2 Kelayakan dan pendanaan\n\nBandingkan biaya pembangunan, potensi volume lalu lintas, tarif, masa pengusahaan, biaya operasi, dan risiko. Pertimbangkan pilihan membangun atau mengakuisisi ruas.\n\n3 Operasi dan pelayanan\n\nSaat ruas dibuka, transaksi harus dapat dipertanggungjawabkan, kondisi jalan dipantau, petugas siap menangani kejadian, dan pelanggan mendapatkan informasi yang relevan.\n\n4 Evaluasi manfaat\n\nGunakan volume, waktu tempuh, kualitas layanan, arus kas, dan dampak sosial-lingkungan bersama-sama. Lakukan perbaikan berdasarkan penyebab masalah, bukan sekadar mengejar satu indikator.\n\nCara menggunakan peta ini\n\nMulailah dari input yang tersedia, lalu ikuti keputusan, hasil kerja dan bukti pada setiap langkah. Untuk pekerjaan nyata, cocokkan dengan struktur, kewenangan dan ketentuan perusahaan yang berlaku.\n\nIndikator, kasus dan dokumen kerja",
        "blocks": [
         {
-         "type": "p",
-         "text": "Identifikasi kebutuhan"
-        },
-        {
-         "type": "p",
-         "text": "Uji kelayakan"
-        },
-        {
-         "type": "p",
-         "text": "Bangun dan operasikan"
-        },
-        {
-         "type": "p",
-         "text": "Evaluasi nilai"
+         "type": "flow",
+         "steps": [
+          "Identifikasi kebutuhan",
+          "Uji kelayakan",
+          "Bangun dan operasikan",
+          "Evaluasi nilai"
+         ]
         },
         {
          "type": "p",
@@ -1849,6 +1828,70 @@
        "children": []
       }
      ]
+    },
+    {
+     "id": "d1-4-modul26",
+     "title": "Sintesis lintas fungsi dan glosarium — Modul JET 2026",
+     "content": "Bagaimana semua unit saling terhubung\n\nSatu keputusan bisnis dapat memengaruhi banyak fungsi. TPD menilai peluang pengembangan; fungsi bisnis konsesi mengelola kinerja dan portofolio; Corfin menilai pendanaan; ATA mencatat peristiwa bisnis; JMTO dan JMTM menjaga kualitas operasi serta kondisi aset; JMRB dan NCB mengembangkan nilai tambahan. CCO, STO, TI, HC, PFA, LCO dan RQHSE memberi dukungan sesuai kewenangan. Hubungan ini adalah peta belajar, bukan bagan organisasi resmi.\n\nKasus integratif: peningkatan layanan pada koridor tol\n\nIlustrasi: koridor mengalami lonjakan volume, keluhan transaksi, peningkatan kerusakan perkerasan dan kepadatan rest area. Tim pertama-tama menyepakati tujuan: keselamatan, kelancaran, akurasi transaksi dan kualitas layanan. OMM/JMTO memetakan kondisi lalu lintas serta kejadian; JMTM mengkaji kondisi aset; JMRB mengevaluasi kapasitas fasilitas; CBP menilai dampak pendapatan dan pilihan program; Corfin dan ATA menilai biaya serta pencatatan. TI menyatukan indikator dan menguji akurasi data, STO membantu pengelolaan perubahan, HC menyiapkan kompetensi, PFA membantu pengadaan, LCO dan RQHSE menelaah kewajiban dan risiko, CCO membantu komunikasi sesuai kewenangan.\n\nUrutan kerja proyek digital (ilustrasi)\n\n1. Definisikan masalah dan baseline. 2. Petakan proses, pemangku kepentingan, data dan kontrol. 3. Susun kebutuhan, alternatif, manfaat, biaya serta risiko. 4. Tetapkan lingkup, jadwal, RASCI dan acceptance criteria.\n\n5. Kembangkan atau adakan solusi sesuai kewenangan. 6. Lakukan SIT, UAT dan pemeriksaan keamanan. 7.\n\nRilis, sosialisasikan dan siapkan pemulihan. 8. Pantau manfaat, layanan, risiko serta tindak lanjut.\n\nLatihan integratif\n\nJika dashboard menunjukkan volume naik tetapi pendapatan turun, periksa definisi indikator, golongan kendaraan, tarif, diskon, sistem transaksi, cut-off dan settlement. Jangan langsung menyimpulkan sistem salah atau kinerja menurun. Jika data tidak konsisten, dokumentasikan selisih dan lakukan rekonsiliasi dengan pemilik data. Jika perubahan proses diperlukan, pastikan kontrol, kewenangan dan risiko tetap diperhatikan.\n\nREFERENSI BELAJAR\n\nGlosarium istilah utama\n\nBUJT / PPJT — Badan Usaha Jalan Tol / Perjanjian Pengusahaan Jalan Tol. KPBU / SPM — Kerja Sama Pemerintah dengan Badan Usaha / Standar Pelayanan Minimal. Greenfield / Brownfield — Pengembangan proyek baru / investasi pada aset atau proyek yang sudah ada. CAPEX / OPEX — Pengeluaran modal / biaya operasional. IRR / EBITDA — Tingkat pengembalian internal / laba sebelum bunga, pajak, depresiasi dan amortisasi. DSCR / ICR — Rasio kemampuan memenuhi pembayaran utang / rasio penutupan beban bunga. ESG / TJSL / SROI — Lingkungan, sosial, tata kelola / tanggung jawab sosial dan lingkungan / nilai manfaat sosial dibandingkan investasi. CX / PoC — Pengalaman pelanggan / pembuktian konsep. RASCI / RCM — Matriks pembagian peran / matriks risiko dan kontrol. RJPP / RKAP / RUP — Rencana Jangka Panjang Perusahaan / Rencana Kerja dan Anggaran Perusahaan / Rencana Umum Pengadaan. SIT / UAT / SLA — System Integration Testing / User Acceptance Testing / Service Level Agreement. RTO / RPO — Sasaran waktu pemulihan / batas kehilangan data yang ditoleransi. SLFF / MLFF / OBU — Single Lane Free Flow / Multi Lane Free Flow / On Board Unit. ODOL / WIM — Over Dimension Over Loading / Weigh in Motion. IRI / PCI / FWD / SFC — Kerataan / kondisi perkerasan / pengukuran lendutan / koefisien gesekan. HCD / HCS / JMLI — Human Capital Development / Human Capital Services / Jasa Marga Learning Institute. SoD / WBS — Segregation of Duties / Whistleblowing System. Definisi diringkas untuk pembelajaran. Istilah internal dan singkatan yang belum terkonfirmasi pada materi tidak dikembangkan menjadi nomenklatur resmi.",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Bagaimana semua unit saling terhubung"
+      },
+      {
+       "type": "p",
+       "text": "Satu keputusan bisnis dapat memengaruhi banyak fungsi. TPD menilai peluang pengembangan; fungsi bisnis konsesi mengelola kinerja dan portofolio; Corfin menilai pendanaan; ATA mencatat peristiwa bisnis; JMTO dan JMTM menjaga kualitas operasi serta kondisi aset; JMRB dan NCB mengembangkan nilai tambahan. CCO, STO, TI, HC, PFA, LCO dan RQHSE memberi dukungan sesuai kewenangan. Hubungan ini adalah peta belajar, bukan bagan organisasi resmi."
+      },
+      {
+       "type": "p",
+       "text": "Kasus integratif: peningkatan layanan pada koridor tol"
+      },
+      {
+       "type": "p",
+       "text": "Ilustrasi: koridor mengalami lonjakan volume, keluhan transaksi, peningkatan kerusakan perkerasan dan kepadatan rest area. Tim pertama-tama menyepakati tujuan: keselamatan, kelancaran, akurasi transaksi dan kualitas layanan. OMM/JMTO memetakan kondisi lalu lintas serta kejadian; JMTM mengkaji kondisi aset; JMRB mengevaluasi kapasitas fasilitas; CBP menilai dampak pendapatan dan pilihan program; Corfin dan ATA menilai biaya serta pencatatan. TI menyatukan indikator dan menguji akurasi data, STO membantu pengelolaan perubahan, HC menyiapkan kompetensi, PFA membantu pengadaan, LCO dan RQHSE menelaah kewajiban dan risiko, CCO membantu komunikasi sesuai kewenangan."
+      },
+      {
+       "type": "p",
+       "text": "Urutan kerja proyek digital (ilustrasi)"
+      },
+      {
+       "type": "ol",
+       "items": [
+        "Definisikan masalah dan baseline. 2. Petakan proses, pemangku kepentingan, data dan kontrol. 3. Susun kebutuhan, alternatif, manfaat, biaya serta risiko. 4. Tetapkan lingkup, jadwal, RASCI dan acceptance criteria."
+       ]
+      },
+      {
+       "type": "ol",
+       "items": [
+        "Kembangkan atau adakan solusi sesuai kewenangan. 6. Lakukan SIT, UAT dan pemeriksaan keamanan. 7."
+       ]
+      },
+      {
+       "type": "p",
+       "text": "Rilis, sosialisasikan dan siapkan pemulihan. 8. Pantau manfaat, layanan, risiko serta tindak lanjut."
+      },
+      {
+       "type": "p",
+       "text": "Latihan integratif"
+      },
+      {
+       "type": "p",
+       "text": "Jika dashboard menunjukkan volume naik tetapi pendapatan turun, periksa definisi indikator, golongan kendaraan, tarif, diskon, sistem transaksi, cut-off dan settlement. Jangan langsung menyimpulkan sistem salah atau kinerja menurun. Jika data tidak konsisten, dokumentasikan selisih dan lakukan rekonsiliasi dengan pemilik data. Jika perubahan proses diperlukan, pastikan kontrol, kewenangan dan risiko tetap diperhatikan."
+      },
+      {
+       "type": "p",
+       "text": "REFERENSI BELAJAR"
+      },
+      {
+       "type": "p",
+       "text": "Glosarium istilah utama"
+      },
+      {
+       "type": "p",
+       "text": "BUJT / PPJT — Badan Usaha Jalan Tol / Perjanjian Pengusahaan Jalan Tol. KPBU / SPM — Kerja Sama Pemerintah dengan Badan Usaha / Standar Pelayanan Minimal. Greenfield / Brownfield — Pengembangan proyek baru / investasi pada aset atau proyek yang sudah ada. CAPEX / OPEX — Pengeluaran modal / biaya operasional. IRR / EBITDA — Tingkat pengembalian internal / laba sebelum bunga, pajak, depresiasi dan amortisasi. DSCR / ICR — Rasio kemampuan memenuhi pembayaran utang / rasio penutupan beban bunga. ESG / TJSL / SROI — Lingkungan, sosial, tata kelola / tanggung jawab sosial dan lingkungan / nilai manfaat sosial dibandingkan investasi. CX / PoC — Pengalaman pelanggan / pembuktian konsep. RASCI / RCM — Matriks pembagian peran / matriks risiko dan kontrol. RJPP / RKAP / RUP — Rencana Jangka Panjang Perusahaan / Rencana Kerja dan Anggaran Perusahaan / Rencana Umum Pengadaan. SIT / UAT / SLA — System Integration Testing / User Acceptance Testing / Service Level Agreement. RTO / RPO — Sasaran waktu pemulihan / batas kehilangan data yang ditoleransi. SLFF / MLFF / OBU — Single Lane Free Flow / Multi Lane Free Flow / On Board Unit. ODOL / WIM — Over Dimension Over Loading / Weigh in Motion. IRI / PCI / FWD / SFC — Kerataan / kondisi perkerasan / pengukuran lendutan / koefisien gesekan. HCD / HCS / JMLI — Human Capital Development / Human Capital Services / Jasa Marga Learning Institute. SoD / WBS — Segregation of Duties / Whistleblowing System. Definisi diringkas untuk pembelajaran. Istilah internal dan singkatan yang belum terkonfirmasi pada materi tidak dikembangkan menjadi nomenklatur resmi."
+      }
+     ],
+     "children": []
     }
    ],
    "updatedAt": "2026-12-01T21:18:43.191551"
@@ -2090,20 +2133,13 @@
        "content": "Baca PPJT\n\nProyeksi traffic\n\nHitung arus kas\n\nUji skenario\n\nGambar 04.1 — Peta proses konseptual. Urutan dapat berbeda pada prosedur aktual.\n\n1 Lingkup pengusahaan\n\nPahami masa konsesi, hak pemungutan tarif, kewajiban pelayanan, pembangunan tambahan, dan mekanisme perubahan kontrak. Rujuk dokumen yang sah sebelum menilai opsi tarif atau akses baru.\n\n2 Segmentasi pengguna\n\nKelompokkan perjalanan komuter, angkutan barang, perjalanan bisnis dan rekreasi; analisis biaya total perjalanan, waktu yang dihemat, pilihan rute serta kebutuhan yang belum terpenuhi.\n\n3 Proyeksi keuangan\n\nPisahkan pendapatan bruto, biaya operasi, pemeliharaan, investasi, pajak, dan pembayaran utang. Gunakan cash flow sesuai tujuan analisis; jangan mencampur laba akuntansi dengan kas.\n\n4 Uji sensitivitas\n\nUbah asumsi traffic, tarif, waktu pembukaan, biaya investasi dan bunga. Tentukan skenario yang menimbulkan tekanan likuiditas serta tindakan bila proyeksi tidak tercapai.\n\nCara menggunakan peta ini\n\nMulailah dari input yang tersedia, lalu ikuti keputusan, hasil kerja dan bukti pada setiap langkah. Untuk pekerjaan nyata, cocokkan dengan struktur, kewenangan dan ketentuan perusahaan yang berlaku.\n\nIndikator, kasus dan dokumen kerja",
        "blocks": [
         {
-         "type": "p",
-         "text": "Baca PPJT"
-        },
-        {
-         "type": "p",
-         "text": "Proyeksi traffic"
-        },
-        {
-         "type": "p",
-         "text": "Hitung arus kas"
-        },
-        {
-         "type": "p",
-         "text": "Uji skenario"
+         "type": "flow",
+         "steps": [
+          "Baca PPJT",
+          "Proyeksi traffic",
+          "Hitung arus kas",
+          "Uji skenario"
+         ]
         },
         {
          "type": "p",
@@ -2535,20 +2571,13 @@
        "content": "Inventaris aset\n\nUji valuasi\n\nSiapkan transaksi\n\nPantau portofolio\n\nGambar 05.1 — Peta proses konseptual. Urutan dapat berbeda pada prosedur aktual.\n\n1 Inventarisasi\n\nIdentifikasi ruas, BUJT, saham, hak pengusahaan, kontrak utang, aset dan kewajiban. Pisahkan panjang ruas dari porsi kepemilikan; satu entitas dapat memiliki beberapa ruas.\n\n2 Analisis struktur\n\nBandingkan kebutuhan pendanaan, nilai aset, prospek arus kas, hak pemegang saham dan risiko. Spin-off, divestasi sebagian, penambahan modal dan pinjaman memiliki konsekuensi berbeda.\n\n3 Pelaksanaan\n\nLakukan due diligence legal, pajak, keuangan, teknik, dan data; pastikan persetujuan, pengalihan kontrak, tata kelola serta integrasi sistem sesuai perjanjian dan ketentuan.\n\n4 Pemantauan\n\nGunakan laporan konsolidasi, kinerja ruas, covenant, kebutuhan CAPEX, kemampuan distribusi dividen, dan risiko koridor. Periksa apakah kinerja meningkat setelah restrukturisasi.\n\nCara menggunakan peta ini\n\nMulailah dari input yang tersedia, lalu ikuti keputusan, hasil kerja dan bukti pada setiap langkah. Untuk pekerjaan nyata, cocokkan dengan struktur, kewenangan dan ketentuan perusahaan yang berlaku.\n\nIndikator, kasus dan dokumen kerja",
        "blocks": [
         {
-         "type": "p",
-         "text": "Inventaris aset"
-        },
-        {
-         "type": "p",
-         "text": "Uji valuasi"
-        },
-        {
-         "type": "p",
-         "text": "Siapkan transaksi"
-        },
-        {
-         "type": "p",
-         "text": "Pantau portofolio"
+         "type": "flow",
+         "steps": [
+          "Inventaris aset",
+          "Uji valuasi",
+          "Siapkan transaksi",
+          "Pantau portofolio"
+         ]
         },
         {
          "type": "p",
@@ -3071,20 +3100,13 @@
        "content": "Screening\n\nFeasibility\n\nKonstruksi\n\nOperasi\n\nGambar 06.1 — Peta proses konseptual. Urutan dapat berbeda pada prosedur aktual.\n\n1 Screening\n\nIdentifikasi konektivitas, kebutuhan pasar, lokasi, peluang tender/akuisisi, hambatan awal lahan dan lingkungan. Hentikan atau ubah proyek jika hambatan utama belum memiliki jalan keluar.\n\n2 Feasibility\n\nPeriksa trase alternatif, proyeksi demand, geoteknik, desain awal, CAPEX, OPEX, regulasi, pendanaan, manfaat sosial, konsultasi, serta potensi risiko. Dokumentasikan asumsi dan sensitivitas.\n\n3 Konstruksi\n\nKelola pengadaan tanah, desain rinci, kontrak, izin, kualitas, keselamatan, perubahan lingkup, jadwal dan biaya. Laporan progres harus didukung bukti, bukan hanya persentase yang diisi manual.\n\n4 Serah terima dan operasi\n\nUji kelayakan fungsi, kelengkapan dokumen, aset, kesiapan transaksi, pelayanan dan pemeliharaan. Tutup temuan kritis sebelum pembukaan sesuai keputusan pihak berwenang.\n\nCara menggunakan peta ini\n\nMulailah dari input yang tersedia, lalu ikuti keputusan, hasil kerja dan bukti pada setiap langkah. Untuk pekerjaan nyata, cocokkan dengan struktur, kewenangan dan ketentuan perusahaan yang berlaku.\n\nIndikator, kasus dan dokumen kerja",
        "blocks": [
         {
-         "type": "p",
-         "text": "Screening"
-        },
-        {
-         "type": "p",
-         "text": "Feasibility"
-        },
-        {
-         "type": "p",
-         "text": "Konstruksi"
-        },
-        {
-         "type": "p",
-         "text": "Operasi"
+         "type": "flow",
+         "steps": [
+          "Screening",
+          "Feasibility",
+          "Konstruksi",
+          "Operasi"
+         ]
         },
         {
          "type": "p",
@@ -3568,20 +3590,13 @@
        "content": "Pahami pengunjung\n\nRancang fasilitas\n\nKelola tenant\n\nEvaluasi layanan\n\nGambar 07.1 — Peta proses konseptual. Urutan dapat berbeda pada prosedur aktual.\n\n1 Pemetaan permintaan\n\nAnalisis volume kunjungan, pola waktu berhenti, arah perjalanan, kapasitas parkir, kebutuhan fasilitas dan karakteristik tenant. Bedakan kendaraan yang melintas dari pengunjung aktual.\n\n2 Desain fasilitas\n\nTata sirkulasi kendaraan dan pejalan kaki, toilet, tempat istirahat, aksesibilitas, kebersihan, area layanan serta ruang usaha. Kebutuhan keselamatan dan pelayanan menjadi batas desain komersial.\n\n3 Kelola usaha\n\nAtur seleksi tenant, kontrak sewa, layanan bersama, promosi, pengawasan utilitas dan perawatan. Jaga kesempatan UMKM sesuai kebijakan yang berlaku.\n\n4 Evaluasi\n\nGabungkan data okupansi, pendapatan, biaya layanan, keluhan dan pengunjung. Gunakan pola ini untuk menentukan jadwal petugas, peremajaan dan komposisi tenant.\n\nCara menggunakan peta ini\n\nMulailah dari input yang tersedia, lalu ikuti keputusan, hasil kerja dan bukti pada setiap langkah. Untuk pekerjaan nyata, cocokkan dengan struktur, kewenangan dan ketentuan perusahaan yang berlaku.\n\nIndikator, kasus dan dokumen kerja",
        "blocks": [
         {
-         "type": "p",
-         "text": "Pahami pengunjung"
-        },
-        {
-         "type": "p",
-         "text": "Rancang fasilitas"
-        },
-        {
-         "type": "p",
-         "text": "Kelola tenant"
-        },
-        {
-         "type": "p",
-         "text": "Evaluasi layanan"
+         "type": "flow",
+         "steps": [
+          "Pahami pengunjung",
+          "Rancang fasilitas",
+          "Kelola tenant",
+          "Evaluasi layanan"
+         ]
         },
         {
          "type": "p",
@@ -3983,20 +3998,13 @@
        "content": "Tentukan arah\n\nKontrak layanan\n\nMonitor kinerja\n\nEvaluasi investasi\n\nGambar 08.1 — Peta proses konseptual. Urutan dapat berbeda pada prosedur aktual.\n\n1 Arah portofolio\n\nHolding menilai strategi bisnis, kebutuhan modal, potensi pasar dan kesinambungan kompetensi. Bedakan peran pembina dari unit yang bertanggung jawab mengeksekusi layanan.\n\n2 Kontrak dan SLA\n\nDefinisikan ruang lingkup layanan, standar hasil, biaya, hak akses data, penanganan insiden dan mekanisme evaluasi. SLA tidak cukup hanya menyebut target umum tanpa cara pengukuran.\n\n3 Monitoring\n\nBandingkan biaya, kualitas, kapasitas dan pendapatan anak perusahaan dengan target serta kondisi aktual. Transaksi antarpihak perlu ditelusuri untuk memahami manfaat pada tingkat grup.\n\n4 Evaluasi produk\n\nUji adopsi, kebutuhan pelanggan, biaya pemeliharaan, keandalan, potensi pasar eksternal, risiko hukum dan keamanan. Putuskan apakah perlu memperbaiki, memperluas atau menghentikan produk.\n\nCara menggunakan peta ini\n\nMulailah dari input yang tersedia, lalu ikuti keputusan, hasil kerja dan bukti pada setiap langkah. Untuk pekerjaan nyata, cocokkan dengan struktur, kewenangan dan ketentuan perusahaan yang berlaku.\n\nIndikator, kasus dan dokumen kerja",
        "blocks": [
         {
-         "type": "p",
-         "text": "Tentukan arah"
-        },
-        {
-         "type": "p",
-         "text": "Kontrak layanan"
-        },
-        {
-         "type": "p",
-         "text": "Monitor kinerja"
-        },
-        {
-         "type": "p",
-         "text": "Evaluasi investasi"
+         "type": "flow",
+         "steps": [
+          "Tentukan arah",
+          "Kontrak layanan",
+          "Monitor kinerja",
+          "Evaluasi investasi"
+         ]
         },
         {
          "type": "p",
@@ -4517,20 +4525,13 @@
        "content": "Kebutuhan bisnis\n\nDesain dan build\n\nUji dan rilis\n\nOperasi dan evaluasi\n\nGambar 09.1 — Peta proses konseptual. Urutan dapat berbeda pada prosedur aktual.\n\n1 Kebutuhan\n\nIdentifikasi masalah, pengguna, tujuan, kebutuhan fungsional/nonfungsional, data, proses dan batasan. BRD mengikat solusi dengan manfaat, bukan sekadar daftar fitur.\n\n2 Desain dan build\n\nFSD menjelaskan perilaku sistem, alur layar dan aturan bisnis; desain teknis menjelaskan integrasi, database, keamanan, kinerja dan pemulihan. Kelola versi, konfigurasi dan perubahan lingkup.\n\n3 Pengujian dan rilis\n\nSIT menguji integrasi sistem; UAT menguji kesesuaian kebutuhan pengguna; uji keamanan dan kinerja memeriksa risiko. Persiapkan migrasi, rollback, persetujuan rilis dan pelatihan.\n\n4 Operasi\n\nPantau ketersediaan, insiden, kualitas data, perubahan, backup, kapasitas dan adopsi. Temuan produksi ditangani melalui proses incident/problem/change yang terkoordinasi.\n\nCara menggunakan peta ini\n\nMulailah dari input yang tersedia, lalu ikuti keputusan, hasil kerja dan bukti pada setiap langkah. Untuk pekerjaan nyata, cocokkan dengan struktur, kewenangan dan ketentuan perusahaan yang berlaku.\n\nIndikator, kasus dan dokumen kerja",
        "blocks": [
         {
-         "type": "p",
-         "text": "Kebutuhan bisnis"
-        },
-        {
-         "type": "p",
-         "text": "Desain dan build"
-        },
-        {
-         "type": "p",
-         "text": "Uji dan rilis"
-        },
-        {
-         "type": "p",
-         "text": "Operasi dan evaluasi"
+         "type": "flow",
+         "steps": [
+          "Kebutuhan bisnis",
+          "Desain dan build",
+          "Uji dan rilis",
+          "Operasi dan evaluasi"
+         ]
         },
         {
          "type": "p",
@@ -5225,20 +5226,13 @@
        "content": "Peta kompetensi\n\nRencana belajar\n\nPraktik dan umpan balik\n\nBukti penguasaan\n\nGambar 10.1 — Peta proses konseptual. Urutan dapat berbeda pada prosedur aktual.\n\n1 Peta kompetensi\n\nIdentifikasi kemampuan yang dibutuhkan peran dan bandingkan dengan kemampuan saat ini. Pilih kesenjangan yang berdampak pada pekerjaan, bukan sekadar topik yang populer.\n\n2 Rencana belajar\n\nTetapkan sasaran yang dapat diukur. Gunakan kerangka 70:20:10 sebagai panduan kombinasi penugasan, coaching dan kelas; tidak harus persis sebagai pembagian jam.\n\n3 Praktik\n\nSelama rotasi, pahami proses dan stakeholder, kerjakan tugas dengan supervisi, catat kesulitan dan minta masukan. Amati bagaimana keputusan dibuat dan kontrol dijalankan.\n\n4 Evaluasi\n\nTunjukkan hasil pekerjaan yang dapat ditinjau, refleksi, dan perbaikan setelah umpan balik. Catat perkembangan pada sistem pembelajaran yang berlaku dan rencanakan kompetensi berikutnya.\n\nCara menggunakan peta ini\n\nMulailah dari input yang tersedia, lalu ikuti keputusan, hasil kerja dan bukti pada setiap langkah. Untuk pekerjaan nyata, cocokkan dengan struktur, kewenangan dan ketentuan perusahaan yang berlaku.\n\nIndikator, kasus dan dokumen kerja",
        "blocks": [
         {
-         "type": "p",
-         "text": "Peta kompetensi"
-        },
-        {
-         "type": "p",
-         "text": "Rencana belajar"
-        },
-        {
-         "type": "p",
-         "text": "Praktik dan umpan balik"
-        },
-        {
-         "type": "p",
-         "text": "Bukti penguasaan"
+         "type": "flow",
+         "steps": [
+          "Peta kompetensi",
+          "Rencana belajar",
+          "Praktik dan umpan balik",
+          "Bukti penguasaan"
+         ]
         },
         {
          "type": "p",
@@ -5512,20 +5506,13 @@
        "content": "Tentukan kebutuhan\n\nPeriksa kelayakan\n\nJalankan studi\n\nTerapkan hasil\n\nGambar 25.1 — Peta proses konseptual. Urutan dapat berbeda pada prosedur aktual.\n\n1 Kebutuhan\n\nIdentifikasi persoalan perusahaan dan kompetensi yang perlu diperkuat. Pilih bidang studi berdasarkan relevansi, kualitas program, kesiapan peserta dan potensi penerapan hasil.\n\n2 Kelayakan\n\nPeriksa status, masa kerja, jenjang, riwayat beasiswa, batas usia, dokumen akademik, bahasa, persetujuan, pembiayaan, ikatan dinas dan ketentuan lain pada aturan resmi.\n\n3 Pelaksanaan\n\nKelola jadwal studi, target akademik, laporan kemajuan, biaya, perizinan, status penugasan dan risiko keterlambatan. Eskalasikan perubahan sesuai prosedur, bukan setelah masalah menjadi besar.\n\n4 Penerapan\n\nSusun rencana transfer pengetahuan, tesis yang relevan, hasil riset yang aman untuk dibagikan dan kontribusi setelah lulus. Pengembangan karier tetap mengikuti mekanisme organisasi.\n\nCara menggunakan peta ini\n\nMulailah dari input yang tersedia, lalu ikuti keputusan, hasil kerja dan bukti pada setiap langkah. Untuk pekerjaan nyata, cocokkan dengan struktur, kewenangan dan ketentuan perusahaan yang berlaku.\n\nIndikator, kasus dan dokumen kerja",
        "blocks": [
         {
-         "type": "p",
-         "text": "Tentukan kebutuhan"
-        },
-        {
-         "type": "p",
-         "text": "Periksa kelayakan"
-        },
-        {
-         "type": "p",
-         "text": "Jalankan studi"
-        },
-        {
-         "type": "p",
-         "text": "Terapkan hasil"
+         "type": "flow",
+         "steps": [
+          "Tentukan kebutuhan",
+          "Periksa kelayakan",
+          "Jalankan studi",
+          "Terapkan hasil"
+         ]
         },
         {
          "type": "p",
@@ -6359,20 +6346,13 @@
        "content": "Deteksi kendaraan\n\nHitung tarif\n\nValidasi pembayaran\n\nLayanan dan penanganan\n\nGambar 11.1 — Peta proses konseptual. Urutan dapat berbeda pada prosedur aktual.\n\n1 Identifikasi\n\nPada sistem elektronik berpalang, kendaraan melakukan transaksi pada titik layanan. Pada free flow, teknologi identifikasi dan penagihan dapat berbeda; bedakan jumlah lajur dari keberadaan palang.\n\n2 Tarif\n\nSistem terbuka pada prinsipnya mengenakan tarif yang ditetapkan pada titik tertentu; sistem tertutup menggunakan data masuk-keluar untuk menghitung tarif menurut asal-tujuan dan golongan sesuai desain tarif ruas.\n\n3 Validasi\n\nCatat transaksi, status pembayaran, golongan, identifikasi dan pengecualian. Sistem nonbarrier membutuhkan mekanisme untuk transaksi gagal, data kendaraan, perlindungan data dan penegakan yang sah.\n\n4 Layanan\n\nMonitor antrian, kepadatan, kecelakaan dan kapasitas; koordinasikan informasi, petugas dan rekayasa lalu lintas sesuai prosedur. Kecepatan transaksi tidak boleh mengabaikan keselamatan.\n\nCara menggunakan peta ini\n\nMulailah dari input yang tersedia, lalu ikuti keputusan, hasil kerja dan bukti pada setiap langkah. Untuk pekerjaan nyata, cocokkan dengan struktur, kewenangan dan ketentuan perusahaan yang berlaku.\n\nIndikator, kasus dan dokumen kerja",
        "blocks": [
         {
-         "type": "p",
-         "text": "Deteksi kendaraan"
-        },
-        {
-         "type": "p",
-         "text": "Hitung tarif"
-        },
-        {
-         "type": "p",
-         "text": "Validasi pembayaran"
-        },
-        {
-         "type": "p",
-         "text": "Layanan dan penanganan"
+         "type": "flow",
+         "steps": [
+          "Deteksi kendaraan",
+          "Hitung tarif",
+          "Validasi pembayaran",
+          "Layanan dan penanganan"
+         ]
         },
         {
          "type": "p",
@@ -7075,20 +7055,13 @@
        "content": "Peristiwa bisnis\n\nValidasi dokumen\n\nPencatatan\n\nRekonsiliasi\n\nGambar 12.1 — Peta proses konseptual. Urutan dapat berbeda pada prosedur aktual.\n\n1 Identifikasi\n\nPahami apakah aktivitas terkait konstruksi, hak pengusahaan, operasi, pemeliharaan atau pendanaan. Perlakuan akuntansi bergantung perjanjian dan standar yang relevan.\n\n2 Validasi\n\nHubungkan kontrak, progres, berita acara, transaksi, estimasi traffic, tagihan, bukti pembayaran dan persetujuan. Bedakan estimasi dari nilai aktual.\n\n3 Pencatatan\n\nAkun, periode, nilai, entitas dan pusat biaya harus tepat; perlakuan aset konsesi, amortisasi, provisi dan pendapatan mengacu kebijakan akuntansi yang berlaku.\n\n4 Rekonsiliasi\n\nBandingkan subledger dengan GL, laporan operasional dan kas/settlement. Investigasi selisih, lakukan koreksi berotorisasi, dan simpan audit trail sebelum tutup buku.\n\nCara menggunakan peta ini\n\nMulailah dari input yang tersedia, lalu ikuti keputusan, hasil kerja dan bukti pada setiap langkah. Untuk pekerjaan nyata, cocokkan dengan struktur, kewenangan dan ketentuan perusahaan yang berlaku.\n\nIndikator, kasus dan dokumen kerja",
        "blocks": [
         {
-         "type": "p",
-         "text": "Peristiwa bisnis"
-        },
-        {
-         "type": "p",
-         "text": "Validasi dokumen"
-        },
-        {
-         "type": "p",
-         "text": "Pencatatan"
-        },
-        {
-         "type": "p",
-         "text": "Rekonsiliasi"
+         "type": "flow",
+         "steps": [
+          "Peristiwa bisnis",
+          "Validasi dokumen",
+          "Pencatatan",
+          "Rekonsiliasi"
+         ]
         },
         {
          "type": "p",
@@ -7911,20 +7884,13 @@
        "content": "Kumpulkan data\n\nKalibrasi\n\nSimulasi\n\nTerapkan dan pantau\n\nGambar 13.1 — Peta proses konseptual. Urutan dapat berbeda pada prosedur aktual.\n\n1 Data kondisi dan demand\n\nGunakan survei aset, sensor, traffic count, asal-tujuan, jaringan jalan dan data aktivitas yang relevan. Catat lokasi, satuan, waktu, kondisi alat dan data yang hilang.\n\n2 Model dan kalibrasi\n\nEmpat tahap konseptual meliputi pembangkitan, distribusi, pilihan moda dan pembebanan jaringan. Kalibrasi parameter dengan data aktual; modifikasi internal tidak diasumsikan sama dengan model umum.\n\n3 Simulasi\n\nBandingkan skenario akses, pertumbuhan, tarif yang sah, kapasitas dan perubahan jaringan. Pisahkan skenario dasar, optimistis dan stres. Uji sensitivitas terhadap asumsi dominan.\n\n4 Penerapan\n\nProyeksi dapat menjadi masukan perencanaan konsesi, investasi, operasi dan akuntansi. Hasil model bukan kebenaran pasti; bandingkan dengan realisasi dan perbarui saat kondisi berubah.\n\nCara menggunakan peta ini\n\nMulailah dari input yang tersedia, lalu ikuti keputusan, hasil kerja dan bukti pada setiap langkah. Untuk pekerjaan nyata, cocokkan dengan struktur, kewenangan dan ketentuan perusahaan yang berlaku.\n\nIndikator, kasus dan dokumen kerja",
        "blocks": [
         {
-         "type": "p",
-         "text": "Kumpulkan data"
-        },
-        {
-         "type": "p",
-         "text": "Kalibrasi"
-        },
-        {
-         "type": "p",
-         "text": "Simulasi"
-        },
-        {
-         "type": "p",
-         "text": "Terapkan dan pantau"
+         "type": "flow",
+         "steps": [
+          "Kumpulkan data",
+          "Kalibrasi",
+          "Simulasi",
+          "Terapkan dan pantau"
+         ]
         },
         {
          "type": "p",
@@ -8515,20 +8481,13 @@
        "content": "Deteksi\n\nVerifikasi\n\nKoordinasi\n\nTutup dan evaluasi\n\nGambar 14.1 — Peta proses konseptual. Urutan dapat berbeda pada prosedur aktual.\n\n1 Deteksi\n\nCCTV, sensor, laporan petugas dan pelanggan dapat menjadi sumber kejadian. Catat lokasi, waktu, arah, jenis kejadian, serta tingkat kepastian informasi.\n\n2 Verifikasi\n\nOperator mengonfirmasi melalui sumber yang layak, menentukan prioritas sesuai SOP dan mencegah duplikasi tiket. Informasi belum pasti tidak disebarluaskan sebagai fakta.\n\n3 Koordinasi\n\nSampaikan informasi kepada petugas dan pihak berwenang sesuai kewenangan. Gunakan kanal pelanggan seperti DMS, aplikasi atau call center sesuai kebutuhan dan persetujuan.\n\n4 Penutupan\n\nCatat waktu penanganan, hasil, pemulihan layanan, bukti dan tindak lanjut. Evaluasi kejadian berulang untuk menemukan penyebab yang perlu diperbaiki.\n\nCara menggunakan peta ini\n\nMulailah dari input yang tersedia, lalu ikuti keputusan, hasil kerja dan bukti pada setiap langkah. Untuk pekerjaan nyata, cocokkan dengan struktur, kewenangan dan ketentuan perusahaan yang berlaku.\n\nIndikator, kasus dan dokumen kerja",
        "blocks": [
         {
-         "type": "p",
-         "text": "Deteksi"
-        },
-        {
-         "type": "p",
-         "text": "Verifikasi"
-        },
-        {
-         "type": "p",
-         "text": "Koordinasi"
-        },
-        {
-         "type": "p",
-         "text": "Tutup dan evaluasi"
+         "type": "flow",
+         "steps": [
+          "Deteksi",
+          "Verifikasi",
+          "Koordinasi",
+          "Tutup dan evaluasi"
+         ]
         },
         {
          "type": "p",
@@ -9231,20 +9190,13 @@
        "content": "Inspeksi\n\nKlasifikasi\n\nPrioritaskan pekerjaan\n\nUji hasil\n\nGambar 15.1 — Peta proses konseptual. Urutan dapat berbeda pada prosedur aktual.\n\n1 Inspeksi\n\nCatat kondisi perkerasan, drainase, jembatan, penerangan, marka, rambu dan aset lain. Survei teknis harus memakai alat, metode dan keselamatan yang tepat.\n\n2 Klasifikasi\n\nBedakan kerusakan yang memerlukan tindakan segera, pemeliharaan rutin, berkala atau rehabilitasi. Nilai dampak keselamatan, fungsi, perkembangan kerusakan dan biaya siklus hidup.\n\n3 Pelaksanaan\n\nSusun work order, metode, jadwal, pengamanan area kerja, alat, material dan personel. Koordinasikan gangguan lalu lintas dan perhatikan kualitas pekerjaan.\n\n4 Pemeriksaan hasil\n\nVerifikasi hasil terhadap spesifikasi, dokumentasi sebelum-sesudah, pengujian bila diperlukan dan masa pemantauan. Evaluasi apakah kerusakan berulang akibat akar penyebab yang belum diatasi.\n\nCara menggunakan peta ini\n\nMulailah dari input yang tersedia, lalu ikuti keputusan, hasil kerja dan bukti pada setiap langkah. Untuk pekerjaan nyata, cocokkan dengan struktur, kewenangan dan ketentuan perusahaan yang berlaku.\n\nIndikator, kasus dan dokumen kerja",
        "blocks": [
         {
-         "type": "p",
-         "text": "Inspeksi"
-        },
-        {
-         "type": "p",
-         "text": "Klasifikasi"
-        },
-        {
-         "type": "p",
-         "text": "Prioritaskan pekerjaan"
-        },
-        {
-         "type": "p",
-         "text": "Uji hasil"
+         "type": "flow",
+         "steps": [
+          "Inspeksi",
+          "Klasifikasi",
+          "Prioritaskan pekerjaan",
+          "Uji hasil"
+         ]
         },
         {
          "type": "p",
@@ -9727,20 +9679,13 @@
        "content": "Pahami tujuan\n\nDengar fakta\n\nAmbil keputusan\n\nTinjau dampak\n\nGambar 16.1 — Peta proses konseptual. Urutan dapat berbeda pada prosedur aktual.\n\n1 Pahami tujuan\n\nBedakan target perusahaan, sasaran unit dan kebutuhan pelanggan. Seorang pemimpin menjelaskan hasil yang dituju, batasan serta alasan prioritas agar tim tidak hanya mengejar aktivitas.\n\n2 Dengar fakta\n\nLibatkan pemilik proses dan petugas lapangan. Minta data, kendala, alternatif dan risiko; bedakan pendapat, bukti dan asumsi. Beri ruang bagi tim untuk mengangkat masalah tanpa takut disalahkan.\n\n3 Keputusan\n\nBandingkan manfaat, biaya, risiko, ketergantungan dan kewenangan. Tetapkan tanggung jawab, tenggat dan keputusan yang perlu dieskalasi. Dokumentasikan alasan keputusan.\n\n4 Refleksi\n\nPeriksa hasil dan konsekuensi yang tidak direncanakan. Beri umpan balik yang spesifik; gunakan kegagalan sebagai sumber perbaikan tanpa mengabaikan akuntabilitas.\n\nCara menggunakan peta ini\n\nMulailah dari input yang tersedia, lalu ikuti keputusan, hasil kerja dan bukti pada setiap langkah. Untuk pekerjaan nyata, cocokkan dengan struktur, kewenangan dan ketentuan perusahaan yang berlaku.\n\nIndikator, kasus dan dokumen kerja",
        "blocks": [
         {
-         "type": "p",
-         "text": "Pahami tujuan"
-        },
-        {
-         "type": "p",
-         "text": "Dengar fakta"
-        },
-        {
-         "type": "p",
-         "text": "Ambil keputusan"
-        },
-        {
-         "type": "p",
-         "text": "Tinjau dampak"
+         "type": "flow",
+         "steps": [
+          "Pahami tujuan",
+          "Dengar fakta",
+          "Ambil keputusan",
+          "Tinjau dampak"
+         ]
         },
         {
          "type": "p",
@@ -10289,20 +10234,13 @@
        "content": "Tentukan tujuan\n\nIdentifikasi risiko\n\nNilai kontrol\n\nPantau residual\n\nGambar 17.1 — Peta proses konseptual. Urutan dapat berbeda pada prosedur aktual.\n\n1 Tujuan\n\nRumusan risiko harus berhubungan dengan hasil yang ingin dicapai: layanan aman, sistem andal, pelaporan tepat, proyek selesai, atau kepatuhan. Tetapkan lingkup dan kriteria penilaian.\n\n2 Identifikasi\n\nTulis penyebab, kejadian dan dampak secara terpisah. Contoh: hak akses berlebihan (penyebab) memungkinkan jurnal tidak sah (kejadian), menimbulkan salah saji (dampak).\n\n3 Kontrol\n\nBedakan kontrol preventif, detektif dan korektif. Uji desain dan efektivitas pelaksanaan. SoD memisahkan peran yang berkonflik, sedangkan fungsi lini kedua dan audit memiliki peran berbeda.\n\n4 Residual\n\nNilai risiko setelah kontrol efektif, tetapkan tindakan, indikator peringatan, PIC dan tenggat. Eskalasikan di luar toleransi sesuai kewenangan; dokumentasikan bukti.\n\nCara menggunakan peta ini\n\nMulailah dari input yang tersedia, lalu ikuti keputusan, hasil kerja dan bukti pada setiap langkah. Untuk pekerjaan nyata, cocokkan dengan struktur, kewenangan dan ketentuan perusahaan yang berlaku.\n\nIndikator, kasus dan dokumen kerja",
        "blocks": [
         {
-         "type": "p",
-         "text": "Tentukan tujuan"
-        },
-        {
-         "type": "p",
-         "text": "Identifikasi risiko"
-        },
-        {
-         "type": "p",
-         "text": "Nilai kontrol"
-        },
-        {
-         "type": "p",
-         "text": "Pantau residual"
+         "type": "flow",
+         "steps": [
+          "Tentukan tujuan",
+          "Identifikasi risiko",
+          "Nilai kontrol",
+          "Pantau residual"
+         ]
         },
         {
          "type": "p",
@@ -11664,20 +11602,13 @@
        "content": "Proaktif\n\nPrioritas\n\nKolaborasi\n\nEvaluasi diri\n\nGambar 18.1 — Peta proses konseptual. Urutan dapat berbeda pada prosedur aktual.\n\n1 Proaktif\n\nFokus pada hal yang bisa dipengaruhi: kualitas pekerjaan, komunikasi, persiapan dan eskalasi. Jangan menunggu semua kendala hilang untuk melakukan langkah yang sah dan aman.\n\n2 Prioritas\n\nBedakan penting dan mendesak; alokasikan waktu untuk pekerjaan strategis sebelum berubah menjadi krisis. Susun tujuan akhir, kriteria hasil dan jadwal yang realistis.\n\n3 Kolaborasi\n\nPahami kebutuhan pihak lain terlebih dahulu. Cari solusi yang memenuhi tujuan bersama, bukan sekadar menang dalam perdebatan; tetap jaga prinsip dan batasan pengendalian.\n\n4 Evaluasi diri\n\nRefleksikan kebiasaan kerja, kemampuan, kesehatan dan relasi. Minta umpan balik, perbarui cara kerja dan ubah budaya menjadi perilaku yang dapat diamati.\n\nCara menggunakan peta ini\n\nMulailah dari input yang tersedia, lalu ikuti keputusan, hasil kerja dan bukti pada setiap langkah. Untuk pekerjaan nyata, cocokkan dengan struktur, kewenangan dan ketentuan perusahaan yang berlaku.\n\nIndikator, kasus dan dokumen kerja",
        "blocks": [
         {
-         "type": "p",
-         "text": "Proaktif"
-        },
-        {
-         "type": "p",
-         "text": "Prioritas"
-        },
-        {
-         "type": "p",
-         "text": "Kolaborasi"
-        },
-        {
-         "type": "p",
-         "text": "Evaluasi diri"
+         "type": "flow",
+         "steps": [
+          "Proaktif",
+          "Prioritas",
+          "Kolaborasi",
+          "Evaluasi diri"
+         ]
         },
         {
          "type": "p",
@@ -12156,20 +12087,13 @@
        "content": "Temukan masalah\n\nValidasi ide\n\nPilot\n\nScale-up\n\nGambar 19.1 — Peta proses konseptual. Urutan dapat berbeda pada prosedur aktual.\n\n1 Temukan masalah\n\nGabungkan keluhan, observasi pengguna, data transaksi dan wawancara. Petakan perjalanan sebelum, selama, dan sesudah menggunakan tol. Bedakan gejala dari akar penyebab.\n\n2 Validasi ide\n\nTentukan pengguna sasaran, kebutuhan, hipotesis manfaat, risiko, biaya dan alternatif. PoC menguji kelayakan konsep, bukan kesiapan operasional penuh.\n\n3 Pilot\n\nGunakan kelompok atau lokasi terbatas, tetapkan baseline, pengukuran, kriteria sukses dan stop condition. Siapkan dukungan, privasi, keamanan serta rencana bila terjadi gangguan.\n\n4 Scale-up\n\nJika manfaat terbukti, siapkan kapasitas, SOP, integrasi, biaya pemeliharaan, adopsi dan pemilik produk. Pantau apakah hasil tetap muncul saat skala meningkat.\n\nCara menggunakan peta ini\n\nMulailah dari input yang tersedia, lalu ikuti keputusan, hasil kerja dan bukti pada setiap langkah. Untuk pekerjaan nyata, cocokkan dengan struktur, kewenangan dan ketentuan perusahaan yang berlaku.\n\nIndikator, kasus dan dokumen kerja",
        "blocks": [
         {
-         "type": "p",
-         "text": "Temukan masalah"
-        },
-        {
-         "type": "p",
-         "text": "Validasi ide"
-        },
-        {
-         "type": "p",
-         "text": "Pilot"
-        },
-        {
-         "type": "p",
-         "text": "Scale-up"
+         "type": "flow",
+         "steps": [
+          "Temukan masalah",
+          "Validasi ide",
+          "Pilot",
+          "Scale-up"
+         ]
         },
         {
          "type": "p",
@@ -12654,20 +12578,13 @@
        "content": "Kebutuhan modal\n\nPilih instrumen\n\nUji kemampuan bayar\n\nKelola risiko\n\nGambar 20.1 — Peta proses konseptual. Urutan dapat berbeda pada prosedur aktual.\n\n1 Kebutuhan\n\nSusun kurva CAPEX, jadwal proyek, kebutuhan kas operasi, cadangan, serta kemampuan ekuitas. Pisahkan pengeluaran yang belum berkomitmen dari kontrak yang sudah mengikat.\n\n2 Instrumen\n\nBandingkan pinjaman, obligasi, ekuitas, refinancing dan asset recycling berdasarkan biaya, jangka waktu, jaminan, syarat, fleksibilitas dan pengaruh pada kontrol pemegang saham.\n\n3 Kemampuan bayar\n\nProyeksi CFADS dan kewajiban pokok/bunga per periode. Uji DSCR, leverage, coverage dan kas minimum berdasarkan definisi perjanjian, bukan sekadar rasio yang dianggap umum.\n\n4 Risiko\n\nUji penurunan traffic, biaya konstruksi naik, bunga mengambang, perubahan kurs jika ada eksposur, dan keterlambatan. Siapkan tindakan yang realistis sesuai kewenangan dan persetujuan kreditur.\n\nCara menggunakan peta ini\n\nMulailah dari input yang tersedia, lalu ikuti keputusan, hasil kerja dan bukti pada setiap langkah. Untuk pekerjaan nyata, cocokkan dengan struktur, kewenangan dan ketentuan perusahaan yang berlaku.\n\nIndikator, kasus dan dokumen kerja",
        "blocks": [
         {
-         "type": "p",
-         "text": "Kebutuhan modal"
-        },
-        {
-         "type": "p",
-         "text": "Pilih instrumen"
-        },
-        {
-         "type": "p",
-         "text": "Uji kemampuan bayar"
-        },
-        {
-         "type": "p",
-         "text": "Kelola risiko"
+         "type": "flow",
+         "steps": [
+          "Kebutuhan modal",
+          "Pilih instrumen",
+          "Uji kemampuan bayar",
+          "Kelola risiko"
+         ]
         },
         {
          "type": "p",
@@ -13213,20 +13130,13 @@
        "content": "Rencana kebutuhan\n\nSeleksi dan penempatan\n\nKelola kinerja\n\nKembangkan karier\n\nGambar 21.1 — Peta proses konseptual. Urutan dapat berbeda pada prosedur aktual.\n\n1 Rencana\n\nIdentifikasi kebutuhan organisasi, peran kritis, kompetensi dan kapasitas. Bedakan kebutuhan saat ini dan kompetensi masa depan; rencana orang harus terhubung dengan strategi bisnis.\n\n2 Seleksi\n\nNilai kesesuaian kompetensi, pengalaman, perilaku dan kebutuhan penugasan melalui proses yang adil. Penempatan tidak hanya mempertimbangkan preferensi individu.\n\n3 Kinerja\n\nTurunkan sasaran perusahaan menjadi sasaran unit dan individu yang jelas, dapat diukur, realistis, dengan evaluasi berkala. Umpan balik perlu membahas hasil dan cara mencapainya.\n\n4 Pengembangan\n\nGunakan coaching, rotasi, pelatihan, asesmen dan pengalaman untuk menutup kesenjangan. Talent classification dan suksesi mengikuti proses organisasi, bukan janji promosi otomatis.\n\nCara menggunakan peta ini\n\nMulailah dari input yang tersedia, lalu ikuti keputusan, hasil kerja dan bukti pada setiap langkah. Untuk pekerjaan nyata, cocokkan dengan struktur, kewenangan dan ketentuan perusahaan yang berlaku.\n\nIndikator, kasus dan dokumen kerja",
        "blocks": [
         {
-         "type": "p",
-         "text": "Rencana kebutuhan"
-        },
-        {
-         "type": "p",
-         "text": "Seleksi dan penempatan"
-        },
-        {
-         "type": "p",
-         "text": "Kelola kinerja"
-        },
-        {
-         "type": "p",
-         "text": "Kembangkan karier"
+         "type": "flow",
+         "steps": [
+          "Rencana kebutuhan",
+          "Seleksi dan penempatan",
+          "Kelola kinerja",
+          "Kembangkan karier"
+         ]
         },
         {
          "type": "p",
@@ -13793,20 +13703,13 @@
        "content": "Cek status\n\nBaca ketentuan\n\nAjukan fasilitas\n\nPantau kewajiban\n\nGambar 22.1 — Peta proses konseptual. Urutan dapat berbeda pada prosedur aktual.\n\n1 Cek status\n\nPastikan status trainee atau pegawai tetap, masa kerja, posisi, penugasan dan kepesertaan. Hak tidak otomatis sama antarstatus atau skema anak perusahaan.\n\n2 Ketentuan\n\nBaca PKB, SK, pedoman fasilitas dan persyaratan terbaru. Periksa plafon, periode, pengecualian, dokumen, persetujuan, masa berlaku serta kewajiban pengembalian.\n\n3 Pengajuan\n\nGunakan kanal resmi seperti sistem HC yang berlaku; lengkapi dokumen, lindungi data kesehatan/keluarga dan simpan bukti permohonan. Jangan menjadikan penjelasan lisan sebagai persetujuan.\n\n4 Monitoring\n\nPeriksa slip penghasilan, status klaim, cicilan, saldo cuti dan informasi manfaat sesuai akses. Jika berbeda, tanyakan HCS dengan bukti, bukan menyebarkan data pegawai lain.\n\nCara menggunakan peta ini\n\nMulailah dari input yang tersedia, lalu ikuti keputusan, hasil kerja dan bukti pada setiap langkah. Untuk pekerjaan nyata, cocokkan dengan struktur, kewenangan dan ketentuan perusahaan yang berlaku.\n\nIndikator, kasus dan dokumen kerja",
        "blocks": [
         {
-         "type": "p",
-         "text": "Cek status"
-        },
-        {
-         "type": "p",
-         "text": "Baca ketentuan"
-        },
-        {
-         "type": "p",
-         "text": "Ajukan fasilitas"
-        },
-        {
-         "type": "p",
-         "text": "Pantau kewajiban"
+         "type": "flow",
+         "steps": [
+          "Cek status",
+          "Baca ketentuan",
+          "Ajukan fasilitas",
+          "Pantau kewajiban"
+         ]
         },
         {
          "type": "p",
@@ -14739,20 +14642,13 @@
        "content": "RUP dan kebutuhan\n\nPemilihan penyedia\n\nKontrak dan penerimaan\n\nPembayaran dan evaluasi\n\nGambar 23.1 — Peta proses konseptual. Urutan dapat berbeda pada prosedur aktual.\n\n1 Perencanaan\n\nHubungkan kebutuhan dengan RKAP/RUP; tetapkan spesifikasi, estimasi biaya, jadwal, metode, persetujuan serta risiko. Hindari spesifikasi yang mengunci penyedia tanpa alasan sah.\n\n2 Pemilihan\n\nGunakan metode sesuai aturan; evaluasi kelengkapan administrasi, kemampuan teknis, harga, garansi, asuransi, layanan dan konflik kepentingan sesuai kriteria terdokumentasi.\n\n3 Kontrak dan penerimaan\n\nPastikan ruang lingkup, target, syarat pembayaran, hak data, lisensi, keamanan, penerimaan dan perubahan terdefinisi. Bukti penerimaan harus berdasarkan hasil yang benar-benar diserahkan.\n\n4 Pembayaran\n\nCocokkan PO/kontrak, berita acara penerimaan dan invoice; lakukan otorisasi serta rekonsiliasi ERP. Catat aset bila memenuhi kriteria dan evaluasi kinerja penyedia.\n\nCara menggunakan peta ini\n\nMulailah dari input yang tersedia, lalu ikuti keputusan, hasil kerja dan bukti pada setiap langkah. Untuk pekerjaan nyata, cocokkan dengan struktur, kewenangan dan ketentuan perusahaan yang berlaku.\n\nIndikator, kasus dan dokumen kerja",
        "blocks": [
         {
-         "type": "p",
-         "text": "RUP dan kebutuhan"
-        },
-        {
-         "type": "p",
-         "text": "Pemilihan penyedia"
-        },
-        {
-         "type": "p",
-         "text": "Kontrak dan penerimaan"
-        },
-        {
-         "type": "p",
-         "text": "Pembayaran dan evaluasi"
+         "type": "flow",
+         "steps": [
+          "RUP dan kebutuhan",
+          "Pemilihan penyedia",
+          "Kontrak dan penerimaan",
+          "Pembayaran dan evaluasi"
+         ]
         },
         {
          "type": "p",
@@ -15520,20 +15416,13 @@
        "content": "Identifikasi aturan\n\nAnalisis dampak\n\nTerapkan kontrol\n\nPantau kepatuhan\n\nGambar 24.1 — Peta proses konseptual. Urutan dapat berbeda pada prosedur aktual.\n\n1 Identifikasi\n\nCatat regulasi eksternal, PPJT, keputusan organ perusahaan, kebijakan dan kontrak yang relevan. Pastikan versi dan tanggal berlakunya serta siapa yang terdampak.\n\n2 Analisis\n\nTentukan kewajiban, gap proses, risiko hukum, kebutuhan perubahan dan hubungan antarketentuan. Legal opinion dibutuhkan bila terdapat interpretasi yang memerlukan pertimbangan hukum.\n\n3 Implementasi\n\nPerbarui kebijakan/SOP, persetujuan, sistem, kontrak dan pelatihan sesuai kewenangan. Integritas dan anti-fraud memerlukan kanal pelaporan serta perlindungan kerahasiaan.\n\n4 Monitoring\n\nPantau kepatuhan, temuan, perubahan regulasi, tindakan koreksi dan efektivitas. Simpan bukti dan eskalasikan ketidakpatuhan sesuai prosedur; jangan mengubah dokumen secara retrospektif tanpa dasar.\n\nCara menggunakan peta ini\n\nMulailah dari input yang tersedia, lalu ikuti keputusan, hasil kerja dan bukti pada setiap langkah. Untuk pekerjaan nyata, cocokkan dengan struktur, kewenangan dan ketentuan perusahaan yang berlaku.\n\nIndikator, kasus dan dokumen kerja",
        "blocks": [
         {
-         "type": "p",
-         "text": "Identifikasi aturan"
-        },
-        {
-         "type": "p",
-         "text": "Analisis dampak"
-        },
-        {
-         "type": "p",
-         "text": "Terapkan kontrol"
-        },
-        {
-         "type": "p",
-         "text": "Pantau kepatuhan"
+         "type": "flow",
+         "steps": [
+          "Identifikasi aturan",
+          "Analisis dampak",
+          "Terapkan kontrol",
+          "Pantau kepatuhan"
+         ]
         },
         {
          "type": "p",
@@ -17699,6 +17588,10 @@
       [
        "↳ Laboratorium visual",
        "Ilustrasi koridor jalan tol dan simpul layanan  Akses Rest area Kendali  Ruas jalan tol • kendaraan • transaksi • pemeliharaan  Peta ini menggambarkan hubungan fungsi, bukan lokasi geografis, struktur resmi, atau konfigu…"
+      ],
+      [
+       "Sintesis lintas fungsi dan glosarium — Modul JET 2026",
+       "Bagaimana semua unit saling terhubung  Satu keputusan bisnis dapat memengaruhi banyak fungsi. TPD menilai peluang pengembangan; fungsi bisnis konsesi mengelola kinerja dan portofolio; Corfin menilai pendanaan; ATA mencat…"
       ]
      ]
     },
@@ -17714,15 +17607,15 @@
      "type": "ul",
      "items": [
       "RJPP: Rencana Jangka Panjang Perusahaan; dasar penyusunan RSTI dan RKAP.",
+      "SPM: Standar Pelayanan Minimal yang wajib dipenuhi dalam penyelenggaraan jalan tol.",
+      "BUJT: Badan Usaha Jalan Tol yang memegang hak pengusahaan jalan tol.",
+      "KPBU: Kerja Sama Pemerintah dengan Badan Usaha dalam penyediaan infrastruktur.",
       "Greenfield: Pengembangan jalan tol baru dari nol.",
       "Brownfield: Akuisisi atau pengambilalihan jalan tol yang sudah ada.",
       "ROW: Right of Way: ruang/bidang tanah yang diperlukan untuk jalan tol.",
       "ANDAL: Analisis Dampak Lingkungan Hidup.",
-      "ATA: Accounting & Tax Group.",
-      "RUP: Rencana Umum Pengadaan.",
-      "MT: Management Trainee.",
-      "CX100: Indikator pengalaman pelanggan: Ease, Emotion, Effectiveness.",
-      "SIT: System Integration Testing; pengujian integrasi antar sistem."
+      "EBITDA: Earnings Before Interest, Taxes, Depreciation, and Amortization.",
+      "ICR: Interest Coverage Ratio; indikator kemampuan membayar bunga."
      ]
     },
     {
@@ -18593,6 +18486,14 @@
       [
        "↳ Latihan pemahaman dan jawaban",
        "1. Apakah beasiswa menjamin promosi? Tidak; promosi mengikuti kebutuhan organisasi dan mekanisme penilaian yang berlaku.  2. Mengapa penelitian perlu relevan dengan bisnis? Agar pendidikan menghasilkan kompetensi dan man…"
+      ],
+      [
+       "↳ Visualisasi dan langkah kerja",
+       "Tentukan kebutuhan  Periksa kelayakan  Jalankan studi  Terapkan hasil  Gambar 25.1 — Peta proses konseptual. Urutan dapat berbeda pada prosedur aktual.  1 Kebutuhan  Identifikasi persoalan perusahaan dan kompetensi yang …"
+      ],
+      [
+       "↳ Panduan praktik dan latihan tambahan",
+       "Indikator Definisi / cara membaca Sumber bukti  Study progress Capaian kredit/milestone akademik terhadap rencana; identifikasi hambatan.  Transkrip/laporan resmi  Budget variance Realisasi biaya terhadap komponen yang d…"
       ]
      ]
     },
@@ -18757,6 +18658,38 @@
       [
        "↳ Data dan Analitik",
        "Data transaksi dan operasional juga dipakai buat dukung analisis serta evaluasi layanan.  Yang jadi perhatian:  - Waktu Tempuh: olah data buat tahu durasi perjalanan pengguna tol di ruas atau rute tertentu - Data Warehou…"
+      ],
+      [
+       "TROOPS (Tollroad Real-Time Operational Oversight Performance System)",
+       "TROOPS dibahas dalam konteks digitalisasi pemantauan dan pengawasan kinerja operasional jalan tol.  Sistem ini pantau kegiatan operasional secara real-time, jadi kondisi operasional bisa diketahui dan dievaluasi dari inf…"
+      ],
+      [
+       "Pendalaman Modul JET 2026 — Direktorat Operasi",
+       "Materi pendalaman dari Modul Kejasamargaan JET Roadster 2026 (bagian B–G). Bagian inti sesi tetap di atas; bagian ini menambahkan penjelasan, studi kasus, latihan, panduan praktik, dan laboratorium visual."
+      ],
+      [
+       "↳ Penjelasan tambahan per topik",
+       "Operasi sebagai penyedia pengalaman perjalanan  Empat kelompok layanan dalam materi mencakup lalu lintas dan informasi, preservasi, rest area serta transaksi. Operasi menghubungkan seluruh unsur tersebut agar pengguna da…"
+      ],
+      [
+       "↳ Studi kasus pembelajaran (ilustrasi)",
+       "Ilustrasi: menjelang libur panjang, indikator kepadatan meningkat. Command center memantau volume, kecepatan, kejadian dan kondisi rest area; operasi menyiapkan armada serta informasi kepada pengguna, sementara rekayasa …"
+      ],
+      [
+       "↳ Latihan pemahaman dan jawaban",
+       "1. Apakah semua kemacetan meningkatkan pendapatan? Tidak, kapasitas dan throughput dapat menurun saat kendaraan terhambat.  2. Apa perbedaan SLFF dan MLFF? SLFF berfokus satu lajur free flow, MLFF mencakup beberapa lajur…"
+      ],
+      [
+       "↳ Visualisasi dan langkah kerja",
+       "Deteksi kendaraan  Hitung tarif  Validasi pembayaran  Layanan dan penanganan  Gambar 11.1 — Peta proses konseptual. Urutan dapat berbeda pada prosedur aktual.  1 Identifikasi  Pada sistem elektronik berpalang, kendaraan …"
+      ],
+      [
+       "↳ Panduan praktik dan latihan tambahan",
+       "Indikator Definisi / cara membaca Sumber bukti  Throughput Kendaraan yang berhasil dilayani per lajur per jam; sesuaikan dengan kondisi aktual.  Log transaksi dan observasi  Fatalitas Jumlah korban meninggal menurut defi…"
+      ],
+      [
+       "↳ Laboratorium visual",
+       "Diagram konseptual empat model transaksi  Terbuka  Tarif di titik pembayaran  Tertutup  Data masuk + data keluar  SLFF  Satu lajur free flow sensor  MLFF  Beberapa lajur free flow sensor  Model ini menjelaskan perbedaan …"
       ]
      ]
     },
@@ -19065,6 +18998,42 @@
       [
        "↳ Water Level Monitoring System",
        "Sistem pantau ketinggian air buat deteksi kenaikan permukaan air yang bisa bikin genangan di area jalan tol.  Infonya jadi dasar buat kasih peringatan dini dan antisipasi gangguan operasional."
+      ],
+      [
+       "↳ Early Warning System (EWS) – Automatic Rain Detector (ARR)",
+       "Perangkat pemantauan curah hujan otomatis, bagian dari sistem peringatan dini buat identifikasi kondisi hujan yang bisa pengaruhi operasional jalan tol.  ARR bantu perusahaan dapet info cuaca lebih cepat buat langkah ant…"
+      ],
+      [
+       "↳ Smart Road Light / Smart PJU",
+       "Sistem penerangan jalan berbasis teknologi pintar buat kelola penerangan lebih efisien dan terpantau.  Smart PJU dukung efisiensi energi dan naikin kualitas penerangan sepanjang jalan tol."
+      ],
+      [
+       "Pendalaman Modul JET 2026 — OMM",
+       "Materi pendalaman dari Modul Kejasamargaan JET Roadster 2026 (bagian B–G). Bagian inti sesi tetap di atas; bagian ini menambahkan penjelasan, studi kasus, latihan, panduan praktik, dan laboratorium visual."
+      ],
+      [
+       "↳ Penjelasan tambahan per topik",
+       "Mekanisasi dan survei berbasis data  OMM memadukan pengelolaan lalu lintas, pemeliharaan dan pemodelan. Hawkeye membantu merekam kondisi perkerasan dan lingkungan jalan secara terukur; road sweeper membantu kebersihan; a…"
+      ],
+      [
+       "↳ Studi kasus pembelajaran (ilustrasi)",
+       "Ilustrasi: proyeksi ruas 60.000 kendaraan/hari, realisasi 48.000. Deviasi = (48.000–60.000)/60.000 = –20%. Sebelum menyimpulkan pasar buruk, periksa definisi volume, tanggal operasi, konektivitas, tarif, musim dan peruba…"
+      ],
+      [
+       "↳ Latihan pemahaman dan jawaban",
+       "1. Mengapa model perlu dikalibrasi? Untuk memperkecil ketidaksesuaian terhadap kondisi nyata sebelum digunakan memprediksi.  2. Apa manfaat survei jalan terukur? Mendukung prioritas pemeliharaan berdasarkan kondisi objek…"
+      ],
+      [
+       "↳ Visualisasi dan langkah kerja",
+       "Kumpulkan data  Kalibrasi  Simulasi  Terapkan dan pantau  Gambar 13.1 — Peta proses konseptual. Urutan dapat berbeda pada prosedur aktual.  1 Data kondisi dan demand  Gunakan survei aset, sensor, traffic count, asal-tuju…"
+      ],
+      [
+       "↳ Panduan praktik dan latihan tambahan",
+       "Indikator Definisi / cara membaca Sumber bukti  Forecast error Selisih proyeksi dengan aktual; gunakan persentase dengan hati-hati bila aktual kecil.  Model dan traffic count  Coverage survei Panjang segmen yang disurvei…"
+      ],
+      [
+       "↳ Laboratorium visual",
+       "Proyeksi dibanding realisasi menurut segmen  A forecast  A aktual  B forecast  B aktual  Ribu kendaraan/hari  Angka contoh dalam ribu kendaraan per hari; tidak menggambarkan ruas tertentu.  Cara membaca gambar  Segmen A:…"
       ]
      ]
     },
@@ -19768,6 +19737,78 @@
       [
        "↳ Target pembelajaran",
        "Peserta perlu target jelas: harian, bulanan, sampai akhir program enam bulan.  Isinya bisa:  - Pahami materi dan proses bisnis - Kembangkan pengetahuan serta keterampilan - Selesaikan tugas dan proyek dengan baik - Naikk…"
+      ],
+      [
+       "↳ Fokus dan serius",
+       "Kesempatan MT patut disyukuri. Tapi syukur tidak cukup diucapkan.  Bentuk syukurnya: belajar serius, fokus, kerja keras, dan manfaatkan kesempatan.  Masih banyak orang di luar yang berjuang dapat kerja. Jadi kesempatan y…"
+      ],
+      [
+       "↳ Saling membantu",
+       "Latar belakang peserta beda. Ada yang cepat paham materi tertentu, ada yang butuh waktu lebih lama.  Perbedaan itu sebaiknya jadi alasan saling bantu, bukan persaingan tidak sehat.  Sukses angkatan tidak cuma soal pencap…"
+      ],
+      [
+       "↳ Mimpi dan kendali atas karier",
+       "Peserta didorong punya tujuan karier tinggi dan tidak batasi potensi.  Tapi perusahaan tidak bisa menentukan seluruh jalur karier. Individu tetap bertanggung jawab siapkan diri, naikkan kompetensi, tunjukkan kinerja, dan…"
+      ],
+      [
+       "Tanya jawab",
+       ""
+      ],
+      [
+       "↳ Tantangan transformasi JM dari sisi SDM dan budaya",
+       "Tantangan terbesar? Transformasi harus diarahkan ke pengalaman pelanggan. Perusahaan paham kebutuhan pengguna jalan dan pastikan layanan menjawabnya.  Tiga fokus: aman dan nyaman, cepat, kualitas rest area.  Dari sisi SD…"
+      ],
+      [
+       "↳ Budaya sampai ke anak perusahaan dan karyawan lapangan",
+       "Budaya harus konsisten di seluruh organisasi. Tidak cukup sosialisasi, harus jadi perilaku nyata tiap hari.  Beberapa pendekatan:  - Pimpinan dan calon pimpinan paham dan terapkan nilai lebih dulu - Program internalisasi…"
+      ],
+      [
+       "↳ Hubungan nilai perusahaan dengan kebiasaan sehari-hari",
+       "Kebiasaan dan nilai bisa saling dukung. Proaktif, tentukan prioritas, pahami orang lain, dan sinergi bisa dipakai sehari-hari sekaligus dukung perilaku kerja sesuai nilai.  Nilai harus diterjemahkan ke tindakan nyata. Bu…"
+      ],
+      [
+       "↳ Program budaya supaya tidak berhenti di sosialisasi",
+       "Keberhasilan tidak dinilai dari banyaknya kegiatan, tapi dampak ke perilaku dan hasil kerja.  Indikator yang bisa dilihat:  - Soliditas dan kerja sama tim - Konsistensi kinerja - Kualitas pelayanan - Pencapaian target or…"
+      ],
+      [
+       "↳ Kompetensi dari industri lain",
+       "Ada kompetensi yang bisa dipakai lintas industri, terutama yang dasar: kepemimpinan, komunikasi, kolaborasi, dan pengelolaan organisasi.  Tapi tiap industri punya kompetensi teknis beda. Orang yang pindah industri tetap …"
+      ],
+      [
+       "↳ Peran Human Capital dukung transformasi",
+       "Human Capital jadi enabler — fungsi yang bantu transformasi berjalan, bukan cuma pendukung administratif.  Fokusnya:  - Selaraskan pengembangan SDM dengan arah dan strategi perusahaan - Kembangkan kompetensi yang dibutuh…"
+      ],
+      [
+       "Pesan utama",
+       "- Bersyukur lewat tindakan: kesempatan MT dibalas dengan keseriusan, fokus, dan usaha terbaik - Punya tujuan jelas: mimpi jangan dibatasi, tapi turunkan ke langkah realistis dan terukur - Ambil tanggung jawab atas diri s…"
+      ],
+      [
+       "Kesimpulan",
+       "Sukses MT tidak cuma ditentukan kemampuan teknis atau hasil evaluasi. Peserta juga perlu bangun karakter, kebiasaan kerja efektif, daya adaptasi, dan kemauan kolaborasi.  Di Jasa Marga, semua itu diarahkan buat dukung tr…"
+      ],
+      [
+       "Pendalaman Modul JET 2026 — Human Capital & budaya kerja",
+       "Materi pendalaman dari Modul Kejasamargaan JET Roadster 2026 (bagian B–G). Bagian inti sesi tetap di atas; bagian ini menambahkan penjelasan, studi kasus, latihan, panduan praktik, dan laboratorium visual."
+      ],
+      [
+       "↳ Penjelasan tambahan per topik",
+       "Human Capital sebagai penggerak transformasi  Paparan Direksi menghubungkan strategi perusahaan dengan kompetensi, budaya, kepemimpinan dan pengalaman pegawai. Transformasi proses atau teknologi akan sulit berhasil apabi…"
+      ],
+      [
+       "↳ Studi kasus pembelajaran (ilustrasi)",
+       "Ilustrasi: bisnis meminta aplikasi cepat tersedia, sedangkan TI memerlukan pengujian keamanan. Solusi bukan mengabaikan keamanan atau menunda tanpa batas; tim menyusun rilis bertahap untuk kebutuhan prioritas dengan krit…"
+      ],
+      [
+       "↳ Latihan pemahaman dan jawaban",
+       "1. Apa yang dimaksud proaktif? Mengambil inisiatif atas hal yang dapat dipengaruhi sambil bertanggung jawab atas hasil.  2. Bagaimana mempraktikkan win-win? Cari solusi yang memenuhi kebutuhan penting kedua pihak tanpa m…"
+      ],
+      [
+       "↳ Visualisasi dan langkah kerja",
+       "Proaktif  Prioritas  Kolaborasi  Evaluasi diri  Gambar 18.1 — Peta proses konseptual. Urutan dapat berbeda pada prosedur aktual.  1 Proaktif  Fokus pada hal yang bisa dipengaruhi: kualitas pekerjaan, komunikasi, persiapa…"
+      ],
+      [
+       "↳ Panduan praktik dan latihan tambahan",
+       "Indikator Definisi / cara membaca Sumber bukti  Kualitas komitmen Tugas yang dipenuhi sesuai kesepakatan dan bukti hasil. Action log Feedback loop Masukan yang diterima, ditindaklanjuti dan ditinjau bersama. Catatan coac…"
       ]
      ]
     },
@@ -20463,6 +20504,54 @@
       [
        "↳ Penunjukan Langsung",
        "Tunjuk penyedia tertentu berdasarkan kondisi dan alasan yang diperbolehkan ketentuan.  - Tidak lewat kompetisi tender umum - Harus punya dasar dan justifikasi yang bisa dipertanggungjawabkan - Tetap perhatikan kewajaran …"
+      ],
+      [
+       "↳ Pengadaan Langsung",
+       "Pengadaan langsung ke penyedia tanpa tender umum.  - Umumnya buat kebutuhan dengan karakteristik atau nilai tertentu sesuai batasan regulasi - Administrasi dan evaluasi lebih sederhana - Tetap penuhi syarat dan prinsip p…"
+      ],
+      [
+       "↳ Penetapan Langsung",
+       "Istilah ini tercatat di materi sebagai salah satu metode. Secara umum, penetapan langsung berarti penetapan penyedia berdasarkan ketentuan dan kriteria tertentu tanpa kompetisi tender umum.  Yang perlu dibedakan: penetap…"
+      ],
+      [
+       "Perbandingan metode pengadaan",
+       "- Tender Umum: kompetisi terbuka bagi penyedia yang memenuhi syarat - Tender Terbatas: kompetisi dengan peserta dibatasi berdasarkan kualifikasi - Penunjukan Langsung: tunjuk penyedia tertentu berdasarkan alasan yang dip…"
+      ],
+      [
+       "Prinsip-prinsip penting dalam procurement",
+       "1. Efisien: optimalkan sumber daya, waktu, dan biaya 2. Efektif: hasil sesuai kebutuhan perusahaan 3. Transparan: beri kejelasan info dan proses 4. Terbuka dan kompetitif: kasih kesempatan ke penyedia yang memenuhi syara…"
+      ],
+      [
+       "Kesimpulan sesi",
+       "PFA berperan penting dukung keberlangsungan operasional JM lewat pengadaan dan pengelolaan aset.  Procurement bukan sekadar beli barang atau pilih vendor. Ini proses terintegrasi: identifikasi kebutuhan -> perencanaan an…"
+      ],
+      [
+       "Pendalaman Modul JET 2026 — PFA",
+       "Materi pendalaman dari Modul Kejasamargaan JET Roadster 2026 (bagian B–G). Bagian inti sesi tetap di atas; bagian ini menambahkan penjelasan, studi kasus, latihan, panduan praktik, dan laboratorium visual."
+      ],
+      [
+       "↳ Penjelasan tambahan per topik",
+       "Dari kebutuhan hingga pembayaran  Pengadaan dimulai dari kebutuhan bisnis yang nyata, dituangkan dalam rencana dan anggaran. RUP menghubungkan kebutuhan dengan RKAP, jadwal, metode dan pemilik pengadaan. Spesifikasi haru…"
+      ],
+      [
+       "↳ Studi kasus pembelajaran (ilustrasi)",
+       "Ilustrasi: unit membutuhkan aplikasi dengan biaya lisensi tahunan, pengembangan dan dukungan. Penawaran A lebih murah namun tanpa dukungan integrasi, B lebih mahal dengan SLA dan pelatihan. Tim harus mengevaluasi kesesua…"
+      ],
+      [
+       "↳ Latihan pemahaman dan jawaban",
+       "1. Apa beda RUP dan RKAP? RUP merencanakan kegiatan pengadaan; RKAP memuat rencana kerja dan anggaran perusahaan.  2. Mengapa spesifikasi penting? Menjaga agar hasil memenuhi kebutuhan dan penawaran dapat dibandingkan.  …"
+      ],
+      [
+       "↳ Visualisasi dan langkah kerja",
+       "RUP dan kebutuhan  Pemilihan penyedia  Kontrak dan penerimaan  Pembayaran dan evaluasi  Gambar 23.1 — Peta proses konseptual. Urutan dapat berbeda pada prosedur aktual.  1 Perencanaan  Hubungkan kebutuhan dengan RKAP/RUP…"
+      ],
+      [
+       "↳ Panduan praktik dan latihan tambahan",
+       "Indikator Definisi / cara membaca Sumber bukti  Procurement lead time  Waktu dari pengajuan lengkap sampai kontrak/PO, sesuai jenis pengadaan.  Log e-Procurement  On-time delivery Pengiriman sesuai tenggat dibanding kont…"
+      ],
+      [
+       "↳ Laboratorium visual",
+       "Tiga dokumen yang harus saling terhubung  PO / kontrak  Rp500 juta  BAST / penerimaan  Rp200 juta  Invoice  Rp250 juta  Pencocokan & otorisasi  Selisih Rp50 juta perlu klarifikasi  Contoh kontrol generik, bukan urutan ot…"
       ]
      ]
     },

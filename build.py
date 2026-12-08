@@ -1,4 +1,4 @@
-import base64, json, os, re
+﻿import base64, json, os, re
 from datetime import datetime
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -300,6 +300,7 @@ MODUL_MAP = {
   "23": ("d5-3", "Pendalaman Modul JET 2026 — PFA"),
   "24": ("d5-4", "Pendalaman Modul JET 2026 — Legal & Compliance"),
   "25": ("d3-1", "Beasiswa & Learning Development — pendalaman Modul JET 2026"),
+  "26": ("d1-4", "Sintesis lintas fungsi dan glosarium — Modul JET 2026"),
 }
 
 # Day 1 is one raw file with several speakers; split it into sessions.
@@ -493,6 +494,25 @@ def classify(text):
         out.append({"type":"p","text":" ".join(lines)})
     return out
 
+def classify_visual(text):
+    """Turn a leading set of short diagram labels into a flow block."""
+    blocks = blocks_of(text)
+    labels = []
+    while blocks and len(labels) < 8:
+        b = blocks[0].strip()
+        if (len(b) <= 70 and not b.startswith(("Gambar", "Tabel", "Catatan"))
+                and not b.endswith((".", ":", ";", "!", "?"))
+                and not re.match(r"^\d", b)):
+            labels.append(blocks.pop(0).strip())
+        else:
+            break
+    out = []
+    if len(labels) >= 2:
+        out.append({"type": "flow", "steps": labels})
+    if blocks:
+        out.extend(classify("\n\n".join(blocks)))
+    return out
+
 def modul_chapters(text):
     """Split the JET Roadster visual module into BAB chapters and A-G sections."""
     matches = list(re.finditer(r"(?m)^(\d+)\. BAB (\d+) - (.+)$", text))
@@ -507,7 +527,9 @@ def modul_chapters(text):
             content = parts[j+1].strip()
             if content:
                 sections[letter] = content
-        chapters[m.group(2)] = {"title": m.group(3).strip(), "sections": sections}
+        chapters[m.group(2)] = {"title": m.group(3).strip(),
+                                "body": body.strip(),
+                                "sections": sections}
     return chapters
 
 def enrich_with_modul(sessions, path):
@@ -530,10 +552,21 @@ def enrich_with_modul(sessions, path):
                 "id": f"{sid}-modul{num}-{letter.lower()}",
                 "title": MODUL_SECTION_LABELS[letter],
                 "content": ctext,
-                "blocks": classify(ctext),
+                "blocks": classify_visual(ctext) if letter == "E" else classify(ctext),
                 "children": [],
             })
         if not children:
+            body = (ch.get("body") or "").strip()
+            if not body:
+                continue
+            s["topics"].append({
+                "id": f"{sid}-modul{num}",
+                "title": topic_title,
+                "content": body,
+                "blocks": classify(body),
+                "children": [],
+            })
+            added += 1
             continue
         intro = ("Materi pendalaman dari Modul Kejasamargaan JET Roadster 2026 "
                  "(bagian B–G). Bagian inti sesi tetap di atas; bagian ini menambahkan "
@@ -1046,11 +1079,11 @@ def build():
       overview=(s.get("overview") or (s["topics"][0].get("content","") if s.get("topics") else "")).strip()
       rows=[]
       for t in s.get("topics",[]):
-        if len(rows)>=24: break
+        if len(rows)>=60: break
         snippet=(t.get("content") or " ".join(b.get("text","") for b in t.get("blocks",[]))).strip().replace("\n"," ")
         rows.append([t["title"], (snippet[:220]+"…") if len(snippet)>220 else snippet])
         for c in t.get("children",[]):
-          if len(rows)>=24: break
+          if len(rows)>=60: break
           csnippet=(c.get("content") or " ".join(b.get("text","") for b in c.get("blocks",[]))).strip().replace("\n"," ")
           rows.append(["↳ "+c["title"], (csnippet[:220]+"…") if len(csnippet)>220 else csnippet])
       flows=[]
