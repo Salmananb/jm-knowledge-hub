@@ -975,3 +975,5 @@ grant execute on function public.get_quiz_results(text, text) to anon, authentic
 grant execute on function public.list_quiz_editor_questions(text) to anon, authenticated;
 grant execute on function public.save_quiz_question(text, text, text, text, text, text, boolean) to anon, authenticated;
 grant execute on function public.delete_quiz_question(text) to anon, authenticated;
+
+notify pgrst, 'reload schema';
