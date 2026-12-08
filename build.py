@@ -303,6 +303,98 @@ MODUL_MAP = {
   "26": ("d1-4", "Sintesis lintas fungsi dan glosarium — Modul JET 2026"),
 }
 
+# Numeric charts recreated from the module's Lab Visual pages. The PDF stores
+# them as vector drawings; these blocks let the web render them responsively.
+MODUL_CHARTS = {
+  "02": [{
+    "kind": "bar", "type": "chart",
+    "title": "Simulasi SROI: menghindari klaim manfaat berlebihan",
+    "unit": "Rp juta",
+    "labels": ["Manfaat awal", "Tanpa program", "Kontribusi mitra", "Manfaat bersih", "Investasi"],
+    "values": [160, 30, 20, 110, 100],
+    "colors": ["#0f766e", "#d97706", "#ca8a04", "#2f6f4e", "#2f5f9e"],
+    "note": "Nilai dalam juta rupiah; seluruh angka adalah contoh pembelajaran, bukan realisasi TJSL.",
+  }],
+  "04": [{
+    "kind": "line", "type": "chart",
+    "title": "Indeks pendapatan relatif pada beberapa respons volume",
+    "unit": "Indeks pendapatan",
+    "labels": ["0%", "+5%", "+10%", "+11,11%", "+20%"],
+    "values": [90, 94.5, 99, 100, 108],
+    "note": "Skenario ilustratif. Tarif awal dan volume awal masing-masing diberi indeks 100. Tarif baru 90% dari awal.",
+  }],
+  "06": [{
+    "kind": "bar", "type": "chart",
+    "title": "Perbandingan planned value, earned value dan actual cost",
+    "unit": "Rp miliar",
+    "labels": ["PV", "EV", "AC"],
+    "values": [50, 40, 45],
+    "colors": ["#2f5f9e", "#0f766e", "#d97706"],
+    "note": "Contoh hipotetis, nilai dalam miliar rupiah. Bukan data proyek jalan tol tertentu.",
+  }],
+  "10": [{
+    "kind": "donut", "type": "chart",
+    "title": "Komposisi konsep pembelajaran, bukan kuota jam resmi",
+    "unit": "70:20:10",
+    "labels": ["Pengalaman kerja", "Mentoring & interaksi", "Kelas & belajar formal"],
+    "values": [70, 20, 10],
+    "colors": ["#0f766e", "#2f5f9e", "#d97706"],
+    "center": "70:20:10",
+    "note": "70:20:10 adalah kerangka pembelajaran yang disebut dalam catatan JMLI; ilustrasi visual hanya untuk membantu mengingat konsep.",
+  }],
+  "13": [{
+    "kind": "grouped-bar", "type": "chart",
+    "title": "Proyeksi dibanding realisasi menurut segmen",
+    "unit": "Ribu kendaraan/hari",
+    "groups": [
+      {"label": "Segmen A", "values": [80, 72]},
+      {"label": "Segmen B", "values": [20, 24]},
+    ],
+    "series": ["Forecast", "Aktual"],
+    "colors": ["#2f5f9e", "#0f766e"],
+    "note": "Angka contoh dalam ribu kendaraan per hari; tidak menggambarkan ruas tertentu.",
+  }],
+  "17": [{
+    "kind": "heatmap", "type": "chart",
+    "title": "Peta risiko ilustratif 5 × 5",
+    "unit": "Likelihood × Dampak",
+    "xLabels": ["1", "2", "3", "4", "5"],
+    "yLabels": ["5", "4", "3", "2", "1"],
+    "rows": [
+      [5, 10, 15, 20, 25],
+      [4, 8, 12, 16, 20],
+      [3, 6, 9, 12, 15],
+      [2, 4, 6, 8, 10],
+      [1, 2, 3, 4, 5],
+    ],
+    "markers": [
+      {"label": "Sebelum kontrol", "x": 5, "y": 4, "value": 20},
+      {"label": "Sesudah kontrol", "x": 5, "y": 2, "value": 10},
+    ],
+    "xLabel": "Dampak →",
+    "yLabel": "Likelihood",
+    "note": "Warna dan batas kategori bukan risk appetite atau metodologi resmi Jasa Marga. Skor merupakan contoh ordinal likelihood × impact.",
+  }],
+  "20": [{
+    "kind": "bar", "type": "chart",
+    "title": "DSCR pada skenario dasar dan penurunan CFADS",
+    "unit": "DSCR (kali)",
+    "labels": ["Dasar", "-10%", "-20%", "-30%"],
+    "values": [1.24, 1.11, 0.99, 0.87],
+    "colors": ["#0f766e", "#2f6f4e", "#d97706", "#b45309"],
+    "note": "Contoh keuangan hipotetis, bukan covenant atau proyeksi resmi.",
+  }],
+  "23": [{
+    "kind": "bar", "type": "chart",
+    "title": "Tiga dokumen yang harus saling terhubung",
+    "unit": "Rp juta",
+    "labels": ["PO / kontrak", "BAST / penerimaan", "Invoice"],
+    "values": [500, 200, 250],
+    "colors": ["#2f5f9e", "#0f766e", "#d97706"],
+    "note": "Contoh kontrol generik. Pada ilustrasi, selisih Rp50 juta antara invoice dan bukti penerimaan perlu klarifikasi.",
+  }],
+}
+
 # Day 1 is one raw file with several speakers; split it into sessions.
 DAY1 = [
  dict(meta=dict(
@@ -548,11 +640,14 @@ def enrich_with_modul(sessions, path):
             ctext = ch["sections"].get(letter)
             if not ctext:
                 continue
+            cblocks = classify_visual(ctext) if letter == "E" else classify(ctext)
+            if letter == "G":
+                cblocks = [dict(c) for c in MODUL_CHARTS.get(num, [])] + cblocks
             children.append({
                 "id": f"{sid}-modul{num}-{letter.lower()}",
                 "title": MODUL_SECTION_LABELS[letter],
                 "content": ctext,
-                "blocks": classify_visual(ctext) if letter == "E" else classify(ctext),
+                "blocks": cblocks,
                 "children": [],
             })
         if not children:

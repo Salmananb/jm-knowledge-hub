@@ -3,7 +3,7 @@
   "title": "Jasa Marga Knowledge Hub",
   "subtitle": "Corporate Learning Knowledge Platform",
   "version": "1.0.0",
-  "builtAt": "2026-12-08T22:02:21.204195",
+  "builtAt": "2026-12-08T22:11:02.294960",
   "description": "Knowledge hub dari 24 catatan sesi Kejasamargaan Day 1–Day 5.",
   "sourceCount": 24,
   "supabase": {
@@ -1234,6 +1234,34 @@
        "content": "Simulasi SROI: menghindari klaim manfaat berlebihan\n\nManfaat awal\n\nTanpa program\n\nKontribusi mitra\n\nManfaat bersih\n\nInvestasi\n\nRp juta\n\nNilai dalam juta rupiah; seluruh angka adalah contoh pembelajaran, bukan realisasi TJSL.\n\nCara membaca gambar\n\nInput anggaran Rp100 juta. Nilai manfaat awal Rp160 juta dikurangi Rp30 juta manfaat yang mungkin tetap terjadi (deadweight) dan Rp20 juta atribusi kepada mitra. Manfaat yang dapat dikaitkan dengan program Rp110 juta. SROI sederhana 1,10 kali.\n\nImplikasi terhadap pekerjaan\n\nJika atribusi mitra berubah menjadi Rp40 juta, manfaat bersih Rp90 juta dan SROI 0,90. Pada studi nyata, periksa durasi manfaat, penurunan manfaat dari tahun ke tahun, displacement, diskonto dan metode valuasi. Dampak yang belum dapat diuangkan tetap dapat dilaporkan dengan indikator kualitatif atau nonmoneter.\n\nLatihan visual\n\nTugas: rancang survei baseline bagi peserta UMKM, dokumentasikan sumber omzet, perhatikan musim penjualan dan izin penggunaan data. Jelaskan bagaimana menilai manfaat setelah enam bulan.",
        "blocks": [
         {
+         "kind": "bar",
+         "type": "chart",
+         "title": "Simulasi SROI: menghindari klaim manfaat berlebihan",
+         "unit": "Rp juta",
+         "labels": [
+          "Manfaat awal",
+          "Tanpa program",
+          "Kontribusi mitra",
+          "Manfaat bersih",
+          "Investasi"
+         ],
+         "values": [
+          160,
+          30,
+          20,
+          110,
+          100
+         ],
+         "colors": [
+          "#0f766e",
+          "#d97706",
+          "#ca8a04",
+          "#2f6f4e",
+          "#2f5f9e"
+         ],
+         "note": "Nilai dalam juta rupiah; seluruh angka adalah contoh pembelajaran, bukan realisasi TJSL."
+        },
+        {
          "type": "p",
          "text": "Simulasi SROI: menghindari klaim manfaat berlebihan"
         },
@@ -2270,6 +2298,27 @@
        "content": "Indeks pendapatan relatif pada beberapa respons volume\n\n0%\n\n94,5\n\n+5%\n\n+10%\n\n+11,11%\n\n+20%\n\nIndeks pendapatan\n\nSkenario ilustratif. Tarif awal dan volume awal masing-masing diberi indeks 100. Tarif baru 90% dari awal. Asumsi golongan, komposisi dan faktor lain tetap.\n\nCara membaca gambar\n\nRumus pendapatan relatif = 0,90 × indeks volume. Kenaikan traffic 0% menghasilkan indeks pendapatan 90; 5% menghasilkan 94,5; 10% menghasilkan 99; 11,11% menghasilkan sekitar 100; 20% menghasilkan 108. Ambang 11,11% hanyalah titik impas pendapatan bruto.\n\nImplikasi terhadap pekerjaan\n\nKeputusan komersial memerlukan analisis arus kas, biaya tambahan, perubahan pilihan rute, kepadatan, kapasitas, tarif yang sah, dan dampak terhadap ruas lain. Skenario tidak membuktikan bahwa permintaan akan naik sebesar angka tersebut.\n\nLatihan visual\n\nTugas: jika diskon 15%, berapa kenaikan volume agar pendapatan bruto tetap? Jawab: 1/0,85 − 1 = 17,65%. Apa yang perlu diuji sebelum mengusulkan? Elastisitas permintaan, kapasitas, kewenangan, biaya, dan skenario dampak grup.",
        "blocks": [
         {
+         "kind": "line",
+         "type": "chart",
+         "title": "Indeks pendapatan relatif pada beberapa respons volume",
+         "unit": "Indeks pendapatan",
+         "labels": [
+          "0%",
+          "+5%",
+          "+10%",
+          "+11,11%",
+          "+20%"
+         ],
+         "values": [
+          90,
+          94.5,
+          99,
+          100,
+          108
+         ],
+         "note": "Skenario ilustratif. Tarif awal dan volume awal masing-masing diberi indeks 100. Tarif baru 90% dari awal."
+        },
+        {
          "type": "p",
          "text": "Indeks pendapatan relatif pada beberapa respons volume"
         },
@@ -3236,6 +3285,28 @@
        "title": "Laboratorium visual",
        "content": "Perbandingan planned value, earned value dan actual cost\n\nPV\n\nEV\n\nAC\n\nRp miliar\n\nContoh hipotetis, nilai dalam miliar rupiah. Bukan data proyek jalan tol tertentu.\n\nCara membaca gambar\n\nPV = nilai pekerjaan yang direncanakan sampai tanggal kontrol; EV = nilai anggaran pekerjaan yang telah diperoleh berdasarkan progres yang diakui; AC = biaya aktual untuk pekerjaan. Dalam simulasi PV 50, EV 40, AC 45, maka schedule variance EV − PV = −10, cost variance EV − AC = −5.\n\nImplikasi terhadap pekerjaan\n\nSPI = 0,80 dan CPI ≈ 0,89. EVM menyoroti penyimpangan, tetapi tidak menentukan sendiri penyebabnya. Tinjau jalur kritis, ketersediaan lahan, produktivitas, perubahan lingkup, kualitas, dan klaim. Baseline tidak boleh diubah hanya untuk menyembunyikan penyimpangan.\n\nLatihan visual\n\nTugas: buat daftar tiga paket pekerjaan yang paling memengaruhi jalur kritis; identifikasi data progres, risiko, pemilik tindakan, keputusan yang diperlukan, dan target pemulihan yang realistis.",
        "blocks": [
+        {
+         "kind": "bar",
+         "type": "chart",
+         "title": "Perbandingan planned value, earned value dan actual cost",
+         "unit": "Rp miliar",
+         "labels": [
+          "PV",
+          "EV",
+          "AC"
+         ],
+         "values": [
+          50,
+          40,
+          45
+         ],
+         "colors": [
+          "#2f5f9e",
+          "#0f766e",
+          "#d97706"
+         ],
+         "note": "Contoh hipotetis, nilai dalam miliar rupiah. Bukan data proyek jalan tol tertentu."
+        },
         {
          "type": "p",
          "text": "Perbandingan planned value, earned value dan actual cost"
@@ -5362,6 +5433,29 @@
        "title": "Laboratorium visual",
        "content": "Komposisi konsep pembelajaran, bukan kuota jam resmi\n\n70:20:10\n\n70 Pengalaman kerja\n\n20 Mentoring & interaksi\n\n10 Kelas & belajar formal\n\n70:20:10 adalah kerangka pembelajaran yang disebut dalam catatan JMLI; ilustrasi visual hanya untuk membantu mengingat konsep.\n\nCara membaca gambar\n\n70 bagian: pengalaman melalui pekerjaan nyata dan penugasan. 20 bagian: belajar dari mentor, rekan, observasi dan umpan balik. 10 bagian: pembelajaran formal seperti kelas, bacaan dan pelatihan. Ketiganya saling memperkuat dan tidak harus dilaksanakan sebagai pembagian jam yang kaku.\n\nImplikasi terhadap pekerjaan\n\nDalam rotasi, tentukan satu kompetensi sasaran, misalnya business analysis. Pelajari konsep di kelas, praktikkan pada tugas yang diizinkan, minta review, lalu revisi hasil. Ukur bukti penguasaan melalui kualitas dokumen dan kemampuan menjelaskan proses, bukan jumlah sertifikat saja.\n\nLatihan visual\n\nTugas: buat target pengembangan 30 hari dan pilih satu bukti hasil, satu mentor, satu sumber belajar formal, serta tanggal review. Jangan memasukkan data rahasia ke dalam portofolio eksternal.",
        "blocks": [
+        {
+         "kind": "donut",
+         "type": "chart",
+         "title": "Komposisi konsep pembelajaran, bukan kuota jam resmi",
+         "unit": "70:20:10",
+         "labels": [
+          "Pengalaman kerja",
+          "Mentoring & interaksi",
+          "Kelas & belajar formal"
+         ],
+         "values": [
+          70,
+          20,
+          10
+         ],
+         "colors": [
+          "#0f766e",
+          "#2f5f9e",
+          "#d97706"
+         ],
+         "center": "70:20:10",
+         "note": "70:20:10 adalah kerangka pembelajaran yang disebut dalam catatan JMLI; ilustrasi visual hanya untuk membantu mengingat konsep."
+        },
         {
          "type": "p",
          "text": "Komposisi konsep pembelajaran, bukan kuota jam resmi"
@@ -8021,6 +8115,37 @@
        "content": "Proyeksi dibanding realisasi menurut segmen\n\nA forecast\n\nA aktual\n\nB forecast\n\nB aktual\n\nRibu kendaraan/hari\n\nAngka contoh dalam ribu kendaraan per hari; tidak menggambarkan ruas tertentu.\n\nCara membaca gambar\n\nSegmen A: forecast 80, aktual 72; model terlalu tinggi 8 atau 11,11% terhadap aktual. Segmen B: forecast 20, aktual 24; model terlalu rendah 4 atau 16,67%. Total forecast 100, aktual 96, meleset 4 atau 4,17%.\n\nImplikasi terhadap pekerjaan\n\nRata-rata kesalahan agregat dapat menutup perbedaan antarsegmen. Untuk evaluasi, tinjau arah perjalanan, golongan, jam puncak, kalender, data yang hilang dan asumsi jaringan. Ukuran absolut seperti MAE membantu melihat besarnya kesalahan tanpa menghapus tanda antarsegmen.\n\nLatihan visual\n\nTugas: MAE dua segmen = (8 + 4)/2 = 6 ribu kendaraan per hari. Jelaskan mengapa mengoreksi model berdasarkan total saja berisiko salah untuk perencanaan gerbang, operasi dan pemeliharaan.",
        "blocks": [
         {
+         "kind": "grouped-bar",
+         "type": "chart",
+         "title": "Proyeksi dibanding realisasi menurut segmen",
+         "unit": "Ribu kendaraan/hari",
+         "groups": [
+          {
+           "label": "Segmen A",
+           "values": [
+            80,
+            72
+           ]
+          },
+          {
+           "label": "Segmen B",
+           "values": [
+            20,
+            24
+           ]
+          }
+         ],
+         "series": [
+          "Forecast",
+          "Aktual"
+         ],
+         "colors": [
+          "#2f5f9e",
+          "#0f766e"
+         ],
+         "note": "Angka contoh dalam ribu kendaraan per hari; tidak menggambarkan ruas tertentu."
+        },
+        {
          "type": "p",
          "text": "Proyeksi dibanding realisasi menurut segmen"
         },
@@ -10371,6 +10496,80 @@
        "content": "Peta risiko ilustratif 5 × 5\n\n1 2 3 4 51\n\n2 4 6 8 102\n\n3 6 9 12 153\n\n4 8 12 16 204\n\n5 10 15 20 255\n\nDampak →\n\nLikelihood\n\nSebelum kontrol: 20\n\nSesudah kontrol: 10\n\nDampak tetap 5; likelihood berubah dari 4 menjadi 2. Warna dan batas kategori bukan risk appetite atau metodologi resmi Jasa Marga. Skor merupakan contoh ordinal likelihood × impact.\n\nCara membaca gambar\n\nContoh akses jurnal: sebelum kontrol, kemungkinan 4 dan dampak 5 (skor 20). Setelah kontrol maker-checker dan review akses terbukti, kemungkinan diperkirakan 2, dampak 5 (skor 10). Dampak tidak otomatis turun karena kejadian lebih jarang.\n\nImplikasi terhadap pekerjaan\n\nMatriks membantu prioritas, tetapi harus dilengkapi dengan definisi risiko, bukti kontrol, ketidakpastian dan toleransi yang disetujui. Risiko keselamatan, hukum atau reputasi dapat membutuhkan penanganan khusus meskipun skornya tidak terlihat paling tinggi.\n\nLatihan visual\n\nTugas: buat tiga contoh kontrol sistem: preventif (pemisahan hak akses), detektif (review log), korektif (penanganan akses menyimpang). Tentukan bukti dan siapa yang memverifikasi efektivitas masing-masing.",
        "blocks": [
         {
+         "kind": "heatmap",
+         "type": "chart",
+         "title": "Peta risiko ilustratif 5 × 5",
+         "unit": "Likelihood × Dampak",
+         "xLabels": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         "yLabels": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+         ],
+         "rows": [
+          [
+           5,
+           10,
+           15,
+           20,
+           25
+          ],
+          [
+           4,
+           8,
+           12,
+           16,
+           20
+          ],
+          [
+           3,
+           6,
+           9,
+           12,
+           15
+          ],
+          [
+           2,
+           4,
+           6,
+           8,
+           10
+          ],
+          [
+           1,
+           2,
+           3,
+           4,
+           5
+          ]
+         ],
+         "markers": [
+          {
+           "label": "Sebelum kontrol",
+           "x": 5,
+           "y": 4,
+           "value": 20
+          },
+          {
+           "label": "Sesudah kontrol",
+           "x": 5,
+           "y": 2,
+           "value": 10
+          }
+         ],
+         "xLabel": "Dampak →",
+         "yLabel": "Likelihood",
+         "note": "Warna dan batas kategori bukan risk appetite atau metodologi resmi Jasa Marga. Skor merupakan contoh ordinal likelihood × impact."
+        },
+        {
          "type": "p",
          "text": "Peta risiko ilustratif 5 × 5"
         },
@@ -12715,6 +12914,31 @@
        "content": "DSCR pada skenario dasar dan penurunan CFADS\n\n0.4\n\n0.8\n\n1.2\n\n1.6\n\n1,24\n\nDasar\n\n1,11\n\n-10%\n\n0,99\n\n-20%\n\n0,87\n\n-30%\n\nDSCR (kali)\n\nContoh keuangan hipotetis, bukan covenant atau proyeksi resmi.\n\nCara membaca gambar\n\nCFADS dasar Rp130 miliar, pembayaran pokok dan bunga Rp105 miliar. DSCR 1,24 kali. Penurunan CFADS 10% menghasilkan Rp117 miliar atau 1,11 kali; penurunan 20% Rp104 miliar atau 0,99 kali; penurunan 30% Rp91 miliar atau 0,87 kali.\n\nImplikasi terhadap pekerjaan\n\nRasio 1,00 menunjukkan secara matematis CFADS sama dengan pembayaran utang dalam contoh, bukan batas covenant resmi. Risiko dapat muncul sebelum rasio mencapai 1,00 jika perjanjian mensyaratkan ruang penyangga. Uji juga bunga, biaya operasi, jadwal CAPEX, cadangan dan refinancing.\n\nLatihan visual\n\nTugas: bila pembayaran bunga meningkat Rp10 miliar menjadi total debt service Rp115 miliar, hitung DSCR pada CFADS dasar: 130/115 = 1,13 kali. Jelaskan tindakan analisis: periksa eksposur bunga, jatuh tempo, proyeksi kas dan alternatif yang disetujui.",
        "blocks": [
         {
+         "kind": "bar",
+         "type": "chart",
+         "title": "DSCR pada skenario dasar dan penurunan CFADS",
+         "unit": "DSCR (kali)",
+         "labels": [
+          "Dasar",
+          "-10%",
+          "-20%",
+          "-30%"
+         ],
+         "values": [
+          1.24,
+          1.11,
+          0.99,
+          0.87
+         ],
+         "colors": [
+          "#0f766e",
+          "#2f6f4e",
+          "#d97706",
+          "#b45309"
+         ],
+         "note": "Contoh keuangan hipotetis, bukan covenant atau proyeksi resmi."
+        },
+        {
          "type": "p",
          "text": "DSCR pada skenario dasar dan penurunan CFADS"
         },
@@ -14782,6 +15006,28 @@
        "title": "Laboratorium visual",
        "content": "Tiga dokumen yang harus saling terhubung\n\nPO / kontrak\n\nRp500 juta\n\nBAST / penerimaan\n\nRp200 juta\n\nInvoice\n\nRp250 juta\n\nPencocokan & otorisasi\n\nSelisih Rp50 juta perlu klarifikasi\n\nContoh kontrol generik, bukan urutan otorisasi atau batas metode resmi Jasa Marga.\n\nCara membaca gambar\n\nPO/kontrak menjelaskan barang, jasa, nilai dan termin yang disepakati. BAST atau bukti penerimaan menunjukkan hasil yang telah diterima sesuai kriteria. Invoice menyatakan jumlah yang ditagihkan. Ketiganya perlu dicocokkan dengan syarat kontrak sebelum pembayaran.\n\nImplikasi terhadap pekerjaan\n\nPada ilustrasi PO Rp500 juta, penerimaan milestone Rp200 juta, tagihan Rp250 juta: Rp50 juta berbeda dari bukti penerimaan. Selisih ditelusuri pada kontrak, perubahan dan dokumen pendukung. Tidak semua termin memakai mekanisme yang sama, misalnya uang muka atau retensi; ikuti syarat dan persetujuan yang berlaku.\n\nLatihan visual\n\nTugas: tentukan data minimum untuk integrasi: contract/PO ID, milestone, item, nilai, BAST ID, invoice ID, pajak, status, approver, timestamp dan alasan pengecualian. Lindungi data dan bukti serta cegah pembayaran ganda.",
        "blocks": [
+        {
+         "kind": "bar",
+         "type": "chart",
+         "title": "Tiga dokumen yang harus saling terhubung",
+         "unit": "Rp juta",
+         "labels": [
+          "PO / kontrak",
+          "BAST / penerimaan",
+          "Invoice"
+         ],
+         "values": [
+          500,
+          200,
+          250
+         ],
+         "colors": [
+          "#2f5f9e",
+          "#0f766e",
+          "#d97706"
+         ],
+         "note": "Contoh kontrol generik. Pada ilustrasi, selisih Rp50 juta antara invoice dan bukti penerimaan perlu klarifikasi."
+        },
         {
          "type": "p",
          "text": "Tiga dokumen yang harus saling terhubung"
@@ -19580,6 +19826,7 @@
      "heading": "Istilah kunci",
      "type": "ul",
      "items": [
+      "ROW: Right of Way: ruang/bidang tanah yang diperlukan untuk jalan tol.",
       "ANDAL: Analisis Dampak Lingkungan Hidup.",
       "ODOL: Over Dimension Over Loading; kendaraan melebihi dimensi/muatan.",
       "ATIS: Advanced Traveler Information System.",
@@ -19588,8 +19835,7 @@
       "RUP: Rencana Umum Pengadaan.",
       "THR: Tunjangan Hari Raya.",
       "RCM: Risk Control Matrix; matriks yang menghubungkan risiko dengan kontrol.",
-      "UAT: User Acceptance Testing; pengujian penerimaan oleh pengguna.",
-      "RPO: Recovery Point Objective; batas data yang boleh hilang saat pemulihan."
+      "UAT: User Acceptance Testing; pengujian penerimaan oleh pengguna."
      ]
     },
     {
