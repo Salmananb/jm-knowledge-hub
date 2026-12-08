@@ -439,7 +439,7 @@ body:not(.locked) .lock-screen{display:none}
   </form>
 </div>
 <div id="toast" class="toast"></div>
-<script>window.KNOWLEDGE_DATA={"meta": {"title": "Jasa Marga Knowledge Hub", "subtitle": "Corporate Learning Knowledge Platform", "version": "1.0.0", "builtAt": "2026-12-08T20:02:03.756336", "description": "Knowledge hub dari 23 catatan sesi Kejasamargaan Day 1–Day 5.", "sourceCount": 23, "supabase": {"url": "https://dqeldbwpvbujrpqnecws.supabase.co", "key": "sb_publishable_J6aSq9sZY0QHA70VVY9IgA_ZKMmENgi"}}, "categories": [], "sessions": [], "paths": [], "glossary": [], "cheatsheets": [], "sources": []};</script>
+<script>window.KNOWLEDGE_DATA={"meta": {"title": "Jasa Marga Knowledge Hub", "subtitle": "Corporate Learning Knowledge Platform", "version": "1.0.0", "builtAt": "2026-12-08T20:03:51.220956", "description": "Knowledge hub dari 23 catatan sesi Kejasamargaan Day 1–Day 5.", "sourceCount": 23, "supabase": {"url": "https://dqeldbwpvbujrpqnecws.supabase.co", "key": "sb_publishable_J6aSq9sZY0QHA70VVY9IgA_ZKMmENgi"}}, "categories": [], "sessions": [], "paths": [], "glossary": [], "cheatsheets": [], "sources": []};</script>
 <script>(function(){
 "use strict";
 const EMBEDDED = window.KNOWLEDGE_DATA;
@@ -650,6 +650,8 @@ function setNav(view){
 
 /* ---------- render root ---------- */
 function render(view,parts,q){
+  const navCount=$('#nav button[data-nav="sessions"] .count');if(navCount)navCount.textContent=sessions().length;
+  const sideCount=$("#sideCount");if(sideCount)sideCount.textContent=sessions().length;
   setNav(view==="session"?"sessions":view==="path"?"paths":view);
   const c=$("#content"),toc=$("#toc");
   // Render ulang halaman yang sama (tandai selesai, simpan edit, sinkron) tidak menggeser posisi baca.

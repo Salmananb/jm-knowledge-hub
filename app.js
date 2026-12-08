@@ -208,6 +208,8 @@ function setNav(view){
 
 /* ---------- render root ---------- */
 function render(view,parts,q){
+  const navCount=$('#nav button[data-nav="sessions"] .count');if(navCount)navCount.textContent=sessions().length;
+  const sideCount=$("#sideCount");if(sideCount)sideCount.textContent=sessions().length;
   setNav(view==="session"?"sessions":view==="path"?"paths":view);
   const c=$("#content"),toc=$("#toc");
   // Render ulang halaman yang sama (tandai selesai, simpan edit, sinkron) tidak menggeser posisi baca.
