@@ -3388,9 +3388,7 @@ Urutan kerja proyek digital (ilustrasi)
 
 1. Definisikan masalah dan baseline. 2. Petakan proses, pemangku kepentingan, data dan kontrol. 3. Susun kebutuhan, alternatif, manfaat, biaya serta risiko. 4. Tetapkan lingkup, jadwal, RASCI dan acceptance criteria.
 
-5. Kembangkan atau adakan solusi sesuai kewenangan. 6. Lakukan SIT, UAT dan pemeriksaan keamanan. 7.
-
-Rilis, sosialisasikan dan siapkan pemulihan. 8. Pantau manfaat, layanan, risiko serta tindak lanjut.
+5. Kembangkan atau adakan solusi sesuai kewenangan. 6. Lakukan SIT, UAT dan pemeriksaan keamanan. 7. Rilis, sosialisasikan dan siapkan pemulihan. 8. Pantau manfaat, layanan, risiko serta tindak lanjut.
 
 Latihan integratif
 

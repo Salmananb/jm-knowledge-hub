@@ -486,32 +486,29 @@
        "content": "Indikator Definisi / cara membaca Sumber bukti\n\nLead time Waktu dari permintaan lengkap sampai keputusan; gunakan median dan persentil tinggi untuk melihat kasus lambat.\n\nLog proses\n\nFirst-pass yield Proporsi permintaan selesai tanpa pengembalian akibat kesalahan/kelengkapan.\n\nRiwayat workflow\n\nBenefit realization Manfaat nyata dibanding target yang disepakati; dokumentasikan juga risiko dan biaya perubahan.\n\nBaseline dan laporan evaluasi\n\nSimulasi / permasalahan\n\nPengajuan layanan membutuhkan rata-rata 8 hari: 2 hari pemeriksaan, 5 hari menunggu persetujuan, dan 1 hari pencatatan. Tim ingin mengotomatisasi pencatatan menjadi 0,25 hari, tetapi waktu tunggu persetujuan tidak berubah.\n\nPembahasan dan cara mengambil keputusan\n\nLead time baru sekitar 7,25 hari, hanya turun 9,4%. Jika penyebab utama adalah antrean persetujuan, menyepakati delegasi dan jadwal review dapat memberi dampak lebih besar daripada otomatisasi pencatatan saja. Uji perubahan tanpa menghilangkan pemeriksaan yang diperlukan.\n\nRisiko dan batasan\n\nJangan menjadikan RASCI sebagai pengganti otorisasi formal. Gunakan RCM untuk memeriksa apakah kontrol persetujuan, log, dan penanganan pengecualian berjalan.\n\nContoh artefak kerja yang dapat disusun\n\nBuat contoh RASCI untuk perubahan aplikasi: pemilik proses sebagai A, analis proses sebagai R, TI sebagai R/S sesuai pekerjaan, risiko dan keamanan sebagai C, pengguna terdampak sebagai I. Susun RCM risiko perubahan data tidak sah: kontrol persetujuan, hak akses dan log; bukti berupa tiket dan hasil review. Ini ilustrasi, bukan RASCI Jasa Marga. Uji pemahaman: Apa perbedaan output proyek dengan manfaat transformasi? Jawaban: Aplikasi selesai adalah output; waktu layanan berkurang atau kualitas meningkat dengan bukti yang konsisten merupakan manfaat.",
        "blocks": [
         {
-         "type": "p",
-         "text": "Indikator Definisi / cara membaca Sumber bukti"
-        },
-        {
-         "type": "p",
-         "text": "Lead time Waktu dari permintaan lengkap sampai keputusan; gunakan median dan persentil tinggi untuk melihat kasus lambat."
-        },
-        {
-         "type": "p",
-         "text": "Log proses"
-        },
-        {
-         "type": "p",
-         "text": "First-pass yield Proporsi permintaan selesai tanpa pengembalian akibat kesalahan/kelengkapan."
-        },
-        {
-         "type": "p",
-         "text": "Riwayat workflow"
-        },
-        {
-         "type": "p",
-         "text": "Benefit realization Manfaat nyata dibanding target yang disepakati; dokumentasikan juga risiko dan biaya perubahan."
-        },
-        {
-         "type": "p",
-         "text": "Baseline dan laporan evaluasi"
+         "type": "table",
+         "headers": [
+          "Indikator",
+          "Definisi / cara membaca",
+          "Sumber bukti"
+         ],
+         "rows": [
+          [
+           "Lead time",
+           "Waktu dari permintaan lengkap sampai keputusan; gunakan median dan persentil tinggi untuk melihat kasus lambat.",
+           "Log proses"
+          ],
+          [
+           "First-pass yield",
+           "Proporsi permintaan selesai tanpa pengembalian akibat kesalahan/kelengkapan.",
+           "Riwayat workflow"
+          ],
+          [
+           "Benefit realization",
+           "Manfaat nyata dibanding target yang disepakati; dokumentasikan juga risiko dan biaya perubahan.",
+           "Baseline dan laporan evaluasi"
+          ]
+         ]
         },
         {
          "type": "p",
@@ -1162,32 +1159,29 @@
        "content": "Indikator Definisi / cara membaca Sumber bukti\n\nOutput Jumlah peserta yang memenuhi kriteria dan benar-benar menyelesaikan kegiatan; pisahkan pendaftar dan peserta lulus.\n\nDaftar hadir dan hasil pelatihan\n\nOutcome Perubahan pendapatan atau kemampuan setelah intervensi, dibanding baseline dan kelompok pembanding bila layak.\n\nSurvei dan bukti usaha\n\nSROI Nilai kini manfaat sosial bersih dibagi investasi program; perhatikan asumsi atribusi, durasi dan duplikasi manfaat.\n\nKertas kerja valuasi dampak\n\nSimulasi / permasalahan\n\nProgram pendampingan UMKM mengeluarkan Rp100 juta. Manfaat sosial moneter diperkirakan Rp160 juta; Rp30 juta mungkin terjadi tanpa program dan Rp20 juta dikaitkan dengan bantuan mitra. Untuk contoh sederhana, abaikan diskonto dan anggap manfaat satu periode.\n\nPembahasan dan cara mengambil keputusan\n\nManfaat yang dikaitkan dengan program = 160 - 30 - 20 = Rp110 juta. SROI sederhana 1,1:1. Jika asumsi kontribusi mitra naik menjadi Rp40 juta, hasilnya turun menjadi 0,9:1. Karena estimasi sensitif, tampilkan dasar asumsi dan hasil nonmoneter seperti keterampilan atau akses pasar.\n\nRisiko dan batasan\n\nHindari penggunaan data pribadi yang tidak relevan; skor CSA dan Sustainalytics harus dijelaskan dengan arah skala masing-masing, bukan dijumlahkan.\n\nContoh artefak kerja yang dapat disusun\n\nBuat kartu program TJSL: masalah, kelompok sasaran, baseline, target, kegiatan, anggaran, jadwal, indikator outcome, sumber bukti, risiko, dan rencana evaluasi enam bulan. Tambahkan jalur persetujuan komunikasi publik. Uji pemahaman: Jika kegiatan menjangkau 500 orang, apakah dampak otomatis tinggi? Jawaban: Tidak. Jumlah orang adalah output. Dampak bergantung pada perubahan yang dialami, durasi manfaat, dan kontribusi program terhadap perubahan itu.\n\nPengukuran manfaat sosial dengan grafik",
        "blocks": [
         {
-         "type": "p",
-         "text": "Indikator Definisi / cara membaca Sumber bukti"
-        },
-        {
-         "type": "p",
-         "text": "Output Jumlah peserta yang memenuhi kriteria dan benar-benar menyelesaikan kegiatan; pisahkan pendaftar dan peserta lulus."
-        },
-        {
-         "type": "p",
-         "text": "Daftar hadir dan hasil pelatihan"
-        },
-        {
-         "type": "p",
-         "text": "Outcome Perubahan pendapatan atau kemampuan setelah intervensi, dibanding baseline dan kelompok pembanding bila layak."
-        },
-        {
-         "type": "p",
-         "text": "Survei dan bukti usaha"
-        },
-        {
-         "type": "p",
-         "text": "SROI Nilai kini manfaat sosial bersih dibagi investasi program; perhatikan asumsi atribusi, durasi dan duplikasi manfaat."
-        },
-        {
-         "type": "p",
-         "text": "Kertas kerja valuasi dampak"
+         "type": "table",
+         "headers": [
+          "Indikator",
+          "Definisi / cara membaca",
+          "Sumber bukti"
+         ],
+         "rows": [
+          [
+           "Output",
+           "Jumlah peserta yang memenuhi kriteria dan benar-benar menyelesaikan kegiatan; pisahkan pendaftar dan peserta lulus.",
+           "Daftar hadir dan hasil pelatihan"
+          ],
+          [
+           "Outcome",
+           "Perubahan pendapatan atau kemampuan setelah intervensi, dibanding baseline dan kelompok pembanding bila layak.",
+           "Survei dan bukti usaha"
+          ],
+          [
+           "SROI",
+           "Nilai kini manfaat sosial bersih dibagi investasi program; perhatikan asumsi atribusi, durasi dan duplikasi manfaat.",
+           "Kertas kerja valuasi dampak"
+          ]
+         ]
         },
         {
          "type": "p",
@@ -1737,36 +1731,29 @@
        "content": "Indikator Definisi / cara membaca Sumber bukti\n\nVolume dan pendapatan\n\nJumlah transaksi valid × tarif rata-rata tertimbang; kelompokkan menurut golongan dan asal-tujuan.\n\nLaporan transaksi dan settlement\n\nKinerja perjalanan Waktu tempuh aktual dibanding kondisi referensi; pisahkan jam puncak, kejadian, dan arah.\n\nData GPS agregat atau sensor\n\nPemanfaatan aset Bandingkan pendapatan tambahan dengan biaya operasi serta investasi terkait; jangan menyamakan pendapatan dengan laba.\n\nLaporan usaha dan aset\n\nSimulasi / permasalahan\n\nRuas yang menghubungkan kawasan industri memperoleh 12.000 transaksi/hari dengan tarif rata-rata Rp18.000. Setelah perubahan akses, transaksi menjadi 13.500/hari tetapi biaya operasi bertambah Rp15 juta per hari.\n\nPembahasan dan cara mengambil keputusan\n\nPendapatan bruto awal Rp216 juta/hari; setelah perubahan Rp243 juta/hari. Kenaikan Rp27 juta dikurangi tambahan biaya Rp15 juta memberi perubahan kontribusi sederhana Rp12 juta/hari. Belum termasuk pajak, amortisasi, biaya pendanaan, atau investasi awal. Jika perubahan akses membutuhkan investasi besar, manfaat harian belum cukup untuk menyimpulkan kelayakan.\n\nRisiko dan batasan\n\nPeriksa volume musiman, hari kerja/libur, perubahan tarif, dan efek pengalihan dari ruas lain agar manfaat grup tidak dihitung dua kali.\n\nContoh artefak kerja yang dapat disusun\n\nSusun peta rantai nilai satu ruas: pemegang konsesi, operator, pemelihara, TI, pelanggan, mitra komersial, dan regulator. Untuk tiap pihak catat keputusan, data masukan, keluaran dan ketergantungan. Hasilnya berupa peta proses, bukan bagan struktur resmi. Uji pemahaman: Mengapa ruas baru dapat mengalami kenaikan transaksi tetapi tetap tidak menguntungkan? Jawaban: Biaya, kebutuhan investasi dan pendanaan bisa meningkat lebih cepat daripada pendapatan; evaluasi arus kas dan risiko sepanjang konsesi.\n\nPeta ekosistem: dari infrastruktur ke nilai",
        "blocks": [
         {
-         "type": "p",
-         "text": "Indikator Definisi / cara membaca Sumber bukti"
-        },
-        {
-         "type": "p",
-         "text": "Volume dan pendapatan"
-        },
-        {
-         "type": "p",
-         "text": "Jumlah transaksi valid × tarif rata-rata tertimbang; kelompokkan menurut golongan dan asal-tujuan."
-        },
-        {
-         "type": "p",
-         "text": "Laporan transaksi dan settlement"
-        },
-        {
-         "type": "p",
-         "text": "Kinerja perjalanan Waktu tempuh aktual dibanding kondisi referensi; pisahkan jam puncak, kejadian, dan arah."
-        },
-        {
-         "type": "p",
-         "text": "Data GPS agregat atau sensor"
-        },
-        {
-         "type": "p",
-         "text": "Pemanfaatan aset Bandingkan pendapatan tambahan dengan biaya operasi serta investasi terkait; jangan menyamakan pendapatan dengan laba."
-        },
-        {
-         "type": "p",
-         "text": "Laporan usaha dan aset"
+         "type": "table",
+         "headers": [
+          "Indikator",
+          "Definisi / cara membaca",
+          "Sumber bukti"
+         ],
+         "rows": [
+          [
+           "Volume dan pendapatan",
+           "Jumlah transaksi valid × tarif rata-rata tertimbang; kelompokkan menurut golongan dan asal-tujuan.",
+           "Laporan transaksi dan settlement"
+          ],
+          [
+           "Kinerja perjalanan",
+           "Waktu tempuh aktual dibanding kondisi referensi; pisahkan jam puncak, kejadian, dan arah.",
+           "Data GPS agregat atau sensor"
+          ],
+          [
+           "Pemanfaatan aset",
+           "Bandingkan pendapatan tambahan dengan biaya operasi serta investasi terkait; jangan menyamakan pendapatan dengan laba.",
+           "Laporan usaha dan aset"
+          ]
+         ]
         },
         {
          "type": "p",
@@ -1860,7 +1847,7 @@
     {
      "id": "d1-4-modul26",
      "title": "Sintesis lintas fungsi dan glosarium — Modul JET 2026",
-     "content": "Bagaimana semua unit saling terhubung\n\nSatu keputusan bisnis dapat memengaruhi banyak fungsi. TPD menilai peluang pengembangan; fungsi bisnis konsesi mengelola kinerja dan portofolio; Corfin menilai pendanaan; ATA mencatat peristiwa bisnis; JMTO dan JMTM menjaga kualitas operasi serta kondisi aset; JMRB dan NCB mengembangkan nilai tambahan. CCO, STO, TI, HC, PFA, LCO dan RQHSE memberi dukungan sesuai kewenangan. Hubungan ini adalah peta belajar, bukan bagan organisasi resmi.\n\nKasus integratif: peningkatan layanan pada koridor tol\n\nIlustrasi: koridor mengalami lonjakan volume, keluhan transaksi, peningkatan kerusakan perkerasan dan kepadatan rest area. Tim pertama-tama menyepakati tujuan: keselamatan, kelancaran, akurasi transaksi dan kualitas layanan. OMM/JMTO memetakan kondisi lalu lintas serta kejadian; JMTM mengkaji kondisi aset; JMRB mengevaluasi kapasitas fasilitas; CBP menilai dampak pendapatan dan pilihan program; Corfin dan ATA menilai biaya serta pencatatan. TI menyatukan indikator dan menguji akurasi data, STO membantu pengelolaan perubahan, HC menyiapkan kompetensi, PFA membantu pengadaan, LCO dan RQHSE menelaah kewajiban dan risiko, CCO membantu komunikasi sesuai kewenangan.\n\nUrutan kerja proyek digital (ilustrasi)\n\n1. Definisikan masalah dan baseline. 2. Petakan proses, pemangku kepentingan, data dan kontrol. 3. Susun kebutuhan, alternatif, manfaat, biaya serta risiko. 4. Tetapkan lingkup, jadwal, RASCI dan acceptance criteria.\n\n5. Kembangkan atau adakan solusi sesuai kewenangan. 6. Lakukan SIT, UAT dan pemeriksaan keamanan. 7.\n\nRilis, sosialisasikan dan siapkan pemulihan. 8. Pantau manfaat, layanan, risiko serta tindak lanjut.\n\nLatihan integratif\n\nJika dashboard menunjukkan volume naik tetapi pendapatan turun, periksa definisi indikator, golongan kendaraan, tarif, diskon, sistem transaksi, cut-off dan settlement. Jangan langsung menyimpulkan sistem salah atau kinerja menurun. Jika data tidak konsisten, dokumentasikan selisih dan lakukan rekonsiliasi dengan pemilik data. Jika perubahan proses diperlukan, pastikan kontrol, kewenangan dan risiko tetap diperhatikan.\n\nREFERENSI BELAJAR\n\nGlosarium istilah utama\n\nBUJT / PPJT — Badan Usaha Jalan Tol / Perjanjian Pengusahaan Jalan Tol. KPBU / SPM — Kerja Sama Pemerintah dengan Badan Usaha / Standar Pelayanan Minimal. Greenfield / Brownfield — Pengembangan proyek baru / investasi pada aset atau proyek yang sudah ada. CAPEX / OPEX — Pengeluaran modal / biaya operasional. IRR / EBITDA — Tingkat pengembalian internal / laba sebelum bunga, pajak, depresiasi dan amortisasi. DSCR / ICR — Rasio kemampuan memenuhi pembayaran utang / rasio penutupan beban bunga. ESG / TJSL / SROI — Lingkungan, sosial, tata kelola / tanggung jawab sosial dan lingkungan / nilai manfaat sosial dibandingkan investasi. CX / PoC — Pengalaman pelanggan / pembuktian konsep. RASCI / RCM — Matriks pembagian peran / matriks risiko dan kontrol. RJPP / RKAP / RUP — Rencana Jangka Panjang Perusahaan / Rencana Kerja dan Anggaran Perusahaan / Rencana Umum Pengadaan. SIT / UAT / SLA — System Integration Testing / User Acceptance Testing / Service Level Agreement. RTO / RPO — Sasaran waktu pemulihan / batas kehilangan data yang ditoleransi. SLFF / MLFF / OBU — Single Lane Free Flow / Multi Lane Free Flow / On Board Unit. ODOL / WIM — Over Dimension Over Loading / Weigh in Motion. IRI / PCI / FWD / SFC — Kerataan / kondisi perkerasan / pengukuran lendutan / koefisien gesekan. HCD / HCS / JMLI — Human Capital Development / Human Capital Services / Jasa Marga Learning Institute. SoD / WBS — Segregation of Duties / Whistleblowing System. Definisi diringkas untuk pembelajaran. Istilah internal dan singkatan yang belum terkonfirmasi pada materi tidak dikembangkan menjadi nomenklatur resmi.",
+     "content": "Bagaimana semua unit saling terhubung\n\nSatu keputusan bisnis dapat memengaruhi banyak fungsi. TPD menilai peluang pengembangan; fungsi bisnis konsesi mengelola kinerja dan portofolio; Corfin menilai pendanaan; ATA mencatat peristiwa bisnis; JMTO dan JMTM menjaga kualitas operasi serta kondisi aset; JMRB dan NCB mengembangkan nilai tambahan. CCO, STO, TI, HC, PFA, LCO dan RQHSE memberi dukungan sesuai kewenangan. Hubungan ini adalah peta belajar, bukan bagan organisasi resmi.\n\nKasus integratif: peningkatan layanan pada koridor tol\n\nIlustrasi: koridor mengalami lonjakan volume, keluhan transaksi, peningkatan kerusakan perkerasan dan kepadatan rest area. Tim pertama-tama menyepakati tujuan: keselamatan, kelancaran, akurasi transaksi dan kualitas layanan. OMM/JMTO memetakan kondisi lalu lintas serta kejadian; JMTM mengkaji kondisi aset; JMRB mengevaluasi kapasitas fasilitas; CBP menilai dampak pendapatan dan pilihan program; Corfin dan ATA menilai biaya serta pencatatan. TI menyatukan indikator dan menguji akurasi data, STO membantu pengelolaan perubahan, HC menyiapkan kompetensi, PFA membantu pengadaan, LCO dan RQHSE menelaah kewajiban dan risiko, CCO membantu komunikasi sesuai kewenangan.\n\nUrutan kerja proyek digital (ilustrasi)\n\n1. Definisikan masalah dan baseline. 2. Petakan proses, pemangku kepentingan, data dan kontrol. 3. Susun kebutuhan, alternatif, manfaat, biaya serta risiko. 4. Tetapkan lingkup, jadwal, RASCI dan acceptance criteria.\n\n5. Kembangkan atau adakan solusi sesuai kewenangan. 6. Lakukan SIT, UAT dan pemeriksaan keamanan. 7. Rilis, sosialisasikan dan siapkan pemulihan. 8. Pantau manfaat, layanan, risiko serta tindak lanjut.\n\nLatihan integratif\n\nJika dashboard menunjukkan volume naik tetapi pendapatan turun, periksa definisi indikator, golongan kendaraan, tarif, diskon, sistem transaksi, cut-off dan settlement. Jangan langsung menyimpulkan sistem salah atau kinerja menurun. Jika data tidak konsisten, dokumentasikan selisih dan lakukan rekonsiliasi dengan pemilik data. Jika perubahan proses diperlukan, pastikan kontrol, kewenangan dan risiko tetap diperhatikan.\n\nREFERENSI BELAJAR\n\nGlosarium istilah utama\n\nBUJT / PPJT — Badan Usaha Jalan Tol / Perjanjian Pengusahaan Jalan Tol. KPBU / SPM — Kerja Sama Pemerintah dengan Badan Usaha / Standar Pelayanan Minimal. Greenfield / Brownfield — Pengembangan proyek baru / investasi pada aset atau proyek yang sudah ada. CAPEX / OPEX — Pengeluaran modal / biaya operasional. IRR / EBITDA — Tingkat pengembalian internal / laba sebelum bunga, pajak, depresiasi dan amortisasi. DSCR / ICR — Rasio kemampuan memenuhi pembayaran utang / rasio penutupan beban bunga. ESG / TJSL / SROI — Lingkungan, sosial, tata kelola / tanggung jawab sosial dan lingkungan / nilai manfaat sosial dibandingkan investasi. CX / PoC — Pengalaman pelanggan / pembuktian konsep. RASCI / RCM — Matriks pembagian peran / matriks risiko dan kontrol. RJPP / RKAP / RUP — Rencana Jangka Panjang Perusahaan / Rencana Kerja dan Anggaran Perusahaan / Rencana Umum Pengadaan. SIT / UAT / SLA — System Integration Testing / User Acceptance Testing / Service Level Agreement. RTO / RPO — Sasaran waktu pemulihan / batas kehilangan data yang ditoleransi. SLFF / MLFF / OBU — Single Lane Free Flow / Multi Lane Free Flow / On Board Unit. ODOL / WIM — Over Dimension Over Loading / Weigh in Motion. IRI / PCI / FWD / SFC — Kerataan / kondisi perkerasan / pengukuran lendutan / koefisien gesekan. HCD / HCS / JMLI — Human Capital Development / Human Capital Services / Jasa Marga Learning Institute. SoD / WBS — Segregation of Duties / Whistleblowing System. Definisi diringkas untuk pembelajaran. Istilah internal dan singkatan yang belum terkonfirmasi pada materi tidak dikembangkan menjadi nomenklatur resmi.",
      "blocks": [
       {
        "type": "p",
@@ -1885,18 +1872,20 @@
       {
        "type": "ol",
        "items": [
-        "Definisikan masalah dan baseline. 2. Petakan proses, pemangku kepentingan, data dan kontrol. 3. Susun kebutuhan, alternatif, manfaat, biaya serta risiko. 4. Tetapkan lingkup, jadwal, RASCI dan acceptance criteria."
+        "Definisikan masalah dan baseline.",
+        "Petakan proses, pemangku kepentingan, data dan kontrol.",
+        "Susun kebutuhan, alternatif, manfaat, biaya serta risiko.",
+        "Tetapkan lingkup, jadwal, RASCI dan acceptance criteria."
        ]
       },
       {
        "type": "ol",
        "items": [
-        "Kembangkan atau adakan solusi sesuai kewenangan. 6. Lakukan SIT, UAT dan pemeriksaan keamanan. 7."
+        "Kembangkan atau adakan solusi sesuai kewenangan.",
+        "Lakukan SIT, UAT dan pemeriksaan keamanan.",
+        "Rilis, sosialisasikan dan siapkan pemulihan.",
+        "Pantau manfaat, layanan, risiko serta tindak lanjut."
        ]
-      },
-      {
-       "type": "p",
-       "text": "Rilis, sosialisasikan dan siapkan pemulihan. 8. Pantau manfaat, layanan, risiko serta tindak lanjut."
       },
       {
        "type": "p",
@@ -2226,32 +2215,29 @@
        "content": "Indikator Definisi / cara membaca Sumber bukti\n\nAverage toll yield Pendapatan tol valid dibagi jumlah transaksi valid dengan cakupan sama.\n\nSettlement dan tarif\n\nTraffic conversion Perjalanan tol dibagi total perjalanan yang relevan; bukan semua kendaraan di wilayah tersebut.\n\nSurvei asal-tujuan\n\nDSCR Arus kas tersedia untuk pembayaran utang dibagi pokok dan bunga jatuh tempo, mengikuti definisi kredit.\n\nModel keuangan\n\nSimulasi / permasalahan\n\nSimulasi materi menyebut jarak 50 km dan Rp1.500/km. Jika komuter menggunakan tol dua kali per hari selama 22 hari kerja, biaya bulanannya Rp3,3 juta. Coba uji diskon hipotetis 10% dan respons traffic.\n\nPembahasan dan cara mengambil keputusan\n\nBiaya komuter menjadi Rp2,97 juta; penghematan Rp330 ribu. Untuk pendapatan bruto tetap sama, volume perlu naik 1/0,9 - 1 = 11,11% dengan asumsi tarif rata-rata lain tetap. Jika kenaikan volume hanya 5%, pendapatan relatif menjadi 0,9 × 1,05 = 94,5% dari sebelumnya. Diskon tidak otomatis menguntungkan dan perlu dasar kewenangan serta evaluasi dampak.\n\nRisiko dan batasan\n\nJangan menetapkan tarif dinamis atau diskon di luar regulasi/PPJT. Periksa kapasitas, biaya layanan tambahan, dan apakah program menimbulkan pengalihan antarruas.\n\nContoh artefak kerja yang dapat disusun\n\nBuat lembar skenario dengan tiga kondisi: traffic dasar, 10% lebih rendah dan 10% lebih tinggi. Hitung pendapatan, biaya variabel, arus kas operasi, kebutuhan pemeliharaan, dan kewajiban utang. Catat asumsi dan pihak yang berwenang memvalidasi. Uji pemahaman: Mengapa volume kendaraan di jalan non-tol tidak sama dengan potensi transaksi tol? Jawaban: Sebagian perjalanan berjarak pendek, memiliki rute atau akses berbeda, atau tidak bersedia/mampu membayar tarif.\n\nTarif, volume dan pendapatan: analisis sensitivitas",
        "blocks": [
         {
-         "type": "p",
-         "text": "Indikator Definisi / cara membaca Sumber bukti"
-        },
-        {
-         "type": "p",
-         "text": "Average toll yield Pendapatan tol valid dibagi jumlah transaksi valid dengan cakupan sama."
-        },
-        {
-         "type": "p",
-         "text": "Settlement dan tarif"
-        },
-        {
-         "type": "p",
-         "text": "Traffic conversion Perjalanan tol dibagi total perjalanan yang relevan; bukan semua kendaraan di wilayah tersebut."
-        },
-        {
-         "type": "p",
-         "text": "Survei asal-tujuan"
-        },
-        {
-         "type": "p",
-         "text": "DSCR Arus kas tersedia untuk pembayaran utang dibagi pokok dan bunga jatuh tempo, mengikuti definisi kredit."
-        },
-        {
-         "type": "p",
-         "text": "Model keuangan"
+         "type": "table",
+         "headers": [
+          "Indikator",
+          "Definisi / cara membaca",
+          "Sumber bukti"
+         ],
+         "rows": [
+          [
+           "Average toll yield",
+           "Pendapatan tol valid dibagi jumlah transaksi valid dengan cakupan sama.",
+           "Settlement dan tarif"
+          ],
+          [
+           "Traffic conversion",
+           "Perjalanan tol dibagi total perjalanan yang relevan; bukan semua kendaraan di wilayah tersebut.",
+           "Survei asal-tujuan"
+          ],
+          [
+           "DSCR",
+           "Arus kas tersedia untuk pembayaran utang dibagi pokok dan bunga jatuh tempo, mengikuti definisi kredit.",
+           "Model keuangan"
+          ]
+         ]
         },
         {
          "type": "p",
@@ -2685,32 +2671,29 @@
        "content": "Indikator Definisi / cara membaca Sumber bukti\n\nTraffic per ruas Volume transaksi valid menurut segmen, golongan, hari dan periode.\n\nLaporan ruas/BUJT\n\nCash available Kas yang dapat digunakan setelah kewajiban, belanja modal dan batasan perjanjian terkait.\n\nProyeksi kas\n\nKontribusi portofolio Pendapatan, EBITDA dan dividen harus dibedakan; hindari penjumlahan antarentitas yang belum dieliminasi.\n\nLaporan konsolidasi\n\nSimulasi / permasalahan\n\nEntitas hipotetis memiliki ekuitas lama Rp3 triliun. Investor menyetor Rp1 triliun untuk saham baru pada valuasi pre-money yang diasumsikan Rp3 triliun. Tidak ada biaya transaksi.\n\nPembahasan dan cara mengambil keputusan\n\nValuasi post-money Rp4 triliun. Porsi investor baru 25%; pemilik lama 75% dengan asumsi satu kelas saham dan hak proporsional. Dana masuk ke perusahaan, berbeda dari pembelian saham lama ketika dana dibayar kepada penjual. Evaluasi nilai, hak suara, dan penggunaan modal secara terpisah.\n\nRisiko dan batasan\n\nAngka tersebut bukan transaksi JTT. Pada transaksi riil, valuasi tidak otomatis sama dengan nilai buku; hak kontrol dan perjanjian pemegang saham bisa berbeda dari persentase saham.\n\nContoh artefak kerja yang dapat disusun\n\nBuat daftar due diligence: daftar BUJT/ruas dan status PPJT; financial model; kontrak pinjaman serta covenant; kewajiban konstruksi; risiko pajak; kontrak antarpihak; data IT, akses dan migrasi; persetujuan organ perusahaan. Catat pemilik dan status setiap dokumen. Uji pemahaman: Apakah tambahan investor selalu mengurangi utang perusahaan? Jawaban: Tidak. Penambahan ekuitas dapat menambah kas, tetapi utang baru turun jika dana dipakai melunasi utang atau strategi pendanaan berubah.",
        "blocks": [
         {
-         "type": "p",
-         "text": "Indikator Definisi / cara membaca Sumber bukti"
-        },
-        {
-         "type": "p",
-         "text": "Traffic per ruas Volume transaksi valid menurut segmen, golongan, hari dan periode."
-        },
-        {
-         "type": "p",
-         "text": "Laporan ruas/BUJT"
-        },
-        {
-         "type": "p",
-         "text": "Cash available Kas yang dapat digunakan setelah kewajiban, belanja modal dan batasan perjanjian terkait."
-        },
-        {
-         "type": "p",
-         "text": "Proyeksi kas"
-        },
-        {
-         "type": "p",
-         "text": "Kontribusi portofolio Pendapatan, EBITDA dan dividen harus dibedakan; hindari penjumlahan antarentitas yang belum dieliminasi."
-        },
-        {
-         "type": "p",
-         "text": "Laporan konsolidasi"
+         "type": "table",
+         "headers": [
+          "Indikator",
+          "Definisi / cara membaca",
+          "Sumber bukti"
+         ],
+         "rows": [
+          [
+           "Traffic per ruas",
+           "Volume transaksi valid menurut segmen, golongan, hari dan periode.",
+           "Laporan ruas/BUJT"
+          ],
+          [
+           "Cash available",
+           "Kas yang dapat digunakan setelah kewajiban, belanja modal dan batasan perjanjian terkait.",
+           "Proyeksi kas"
+          ],
+          [
+           "Kontribusi portofolio",
+           "Pendapatan, EBITDA dan dividen harus dibedakan; hindari penjumlahan antarentitas yang belum dieliminasi.",
+           "Laporan konsolidasi"
+          ]
+         ]
         },
         {
          "type": "p",
@@ -3214,32 +3197,29 @@
        "content": "Indikator Definisi / cara membaca Sumber bukti\n\nSPI Earned value dibagi planned value; di bawah 1 menunjukkan progres nilai tertinggal terhadap rencana.\n\nBaseline proyek\n\nCPI Earned value dibagi actual cost; di bawah 1 mengindikasikan efisiensi biaya di bawah rencana.\n\nData biaya dan progres\n\nReadiness Jumlah persyaratan kesiapan yang telah ditutup dibanding daftar yang berlaku; pisahkan temuan kritis.\n\nChecklist serah terima\n\nSimulasi / permasalahan\n\nProyek hipotetis memiliki anggaran pekerjaan Rp100 miliar. Pada tanggal kontrol, rencana pekerjaan bernilai Rp50 miliar, pekerjaan yang benar-benar selesai bernilai Rp40 miliar, dan biaya yang telah keluar Rp45 miliar.\n\nPembahasan dan cara mengambil keputusan\n\nSPI = 40/50 = 0,80; CPI = 40/45 = 0,89. Proyek tertinggal dan biaya untuk hasil yang dicapai lebih besar dari nilai rencana. Tim perlu mengurai paket pekerjaan terdampak, penyebab keterlambatan, perubahan desain dan potensi klaim. Jangan mempercepat dengan mengorbankan keselamatan atau mutu.\n\nRisiko dan batasan\n\nEVM bergantung pada baseline yang disetujui dan pengukuran progres yang sah. Perubahan lingkup perlu disetujui sebelum baseline diperbarui.\n\nContoh artefak kerja yang dapat disusun\n\nSusun checklist stage gate: kebutuhan dan alternatif; feasibility; izin dan lahan; persetujuan investasi; baseline biaya-jadwal; HSE; integrasi transaksi; pengujian kesiapan; penyerahan dokumen as-built; tanggung jawab pemeliharaan. Tentukan bukti untuk setiap status. Uji pemahaman: Mengapa konsultasi publik dilakukan sejak perencanaan? Jawaban: Agar isu sosial, akses, lingkungan dan lokasi yang sensitif diketahui sebelum desain sulit diubah atau biaya meningkat.\n\nKontrol proyek konstruksi: EVM",
        "blocks": [
         {
-         "type": "p",
-         "text": "Indikator Definisi / cara membaca Sumber bukti"
-        },
-        {
-         "type": "p",
-         "text": "SPI Earned value dibagi planned value; di bawah 1 menunjukkan progres nilai tertinggal terhadap rencana."
-        },
-        {
-         "type": "p",
-         "text": "Baseline proyek"
-        },
-        {
-         "type": "p",
-         "text": "CPI Earned value dibagi actual cost; di bawah 1 mengindikasikan efisiensi biaya di bawah rencana."
-        },
-        {
-         "type": "p",
-         "text": "Data biaya dan progres"
-        },
-        {
-         "type": "p",
-         "text": "Readiness Jumlah persyaratan kesiapan yang telah ditutup dibanding daftar yang berlaku; pisahkan temuan kritis."
-        },
-        {
-         "type": "p",
-         "text": "Checklist serah terima"
+         "type": "table",
+         "headers": [
+          "Indikator",
+          "Definisi / cara membaca",
+          "Sumber bukti"
+         ],
+         "rows": [
+          [
+           "SPI",
+           "Earned value dibagi planned value; di bawah 1 menunjukkan progres nilai tertinggal terhadap rencana.",
+           "Baseline proyek"
+          ],
+          [
+           "CPI",
+           "Earned value dibagi actual cost; di bawah 1 mengindikasikan efisiensi biaya di bawah rencana.",
+           "Data biaya dan progres"
+          ],
+          [
+           "Readiness",
+           "Jumlah persyaratan kesiapan yang telah ditutup dibanding daftar yang berlaku; pisahkan temuan kritis.",
+           "Checklist serah terima"
+          ]
+         ]
         },
         {
          "type": "p",
@@ -3726,32 +3706,29 @@
        "content": "Indikator Definisi / cara membaca Sumber bukti\n\nOkupansi Ruang atau luas yang disewa dibagi ruang atau luas tersedia; pilih satu basis yang konsisten.\n\nRegister tenant\n\nKualitas fasilitas Temuan fasilitas tidak berfungsi, waktu perbaikan dan keluhan per jumlah pengunjung.\n\nInspeksi dan tiket layanan\n\nNOI sederhana Pendapatan sewa dan layanan dikurangi biaya operasi langsung; definisi resmi dapat berbeda.\n\nLaporan pengelola\n\nSimulasi / permasalahan\n\nRest area ilustratif memiliki 60 unit kios, 48 terisi. Rata-rata sewa Rp5 juta/bulan per kios; biaya operasi langsung Rp150 juta/bulan. Target 54 kios terisi memerlukan biaya tambahan Rp12 juta/bulan.\n\nPembahasan dan cara mengambil keputusan\n\nOkupansi awal 80%, target 90%. Pendapatan sewa naik Rp30 juta menjadi Rp270 juta/bulan. Kontribusi sederhana awal Rp90 juta, setelah perubahan Rp108 juta; kenaikan Rp18 juta. Belum termasuk belanja renovasi dan biaya lain. Jika penambahan tenant mengurangi kualitas parkir, dampak layanan perlu dinilai terpisah.\n\nRisiko dan batasan\n\nKamera dan people counting sebaiknya digunakan untuk analisis agregat; batasi akses dan retensi data sesuai aturan. Jangan menyamakan contoh dengan okupansi Travoy Hub.\n\nContoh artefak kerja yang dapat disusun\n\nBuat rancangan dashboard rest area: kedatangan per jam, okupansi tenant, keluhan fasilitas, waktu perbaikan, estimasi pendapatan dan biaya. Gunakan definisi lokasi dan waktu yang konsisten, serta tampilkan status data sensor agar gangguan perangkat tidak dianggap nol pengunjung. Uji pemahaman: Apakah rest area dengan banyak pengunjung pasti menghasilkan keuntungan tinggi? Jawaban: Tidak. Belanja pengunjung, tarif sewa, biaya operasi, investasi dan kapasitas layanan menentukan hasil usaha.",
        "blocks": [
         {
-         "type": "p",
-         "text": "Indikator Definisi / cara membaca Sumber bukti"
-        },
-        {
-         "type": "p",
-         "text": "Okupansi Ruang atau luas yang disewa dibagi ruang atau luas tersedia; pilih satu basis yang konsisten."
-        },
-        {
-         "type": "p",
-         "text": "Register tenant"
-        },
-        {
-         "type": "p",
-         "text": "Kualitas fasilitas Temuan fasilitas tidak berfungsi, waktu perbaikan dan keluhan per jumlah pengunjung."
-        },
-        {
-         "type": "p",
-         "text": "Inspeksi dan tiket layanan"
-        },
-        {
-         "type": "p",
-         "text": "NOI sederhana Pendapatan sewa dan layanan dikurangi biaya operasi langsung; definisi resmi dapat berbeda."
-        },
-        {
-         "type": "p",
-         "text": "Laporan pengelola"
+         "type": "table",
+         "headers": [
+          "Indikator",
+          "Definisi / cara membaca",
+          "Sumber bukti"
+         ],
+         "rows": [
+          [
+           "Okupansi",
+           "Ruang atau luas yang disewa dibagi ruang atau luas tersedia; pilih satu basis yang konsisten.",
+           "Register tenant"
+          ],
+          [
+           "Kualitas fasilitas",
+           "Temuan fasilitas tidak berfungsi, waktu perbaikan dan keluhan per jumlah pengunjung.",
+           "Inspeksi dan tiket layanan"
+          ],
+          [
+           "NOI sederhana",
+           "Pendapatan sewa dan layanan dikurangi biaya operasi langsung; definisi resmi dapat berbeda.",
+           "Laporan pengelola"
+          ]
+         ]
         },
         {
          "type": "p",
@@ -4134,32 +4111,29 @@
        "content": "Indikator Definisi / cara membaca Sumber bukti\n\nCost-to-serve Biaya layanan dibagi unit layanan yang relevan, misalnya transaksi atau kilometer dengan klasifikasi setara.\n\nLaporan biaya dan volume\n\nSLA achievement Jumlah layanan yang memenuhi SLA dibagi seluruh layanan yang memenuhi kriteria pengukuran.\n\nLog layanan\n\nAdopsi produk Pengguna aktif dibagi pengguna yang dapat memakai produk; definisikan aktif dan periode.\n\nData penggunaan\n\nSimulasi / permasalahan\n\nLayanan hipotetis mendistribusikan 10.000 perangkat dan 4.000 perangkat tercatat aktif. Dalam kelompok pengguna aktif, 2.500 bertransaksi bulan ini.\n\nPembahasan dan cara mengambil keputusan\n\nRasio aktif terhadap distribusi 40%; transaksi bulanan terhadap perangkat aktif 62,5%. Kedua rasio mengukur hal berbeda. Telusuri hambatan pemasangan, akses lokasi layanan, edukasi, biaya dan kegagalan transaksi sebelum memutuskan perluasan perangkat.\n\nRisiko dan batasan\n\nJaga konsistensi identitas perangkat dan pengguna; perangkat yang dipindahkan atau rusak jangan dihitung sebagai pengguna baru tanpa aturan yang jelas.\n\nContoh artefak kerja yang dapat disusun\n\nSusun scorecard anak perusahaan dengan sasaran, KPI finansial, kualitas layanan, risiko, kepatuhan, inovasi dan tindak lanjut. Tampilkan nilai aktual, target, selisih, penyebab, PIC, tenggat serta bukti. Tidak menggantikan format RUPS atau laporan resmi. Uji pemahaman: Mengapa holding tidak cukup menilai omzet anak perusahaan saja? Jawaban: Omzet tidak menunjukkan margin, arus kas, mutu layanan, risiko atau manfaat bagi grup setelah transaksi internal dieliminasi.",
        "blocks": [
         {
-         "type": "p",
-         "text": "Indikator Definisi / cara membaca Sumber bukti"
-        },
-        {
-         "type": "p",
-         "text": "Cost-to-serve Biaya layanan dibagi unit layanan yang relevan, misalnya transaksi atau kilometer dengan klasifikasi setara."
-        },
-        {
-         "type": "p",
-         "text": "Laporan biaya dan volume"
-        },
-        {
-         "type": "p",
-         "text": "SLA achievement Jumlah layanan yang memenuhi SLA dibagi seluruh layanan yang memenuhi kriteria pengukuran."
-        },
-        {
-         "type": "p",
-         "text": "Log layanan"
-        },
-        {
-         "type": "p",
-         "text": "Adopsi produk Pengguna aktif dibagi pengguna yang dapat memakai produk; definisikan aktif dan periode."
-        },
-        {
-         "type": "p",
-         "text": "Data penggunaan"
+         "type": "table",
+         "headers": [
+          "Indikator",
+          "Definisi / cara membaca",
+          "Sumber bukti"
+         ],
+         "rows": [
+          [
+           "Cost-to-serve",
+           "Biaya layanan dibagi unit layanan yang relevan, misalnya transaksi atau kilometer dengan klasifikasi setara.",
+           "Laporan biaya dan volume"
+          ],
+          [
+           "SLA achievement",
+           "Jumlah layanan yang memenuhi SLA dibagi seluruh layanan yang memenuhi kriteria pengukuran.",
+           "Log layanan"
+          ],
+          [
+           "Adopsi produk",
+           "Pengguna aktif dibagi pengguna yang dapat memakai produk; definisikan aktif dan periode.",
+           "Data penggunaan"
+          ]
+         ]
         },
         {
          "type": "p",
@@ -4661,32 +4635,29 @@
        "content": "Indikator Definisi / cara membaca Sumber bukti\n\nAvailability Waktu layanan tersedia dibagi waktu layanan terjadwal; tetapkan pengecualian maintenance.\n\nMonitoring layanan\n\nDefect leakage Defect yang baru ditemukan di produksi dibanding seluruh defect yang relevan pada rilis.\n\nDefect register\n\nData reconciliation Jumlah atau nilai transaksi yang cocok dengan sumber pembanding; selisih ditelusuri.\n\nLog integrasi dan settlement\n\nSimulasi / permasalahan\n\nDalam pilot integrasi transaksi, sistem sumber mencatat 100.000 transaksi; sistem tujuan 99.970. Dari selisih 30, 20 masih antre, 8 ditolak karena format dan 2 belum diketahui.\n\nPembahasan dan cara mengambil keputusan\n\nKesesuaian jumlah awal 99,97%, tetapi selisih harus diklasifikasi, bukan dianggap seluruhnya hilang. Uji ulang 20 antrean setelah batas waktu sinkronisasi, perbaiki format 8 dengan kontrol retry, dan investigasi dua sisanya. Pastikan nilai rupiah dan ID transaksi juga cocok; hitungan jumlah saja tidak cukup.\n\nRisiko dan batasan\n\nGunakan idempotency untuk mencegah transaksi ganda, autentikasi antarsistem, enkripsi sesuai kebutuhan, log terbatas dan rencana rollback. Jangan melakukan rilis hanya karena semua layar terlihat berjalan.\n\nContoh artefak kerja yang dapat disusun\n\nBuat contoh paket dokumen proyek TI: BRD (masalah, manfaat, scope); FSD (use case, aturan bisnis); spesifikasi integrasi; data dictionary; RTM kebutuhan-ke-test; SIT/UAT evidence; risk register; runbook; rencana go-live/rollback dan sign-off. Untuk AI, tambahkan klasifikasi data, verifikasi keluaran, persetujuan penggunaan, serta batas data yang boleh dikirim. Uji pemahaman: Mengapa UAT yang lulus belum cukup menjamin rilis aman? Jawaban: UAT menilai kebutuhan pengguna. Integrasi, keamanan, kapasitas, pemulihan, migrasi dan kesiapan operasional tetap harus diuji sesuai risiko.\n\nBlueprint integrasi data dan kontrol aplikasi",
        "blocks": [
         {
-         "type": "p",
-         "text": "Indikator Definisi / cara membaca Sumber bukti"
-        },
-        {
-         "type": "p",
-         "text": "Availability Waktu layanan tersedia dibagi waktu layanan terjadwal; tetapkan pengecualian maintenance."
-        },
-        {
-         "type": "p",
-         "text": "Monitoring layanan"
-        },
-        {
-         "type": "p",
-         "text": "Defect leakage Defect yang baru ditemukan di produksi dibanding seluruh defect yang relevan pada rilis."
-        },
-        {
-         "type": "p",
-         "text": "Defect register"
-        },
-        {
-         "type": "p",
-         "text": "Data reconciliation Jumlah atau nilai transaksi yang cocok dengan sumber pembanding; selisih ditelusuri."
-        },
-        {
-         "type": "p",
-         "text": "Log integrasi dan settlement"
+         "type": "table",
+         "headers": [
+          "Indikator",
+          "Definisi / cara membaca",
+          "Sumber bukti"
+         ],
+         "rows": [
+          [
+           "Availability",
+           "Waktu layanan tersedia dibagi waktu layanan terjadwal; tetapkan pengecualian maintenance.",
+           "Monitoring layanan"
+          ],
+          [
+           "Defect leakage",
+           "Defect yang baru ditemukan di produksi dibanding seluruh defect yang relevan pada rilis.",
+           "Defect register"
+          ],
+          [
+           "Data reconciliation",
+           "Jumlah atau nilai transaksi yang cocok dengan sumber pembanding; selisih ditelusuri.",
+           "Log integrasi dan settlement"
+          ]
+         ]
         },
         {
          "type": "p",
@@ -5362,32 +5333,29 @@
        "content": "Indikator Definisi / cara membaca Sumber bukti\n\nLearning transfer Bukti penerapan materi pada pekerjaan, misalnya perbaikan dokumen atau analisis yang disetujui.\n\nPortofolio tugas\n\nKompetensi Selisih penilaian terhadap kriteria perilaku yang jelas sebelum dan sesudah belajar.\n\nRubrik dan review mentor\n\nRotasi Capaian sasaran tiap penugasan, bukan hanya jumlah hari hadir.\n\nLog dan evaluasi rotasi\n\nSimulasi / permasalahan\n\nPeserta ingin menguasai analisis proses selama rotasi enam minggu. Ia mengikuti kelas dua hari, mewawancarai pemilik proses, membuat diagram as-is dan menerima koreksi mentor.\n\nPembahasan dan cara mengambil keputusan\n\nCapaian dinilai dari kemampuan memetakan pemicu, langkah, peran, keputusan, sistem, risiko dan bukti dengan benar. Setelah koreksi, peserta membandingkan diagram dengan kasus aktual. Sertifikat kelas menjadi pelengkap; produk kerja dan umpan balik menunjukkan transfer pembelajaran.\n\nRisiko dan batasan\n\nJadwal contoh bukan kurikulum JET Roadster. Informasi internal tidak boleh disalin ke portofolio eksternal tanpa izin.\n\nContoh artefak kerja yang dapat disusun\n\nGunakan log mingguan: target kompetensi; pekerjaan yang dilakukan; konsep yang dipelajari; kendala; feedback mentor; perbaikan minggu depan; bukti yang boleh disimpan. Contoh sasaran TI: menyusun BRD yang dapat ditelusuri ke skenario UAT dan direview pemilik proses. Uji pemahaman: Apakah 70:20:10 berarti perusahaan harus menghitung jam belajar dengan rasio tepat? Jawaban: Tidak. Kerangka itu membantu menyeimbangkan pengalaman, interaksi dan pembelajaran formal; pelaksanaannya mengikuti kebutuhan program.\n\nBelajar melalui kerangka 70:20:10",
        "blocks": [
         {
-         "type": "p",
-         "text": "Indikator Definisi / cara membaca Sumber bukti"
-        },
-        {
-         "type": "p",
-         "text": "Learning transfer Bukti penerapan materi pada pekerjaan, misalnya perbaikan dokumen atau analisis yang disetujui."
-        },
-        {
-         "type": "p",
-         "text": "Portofolio tugas"
-        },
-        {
-         "type": "p",
-         "text": "Kompetensi Selisih penilaian terhadap kriteria perilaku yang jelas sebelum dan sesudah belajar."
-        },
-        {
-         "type": "p",
-         "text": "Rubrik dan review mentor"
-        },
-        {
-         "type": "p",
-         "text": "Rotasi Capaian sasaran tiap penugasan, bukan hanya jumlah hari hadir."
-        },
-        {
-         "type": "p",
-         "text": "Log dan evaluasi rotasi"
+         "type": "table",
+         "headers": [
+          "Indikator",
+          "Definisi / cara membaca",
+          "Sumber bukti"
+         ],
+         "rows": [
+          [
+           "Learning transfer",
+           "Bukti penerapan materi pada pekerjaan, misalnya perbaikan dokumen atau analisis yang disetujui.",
+           "Portofolio tugas"
+          ],
+          [
+           "Kompetensi",
+           "Selisih penilaian terhadap kriteria perilaku yang jelas sebelum dan sesudah belajar.",
+           "Rubrik dan review mentor"
+          ],
+          [
+           "Rotasi",
+           "Capaian sasaran tiap penugasan, bukan hanya jumlah hari hadir.",
+           "Log dan evaluasi rotasi"
+          ]
+         ]
         },
         {
          "type": "p",
@@ -5665,32 +5633,29 @@
        "content": "Indikator Definisi / cara membaca Sumber bukti\n\nStudy progress Capaian kredit/milestone akademik terhadap rencana; identifikasi hambatan.\n\nTranskrip/laporan resmi\n\nBudget variance Realisasi biaya terhadap komponen yang disetujui; pisahkan tanggungan peserta.\n\nRencana dan bukti biaya\n\nKnowledge transfer Hasil riset, presentasi atau perbaikan kerja yang dinilai bermanfaat dan sesuai izin.\n\nRencana pascastudi\n\nSimulasi / permasalahan\n\nPegawai hipotetis mengajukan S2 bidang sistem informasi untuk mengurangi selisih transaksi antarsistem. Proposal penelitian memerlukan data transaksi operasional yang mengandung informasi terbatas.\n\nPembahasan dan cara mengambil keputusan\n\nSebelum mengajukan, rumuskan masalah, metode, ukuran keberhasilan, kebutuhan data dan manfaat. Siapkan opsi data sintetis atau agregat dan persetujuan penggunaan data. Rencana studi harus menyesuaikan ketentuan beasiswa, jadwal kerja/penugasan, biaya dan kebijakan publikasi.\n\nRisiko dan batasan\n\nTidak ada jaminan kelayakan, pembebastugasan, tunjangan, atau promosi dari ilustrasi ini. Persyaratan S2/S3 yang tercatat perlu diperiksa pada SK/pengumuman resmi.\n\nContoh artefak kerja yang dapat disusun\n\nBuat proposal studi satu halaman: bidang dan universitas, masalah bisnis, kompetensi yang dituju, hubungan dengan strategi, metode penerapan, timeline, estimasi biaya, risiko, kebutuhan data dan rencana kontribusi setelah lulus. Lengkapi checklist persetujuan dan kewajiban peserta dari sumber resmi. Uji pemahaman: Mengapa tesis yang relevan belum tentu boleh dipublikasikan dengan data perusahaan? Jawaban: Data dapat dibatasi oleh kontrak, kerahasiaan, privasi, keamanan dan kebijakan. Gunakan data yang disetujui serta metode anonimisasi/agregasi yang sesuai.",
        "blocks": [
         {
-         "type": "p",
-         "text": "Indikator Definisi / cara membaca Sumber bukti"
-        },
-        {
-         "type": "p",
-         "text": "Study progress Capaian kredit/milestone akademik terhadap rencana; identifikasi hambatan."
-        },
-        {
-         "type": "p",
-         "text": "Transkrip/laporan resmi"
-        },
-        {
-         "type": "p",
-         "text": "Budget variance Realisasi biaya terhadap komponen yang disetujui; pisahkan tanggungan peserta."
-        },
-        {
-         "type": "p",
-         "text": "Rencana dan bukti biaya"
-        },
-        {
-         "type": "p",
-         "text": "Knowledge transfer Hasil riset, presentasi atau perbaikan kerja yang dinilai bermanfaat dan sesuai izin."
-        },
-        {
-         "type": "p",
-         "text": "Rencana pascastudi"
+         "type": "table",
+         "headers": [
+          "Indikator",
+          "Definisi / cara membaca",
+          "Sumber bukti"
+         ],
+         "rows": [
+          [
+           "Study progress",
+           "Capaian kredit/milestone akademik terhadap rencana; identifikasi hambatan.",
+           "Transkrip/laporan resmi"
+          ],
+          [
+           "Budget variance",
+           "Realisasi biaya terhadap komponen yang disetujui; pisahkan tanggungan peserta.",
+           "Rencana dan bukti biaya"
+          ],
+          [
+           "Knowledge transfer",
+           "Hasil riset, presentasi atau perbaikan kerja yang dinilai bermanfaat dan sesuai izin.",
+           "Rencana pascastudi"
+          ]
+         ]
         },
         {
          "type": "p",
@@ -6505,32 +6470,29 @@
        "content": "Indikator Definisi / cara membaca Sumber bukti\n\nThroughput Kendaraan yang berhasil dilayani per lajur per jam; sesuaikan dengan kondisi aktual.\n\nLog transaksi dan observasi\n\nFatalitas Jumlah korban meninggal menurut definisi resmi, dapat dinormalisasi terhadap paparan kendaraan-km.\n\nData kejadian tervalidasi\n\nException rate Transaksi gagal atau butuh penanganan dibagi seluruh transaksi relevan.\n\nLog dan rekonsiliasi\n\nSimulasi / permasalahan\n\nSebuah gerbang hipotetis memiliki 4 lajur dan rata-rata waktu pelayanan 6 detik/kendaraan pada tiap lajur. Permintaan puncak 2.600 kendaraan/jam.\n\nPembahasan dan cara mengambil keputusan\n\nKapasitas teoritis 3.600/6 × 4 = 2.400 kendaraan/jam, lebih rendah dari permintaan sekitar 200 kendaraan/jam. Jika waktu turun menjadi 5 detik, kapasitas teoritis 2.880. Kondisi aktual dipengaruhi variasi kedatangan, kendaraan berhenti, lajur rusak, geometri, dan keamanan; angka bukan instruksi rekayasa lalu lintas.\n\nRisiko dan batasan\n\nSLFF berbeda dari MLFF pada karakter lajur. OBU hanyalah salah satu cara identifikasi. Implementasi perlu otorisasi, pengujian, interoperabilitas, mekanisme penagihan dan penyelesaian sengketa.\n\nContoh artefak kerja yang dapat disusun\n\nBuat diagram transaksi: kendaraan → identifikasi/golongan → aturan tarif → pembayaran atau penagihan → konfirmasi → settlement → rekonsiliasi → penyelesaian pengecualian. Pisahkan skenario masuk-keluar sistem tertutup dari tarif titik pembayaran sistem terbuka. Uji pemahaman: Mengapa kepadatan tidak identik dengan volume transaksi yang tinggi? Jawaban: Kepadatan menunjukkan kendaraan menumpuk dalam ruang tertentu; transaksi mengukur kendaraan yang berhasil melewati/membayar pada periode tertentu.\n\nSistem terbuka, tertutup, SLFF dan MLFF",
        "blocks": [
         {
-         "type": "p",
-         "text": "Indikator Definisi / cara membaca Sumber bukti"
-        },
-        {
-         "type": "p",
-         "text": "Throughput Kendaraan yang berhasil dilayani per lajur per jam; sesuaikan dengan kondisi aktual."
-        },
-        {
-         "type": "p",
-         "text": "Log transaksi dan observasi"
-        },
-        {
-         "type": "p",
-         "text": "Fatalitas Jumlah korban meninggal menurut definisi resmi, dapat dinormalisasi terhadap paparan kendaraan-km."
-        },
-        {
-         "type": "p",
-         "text": "Data kejadian tervalidasi"
-        },
-        {
-         "type": "p",
-         "text": "Exception rate Transaksi gagal atau butuh penanganan dibagi seluruh transaksi relevan."
-        },
-        {
-         "type": "p",
-         "text": "Log dan rekonsiliasi"
+         "type": "table",
+         "headers": [
+          "Indikator",
+          "Definisi / cara membaca",
+          "Sumber bukti"
+         ],
+         "rows": [
+          [
+           "Throughput",
+           "Kendaraan yang berhasil dilayani per lajur per jam; sesuaikan dengan kondisi aktual.",
+           "Log transaksi dan observasi"
+          ],
+          [
+           "Fatalitas",
+           "Jumlah korban meninggal menurut definisi resmi, dapat dinormalisasi terhadap paparan kendaraan-km.",
+           "Data kejadian tervalidasi"
+          ],
+          [
+           "Exception rate",
+           "Transaksi gagal atau butuh penanganan dibagi seluruh transaksi relevan.",
+           "Log dan rekonsiliasi"
+          ]
+         ]
         },
         {
          "type": "p",
@@ -7214,36 +7176,29 @@
        "content": "Indikator Definisi / cara membaca Sumber bukti\n\nAmortisasi berbasis volume\n\nNilai yang dialokasikan × proporsi volume aktual terhadap estimasi volume relevan sesuai kebijakan; estimasi perlu diperbarui.\n\nModel traffic dan aset\n\nUnreconciled items Jumlah/nilai selisih yang belum selesai menurut umur, penyebab dan materialitas.\n\nReconciliation log\n\nCut-off Transaksi tercatat pada periode yang benar; uji sampel sekitar akhir periode.\n\nTimestamp dan dokumen\n\nSimulasi / permasalahan\n\nIlustrasi aset konsesi dengan basis amortisasi Rp1 triliun dan estimasi 500 juta unit lalu lintas selama masa manfaat tersisa. Jika volume aktual periode 10 juta unit, gunakan pendekatan sederhana proporsional.\n\nPembahasan dan cara mengambil keputusan\n\nAmortisasi ilustratif = Rp1 triliun × 10/500 = Rp20 miliar. Jika estimasi total berubah menjadi 400 juta unit pada basis yang sama, ilustrasinya menjadi Rp25 miliar. Perhitungan nyata perlu menentukan nilai tercatat, estimasi sisa volume, metode dan tanggal perubahan sesuai standar; angka bukan kebijakan Jasa Marga.\n\nRisiko dan batasan\n\nJurnal contoh: debit beban amortisasi, kredit akumulasi amortisasi. Jangan mengakui setiap pekerjaan pemeliharaan sebagai aset atau provisi tanpa menilai kriteria dan kewajiban yang berlaku.\n\nContoh artefak kerja yang dapat disusun\n\nBuat kertas kerja tutup buku untuk satu ruas: transaksi operasi, settlement bank, GL pendapatan, piutang/exception, traffic aktual, estimasi amortisasi, provisi, CAPEX dan bukti persetujuan. Tetapkan cut-off dan klasifikasi selisih agar pemeriksa dapat mengulang rekonsiliasi. Uji pemahaman: Mengapa EBITDA yang tinggi tidak menjamin tersedia kas untuk utang? Jawaban: EBITDA tidak langsung memperhitungkan CAPEX, perubahan modal kerja, pembayaran pokok, pajak atau seluruh arus kas lain.",
        "blocks": [
         {
-         "type": "p",
-         "text": "Indikator Definisi / cara membaca Sumber bukti"
-        },
-        {
-         "type": "p",
-         "text": "Amortisasi berbasis volume"
-        },
-        {
-         "type": "p",
-         "text": "Nilai yang dialokasikan × proporsi volume aktual terhadap estimasi volume relevan sesuai kebijakan; estimasi perlu diperbarui."
-        },
-        {
-         "type": "p",
-         "text": "Model traffic dan aset"
-        },
-        {
-         "type": "p",
-         "text": "Unreconciled items Jumlah/nilai selisih yang belum selesai menurut umur, penyebab dan materialitas."
-        },
-        {
-         "type": "p",
-         "text": "Reconciliation log"
-        },
-        {
-         "type": "p",
-         "text": "Cut-off Transaksi tercatat pada periode yang benar; uji sampel sekitar akhir periode."
-        },
-        {
-         "type": "p",
-         "text": "Timestamp dan dokumen"
+         "type": "table",
+         "headers": [
+          "Indikator",
+          "Definisi / cara membaca",
+          "Sumber bukti"
+         ],
+         "rows": [
+          [
+           "Amortisasi berbasis volume",
+           "Nilai yang dialokasikan × proporsi volume aktual terhadap estimasi volume relevan sesuai kebijakan; estimasi perlu diperbarui.",
+           "Model traffic dan aset"
+          ],
+          [
+           "Unreconciled items",
+           "Jumlah/nilai selisih yang belum selesai menurut umur, penyebab dan materialitas.",
+           "Reconciliation log"
+          ],
+          [
+           "Cut-off",
+           "Transaksi tercatat pada periode yang benar; uji sampel sekitar akhir periode.",
+           "Timestamp dan dokumen"
+          ]
+         ]
         },
         {
          "type": "p",
@@ -8043,32 +7998,29 @@
        "content": "Indikator Definisi / cara membaca Sumber bukti\n\nForecast error Selisih proyeksi dengan aktual; gunakan persentase dengan hati-hati bila aktual kecil.\n\nModel dan traffic count\n\nCoverage survei Panjang segmen yang disurvei valid dibagi total panjang yang dijadwalkan.\n\nLog alat dan GIS\n\nProduktivitas alat Kilometer atau area pekerjaan per jam efektif; lengkapi dengan mutu, keselamatan dan biaya.\n\nWork order dan inspeksi\n\nSimulasi / permasalahan\n\nModel meramalkan 80.000 kendaraan/hari, tetapi rata-rata aktual hanya 72.000. Segmen lain diproyeksikan 20.000 dan aktual 24.000.\n\nPembahasan dan cara mengambil keputusan\n\nSegmen A meleset 8.000 atau 11,11% terhadap aktual. Segmen B meleset 4.000 atau 16,67% terhadap aktual. Secara total model 100.000 vs aktual 96.000 (4,17%), sehingga selisih agregat menyembunyikan kesalahan antarsegmen. Kalibrasi perlu melihat distribusi, arah, jam dan golongan.\n\nRisiko dan batasan\n\nSpesifikasi Hawkeye, Road Sweeper, MOOG dan Smart PJU dalam catatan bukan dasar pengadaan tanpa katalog dan verifikasi. Jangan membandingkan produktivitas tanpa kondisi kerja setara.\n\nContoh artefak kerja yang dapat disusun\n\nSusun dataset model: link ID, panjang, kapasitas, biaya perjalanan, node/akses, golongan kendaraan, jam, count aktual, sumber, tanggal, versi model. Buat dashboard aktual vs forecast dan daftar lokasi dengan error terbesar; tandai data hilang, bukan nol. Uji pemahaman: Apa manfaat pemodelan selain memprediksi jumlah kendaraan? Jawaban: Membandingkan alternatif akses, memahami distribusi perjalanan, menilai kapasitas dan menguji risiko perencanaan; hasil perlu divalidasi dengan data lapangan.\n\nMembaca ketepatan model lalu lintas",
        "blocks": [
         {
-         "type": "p",
-         "text": "Indikator Definisi / cara membaca Sumber bukti"
-        },
-        {
-         "type": "p",
-         "text": "Forecast error Selisih proyeksi dengan aktual; gunakan persentase dengan hati-hati bila aktual kecil."
-        },
-        {
-         "type": "p",
-         "text": "Model dan traffic count"
-        },
-        {
-         "type": "p",
-         "text": "Coverage survei Panjang segmen yang disurvei valid dibagi total panjang yang dijadwalkan."
-        },
-        {
-         "type": "p",
-         "text": "Log alat dan GIS"
-        },
-        {
-         "type": "p",
-         "text": "Produktivitas alat Kilometer atau area pekerjaan per jam efektif; lengkapi dengan mutu, keselamatan dan biaya."
-        },
-        {
-         "type": "p",
-         "text": "Work order dan inspeksi"
+         "type": "table",
+         "headers": [
+          "Indikator",
+          "Definisi / cara membaca",
+          "Sumber bukti"
+         ],
+         "rows": [
+          [
+           "Forecast error",
+           "Selisih proyeksi dengan aktual; gunakan persentase dengan hati-hati bila aktual kecil.",
+           "Model dan traffic count"
+          ],
+          [
+           "Coverage survei",
+           "Panjang segmen yang disurvei valid dibagi total panjang yang dijadwalkan.",
+           "Log alat dan GIS"
+          ],
+          [
+           "Produktivitas alat",
+           "Kilometer atau area pekerjaan per jam efektif; lengkapi dengan mutu, keselamatan dan biaya.",
+           "Work order dan inspeksi"
+          ]
+         ]
         },
         {
          "type": "p",
@@ -8671,32 +8623,29 @@
        "content": "Indikator Definisi / cara membaca Sumber bukti\n\nDetection-to-dispatch Waktu sejak kejadian tercatat sampai penugasan petugas; definisikan titik mulai/akhir.\n\nIncident log\n\nResponse time Waktu dari penugasan sampai petugas tiba menurut definisi dan SLA yang berlaku.\n\nGPS dan tiket\n\nIncident duration Waktu dari kejadian terverifikasi hingga kondisi dinyatakan pulih; pisahkan jenis kejadian.\n\nLog command center\n\nSimulasi / permasalahan\n\nDalam satu insiden ilustratif, laporan diterima 08.00, verifikasi 08.02, penugasan 08.04, petugas tiba 08.14 dan layanan dinyatakan normal 08.40.\n\nPembahasan dan cara mengambil keputusan\n\nWaktu laporan-ke-verifikasi 2 menit; laporan-ke-penugasan 4 menit; penugasan-ke-kedatangan 10 menit; laporan-ke-pemulihan 40 menit. Mengurangi waktu verifikasi saja tidak menyelesaikan masalah jika petugas sulit mencapai lokasi. Analisis waktu per tahap dan kondisi keselamatan.\n\nRisiko dan batasan\n\nIni bukan SOP atau SLA resmi. Informasi kejadian dapat mengandung data pribadi; akses, retensi dan distribusi harus mengikuti kewenangan.\n\nContoh artefak kerja yang dapat disusun\n\nRancang form tiket: incident ID, sumber, lokasi/arah, waktu laporan dan verifikasi, klasifikasi, prioritas, unit yang ditugaskan, waktu tiba, tindakan, status layanan, waktu selesai dan bukti. Gunakan satu identitas kejadian untuk menghubungkan CCTV, GPS dan keluhan tanpa membuka data sensitif. Uji pemahaman: Mengapa Command Center tidak menggantikan petugas lapangan? Jawaban: Pusat kendali menyatukan informasi dan koordinasi; verifikasi fisik, penanganan dan keputusan tertentu tetap memerlukan petugas atau otoritas sesuai prosedur.",
        "blocks": [
         {
-         "type": "p",
-         "text": "Indikator Definisi / cara membaca Sumber bukti"
-        },
-        {
-         "type": "p",
-         "text": "Detection-to-dispatch Waktu sejak kejadian tercatat sampai penugasan petugas; definisikan titik mulai/akhir."
-        },
-        {
-         "type": "p",
-         "text": "Incident log"
-        },
-        {
-         "type": "p",
-         "text": "Response time Waktu dari penugasan sampai petugas tiba menurut definisi dan SLA yang berlaku."
-        },
-        {
-         "type": "p",
-         "text": "GPS dan tiket"
-        },
-        {
-         "type": "p",
-         "text": "Incident duration Waktu dari kejadian terverifikasi hingga kondisi dinyatakan pulih; pisahkan jenis kejadian."
-        },
-        {
-         "type": "p",
-         "text": "Log command center"
+         "type": "table",
+         "headers": [
+          "Indikator",
+          "Definisi / cara membaca",
+          "Sumber bukti"
+         ],
+         "rows": [
+          [
+           "Detection-to-dispatch",
+           "Waktu sejak kejadian tercatat sampai penugasan petugas; definisikan titik mulai/akhir.",
+           "Incident log"
+          ],
+          [
+           "Response time",
+           "Waktu dari penugasan sampai petugas tiba menurut definisi dan SLA yang berlaku.",
+           "GPS dan tiket"
+          ],
+          [
+           "Incident duration",
+           "Waktu dari kejadian terverifikasi hingga kondisi dinyatakan pulih; pisahkan jenis kejadian.",
+           "Log command center"
+          ]
+         ]
         },
         {
          "type": "p",
@@ -9380,32 +9329,29 @@
        "content": "Indikator Definisi / cara membaca Sumber bukti\n\nIRI Indeks ketidakrataan longitudinal perkerasan; satuan lazim m/km. Ambang mengacu ketentuan yang berlaku.\n\nSurvei profil jalan\n\nBacklog Jumlah atau panjang pekerjaan belum selesai menurut prioritas dan umur.\n\nAsset/work order register\n\nRepeat defect Kerusakan berulang pada lokasi yang sama dalam periode yang didefinisikan.\n\nRiwayat inspeksi\n\nSimulasi / permasalahan\n\nTiga segmen hipotetis membutuhkan pekerjaan: A memiliki lubang pada jalur aktif, B mengalami retak ringan di bahu, C memiliki drainase tersumbat dan berpotensi genangan. Anggaran dan personel terbatas.\n\nPembahasan dan cara mengambil keputusan\n\nPrioritaskan penanganan bahaya langsung sesuai prosedur keselamatan; evaluasi C sebelum hujan atau gangguan membesar, dan jadwalkan B sesuai kondisi. Keputusan teknis sebenarnya membutuhkan survei, tingkat keparahan, lalu lintas, cuaca, sumber daya dan standar. Hindari memilih berdasarkan biaya termurah saja.\n\nRisiko dan batasan\n\nPerkerasan rusak dapat dipengaruhi air, beban berlebih, material, drainase atau konstruksi. Menutup kerusakan tanpa menilai penyebab dapat menghasilkan pekerjaan berulang.\n\nContoh artefak kerja yang dapat disusun\n\nBuat asset register: lokasi/chainage, arah, jenis aset, ID, hasil inspeksi, foto yang diizinkan, tingkat risiko, usulan tindakan, PIC, waktu target, realisasi dan hasil verifikasi. Hubungkan dengan peta GIS serta data traffic untuk prioritas yang terukur. Uji pemahaman: Apa perbedaan pemeliharaan preventif dan korektif? Jawaban: Preventif dilakukan untuk mencegah atau memperlambat penurunan kondisi; korektif memperbaiki gangguan atau kerusakan yang sudah terjadi.\n\nIlustrasi aset jalan dan pemeriksaan kondisi",
        "blocks": [
         {
-         "type": "p",
-         "text": "Indikator Definisi / cara membaca Sumber bukti"
-        },
-        {
-         "type": "p",
-         "text": "IRI Indeks ketidakrataan longitudinal perkerasan; satuan lazim m/km. Ambang mengacu ketentuan yang berlaku."
-        },
-        {
-         "type": "p",
-         "text": "Survei profil jalan"
-        },
-        {
-         "type": "p",
-         "text": "Backlog Jumlah atau panjang pekerjaan belum selesai menurut prioritas dan umur."
-        },
-        {
-         "type": "p",
-         "text": "Asset/work order register"
-        },
-        {
-         "type": "p",
-         "text": "Repeat defect Kerusakan berulang pada lokasi yang sama dalam periode yang didefinisikan."
-        },
-        {
-         "type": "p",
-         "text": "Riwayat inspeksi"
+         "type": "table",
+         "headers": [
+          "Indikator",
+          "Definisi / cara membaca",
+          "Sumber bukti"
+         ],
+         "rows": [
+          [
+           "IRI",
+           "Indeks ketidakrataan longitudinal perkerasan; satuan lazim m/km. Ambang mengacu ketentuan yang berlaku.",
+           "Survei profil jalan"
+          ],
+          [
+           "Backlog",
+           "Jumlah atau panjang pekerjaan belum selesai menurut prioritas dan umur.",
+           "Asset/work order register"
+          ],
+          [
+           "Repeat defect",
+           "Kerusakan berulang pada lokasi yang sama dalam periode yang didefinisikan.",
+           "Riwayat inspeksi"
+          ]
+         ]
         },
         {
          "type": "p",
@@ -9869,32 +9815,29 @@
        "content": "Indikator Definisi / cara membaca Sumber bukti\n\nAction closure Tindakan yang selesai dan terbukti efektif dibanding tindakan jatuh tempo.\n\nDecision/action log\n\nDecision lead time Waktu sejak isu lengkap sampai keputusan sesuai kewenangan.\n\nLog keputusan\n\nOutcome Ukuran manfaat yang disepakati, tidak hanya jumlah rapat atau pekerjaan selesai.\n\nLaporan hasil\n\nSimulasi / permasalahan\n\nTim proyek diminta mempercepat rilis aplikasi. Pengujian fungsional selesai, tetapi uji keamanan menemukan isu akses sensitif yang belum ditutup. Sponsor menanyakan apakah aplikasi bisa tetap dirilis.\n\nPembahasan dan cara mengambil keputusan\n\nPemimpin perlu menjelaskan risiko, dampak, alternatif seperti menunda rilis atau membatasi lingkup sesuai persetujuan, serta siapa berwenang menerima residual risk. Buat keputusan berdasarkan bukti, bukan tekanan target. Setelah keputusan, komunikasikan tindakan dan tenggat penutupan temuan.\n\nRisiko dan batasan\n\nKasus ini adalah pengayaan, bukan pengalaman narasumber. Jangan menyebut isu selesai hanya karena status proyek hijau.\n\nContoh artefak kerja yang dapat disusun\n\nGunakan format memo keputusan satu halaman: tujuan, fakta, pilihan, risiko tiap pilihan, rekomendasi, keputusan yang diperlukan, pihak berwenang, PIC, tanggal dan ukuran keberhasilan. Cocok untuk koordinasi PM dan unit bisnis. Uji pemahaman: Bagaimana membedakan delegasi dengan pelepasan tanggung jawab? Jawaban: Delegasi memberi kewenangan pelaksanaan dan ekspektasi yang jelas; pemimpin tetap memantau serta memegang akuntabilitas sesuai perannya.",
        "blocks": [
         {
-         "type": "p",
-         "text": "Indikator Definisi / cara membaca Sumber bukti"
-        },
-        {
-         "type": "p",
-         "text": "Action closure Tindakan yang selesai dan terbukti efektif dibanding tindakan jatuh tempo."
-        },
-        {
-         "type": "p",
-         "text": "Decision/action log"
-        },
-        {
-         "type": "p",
-         "text": "Decision lead time Waktu sejak isu lengkap sampai keputusan sesuai kewenangan."
-        },
-        {
-         "type": "p",
-         "text": "Log keputusan"
-        },
-        {
-         "type": "p",
-         "text": "Outcome Ukuran manfaat yang disepakati, tidak hanya jumlah rapat atau pekerjaan selesai."
-        },
-        {
-         "type": "p",
-         "text": "Laporan hasil"
+         "type": "table",
+         "headers": [
+          "Indikator",
+          "Definisi / cara membaca",
+          "Sumber bukti"
+         ],
+         "rows": [
+          [
+           "Action closure",
+           "Tindakan yang selesai dan terbukti efektif dibanding tindakan jatuh tempo.",
+           "Decision/action log"
+          ],
+          [
+           "Decision lead time",
+           "Waktu sejak isu lengkap sampai keputusan sesuai kewenangan.",
+           "Log keputusan"
+          ],
+          [
+           "Outcome",
+           "Ukuran manfaat yang disepakati, tidak hanya jumlah rapat atau pekerjaan selesai.",
+           "Laporan hasil"
+          ]
+         ]
         },
         {
          "type": "p",
@@ -10424,32 +10367,29 @@
        "content": "Indikator Definisi / cara membaca Sumber bukti\n\nKRI Indikator perubahan eksposur, misalnya jumlah akun berhak akses konflik atau overdue temuan kritis.\n\nLog akses dan risk register\n\nControl effectiveness Hasil uji kontrol berdasarkan sampel, bukti, pengecualian dan kriteria.\n\nKertas kerja uji kontrol\n\nNear miss Kejadian nyaris celaka yang dilaporkan; peningkatan laporan dapat mencerminkan perbaikan budaya pelaporan.\n\nRegister keselamatan\n\nSimulasi / permasalahan\n\nMatriks ilustratif 5×5 menggunakan likelihood 1–5 dan impact 1–5. Risiko akses jurnal berlebihan dinilai 4×5 = 20 sebelum kontrol. Setelah pengendalian maker-checker dan review akses terbukti berjalan, likelihood diperkirakan 2 dengan impact tetap 5.\n\nPembahasan dan cara mengambil keputusan\n\nSkor residual ilustratif 10. Risiko turun karena peluang kejadian berkurang, bukan karena dampak salah saji otomatis kecil. Kategori warna dan batas penerimaan harus mengikuti metodologi perusahaan. Jika kontrol gagal, penilaian perlu ditinjau kembali.\n\nRisiko dan batasan\n\nJangan mengklaim angka risiko sebagai probabilitas nyata. Untuk pekerjaan fisik, identifikasi bahaya, pengendalian teknis, prosedur, kompetensi dan APD harus sesuai standar keselamatan.\n\nContoh artefak kerja yang dapat disusun\n\nBuat satu baris RCM: tujuan laporan akurat; risiko jurnal tanpa otorisasi; kontrol maker-checker, akses berbasis peran, audit log; owner fungsi keuangan/TI sesuai tanggung jawab; bukti approval dan log; frekuensi review; pengecualian dan tindak lanjut. Lini pertama menjalankan, lini kedua memonitor, audit memberi assurance independen. Uji pemahaman: Mengapa kontrol yang terdokumentasi belum pasti efektif? Jawaban: Kontrol dapat memiliki desain yang baik tetapi tidak dijalankan atau buktinya tidak memadai; efektivitas perlu diuji.\n\nMatriks risiko dan efektivitas kontrol",
        "blocks": [
         {
-         "type": "p",
-         "text": "Indikator Definisi / cara membaca Sumber bukti"
-        },
-        {
-         "type": "p",
-         "text": "KRI Indikator perubahan eksposur, misalnya jumlah akun berhak akses konflik atau overdue temuan kritis."
-        },
-        {
-         "type": "p",
-         "text": "Log akses dan risk register"
-        },
-        {
-         "type": "p",
-         "text": "Control effectiveness Hasil uji kontrol berdasarkan sampel, bukti, pengecualian dan kriteria."
-        },
-        {
-         "type": "p",
-         "text": "Kertas kerja uji kontrol"
-        },
-        {
-         "type": "p",
-         "text": "Near miss Kejadian nyaris celaka yang dilaporkan; peningkatan laporan dapat mencerminkan perbaikan budaya pelaporan."
-        },
-        {
-         "type": "p",
-         "text": "Register keselamatan"
+         "type": "table",
+         "headers": [
+          "Indikator",
+          "Definisi / cara membaca",
+          "Sumber bukti"
+         ],
+         "rows": [
+          [
+           "KRI",
+           "Indikator perubahan eksposur, misalnya jumlah akun berhak akses konflik atau overdue temuan kritis.",
+           "Log akses dan risk register"
+          ],
+          [
+           "Control effectiveness",
+           "Hasil uji kontrol berdasarkan sampel, bukti, pengecualian dan kriteria.",
+           "Kertas kerja uji kontrol"
+          ],
+          [
+           "Near miss",
+           "Kejadian nyaris celaka yang dilaporkan; peningkatan laporan dapat mencerminkan perbaikan budaya pelaporan.",
+           "Register keselamatan"
+          ]
+         ]
         },
         {
          "type": "p",
@@ -11866,16 +11806,29 @@
        "content": "Indikator Definisi / cara membaca Sumber bukti\n\nKualitas komitmen Tugas yang dipenuhi sesuai kesepakatan dan bukti hasil. Action log Feedback loop Masukan yang diterima, ditindaklanjuti dan ditinjau bersama. Catatan coaching Waktu fokus Waktu untuk pekerjaan prioritas dibanding kegiatan reaktif; bukan ukuran tunggal kinerja.\n\nRencana mingguan\n\nSimulasi / permasalahan\n\nTim bisnis meminta fitur cepat, TI menilai integrasi berisiko. Kedua pihak semula berdebat antara rilis penuh atau penundaan total.\n\nPembahasan dan cara mengambil keputusan\n\nGunakan pendekatan alternatif ketiga: pahami fitur yang benar-benar penting, uji apakah pilot terbatas dapat dilakukan secara aman, dan buat jalur untuk fitur tersisa. Jika risiko kritis belum dapat diterima, penundaan tetap diperlukan. Kolaborasi bukan mencari jalan pintas atas kontrol.\n\nRisiko dan batasan\n\nRumus komunikasi 55/38/7 dari catatan tidak digunakan sebagai bobot universal komunikasi. Nilai pemahaman melalui konfirmasi, dokumen dan hasil kerja.\n\nContoh artefak kerja yang dapat disusun\n\nBuat matriks prioritas pekerjaan: penting-mendesak ditangani; penting-tidak mendesak dijadwalkan; kurang penting-mendesak ditinjau/delegasikan bila berwenang; kurang penting-tidak mendesak dikurangi. Gunakan untuk refleksi, bukan untuk mengabaikan kewajiban rutin. Uji pemahaman: Apa contoh perilaku MOVE dalam pekerjaan TI? Jawaban: Menggunakan cara kerja yang relevan, bersikap optimistis secara realistis, menciptakan nilai, dan menjaga mutu pekerjaan; rincian perilaku resmi mengikuti pedoman budaya perusahaan.",
        "blocks": [
         {
-         "type": "p",
-         "text": "Indikator Definisi / cara membaca Sumber bukti"
-        },
-        {
-         "type": "p",
-         "text": "Kualitas komitmen Tugas yang dipenuhi sesuai kesepakatan dan bukti hasil. Action log Feedback loop Masukan yang diterima, ditindaklanjuti dan ditinjau bersama. Catatan coaching Waktu fokus Waktu untuk pekerjaan prioritas dibanding kegiatan reaktif; bukan ukuran tunggal kinerja."
-        },
-        {
-         "type": "p",
-         "text": "Rencana mingguan"
+         "type": "table",
+         "headers": [
+          "Indikator",
+          "Definisi / cara membaca",
+          "Sumber bukti"
+         ],
+         "rows": [
+          [
+           "Kualitas komitmen",
+           "Tugas yang dipenuhi sesuai kesepakatan dan bukti hasil.",
+           "Action log"
+          ],
+          [
+           "Feedback loop",
+           "Masukan yang diterima, ditindaklanjuti dan ditinjau bersama.",
+           "Catatan coaching"
+          ],
+          [
+           "Waktu fokus",
+           "Waktu untuk pekerjaan prioritas dibanding kegiatan reaktif; bukan ukuran tunggal kinerja.",
+           "Rencana mingguan"
+          ]
+         ]
         },
         {
          "type": "p",
@@ -12351,36 +12304,29 @@
        "content": "Indikator Definisi / cara membaca Sumber bukti\n\nFirst contact resolution\n\nKeluhan yang selesai pada kontak awal dibagi keluhan yang memenuhi kriteria.\n\nTiket layanan\n\nRepeat contact Pengguna menghubungi lagi untuk masalah sama dalam periode yang ditentukan.\n\nRiwayat tiket\n\nBenefit pilot Selisih hasil terhadap baseline/kontrol dengan memperhatikan perubahan traffic dan musim.\n\nData pilot\n\nSimulasi / permasalahan\n\nPilot notifikasi status derek mencakup 1.000 permintaan. Sebelum pilot, 300 pengguna melakukan kontak ulang. Saat pilot, 180 kontak ulang dalam kondisi volume setara.\n\nPembahasan dan cara mengambil keputusan\n\nRepeat contact turun dari 30% menjadi 18%, atau turun 12 poin persentase (40% relatif). Namun perlu cek apakah kualitas layanan benar-benar membaik, waktu tunggu, distribusi jenis kejadian, dan apakah pengguna yang tidak menelepon justru tidak mendapat akses bantuan.\n\nRisiko dan batasan\n\nJangan menggunakan data pelanggan untuk eksperimen di luar persetujuan dan kebijakan. Uji kegagalan notifikasi serta sediakan kanal alternatif.\n\nContoh artefak kerja yang dapat disusun\n\nBuat innovation canvas: problem statement, pengguna, bukti masalah, hipotesis solusi, MVP, baseline, ukuran manfaat, risiko, estimasi biaya, sponsor, rencana pilot dan kriteria scale-up. Catat bahwa ide seperti dashboard prediksi atau rekonsiliasi bukan proyek yang telah disetujui. Uji pemahaman: Apa bedanya PoC dan pilot? Jawaban: PoC menunjukkan konsep layak secara teknis; pilot menguji solusi terbatas pada konteks operasional dengan ukuran manfaat, risiko dan kesiapan pengguna.",
        "blocks": [
         {
-         "type": "p",
-         "text": "Indikator Definisi / cara membaca Sumber bukti"
-        },
-        {
-         "type": "p",
-         "text": "First contact resolution"
-        },
-        {
-         "type": "p",
-         "text": "Keluhan yang selesai pada kontak awal dibagi keluhan yang memenuhi kriteria."
-        },
-        {
-         "type": "p",
-         "text": "Tiket layanan"
-        },
-        {
-         "type": "p",
-         "text": "Repeat contact Pengguna menghubungi lagi untuk masalah sama dalam periode yang ditentukan."
-        },
-        {
-         "type": "p",
-         "text": "Riwayat tiket"
-        },
-        {
-         "type": "p",
-         "text": "Benefit pilot Selisih hasil terhadap baseline/kontrol dengan memperhatikan perubahan traffic dan musim."
-        },
-        {
-         "type": "p",
-         "text": "Data pilot"
+         "type": "table",
+         "headers": [
+          "Indikator",
+          "Definisi / cara membaca",
+          "Sumber bukti"
+         ],
+         "rows": [
+          [
+           "First contact resolution",
+           "Keluhan yang selesai pada kontak awal dibagi keluhan yang memenuhi kriteria.",
+           "Tiket layanan"
+          ],
+          [
+           "Repeat contact",
+           "Pengguna menghubungi lagi untuk masalah sama dalam periode yang ditentukan.",
+           "Riwayat tiket"
+          ],
+          [
+           "Benefit pilot",
+           "Selisih hasil terhadap baseline/kontrol dengan memperhatikan perubahan traffic dan musim.",
+           "Data pilot"
+          ]
+         ]
         },
         {
          "type": "p",
@@ -12842,32 +12788,29 @@
        "content": "Indikator Definisi / cara membaca Sumber bukti\n\nDSCR Cash flow available for debt service dibagi debt service; definisi perjanjian dapat berbeda.\n\nModel kredit dan treasury\n\nICR EBIT atau EBITDA dibagi beban bunga sesuai definisi yang digunakan; jangan mencampur keduanya.\n\nLaporan laba rugi\n\nNet debt/EBITDA Utang berbunga dikurangi kas yang memenuhi definisi, dibagi EBITDA periode relevan.\n\nLaporan keuangan\n\nSimulasi / permasalahan\n\nProyek ilustratif memiliki kebutuhan Rp1 triliun dengan asumsi ekuitas 30% dan utang 70%. CFADS tahun tertentu Rp130 miliar, pokok jatuh tempo Rp70 miliar dan bunga Rp35 miliar.\n\nPembahasan dan cara mengambil keputusan\n\nEkuitas Rp300 miliar, utang Rp700 miliar. DSCR = 130/(70+35) = 1,24 kali. Bila CFADS turun 20% menjadi Rp104 miliar, DSCR = 0,99 kali; arus kas pada periode itu kurang Rp1 miliar terhadap pembayaran terjadwal. Refinancing mungkin mengurangi beban, tetapi biaya, tenor dan covenant perlu dinilai.\n\nRisiko dan batasan\n\nRasio ilustrasi bukan target atau covenant Jasa Marga. Kebutuhan cadangan, pengaturan kontrak dan jadwal kas bisa berbeda. Jangan menganggap kredit murah selalu terbaik tanpa biaya total.\n\nContoh artefak kerja yang dapat disusun\n\nSusun debt maturity ladder: fasilitas, saldo, bunga tetap/mengambang, jatuh tempo, pokok per tahun, covenant, jaminan, proyeksi CFADS, kas, rencana refinancing, risiko dan status persetujuan. Hubungkan data proyek dengan proyeksi kas agar perubahan jadwal terdeteksi. Uji pemahaman: Mengapa reputasi dan tata kelola memengaruhi pendanaan? Jawaban: Kreditur/investor menilai kemampuan membayar dan kepercayaan pada kualitas informasi, integritas, kontrol dan konsistensi keputusan perusahaan.\n\nStress testing kemampuan pembayaran utang",
        "blocks": [
         {
-         "type": "p",
-         "text": "Indikator Definisi / cara membaca Sumber bukti"
-        },
-        {
-         "type": "p",
-         "text": "DSCR Cash flow available for debt service dibagi debt service; definisi perjanjian dapat berbeda."
-        },
-        {
-         "type": "p",
-         "text": "Model kredit dan treasury"
-        },
-        {
-         "type": "p",
-         "text": "ICR EBIT atau EBITDA dibagi beban bunga sesuai definisi yang digunakan; jangan mencampur keduanya."
-        },
-        {
-         "type": "p",
-         "text": "Laporan laba rugi"
-        },
-        {
-         "type": "p",
-         "text": "Net debt/EBITDA Utang berbunga dikurangi kas yang memenuhi definisi, dibagi EBITDA periode relevan."
-        },
-        {
-         "type": "p",
-         "text": "Laporan keuangan"
+         "type": "table",
+         "headers": [
+          "Indikator",
+          "Definisi / cara membaca",
+          "Sumber bukti"
+         ],
+         "rows": [
+          [
+           "DSCR",
+           "Cash flow available for debt service dibagi debt service; definisi perjanjian dapat berbeda.",
+           "Model kredit dan treasury"
+          ],
+          [
+           "ICR",
+           "EBIT atau EBITDA dibagi beban bunga sesuai definisi yang digunakan; jangan mencampur keduanya.",
+           "Laporan laba rugi"
+          ],
+          [
+           "Net debt/EBITDA",
+           "Utang berbunga dikurangi kas yang memenuhi definisi, dibagi EBITDA periode relevan.",
+           "Laporan keuangan"
+          ]
+         ]
         },
         {
          "type": "p",
@@ -13419,32 +13362,29 @@
        "content": "Indikator Definisi / cara membaca Sumber bukti\n\nGoal attainment Realisasi sasaran terhadap target yang disepakati dengan definisi dan bobot yang sah.\n\nPMS\n\nCompetency gap Perbedaan kemampuan teramati terhadap kriteria peran; gunakan bukti dan review.\n\nAsesmen/feedback\n\nEngagement Hasil survei dengan metode, partisipasi dan kerahasiaan yang jelas; tidak menilai individu dari jawaban anonim.\n\nSurvei agregat\n\nSimulasi / permasalahan\n\nKaryawan mencapai 110% target kuantitas, tetapi pekerjaan memiliki kesalahan berulang yang menambah waktu koreksi rekan. Penilaian hanya berfokus pada jumlah tugas selesai.\n\nPembahasan dan cara mengambil keputusan\n\nTarget kuantitas perlu dibaca bersama mutu, ketepatan waktu dan perilaku kerja. Atasan dan pegawai dapat menyepakati indikator first-pass quality, memperbaiki proses dan mengevaluasi ulang. Jangan menetapkan peringkat talenta berdasarkan satu KPI tanpa mekanisme penilaian resmi.\n\nRisiko dan batasan\n\nData kinerja dan konseling adalah informasi sensitif. Akses dibatasi sesuai kebutuhan; jangan mencampur catatan kesehatan atau konseling dengan penilaian tanpa dasar yang sah.\n\nContoh artefak kerja yang dapat disusun\n\nBuat individual development plan: kompetensi, tingkat saat ini, target, kegiatan belajar, tugas penerapan, mentor, tenggat, bukti hasil dan tanggal review. Pisahkan aspirasi karier dari keputusan penempatan perusahaan. Uji pemahaman: Mengapa hasil training tidak otomatis menaikkan jabatan? Jawaban: Promosi bergantung pada kebutuhan organisasi, kinerja, kompetensi, proses talenta, integritas, dan kebijakan yang berlaku.",
        "blocks": [
         {
-         "type": "p",
-         "text": "Indikator Definisi / cara membaca Sumber bukti"
-        },
-        {
-         "type": "p",
-         "text": "Goal attainment Realisasi sasaran terhadap target yang disepakati dengan definisi dan bobot yang sah."
-        },
-        {
-         "type": "p",
-         "text": "PMS"
-        },
-        {
-         "type": "p",
-         "text": "Competency gap Perbedaan kemampuan teramati terhadap kriteria peran; gunakan bukti dan review."
-        },
-        {
-         "type": "p",
-         "text": "Asesmen/feedback"
-        },
-        {
-         "type": "p",
-         "text": "Engagement Hasil survei dengan metode, partisipasi dan kerahasiaan yang jelas; tidak menilai individu dari jawaban anonim."
-        },
-        {
-         "type": "p",
-         "text": "Survei agregat"
+         "type": "table",
+         "headers": [
+          "Indikator",
+          "Definisi / cara membaca",
+          "Sumber bukti"
+         ],
+         "rows": [
+          [
+           "Goal attainment",
+           "Realisasi sasaran terhadap target yang disepakati dengan definisi dan bobot yang sah.",
+           "PMS"
+          ],
+          [
+           "Competency gap",
+           "Perbedaan kemampuan teramati terhadap kriteria peran; gunakan bukti dan review.",
+           "Asesmen/feedback"
+          ],
+          [
+           "Engagement",
+           "Hasil survei dengan metode, partisipasi dan kerahasiaan yang jelas; tidak menilai individu dari jawaban anonim.",
+           "Survei agregat"
+          ]
+         ]
         },
         {
          "type": "p",
@@ -13992,32 +13932,29 @@
        "content": "Indikator Definisi / cara membaca Sumber bukti\n\nClaim status Status klaim, kelengkapan, nilai yang disetujui dan alasan koreksi.\n\nBukti klaim pribadi\n\nInstallment Pokok/cicilan menurut perjanjian, potongan dan saldo; konfirmasi biaya tambahan jika ada.\n\nPerjanjian dan slip\n\nLeave balance Hak cuti, pemakaian dan masa berlaku berdasarkan status serta aturan.\n\nSistem HC\n\nSimulasi / permasalahan\n\nIlustrasi pinjaman dana bergulir Rp24 juta dengan bunga 0%, tenor 24 bulan dan tanpa biaya lain. Pegawai menerima penghasilan hipotetis Rp8 juta per bulan.\n\nPembahasan dan cara mengambil keputusan\n\nCicilan pokok sederhana Rp1 juta/bulan, sekitar 12,5% penghasilan. Dana tersedia setelah cicilan Rp7 juta sebelum pengeluaran lain. Tetap periksa kebutuhan rumah tangga, kewajiban lain, kondisi penghentian kerja, serta apakah ada biaya administrasi. Tidak menggunakan angka ilustrasi untuk menilai plafon perusahaan.\n\nRisiko dan batasan\n\nAngka cuti, kesehatan, pensiun dan beasiswa dari catatan lama bukan jaminan individual. Rujuk dokumen resmi dan HCS; jangan menghitung manfaat pensiun tanpa formula lengkap.\n\nContoh artefak kerja yang dapat disusun\n\nBuat checklist pribadi fasilitas: status, eligibility, dokumen, kanal, batas waktu, plafon, potongan, konsekuensi perubahan status, kontak HCS. Untuk klaim kesehatan, simpan dokumen hanya di tempat yang diizinkan; untuk pinjaman, baca perjanjian dan jadwal cicilan. Uji pemahaman: Apakah bunga 0% berarti pinjaman tidak memiliki kewajiban atau risiko? Jawaban: Tidak. Pokok tetap wajib dibayar, arus kas berkurang, dan dapat ada persyaratan serta konsekuensi sesuai perjanjian.",
        "blocks": [
         {
-         "type": "p",
-         "text": "Indikator Definisi / cara membaca Sumber bukti"
-        },
-        {
-         "type": "p",
-         "text": "Claim status Status klaim, kelengkapan, nilai yang disetujui dan alasan koreksi."
-        },
-        {
-         "type": "p",
-         "text": "Bukti klaim pribadi"
-        },
-        {
-         "type": "p",
-         "text": "Installment Pokok/cicilan menurut perjanjian, potongan dan saldo; konfirmasi biaya tambahan jika ada."
-        },
-        {
-         "type": "p",
-         "text": "Perjanjian dan slip"
-        },
-        {
-         "type": "p",
-         "text": "Leave balance Hak cuti, pemakaian dan masa berlaku berdasarkan status serta aturan."
-        },
-        {
-         "type": "p",
-         "text": "Sistem HC"
+         "type": "table",
+         "headers": [
+          "Indikator",
+          "Definisi / cara membaca",
+          "Sumber bukti"
+         ],
+         "rows": [
+          [
+           "Claim status",
+           "Status klaim, kelengkapan, nilai yang disetujui dan alasan koreksi.",
+           "Bukti klaim pribadi"
+          ],
+          [
+           "Installment",
+           "Pokok/cicilan menurut perjanjian, potongan dan saldo; konfirmasi biaya tambahan jika ada.",
+           "Perjanjian dan slip"
+          ],
+          [
+           "Leave balance",
+           "Hak cuti, pemakaian dan masa berlaku berdasarkan status serta aturan.",
+           "Sistem HC"
+          ]
+         ]
         },
         {
          "type": "p",
@@ -14931,36 +14868,29 @@
        "content": "Indikator Definisi / cara membaca Sumber bukti\n\nProcurement lead time\n\nWaktu dari pengajuan lengkap sampai kontrak/PO, sesuai jenis pengadaan.\n\nLog e-Procurement\n\nOn-time delivery Pengiriman sesuai tenggat dibanding kontrak yang jatuh tempo.\n\nKontrak dan berita acara\n\nThree-way match Kesesuaian PO, penerimaan dan tagihan; selisih memerlukan penyelesaian sebelum pembayaran.\n\nPO, BAST, invoice\n\nSimulasi / permasalahan\n\nPengadaan aplikasi hipotetis memiliki PO Rp500 juta, BAST untuk milestone Rp200 juta, dan invoice Rp250 juta. Vendor menyatakan sisa Rp50 juta untuk fitur yang belum diterima.\n\nPembahasan dan cara mengambil keputusan\n\nJangan langsung menyetujui invoice penuh. Periksa termin kontrak, status penerimaan, dokumen perubahan dan otorisasi. Jika hanya Rp200 juta yang memenuhi syarat, selisih Rp50 juta ditahan/diklarifikasi sesuai aturan. Uji apakah fitur tambahan merupakan perubahan lingkup yang harus disetujui.\n\nRisiko dan batasan\n\nBatas nilai, metode dan unit yang berwenang tidak disimpulkan dari transkrip yang tidak lengkap. Pengendalian akses, jejak audit dan pemisahan tugas penting pada integrasi pengadaan-pembayaran.\n\nContoh artefak kerja yang dapat disusun\n\nSiapkan checklist pengadaan TI: kebutuhan dan spesifikasi terukur; estimasi biaya siklus hidup; persyaratan keamanan; hak kekayaan intelektual/lisensi; data dan integrasi; SLA; kriteria SIT/UAT; garansi; serah terima; vendor exit; perubahan kontrak; evaluasi vendor. Sesuaikan dengan ketentuan pengadaan perusahaan. Uji pemahaman: Mengapa memilih vendor termurah belum tentu memberikan nilai terbaik? Jawaban: Harga awal tidak mencakup seluruh biaya, mutu, keandalan, keamanan, pemeliharaan, garansi dan risiko ketidakmampuan memenuhi kebutuhan.\n\nThree-way matching dan siklus pengadaan",
        "blocks": [
         {
-         "type": "p",
-         "text": "Indikator Definisi / cara membaca Sumber bukti"
-        },
-        {
-         "type": "p",
-         "text": "Procurement lead time"
-        },
-        {
-         "type": "p",
-         "text": "Waktu dari pengajuan lengkap sampai kontrak/PO, sesuai jenis pengadaan."
-        },
-        {
-         "type": "p",
-         "text": "Log e-Procurement"
-        },
-        {
-         "type": "p",
-         "text": "On-time delivery Pengiriman sesuai tenggat dibanding kontrak yang jatuh tempo."
-        },
-        {
-         "type": "p",
-         "text": "Kontrak dan berita acara"
-        },
-        {
-         "type": "p",
-         "text": "Three-way match Kesesuaian PO, penerimaan dan tagihan; selisih memerlukan penyelesaian sebelum pembayaran."
-        },
-        {
-         "type": "p",
-         "text": "PO, BAST, invoice"
+         "type": "table",
+         "headers": [
+          "Indikator",
+          "Definisi / cara membaca",
+          "Sumber bukti"
+         ],
+         "rows": [
+          [
+           "Procurement lead time",
+           "Waktu dari pengajuan lengkap sampai kontrak/PO, sesuai jenis pengadaan.",
+           "Log e-Procurement"
+          ],
+          [
+           "On-time delivery",
+           "Pengiriman sesuai tenggat dibanding kontrak yang jatuh tempo.",
+           "Kontrak dan berita acara"
+          ],
+          [
+           "Three-way match",
+           "Kesesuaian PO, penerimaan dan tagihan; selisih memerlukan penyelesaian sebelum pembayaran.",
+           "PO, BAST, invoice"
+          ]
+         ]
         },
         {
          "type": "p",
@@ -15727,32 +15657,29 @@
        "content": "Indikator Definisi / cara membaca Sumber bukti\n\nObligation closure Kewajiban yang telah dipenuhi dengan bukti dibanding kewajiban jatuh tempo.\n\nCompliance register\n\nOverdue actions Tindakan koreksi melewati tenggat, dipisahkan menurut materialitas.\n\nAction tracker\n\nPolicy coverage Proses yang telah memiliki kebijakan terkini dan disosialisasikan dibanding lingkup terdampak.\n\nRegister kebijakan\n\nSimulasi / permasalahan\n\nSebuah aturan baru hipotetis mengharuskan perusahaan menyimpan bukti persetujuan transaksi tertentu. Sistem lama hanya mencatat nama pemohon tanpa waktu dan approver.\n\nPembahasan dan cara mengambil keputusan\n\nFungsi regulasi/legal menilai kewajiban dan tanggal berlaku; pemilik proses memetakan gap; TI menambah data persetujuan dan audit trail; fungsi risiko/kepatuhan menilai kontrol; audit dapat memberi assurance. Uji apakah bukti bisa ditelusuri dan terlindung dari perubahan tidak sah.\n\nRisiko dan batasan\n\nHindari mengarang nama portal atau pasal. Nama portal dalam catatan belum konsisten. Jangan mempublikasikan identitas pelapor WBS atau detail kasus tanpa kewenangan.\n\nContoh artefak kerja yang dapat disusun\n\nBuat compliance register: referensi dan versi ketentuan, klausul/kewajiban, proses terdampak, pemilik, deadline, kontrol, bukti, status, risiko, eskalasi dan tanggal review. Simpan catatan perubahan sehingga setiap tindakan dapat ditelusuri ke aturan yang mendasarinya. Uji pemahaman: Apakah legal opinion menggantikan kewenangan keputusan bisnis? Jawaban: Tidak. Legal opinion memberi pertimbangan hukum; keputusan tetap melalui organ atau pejabat yang berwenang dan kontrol yang berlaku.",
        "blocks": [
         {
-         "type": "p",
-         "text": "Indikator Definisi / cara membaca Sumber bukti"
-        },
-        {
-         "type": "p",
-         "text": "Obligation closure Kewajiban yang telah dipenuhi dengan bukti dibanding kewajiban jatuh tempo."
-        },
-        {
-         "type": "p",
-         "text": "Compliance register"
-        },
-        {
-         "type": "p",
-         "text": "Overdue actions Tindakan koreksi melewati tenggat, dipisahkan menurut materialitas."
-        },
-        {
-         "type": "p",
-         "text": "Action tracker"
-        },
-        {
-         "type": "p",
-         "text": "Policy coverage Proses yang telah memiliki kebijakan terkini dan disosialisasikan dibanding lingkup terdampak."
-        },
-        {
-         "type": "p",
-         "text": "Register kebijakan"
+         "type": "table",
+         "headers": [
+          "Indikator",
+          "Definisi / cara membaca",
+          "Sumber bukti"
+         ],
+         "rows": [
+          [
+           "Obligation closure",
+           "Kewajiban yang telah dipenuhi dengan bukti dibanding kewajiban jatuh tempo.",
+           "Compliance register"
+          ],
+          [
+           "Overdue actions",
+           "Tindakan koreksi melewati tenggat, dipisahkan menurut materialitas.",
+           "Action tracker"
+          ],
+          [
+           "Policy coverage",
+           "Proses yang telah memiliki kebijakan terkini dan disosialisasikan dibanding lingkup terdampak.",
+           "Register kebijakan"
+          ]
+         ]
         },
         {
          "type": "p",

@@ -62,7 +62,7 @@ button{font-family:inherit}
 @keyframes pulse{50%{opacity:.35}}
 .icon-btn{background:var(--panel);border:1px solid var(--line);border-radius:9px;width:36px;height:36px;cursor:pointer;color:var(--text);font-size:15px}
 .icon-btn:hover{border-color:var(--line-2);background:var(--panel-2)}
-.content{grid-column:1;min-width:0;padding:28px 32px 80px;max-width:1180px}
+.content{grid-column:1;min-width:0;padding:28px 32px 80px;max-width:1180px;overflow-wrap:break-word}
 .toc{grid-column:2;padding:24px 18px 60px 0;position:sticky;top:60px;align-self:start;max-height:calc(100vh - 60px);overflow:auto;display:none}
 .toc.show{display:block}
 .toc h4{font-size:11px;text-transform:uppercase;letter-spacing:1.1px;color:var(--muted);margin:0 0 10px}
@@ -367,6 +367,7 @@ body:not(.locked) .lock-screen{display:none}
 @media (max-width:520px){
   .topsearch{display:none}
   .save-pill{display:none}
+  .sync-pill{font-size:0;gap:0;padding:6px} /* cukup titik status; teks membuat halaman meluber */
 }
 .cheat-sec{padding:4px 0 14px;border-bottom:1px solid var(--line)}
 .cheat-sec:last-child{border-bottom:0}
