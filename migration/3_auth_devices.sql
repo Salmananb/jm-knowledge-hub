@@ -2,9 +2,6 @@
 -- Run after migration/1_schema.sql and migration/2_analytics.sql.
 -- Owner account: pepsimanps4@gmail.com
 --
--- Quiz is intentionally NOT part of this app. Contributors will create
--- quizzes elsewhere, for other people, not for the owner.
-
 -- 1. Profiles ---------------------------------------------------------------
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,

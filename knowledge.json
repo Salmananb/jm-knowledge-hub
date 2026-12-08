@@ -3,7 +3,7 @@
   "title": "Jasa Marga Knowledge Hub",
   "subtitle": "Corporate Learning Knowledge Platform",
   "version": "1.0.0",
-  "builtAt": "2026-12-08T21:04:43.757007",
+  "builtAt": "2026-12-08T21:17:19.746947",
   "description": "Knowledge hub dari 23 catatan sesi Kejasamargaan Day 1–Day 5.",
   "sourceCount": 23,
   "supabase": {
@@ -331,7 +331,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-08T20:32:07.117232"
+   "updatedAt": "2026-12-08T19:22:14.458170"
   },
   {
    "id": "d1-2",
@@ -626,7 +626,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-08T20:32:07.117232"
+   "updatedAt": "2026-12-08T19:22:14.458170"
   },
   {
    "id": "d1-3",
@@ -787,7 +787,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-08T20:32:07.117232"
+   "updatedAt": "2026-12-08T19:22:14.458170"
   },
   {
    "id": "d1-4",
@@ -1046,7 +1046,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-08T20:32:07.117232"
+   "updatedAt": "2026-12-08T19:22:14.458170"
   },
   {
    "id": "d2-1",
@@ -1195,7 +1195,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-08T20:32:07.119234"
+   "updatedAt": "2026-12-08T19:22:14.460697"
   },
   {
    "id": "d2-2",
@@ -1341,7 +1341,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-08T20:32:07.121236"
+   "updatedAt": "2026-12-08T19:22:14.461964"
   },
   {
    "id": "d2-3",
@@ -1650,7 +1650,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-08T20:32:07.123235"
+   "updatedAt": "2026-12-08T19:22:14.467685"
   },
   {
    "id": "d2-4",
@@ -1860,7 +1860,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-08T20:32:07.126232"
+   "updatedAt": "2026-12-08T19:22:14.467685"
   },
   {
    "id": "d2-5",
@@ -2048,7 +2048,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-08T20:32:07.128232"
+   "updatedAt": "2026-12-08T19:22:14.473397"
   },
   {
    "id": "d2-6",
@@ -2351,7 +2351,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-08T20:32:07.130231"
+   "updatedAt": "2026-12-08T19:22:14.473397"
   },
   {
    "id": "d3-1",
@@ -2756,7 +2756,7 @@
      ]
     }
    ],
-   "updatedAt": "2026-12-08T20:32:07.119234"
+   "updatedAt": "2026-12-08T19:22:14.461964"
   },
   {
    "id": "d3-2",
@@ -3376,7 +3376,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-08T20:32:07.122235"
+   "updatedAt": "2026-12-08T19:22:14.461964"
   },
   {
    "id": "d3-3",
@@ -3780,7 +3780,7 @@
      ]
     }
    ],
-   "updatedAt": "2026-12-08T20:32:07.124232"
+   "updatedAt": "2026-12-08T19:22:14.467685"
   },
   {
    "id": "d3-4",
@@ -4385,7 +4385,7 @@
      ]
     }
    ],
-   "updatedAt": "2026-12-08T20:32:07.127233"
+   "updatedAt": "2026-12-08T19:22:14.467685"
   },
   {
    "id": "d3-5",
@@ -4698,7 +4698,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-08T20:32:07.129233"
+   "updatedAt": "2026-12-08T19:22:14.473397"
   },
   {
    "id": "d3-6",
@@ -5187,7 +5187,7 @@
      ]
     }
    ],
-   "updatedAt": "2026-12-08T20:32:07.130231"
+   "updatedAt": "2026-12-08T19:22:14.473397"
   },
   {
    "id": "d4-1",
@@ -5404,7 +5404,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-08T20:32:07.120233"
+   "updatedAt": "2026-12-08T19:22:14.461964"
   },
   {
    "id": "d4-2",
@@ -5739,7 +5739,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-08T20:32:07.122235"
+   "updatedAt": "2026-12-08T19:22:14.461964"
   },
   {
    "id": "d4-3",
@@ -6807,7 +6807,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-08T20:32:07.125233"
+   "updatedAt": "2026-12-08T19:22:14.467685"
   },
   {
    "id": "d4-4",
@@ -7088,7 +7088,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-08T20:32:07.127233"
+   "updatedAt": "2026-12-08T19:22:14.467685"
   },
   {
    "id": "d4-5",
@@ -7355,7 +7355,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-08T20:32:07.129233"
+   "updatedAt": "2026-12-08T19:22:14.473397"
   },
   {
    "id": "d5-1",
@@ -7591,7 +7591,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-08T20:32:07.121236"
+   "updatedAt": "2026-12-08T19:22:14.461964"
   },
   {
    "id": "d5-2",
@@ -7944,7 +7944,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-08T20:32:07.123235"
+   "updatedAt": "2026-12-08T19:22:14.466740"
   },
   {
    "id": "d5-3",
@@ -8663,7 +8663,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-08T20:32:07.126232"
+   "updatedAt": "2026-12-08T19:22:14.467685"
   },
   {
    "id": "d5-4",
@@ -9137,7 +9137,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-08T20:32:07.128232"
+   "updatedAt": "2026-12-08T19:22:14.467685"
   },
   {
    "id": "d6-1",
@@ -10332,7 +10332,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-08T20:32:07.118235"
+   "updatedAt": "2026-12-08T20:15:43.559408"
   }
  ],
  "paths": [
@@ -13509,139 +13509,139 @@
    "file": "Day 1 - Kejasamargaan.txt",
    "sessionId": "d1-1",
    "bytes": 6056,
-   "modified": "2026-12-08 20:32"
+   "modified": "2026-12-08 19:22"
   },
   {
    "file": "Pelatihan Microsoft Office Intermediate.txt",
    "sessionId": "d6-1",
    "bytes": 27233,
-   "modified": "2026-12-08 20:32"
+   "modified": "2026-12-08 20:15"
   },
   {
    "file": "Sesi 1 Day 2 - Concession Business Planning (Pak Fahmi).txt",
    "sessionId": "d2-1",
    "bytes": 1550,
-   "modified": "2026-12-08 20:32"
+   "modified": "2026-12-08 19:22"
   },
   {
    "file": "Sesi 1 Day 3 - Jasa Marga Learning Institute (JMLI).txt",
    "sessionId": "d3-1",
    "bytes": 5550,
-   "modified": "2026-12-08 20:32"
+   "modified": "2026-12-08 19:22"
   },
   {
    "file": "Sesi 1 Day 4 - Direktur Keuangan dan Manajemen Risiko (Pak Sigit Prastowo).txt",
    "sessionId": "d4-1",
    "bytes": 3232,
-   "modified": "2026-12-08 20:32"
+   "modified": "2026-12-08 19:22"
   },
   {
    "file": "Sesi 1 Day 5 - Human Capital Development (HCD) (Bu April).txt",
    "sessionId": "d5-1",
    "bytes": 3930,
-   "modified": "2026-12-08 20:32"
+   "modified": "2026-12-08 19:22"
   },
   {
    "file": "Sesi 2 Day 2 - Trans Jawa Toll (JTT) (Pak Deri).txt",
    "sessionId": "d2-2",
    "bytes": 1635,
-   "modified": "2026-12-08 20:32"
+   "modified": "2026-12-08 19:22"
   },
   {
    "file": "Sesi 2 Day 3 - Direktorat Operasi (Pak Yoga Tri Anggora).txt",
    "sessionId": "d3-2",
    "bytes": 11939,
-   "modified": "2026-12-08 20:32"
+   "modified": "2026-12-08 19:22"
   },
   {
    "file": "Sesi 2 Day 4 - Risk, Quality, Health, Safety and Environment (RQHSE) (Dwi Lusyana).txt",
    "sessionId": "d4-2",
    "bytes": 4603,
-   "modified": "2026-12-08 20:32"
+   "modified": "2026-12-08 19:22"
   },
   {
    "file": "Sesi 2 Day 5 - Human Capital Services (HCS) (Bu Windharti).txt",
    "sessionId": "d5-2",
    "bytes": 6097,
-   "modified": "2026-12-08 20:32"
+   "modified": "2026-12-08 19:22"
   },
   {
    "file": "Sesi 3 Day 2 Tollroad Project Development (TPD).txt",
    "sessionId": "d2-3",
    "bytes": 6376,
-   "modified": "2026-12-08 20:32"
+   "modified": "2026-12-08 19:22"
   },
   {
    "file": "Sesi 3 Day 3 - Accounting & Tax Group (ATA).txt",
    "sessionId": "d3-3",
    "bytes": 7084,
-   "modified": "2026-12-08 20:32"
+   "modified": "2026-12-08 19:22"
   },
   {
    "file": "Sesi 3 Day 4 - Human Capital dan The 7 Habits of Highly Effective People (Pak Riksa Prakoso).txt",
    "sessionId": "d4-3",
    "bytes": 20008,
-   "modified": "2026-12-08 20:32"
+   "modified": "2026-12-08 19:22"
   },
   {
    "file": "Sesi 3 Day 5 - Procurement & Fixed Asset Group (PFA).txt",
    "sessionId": "d5-3",
    "bytes": 14571,
-   "modified": "2026-12-08 20:32"
+   "modified": "2026-12-08 19:22"
   },
   {
    "file": "Sesi 4 Day 2 - Jasa Marga Related Business (JMRB) (Mba Ria Allo).txt",
    "sessionId": "d2-4",
    "bytes": 4428,
-   "modified": "2026-12-08 20:32"
+   "modified": "2026-12-08 19:22"
   },
   {
    "file": "Sesi 4 Day 3 - Operation & Maintenance Management Group (OMM) (Pak I Ketut Adiputra Karang).txt",
    "sessionId": "d3-4",
    "bytes": 10331,
-   "modified": "2026-12-08 20:32"
+   "modified": "2026-12-08 19:22"
   },
   {
    "file": "Sesi 4 Day 4 - Customer Experience Management Group (Pak Ari).txt",
    "sessionId": "d4-4",
    "bytes": 4674,
-   "modified": "2026-12-08 20:32"
+   "modified": "2026-12-08 19:22"
   },
   {
    "file": "Sesi 4 Day 5 - Legal and Compliance Group.txt",
    "sessionId": "d5-4",
    "bytes": 8732,
-   "modified": "2026-12-08 20:32"
+   "modified": "2026-12-08 19:22"
   },
   {
    "file": "Sesi 5 Day 2 - Non-Concession Business Management and Investment Group (NCB) (Syafira).txt",
    "sessionId": "d2-5",
    "bytes": 3339,
-   "modified": "2026-12-08 20:32"
+   "modified": "2026-12-08 19:22"
   },
   {
    "file": "Sesi 5 Day 3 - JMTO - Edukasi Command Center dan Travoy (Pak Sendi).txt",
    "sessionId": "d3-5",
    "bytes": 6513,
-   "modified": "2026-12-08 20:32"
+   "modified": "2026-12-08 19:22"
   },
   {
    "file": "Sesi 5 Day 4 - Corporate Finance and Investor Relations Group (CFI) (Mba Hanif).txt",
    "sessionId": "d4-5",
    "bytes": 3433,
-   "modified": "2026-12-08 20:32"
+   "modified": "2026-12-08 19:22"
   },
   {
    "file": "Sesi 6 Day 2 - IT Group (Dept Head Bu Ayu).txt",
    "sessionId": "d2-6",
    "bytes": 5386,
-   "modified": "2026-12-08 20:32"
+   "modified": "2026-12-08 19:22"
   },
   {
    "file": "Sesi 6 Day 3 - JMTM (Jasa Marga Tollroad Maintenance) (Cindo Riswina).txt",
    "sessionId": "d3-6",
    "bytes": 8755,
-   "modified": "2026-12-08 20:32"
+   "modified": "2026-12-08 19:22"
   }
  ]
 }

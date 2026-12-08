@@ -39,6 +39,9 @@ const state={
   map:{expanded:{},zoom:1,px:20,py:20,fitted:false},
   draft:null, modal:null, dirty:false, savedAt:getStore(SAVED_KEY,null),
   indexPath:null,
+  quiz:null,
+  quizRecords:null,
+  quizEditor:null,
   remote:{cfg:getStore("jmhub.remote",{url:"",key:""}),token:"",email:"",status:"off",rev:null,timer:null},
   auth:getStore("jmhub.auth",null),
   tracked:false
@@ -202,6 +205,10 @@ function go(h){location.hash=h}
 function route(){
   const r=parseRoute();state.route=r;
   const p=r.parts;
+  const quizRun=p[0]==="quiz"&&p[1]==="run";
+  if(state.quiz&&!quizRun){state.quiz.password="";state.quiz=null}
+  if(!(p[0]==="quiz"&&p[1]==="records"))state.quizRecords=null;
+  if(!(p[0]==="quiz"&&p[1]==="editor"))state.quizEditor=null;
   let view="dashboard";
   if(p[0]==="sessions")view="sessions";
   else if(p[0]==="session")view="session";
@@ -211,6 +218,7 @@ function route(){
   else if(p[0]==="paths")view="paths";
   else if(p[0]==="path")view="path";
   else if(p[0]==="cheatsheet")view="cheatsheet";
+  else if(p[0]==="quiz")view="quiz";
   else if(p[0]==="resources")view="resources";
   else if(p[0]==="data")view="data";
   render(view,p,r.q);
@@ -225,7 +233,7 @@ function setNav(view){
 function render(view,parts,q){
   const navCount=$('#nav button[data-nav="sessions"] .count');if(navCount)navCount.textContent=sessions().length;
   const sideCount=$("#sideCount");if(sideCount)sideCount.textContent=sessions().length;
-  setNav(view==="session"?"sessions":view==="path"?"paths":view);
+  setNav(view==="session"?"sessions":view==="path"?"paths":view==="quiz"&&parts[1]==="editor"?"quiz-editor":view);
   const c=$("#content"),toc=$("#toc");
   // Render ulang halaman yang sama (tandai selesai, simpan edit, sinkron) tidak menggeser posisi baca.
   const same=state.rendered===location.hash, y=same?window.scrollY:0;
@@ -245,6 +253,7 @@ function render(view,parts,q){
   else if(view==="paths")c.innerHTML=viewPaths();
   else if(view==="path")c.innerHTML=viewPath(parts[1]);
   else if(view==="cheatsheet")c.innerHTML=parts[1]?viewCheatsheet(parts[1]):viewCheatsheets();
+  else if(view==="quiz")c.innerHTML=viewQuiz(parts,q);
   else if(view==="resources")c.innerHTML=viewResources();
   else if(view==="data")c.innerHTML=viewData();
   openIds.forEach(id=>{const d=document.getElementById(id);if(d)d.open=true});
@@ -262,6 +271,245 @@ function render(view,parts,q){
   if(view==="search")setupSearchView(q);
   if(view==="resources")setupGlossaryFilter();
   if(view==="cheatsheet")setupCheatFilter();
+}
+
+/* ---------- quiz ---------- */
+function viewQuiz(parts,q){
+  if(parts[1]==="records")return viewQuizRecords();
+  if(parts[1]==="editor")return viewQuizEditor();
+  if(parts[1]!=="run")return `
+    <div class="breadcrumb">Knowledge Hub / Quiz</div>
+    <section class="hero quiz-hero">
+      <div class="eyebrow">Uji pemahaman</div>
+      <h1>Quiz Kejasamargaan</h1>
+      <p>Latih pemahaman materi dengan soal pilihan ganda yang diambil secara acak dari bank soal. Semua percobaan akan tersimpan di riwayat JET Anda.</p>
+      <div class="hero-actions"><a class="btn" href="#/quiz/records">Lihat riwayat</a><a class="btn ghost" href="#/quiz/editor">Edit bank soal</a></div>
+    </section>
+    <section class="quiz-start card">
+      <h2>Pilih cakupan quiz</h2>
+      <p class="muted">Kosongkan pilihan untuk quiz keseluruhan (25 soal, satu dari setiap sesi), atau pilih satu sesi (10 soal).</p>
+      <label for="quizSessionSelect">Sesi</label>
+      <select id="quizSessionSelect" aria-label="Pilih sesi quiz">
+        <option value="">Semua sesi · 25 soal</option>
+        ${learningOrder().filter(id=>{const s=sessionById(id);return s&&s.day>=1&&s.day<=5}).map(id=>{const s=sessionById(id);return `<option value="${esc(s.id)}">${esc(dayLabel(s))} · ${esc(shortTitle(s))}</option>`}).join("")}
+      </select>
+      <div class="quiz-credentials">
+        <div><label for="quizJetNumber">Nomor JET</label><input id="quizJetNumber" type="text" maxlength="32" autocomplete="off" placeholder="Contoh: JET-12345" required></div>
+        <div><label for="quizPassword">Password riwayat</label><input id="quizPassword" type="password" maxlength="72" autocomplete="new-password" placeholder="10–72 karakter" required></div>
+      </div>
+      <p class="small muted">Nomor JET dan password dipakai untuk menyimpan serta membuka semua hasil Anda. Password disimpan sebagai hash di database dan tidak dapat dipulihkan jika terlupa.</p>
+      <div class="quiz-actions"><button class="btn primary" data-act="quiz-start">Mulai quiz →</button></div>
+      ${!sbBase()||!state.remote.cfg.key?`<div class="banner info"><span>ℹ️</span><span>Quiz memerlukan Supabase. Isi URL dan publishable key pada <a href="#/data">Data & pengaturan</a>, lalu jalankan <code>supabase_quiz.sql</code> di SQL Editor Supabase.</span></div>`:""}
+    </section>`;
+
+  const sessionId=q.get("session")||"";
+  if(!state.quiz||state.quiz.sessionId!==sessionId){
+    state.quiz={sessionId,jetNumber:"",password:"",questions:[],answers:{},results:null,saved:null,index:0,loading:false,submitting:false,error:"",submitError:"",token:uid("quiz"),requestStarted:false};
+    if(!sbBase()||!state.remote.cfg.key)state.quiz.error="Supabase belum dikonfigurasi. Isi URL dan publishable key pada Data & pengaturan terlebih dahulu.";
+    else {state.quiz.loading=true;state.quiz.requestStarted=true;loadQuizQuestions(sessionId,state.quiz.token)}
+  }
+  const quiz=state.quiz;
+  const back=`<button class="btn" data-act="quiz-back">← Kembali ke pilihan quiz</button>`;
+  if(quiz.error)return `<div class="breadcrumb"><a href="#/quiz">Quiz</a> / Mulai</div><h1>Quiz Kejasamargaan</h1><div class="banner">${`<span>⚠️</span><span>${esc(quiz.error)}${quiz.error.indexOf("Supabase")!==-1?` <a href="#/data">Buka Data & pengaturan</a> dan periksa URL, publishable key, serta SQL setup.`:""}</span>`}</div><div class="quiz-actions">${back}<button class="btn primary" data-act="quiz-retry">Coba lagi</button></div>`;
+  if(quiz.loading)return `<div class="breadcrumb"><a href="#/quiz">Quiz</a> / Memuat</div><h1>Menyiapkan quiz…</h1><p class="muted">Mengambil soal secara acak dari database Supabase.</p><div class="quiz-loading" role="status">Memuat soal…</div>`;
+  if(quiz.results)return viewQuizResults(quiz);
+  if(!quiz.questions.length)return `<div class="breadcrumb"><a href="#/quiz">Quiz</a> / Mulai</div><h1>Quiz Kejasamargaan</h1><div class="banner"><span>ℹ️</span><span>Belum ada soal aktif untuk pilihan ini. Periksa isi database quiz di Supabase.</span></div>${back}`;
+
+  const question=quiz.questions[quiz.index],answer=quiz.answers[question.question_id]||"";
+  const sessionName=quiz.sessionId?shortTitle(sessionById(quiz.sessionId)||{title:quiz.questions[0].session_title}):"Semua sesi";
+  const progress=Math.round((quiz.index+1)/quiz.questions.length*100);
+  return `<div class="breadcrumb"><a href="#/quiz">Quiz</a> / ${esc(sessionName)}</div>
+    <div class="quiz-heading"><div><div class="eyebrow">Uji pemahaman</div><h1>${esc(sessionName)}</h1></div><span class="chip">${quiz.index+1} / ${quiz.questions.length} soal</span></div>
+    <div class="progress quiz-progress" role="progressbar" aria-label="Progres quiz" aria-valuenow="${progress}" aria-valuemin="0" aria-valuemax="100"><i style="width:${progress}%"></i></div>
+    <section class="quiz-question card" aria-labelledby="quizQuestionTitle">
+      <div class="quiz-question-meta">${esc(question.session_title)} · Soal ${quiz.index+1}</div>
+      <h2 id="quizQuestionTitle">${esc(question.question)}</h2>
+      <fieldset class="quiz-options"><legend class="sr-only">Pilih satu jawaban</legend>
+        ${question.options.map((option,i)=>`<label class="quiz-option ${answer===option?"selected":""}"><input type="radio" name="quiz-answer" value="${esc(option)}" data-act="quiz-answer" data-qid="${esc(question.question_id)}" ${answer===option?"checked":""}><span class="quiz-option-letter">${String.fromCharCode(65+i)}</span><span>${esc(option)}</span></label>`).join("")}
+      </fieldset>
+    </section>
+    ${quiz.submitError?`<div class="banner warn"><span>⚠️</span><span>${esc(quiz.submitError)}</span></div>`:""}
+    <div class="quiz-actions">${back}<span class="quiz-spacer"></span><button class="btn" data-act="quiz-prev" ${quiz.index===0?"disabled":""}>← Sebelumnya</button>${quiz.index<quiz.questions.length-1?`<button class="btn primary" data-act="quiz-next" ${answer?"":"disabled"}>Berikutnya →</button>`:`<button class="btn primary" data-act="quiz-submit" ${quiz.submitting||!answer?"disabled":""}>${quiz.submitting?"Menyimpan…":"Kirim jawaban"}</button>`}</div>`;
+}
+async function quizRpc(name,payload){
+  if(!sbBase()||!state.remote.cfg.key)throw new Error("Supabase belum dikonfigurasi.");
+  const response=await fetch(sbBase()+"/rest/v1/rpc/"+name,{method:"POST",headers:sbHeaders(false),body:JSON.stringify(payload)});
+  if(!response.ok)throw new Error(await response.text()||"Supabase RPC "+name+" gagal ("+response.status+").");
+  return response.json();
+}
+async function loadQuizQuestions(sessionId,token){
+  const quiz=state.quiz;
+  try{
+    const rows=await quizRpc("get_quiz_questions",{p_session_id:sessionId||null});
+    if(!Array.isArray(rows))throw new Error("Respons database quiz tidak valid.");
+    if(!rows.length)throw new Error("Belum ada soal aktif untuk pilihan ini. Periksa isi database quiz di Supabase.");
+    for(const row of rows){
+      if(!row.question_id||!row.session_id||!row.session_title||!row.question||!Array.isArray(row.options)||row.options.length!==4||row.options.some(option=>typeof option!=="string"))throw new Error("Format soal dari database tidak valid.");
+    }
+    if(state.quiz!==quiz||quiz.token!==token)return;
+    quiz.questions=rows;quiz.loading=false;
+  }catch(error){
+    if(state.quiz!==quiz||quiz.token!==token)return;
+    quiz.loading=false;quiz.error=error.message||"Gagal memuat soal quiz.";
+  }
+  const current=parseRoute();
+  if(current.parts[0]==="quiz"&&current.parts[1]==="run"&&(current.q.get("session")||"")===sessionId)route();
+}
+function viewQuizResults(quiz){
+  const resultById=new Map(quiz.results.map(result=>[result.question_id,result]));
+  const correct=quiz.saved.correct_count;
+  const maskedJet="••••"+quiz.jetNumber.slice(-4);
+  return `<div class="breadcrumb"><a href="#/quiz">Quiz</a> / Hasil</div>
+    <section class="quiz-result-hero">
+      <div class="eyebrow">Quiz selesai</div><h1>${correct} dari ${quiz.questions.length} benar</h1>
+      <p>${Math.round(correct/quiz.questions.length*100)}% · ${esc(quiz.sessionId?shortTitle(sessionById(quiz.sessionId)||{title:quiz.questions[0].session_title}):"Semua sesi")}</p>
+      <div class="banner info"><span>✓</span><span>Hasil tersimpan untuk JET ${esc(maskedJet)}.</span></div>
+      <div class="hero-actions"><a class="btn primary" href="#/quiz/records">Lihat semua hasil</a><button class="btn ghost" data-act="quiz-back">Quiz baru</button></div>
+    </section>
+    <h2 class="quiz-review-title">Pembahasan</h2>
+    <div class="quiz-review">${quiz.questions.map((question,index)=>{
+      const result=resultById.get(question.question_id);
+      if(!result)throw new Error("Hasil penilaian tidak lengkap untuk soal "+question.question_id);
+      return `<article class="quiz-review-card card ${result.is_correct?"is-correct":"is-incorrect"}">
+        <div class="quiz-question-meta">${esc(question.session_title)} · Soal ${index+1} <span class="chip ${result.is_correct?"ok":"warn"}">${result.is_correct?"Benar":"Perlu diulas"}</span></div>
+        <h3>${esc(question.question)}</h3>
+        <p><b>Jawaban Anda:</b> ${esc(quiz.answers[question.question_id]||"—")}</p>
+        ${!result.is_correct?`<p><b>Jawaban benar:</b> ${esc(result.correct_answer)}</p>`:""}
+        <p class="muted">${esc(result.explanation)}</p><div class="small muted">Sumber: ${esc(question.source_ref||"Materi sesi")}</div>
+      </article>`;
+    }).join("")}</div>`;
+}
+async function submitQuiz(){
+  const quiz=state.quiz;
+  if(!quiz||quiz.loading||quiz.submitting||quiz.results)return;
+  if(quiz.questions.some(question=>!quiz.answers[question.question_id])){toast("Jawab semua soal sebelum mengirim");return}
+  quiz.submitting=true;quiz.submitError="";route();
+  try{
+    const answers=quiz.questions.map(question=>({question_id:question.question_id,selected_answer:quiz.answers[question.question_id]}));
+    const saved=await quizRpc("save_quiz_attempt",{p_jet_number:quiz.jetNumber,p_password:quiz.password,p_session_id:quiz.sessionId||null,p_answers:answers});
+    const results=saved&&saved.details;
+    const expectedIds=new Set(quiz.questions.map(question=>question.question_id));
+    if(!saved||typeof saved.attempt_id!=="string"||typeof saved.correct_count!=="number"||saved.correct_count<0||saved.correct_count>quiz.questions.length||!Array.isArray(results)||results.length!==quiz.questions.length||new Set(results.map(result=>result.question_id)).size!==quiz.questions.length||results.some(result=>!expectedIds.has(result.question_id)||typeof result.is_correct!=="boolean"||typeof result.question!=="string"||typeof result.selected_answer!=="string"||typeof result.correct_answer!=="string"||typeof result.explanation!=="string"))throw new Error("Respons penyimpanan hasil quiz tidak lengkap atau tidak valid.");
+    if(state.quiz!==quiz)return;
+    quiz.results=results;quiz.saved=saved;quiz.submitting=false;quiz.password="";route();
+  }catch(error){
+    if(state.quiz!==quiz)return;
+    quiz.submitting=false;quiz.submitError="Gagal menyimpan hasil quiz: "+(error.message||"kesalahan tidak diketahui");route();
+  }
+}
+function viewQuizRecords(){
+  const records=state.quizRecords;
+  if(records&&records.loading)return `<div class="breadcrumb"><a href="#/quiz">Quiz</a> / Riwayat</div><h1>Riwayat quiz</h1><div class="quiz-loading" role="status">Memeriksa identitas JET…</div>`;
+  const rows=records&&records.rows;
+  return `<div class="breadcrumb"><a href="#/quiz">Quiz</a> / Riwayat hasil</div><h1>Riwayat quiz</h1>
+    <section class="card quiz-start">
+      <p>Masukkan nomor JET dan password yang digunakan saat mengerjakan quiz. Semua percobaan dengan identitas ini akan ditampilkan.</p>
+      <div class="quiz-credentials">
+        <div><label for="quizRecordJet">Nomor JET</label><input id="quizRecordJet" type="text" maxlength="32" autocomplete="off" value="${esc(records?records.jetNumber:"")}" placeholder="Contoh: JET-12345"></div>
+        <div><label for="quizRecordPassword">Password riwayat</label><input id="quizRecordPassword" type="password" maxlength="72" autocomplete="current-password" placeholder="Password yang dibuat saat quiz"></div>
+      </div>
+      ${records&&records.error?`<div class="banner warn"><span>⚠️</span><span>${esc(records.error)}</span></div>`:""}
+      <div class="quiz-actions"><button class="btn primary" data-act="quiz-records-load">Tampilkan riwayat</button><a class="btn" href="#/quiz">← Kembali ke quiz</a></div>
+    </section>
+    ${Array.isArray(rows)?rows.length?`<h2 class="quiz-review-title">${rows.length} percobaan tersimpan</h2><div class="quiz-record-list">${rows.map((row,index)=>renderQuizRecord(row,index)).join("")}</div>`:`<div class="banner info"><span>ℹ️</span><span>Belum ada hasil quiz untuk nomor JET ini.</span></div>`:""}`;
+}
+function renderQuizRecord(row,index){
+  if(!row||!Array.isArray(row.details)||row.details.some(item=>!item||typeof item.question!=="string"||typeof item.selected_answer!=="string"||typeof item.correct_answer!=="string"||typeof item.is_correct!=="boolean"||typeof item.explanation!=="string"))return `<article class="card quiz-record-card">Data hasil ke-${index+1} tidak valid.</article>`;
+  const pct=Number(row.score_percent)||0;
+  return `<details class="card quiz-record-card"><summary><div><b>${esc(row.session_title||"Quiz")}</b><span>${esc(new Date(row.created_at).toLocaleString("id-ID"))}</span></div><span class="chip ${pct>=70?"ok":"warn"}">${esc(row.correct_count)} / ${esc(row.total_count)} · ${pct}%</span></summary>
+    <div class="quiz-record-details">${row.details.map((item,i)=>`<article class="quiz-record-question ${item.is_correct?"is-correct":"is-incorrect"}">
+      <div class="quiz-question-meta">Soal ${i+1} · ${item.is_correct?"Benar":"Perlu diulas"}</div><h3>${esc(item.question)}</h3>
+      <p><b>Jawaban Anda:</b> ${esc(item.selected_answer||"—")}</p>${!item.is_correct?`<p><b>Jawaban benar:</b> ${esc(item.correct_answer||"")}</p>`:""}<p class="muted">${esc(item.explanation||"")}</p>
+    </article>`).join("")}</div>
+  </details>`;
+}
+function quizSessionOptions(selected){
+  return learningOrder().map(id=>sessionById(id)).filter(s=>s&&s.day>=1&&s.day<=5).map(s=>`<option value="${esc(s.id)}" ${s.id===selected?"selected":""}>${esc(dayLabel(s))} · ${esc(shortTitle(s))}</option>`).join("");
+}
+function viewQuizEditor(){
+  const editor=state.quizEditor;
+  if(!editor){
+    const first=learningOrder().map(id=>sessionById(id)).find(s=>s&&s.day>=1&&s.day<=5);
+    state.quizEditor={sessionId:first?first.id:"",rows:[],loading:true,error:"",token:uid("quiz-editor")};
+    loadQuizEditorQuestions(state.quizEditor.sessionId,state.quizEditor.token);
+    return `<div class="breadcrumb"><a href="#/quiz">Quiz</a> / Edit bank soal</div><h1>Edit bank soal</h1><div class="quiz-loading" role="status">Memuat bank soal…</div>`;
+  }
+  if(editor.loading)return `<div class="breadcrumb"><a href="#/quiz">Quiz</a> / Edit bank soal</div><h1>Edit bank soal</h1><div class="quiz-loading" role="status">Memuat bank soal…</div>`;
+  return `<div class="breadcrumb"><a href="#/quiz">Quiz</a> / Edit bank soal</div><div class="quiz-heading"><div><div class="eyebrow">Editor publik</div><h1>Edit bank soal</h1></div><button class="btn primary" data-act="quiz-question-new">＋ Tambah soal</button></div>
+    <div class="banner warn"><span>⚠️</span><span>Editor ini terbuka untuk semua pengunjung dan menampilkan jawaban benar. Perubahan langsung memengaruhi bank soal bersama. Setiap sesi harus memiliki sedikitnya 10 soal aktif dan 4 jawaban benar yang berbeda.</span></div>
+    <section class="card quiz-editor-filter"><label for="quizEditorSession">Pilih sesi</label><select id="quizEditorSession">${quizSessionOptions(editor.sessionId)}</select><button class="btn" data-act="quiz-editor-filter">Tampilkan</button></section>
+    ${editor.error?`<div class="banner warn"><span>⚠️</span><span>${esc(editor.error)}</span></div>`:""}
+    <div class="quiz-editor-list">${editor.rows.map(row=>`<article class="card quiz-editor-row">
+      <div><div class="quiz-question-meta">${esc(row.id)} · <span class="chip ${row.active?"ok":"warn"}">${row.active?"Aktif":"Nonaktif"}</span></div><h3>${esc(row.question)}</h3><p class="small"><b>Jawaban benar:</b> ${esc(row.correct_answer)}</p></div>
+      <div class="quiz-editor-actions"><button class="btn sm" data-act="quiz-question-edit" data-id="${esc(row.id)}">Edit</button><button class="btn sm danger" data-act="quiz-question-delete" data-id="${esc(row.id)}">Hapus</button></div>
+    </article>`).join("")||`<div class="banner info"><span>ℹ️</span><span>Belum ada soal untuk sesi ini.</span></div>`}</div>`;
+}
+async function loadQuizEditorQuestions(sessionId,token){
+  const editor=state.quizEditor;
+  try{
+    const rows=await quizRpc("list_quiz_editor_questions",{p_session_id:sessionId});
+    if(!Array.isArray(rows)||rows.some(row=>!row.id||!row.session_id||typeof row.question!=="string"||typeof row.correct_answer!=="string"||typeof row.explanation!=="string"||typeof row.source_ref!=="string"||typeof row.active!=="boolean"))throw new Error("Format bank soal tidak valid.");
+    if(state.quizEditor!==editor||editor.token!==token)return;
+    editor.rows=rows;editor.loading=false;editor.error="";
+  }catch(error){
+    if(state.quizEditor!==editor||editor.token!==token)return;
+    editor.loading=false;editor.error="Gagal memuat bank soal: "+(error.message||"kesalahan tidak diketahui");
+  }
+  if(parseRoute().parts.join("/")==="quiz/editor")route();
+}
+function openQuizQuestionEditor(id){
+  const row=state.quizEditor&&state.quizEditor.rows.find(item=>item.id===id);
+  if(id&&!row){toast("Soal tidak ditemukan");return}
+  const value=(key)=>esc(row?row[key]:"");
+  const html=`<div class="form-grid">
+    <div class="field"><label for="quizQuestionSession">Sesi</label><select id="quizQuestionSession">${quizSessionOptions(row?row.session_id:state.quizEditor.sessionId)}</select></div>
+    <div class="field"><label for="quizQuestionText">Pertanyaan</label><textarea id="quizQuestionText" maxlength="600" rows="3">${value("question")}</textarea></div>
+    <div class="field"><label for="quizQuestionAnswer">Jawaban benar</label><input id="quizQuestionAnswer" maxlength="500" value="${value("correct_answer")}"></div>
+    <div class="field"><label for="quizQuestionExplanation">Penjelasan</label><textarea id="quizQuestionExplanation" maxlength="2000" rows="3">${value("explanation")}</textarea></div>
+    <div class="field"><label for="quizQuestionSource">Referensi sumber</label><input id="quizQuestionSource" maxlength="300" value="${value("source_ref")}"></div>
+    <label class="quiz-active-toggle"><input id="quizQuestionActive" type="checkbox" ${!row||row.active?"checked":""}> Aktif untuk quiz</label>
+  </div><div id="quizQuestionError" class="lock-error"></div>`;
+  openModal(html,{title:row?"Edit soal":"Tambah soal",foot:`<button class="btn" data-close>Batal</button><button class="btn primary" data-act="quiz-question-save" data-id="${esc(row?row.id:"")}">Simpan soal</button>`});
+}
+async function saveQuizQuestion(id){
+  const field=(selector)=>$(selector)?.value.trim()||"";
+  const payload={p_id:id||null,p_session_id:field("#quizQuestionSession"),p_question:field("#quizQuestionText"),p_correct_answer:field("#quizQuestionAnswer"),p_explanation:field("#quizQuestionExplanation"),p_source_ref:field("#quizQuestionSource"),p_active:$("#quizQuestionActive")?.checked===true};
+  if(!payload.p_session_id||payload.p_question.length<10||!payload.p_correct_answer||!payload.p_explanation||!payload.p_source_ref){$("#quizQuestionError").textContent="Isi semua kolom; pertanyaan minimal 10 karakter.";return}
+  try{
+    await quizRpc("save_quiz_question",payload);
+    const editor=state.quizEditor,sessionId=payload.p_session_id;
+    if(editor){editor.sessionId=sessionId;editor.loading=true;editor.token=uid("quiz-editor")}
+    closeModal();toast("Soal berhasil disimpan");
+    if(editor)loadQuizEditorQuestions(sessionId,editor.token);
+    route();
+  }catch(error){
+    const status=$("#quizQuestionError"),message="Gagal menyimpan: "+(error.message||"kesalahan tidak diketahui");
+    if(status)status.textContent=message;else toast(message);
+  }
+}
+async function deleteQuizQuestion(id){
+  const row=state.quizEditor&&state.quizEditor.rows.find(item=>item.id===id);
+  if(!row||!confirm("Hapus soal ini dari bank soal bersama?"))return;
+  try{
+    await quizRpc("delete_quiz_question",{p_id:id});
+    const editor=state.quizEditor;
+    if(editor){editor.loading=true;editor.token=uid("quiz-editor");loadQuizEditorQuestions(editor.sessionId,editor.token)}
+    toast("Soal dihapus");route();
+  }catch(error){toast("Gagal menghapus soal: "+(error.message||"kesalahan tidak diketahui"))}
+}
+async function loadQuizRecords(jetNumber,password){
+  const records={jetNumber,rows:null,loading:true,error:"",token:uid("quiz-records")};
+  state.quizRecords=records;route();
+  try{
+    const rows=await quizRpc("get_quiz_results",{p_jet_number:jetNumber,p_password:password});
+    if(!Array.isArray(rows)||rows.some(row=>!row.id||typeof row.session_title!=="string"||typeof row.correct_count!=="number"||typeof row.total_count!=="number"||typeof row.score_percent!=="number"||!Array.isArray(row.details)||row.details.some(item=>!item||typeof item.question!=="string"||typeof item.selected_answer!=="string"||typeof item.correct_answer!=="string"||typeof item.is_correct!=="boolean"||typeof item.explanation!=="string")))throw new Error("Format riwayat quiz tidak valid.");
+    if(state.quizRecords!==records)return;
+    records.rows=rows;records.loading=false;
+  }catch(error){
+    if(state.quizRecords!==records)return;
+    records.loading=false;records.error="Gagal membuka riwayat: "+(error.message||"periksa nomor JET dan password.");
+  }
+  if(parseRoute().parts.join("/")==="quiz/records")route();
 }
 
 /* ---------- dashboard ---------- */
@@ -878,6 +1126,52 @@ function handleAction(el){
   if(a==="sb-push"){sbPush(false);return}
   if(a==="sb-logout"){sbLogout();return}
   if(a==="analytics-refresh"){loadAnalytics();return}
+  if(a==="quiz-start"){
+    const sessionId=el.dataset.sid||$("#quizSessionSelect")?.value||"";
+    const jetNumber=$("#quizJetNumber")?.value.trim()||"",password=$("#quizPassword")?.value||"";
+    if(!/^[a-z0-9-]{3,32}$/i.test(jetNumber)){toast("Masukkan nomor JET (3–32 karakter: huruf, angka, atau tanda hubung)");return}
+    if(password.length<10||password.length>72){toast("Password riwayat harus 10–72 karakter");return}
+    if(!sbBase()||!state.remote.cfg.key){toast("Konfigurasikan Supabase terlebih dahulu");return}
+    const token=uid("quiz");
+    state.quiz={sessionId,jetNumber:jetNumber.toUpperCase(),password,questions:[],answers:{},results:null,saved:null,index:0,loading:true,submitting:false,error:"",submitError:"",token,requestStarted:true};
+    loadQuizQuestions(sessionId,token);
+    const href="#/quiz/run"+(sessionId?"?session="+encodeURIComponent(sessionId):"");
+    if(location.hash===href)route();else go(href);
+    return;
+  }
+  if(a==="quiz-back"){if(state.quiz)state.quiz.password="";state.quiz=null;go("#/quiz");return}
+  if(a==="quiz-retry"){
+    if(!state.quiz)return;
+    state.quiz.loading=true;state.quiz.error="";state.quiz.token=uid("quiz");
+    loadQuizQuestions(state.quiz.sessionId,state.quiz.token);route();
+    return;
+  }
+  if(a==="quiz-answer"){
+    if(state.quiz)state.quiz.answers[el.dataset.qid]=el.value;
+    route();return;
+  }
+  if(a==="quiz-prev"||a==="quiz-next"){
+    if(!state.quiz)return;
+    state.quiz.index=Math.max(0,Math.min(state.quiz.questions.length-1,state.quiz.index+(a==="quiz-next"?1:-1)));
+    route();return;
+  }
+  if(a==="quiz-submit"){submitQuiz();return}
+  if(a==="quiz-records-load"){
+    const jetNumber=$("#quizRecordJet")?.value.trim()||"",password=$("#quizRecordPassword")?.value||"";
+    if(!/^[a-z0-9-]{3,32}$/i.test(jetNumber)){toast("Masukkan nomor JET yang valid");return}
+    if(password.length<10||password.length>72){toast("Masukkan password riwayat (10–72 karakter)");return}
+    loadQuizRecords(jetNumber.toUpperCase(),password);return;
+  }
+  if(a==="quiz-editor-filter"){
+    if(!state.quizEditor)return;
+    const sessionId=$("#quizEditorSession")?.value||"";
+    state.quizEditor.sessionId=sessionId;state.quizEditor.loading=true;state.quizEditor.error="";state.quizEditor.token=uid("quiz-editor");
+    loadQuizEditorQuestions(sessionId,state.quizEditor.token);route();return;
+  }
+  if(a==="quiz-question-new"){openQuizQuestionEditor(null);return}
+  if(a==="quiz-question-edit"){openQuizQuestionEditor(el.dataset.id);return}
+  if(a==="quiz-question-save"){saveQuizQuestion(el.dataset.id);return}
+  if(a==="quiz-question-delete"){deleteQuizQuestion(el.dataset.id);return}
   if(a==="print"){window.print();return}
   if(a==="reset"){resetData();return}
   if(a==="map-zoom"){zoomMap(state.map.zoom*(Number(el.dataset.dir)>0?1.15:0.87),$("#mapCanvas").clientWidth/2,$("#mapCanvas").clientHeight/2);return}
