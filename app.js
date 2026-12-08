@@ -44,6 +44,19 @@ const state={
   tracked:false
 };
 if(!state.auth)state.data=clone(EMBEDDED);
+function mergeOrgImages(d){
+  const imgs=(EMBEDDED&&EMBEDDED.meta&&EMBEDDED.meta.orgImages)||[];
+  if(!d||!Array.isArray(d.sessions)||!imgs.length)return false;
+  let changed=false;
+  imgs.forEach(({sid,tkey,block})=>{
+    const s=d.sessions.find(x=>x.id===sid);if(!s||!Array.isArray(s.topics))return;
+    const t=s.topics.find(x=>(x.title||"").toLowerCase().startsWith((tkey||"").toLowerCase()));if(!t)return;
+    t.blocks=t.blocks||[];
+    if(!t.blocks.some(b=>b.type==="image"&&b.src===block.src)){t.blocks.unshift(clone(block));changed=true}
+  });
+  return changed;
+}
+mergeOrgImages(state.data);
 const sessions=()=>state.data.sessions;
 const sessionById=id=>sessions().find(s=>s.id===id);
 const categories=()=>state.data.categories||[...new Set(sessions().map(s=>s.category))];
@@ -1200,7 +1213,7 @@ async function sbPull(explicit){
     if(!explicit&&state.dirty){sbStatus("Remote lebih baru, tapi ada perubahan lokal",false);return}
     if(!explicit&&state.remote.rev&&new Date(row.updated_at)<=new Date(state.remote.rev)){sbStatus("Tersinkron",true);return}
     if(explicit&&!confirm("Tarik data remote dan ganti data di browser ini?"))return;
-    state.remote.suspendPush=true;state.data=row.data;state.remote.rev=row.updated_at;state.indexPath=null;initTerms();saveNow();state.remote.suspendPush=false;route();
+    state.remote.suspendPush=true;state.data=row.data;mergeOrgImages(state.data);state.remote.rev=row.updated_at;state.indexPath=null;initTerms();saveNow();state.remote.suspendPush=false;route();
     sbStatus("Tersinkron · "+new Date(row.updated_at).toLocaleTimeString("id-ID"),true);toast("Data remote diterapkan");
   }catch(e){sbStatus("Gagal menarik: "+e.message,false);if(explicit)alert(e.message)}
 }

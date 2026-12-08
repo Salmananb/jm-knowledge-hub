@@ -942,8 +942,9 @@ def build():
 
     supa_url=os.environ.get("SUPABASE_URL","").strip()
     supa_key=os.environ.get("SUPABASE_ANON_KEY","").strip()
+    org_images=[{"sid":sid,"tkey":tkey,"block":{"type":"image","src":img["src"],"label":img["label"],"caption":img["caption"]}} for (sid,tkey),img in ORG_IMG.items()]
     data={
-      "meta":{"title":"Jasa Marga Knowledge Hub","subtitle":"Corporate Learning Knowledge Platform","version":"1.0.0","builtAt":datetime.now().isoformat(),"description":f"Knowledge hub dari {len(sources)} catatan sesi Kejasamargaan Day 1–Day 5.","sourceCount":len(sources),"supabase":{"url":supa_url,"key":supa_key}},
+      "meta":{"title":"Jasa Marga Knowledge Hub","subtitle":"Corporate Learning Knowledge Platform","version":"1.0.0","builtAt":datetime.now().isoformat(),"description":f"Knowledge hub dari {len(sources)} catatan sesi Kejasamargaan Day 1–Day 5.","sourceCount":len(sources),"supabase":{"url":supa_url,"key":supa_key},"orgImages":org_images},
       "categories":sorted({s["category"] for s in ordered}),
       "sessions":ordered,
       "paths":paths,
