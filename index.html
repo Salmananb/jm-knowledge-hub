@@ -439,7 +439,7 @@ body:not(.locked) .lock-screen{display:none}
   </form>
 </div>
 <div id="toast" class="toast"></div>
-<script>window.KNOWLEDGE_DATA={"meta": {"title": "Jasa Marga Knowledge Hub", "subtitle": "Corporate Learning Knowledge Platform", "version": "1.0.0", "builtAt": "2026-12-08T19:48:43.416745", "description": "Knowledge hub dari 23 catatan sesi Kejasamargaan Day 1–Day 5.", "sourceCount": 23, "supabase": {"url": "https://dqeldbwpvbujrpqnecws.supabase.co", "key": "sb_publishable_J6aSq9sZY0QHA70VVY9IgA_ZKMmENgi"}}, "categories": [], "sessions": [], "paths": [], "glossary": [], "cheatsheets": [], "sources": []};</script>
+<script>window.KNOWLEDGE_DATA={"meta": {"title": "Jasa Marga Knowledge Hub", "subtitle": "Corporate Learning Knowledge Platform", "version": "1.0.0", "builtAt": "2026-12-08T19:58:07.419800", "description": "Knowledge hub dari 23 catatan sesi Kejasamargaan Day 1–Day 5.", "sourceCount": 23, "supabase": {"url": "https://dqeldbwpvbujrpqnecws.supabase.co", "key": "sb_publishable_J6aSq9sZY0QHA70VVY9IgA_ZKMmENgi"}}, "categories": [], "sessions": [], "paths": [], "glossary": [], "cheatsheets": [], "sources": []};</script>
 <script>(function(){
 "use strict";
 const EMBEDDED = window.KNOWLEDGE_DATA;
@@ -1468,6 +1468,11 @@ async function loginPassword(){
 }
 async function authInit(){
   const raw=location.hash.replace(/^#/,"");
+  if(raw.includes("error=")){
+    const p=new URLSearchParams(raw);
+    state.authError=(p.get("error_description")||"Magic link tidak valid atau kedaluwarsa.").replace(/\+/g," ");
+    history.replaceState(null,"",location.pathname+location.search);
+  }
   if(raw.includes("access_token=")){
     const p=new URLSearchParams(raw);
     const at=p.get("access_token"),rt=p.get("refresh_token");
@@ -1708,7 +1713,8 @@ async function init(){
   const su=state.data.meta.supabase||{};
   if((!state.remote.cfg.url||!state.remote.cfg.key)&&su.url&&su.key)state.remote.cfg={url:su.url,key:su.key};
   await authInit();
-  if(passOK()&&state.auth){document.body.classList.remove("locked");startTracking()}
+  if(state.authError){document.body.classList.add("locked");showLockAuth(state.authError+" Silakan kirim magic link baru.")}
+  else if(passOK()&&state.auth){document.body.classList.remove("locked");startTracking()}
   else if(passOK()){document.body.classList.add("locked");showLockAuth("Kata kunci benar. Kirim magic link atau login dengan password.")}
   else document.body.classList.add("locked");
   startRemote();

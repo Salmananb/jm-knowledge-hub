@@ -1026,6 +1026,11 @@ async function loginPassword(){
 }
 async function authInit(){
   const raw=location.hash.replace(/^#/,"");
+  if(raw.includes("error=")){
+    const p=new URLSearchParams(raw);
+    state.authError=(p.get("error_description")||"Magic link tidak valid atau kedaluwarsa.").replace(/\+/g," ");
+    history.replaceState(null,"",location.pathname+location.search);
+  }
   if(raw.includes("access_token=")){
     const p=new URLSearchParams(raw);
     const at=p.get("access_token"),rt=p.get("refresh_token");
@@ -1266,7 +1271,8 @@ async function init(){
   const su=state.data.meta.supabase||{};
   if((!state.remote.cfg.url||!state.remote.cfg.key)&&su.url&&su.key)state.remote.cfg={url:su.url,key:su.key};
   await authInit();
-  if(passOK()&&state.auth){document.body.classList.remove("locked");startTracking()}
+  if(state.authError){document.body.classList.add("locked");showLockAuth(state.authError+" Silakan kirim magic link baru.")}
+  else if(passOK()&&state.auth){document.body.classList.remove("locked");startTracking()}
   else if(passOK()){document.body.classList.add("locked");showLockAuth("Kata kunci benar. Kirim magic link atau login dengan password.")}
   else document.body.classList.add("locked");
   startRemote();
