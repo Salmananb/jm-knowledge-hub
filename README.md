@@ -106,7 +106,8 @@ KnowledgeHub/
 │   ├── 2_analytics.sql         visits, presence, stats views
 │   ├── 3_auth_devices.sql      profiles, devices, auth-trigger, write lock
 │   ├── 4_seed_owner.sql        owner profile seed
-│   └── 5_protect_content.sql   authenticated-only content read
+│   ├── 5_protect_content.sql   authenticated-only content read
+│   └── 6_editor_role.sql       every non-owner is an editor
 ├── scripts/apply_migrations.py applies pending SQL once
 ├── .github/workflows/
 │   ├── pages.yml               build + deploy GitHub Pages
