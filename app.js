@@ -213,6 +213,7 @@ function route(){
   if(p[0]==="sessions")view="sessions";
   else if(p[0]==="session")view="session";
   else if(p[0]==="map")view="map";
+  else if(p[0]==="visuals")view="visuals";
   else if(p[0]==="topics")view="topics";
   else if(p[0]==="search")view="search";
   else if(p[0]==="paths")view="paths";
@@ -248,6 +249,7 @@ function render(view,parts,q){
   else if(view==="sessions")c.innerHTML=viewSessions(q);
   else if(view==="session")c.innerHTML=s?viewSession(s,path):emptyView("Sesi tidak ditemukan","Kembali ke daftar sesi",`#/sessions`);
   else if(view==="map")c.innerHTML=viewMap();
+  else if(view==="visuals")c.innerHTML=viewVisuals();
   else if(view==="topics")c.innerHTML=viewTopics();
   else if(view==="search")c.innerHTML=viewSearch(q);
   else if(view==="paths")c.innerHTML=viewPaths();
@@ -538,6 +540,7 @@ function viewDashboard(){
       <a class="btn ghost" href="#/paths">Learning path</a>
       <a class="btn ghost" href="#/sessions">Semua sesi</a>
       <a class="btn ghost" href="#/map">Mind map</a>
+      <a class="btn ghost" href="#/visuals">Grafik &amp; diagram</a>
     </div>
   </section>
   ${storageOK?"":banner}
@@ -977,6 +980,53 @@ function viewData(){
     <div id="analyticsBody"><p class="small muted">Memuat…</p></div>
   </div>
   <div class="danger-zone"><h3>Zona berbahaya</h3><p class="small">Reset akan menghapus perubahan lokal dan memuat kembali data awal yang tertanam di file HTML. Ekspor backup dulu bila ragu.</p><button class="btn danger" data-act="reset">Reset ke data awal</button></div>`;
+}
+
+/* ---------- visuals ---------- */
+function allFlowBlocks(){
+  const out=[];
+  sessions().forEach(s=>{
+    (s.topics||[]).forEach(t=>{
+      (t.blocks||[]).forEach(b=>{if(b.type==="flow")out.push({s,t,owner:t,b})});
+      (t.children||[]).forEach(c=>{
+        (c.blocks||[]).forEach(b=>{if(b.type==="flow")out.push({s,t,owner:c,b})});
+      });
+    });
+  });
+  return out;
+}
+function viewVisuals(){
+  const flows=allFlowBlocks();
+  const topicCount=s=>(s.topics||[]).reduce((n,t)=>n+1+len(t.children),0);
+  const ranked=[...sessions()].sort((a,b)=>topicCount(b)-topicCount(a)).slice(0,12);
+  const maxTopic=Math.max(1,...ranked.map(topicCount));
+  const days=[...new Set(sessions().map(s=>s.day))].sort((a,b)=>a-b);
+  const maxDay=Math.max(1,...days.map(d=>sessions().filter(s=>s.day===d).length));
+  const stat=(n,l)=>`<div class="card" style="padding:14px"><div style="font-size:26px;font-weight:700;line-height:1.1">${n}</div><div class="small muted">${l}</div></div>`;
+  const bar=(pct)=>`<div style="height:10px;background:var(--panel-2);border:1px solid var(--line);border-radius:999px;overflow:hidden"><i style="display:block;height:100%;width:${pct}%;background:var(--navy)"></i></div>`;
+  return `<div class="breadcrumb">Knowledge Hub / Grafik &amp; diagram</div>
+  <div style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px"><div><h1 style="margin:0">Grafik &amp; diagram</h1><p class="muted" style="margin:4px 0 0">${flows.length} alur proses dari Modul JET Roadster 2026, plus ringkasan visual isi knowledge base.</p></div></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px"><a class="btn" href="#/map">Buka mind map</a><a class="btn ghost" href="#/sessions">Semua sesi</a></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px">
+    ${stat(sessions().length,"sesi")}${stat(sessions().reduce((n,s)=>n+topicCount(s),0),"topik & subtopik")}${stat(flows.length,"alur proses")}${stat((state.data.glossary||[]).length,"istilah glosarium")}
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:18px">
+    <div class="card"><h3 style="margin-top:0">Sesi per hari</h3>
+      ${days.map(d=>{const n=sessions().filter(s=>s.day===d).length;return `<div style="display:grid;grid-template-columns:90px 1fr 28px;gap:8px;align-items:center;margin:7px 0"><a href="#/sessions">${esc(dayLabel(d))}</a>${bar(Math.round(n/maxDay*100))}<b style="text-align:right">${n}</b></div>`}).join("")}
+    </div>
+    <div class="card"><h3 style="margin-top:0">12 sesi dengan topik terbanyak</h3>
+      ${ranked.map(s=>{const n=topicCount(s);return `<div style="display:grid;grid-template-columns:minmax(120px,1fr) 1.2fr 28px;gap:8px;align-items:center;margin:7px 0"><a href="#/session/${esc(s.id)}" title="${esc(s.title)}">${esc(short(shortTitle(s),40))}</a>${bar(Math.round(n/maxTopic*100))}<b style="text-align:right">${n}</b></div>`}).join("")}
+    </div>
+  </div>
+  <h2>Alur proses</h2>
+  <p class="muted">Setiap diagram di bawah berasal dari bagian <b>Visualisasi dan langkah kerja</b> di sesi terkait. Klik judul untuk membuka materi aslinya.</p>
+  ${flows.length?flows.map(f=>`<div class="card" style="margin:12px 0">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+      <div><a href="#/session/${esc(f.s.id)}/${esc(f.owner.id)}"><b>${esc(shortTitle(f.s))}</b></a><div class="small muted">${esc(dayLabel(f.s))} · ${esc(f.owner.title)}</div></div>
+      <span class="chip">${f.b.steps.length} langkah</span>
+    </div>
+    ${renderBlocks([f.b])}
+  </div>`).join(""):`<div class="empty"><b>Belum ada diagram alur</b><div>Tambahkan blok “Alur” lewat Mode edit.</div></div>`}`;
 }
 
 /* ---------- mind map ---------- */
