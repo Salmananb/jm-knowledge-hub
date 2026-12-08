@@ -43,6 +43,7 @@ const state={
   auth:getStore("jmhub.auth",null),
   tracked:false
 };
+if(!state.auth)state.data=clone(EMBEDDED);
 const sessions=()=>state.data.sessions;
 const sessionById=id=>sessions().find(s=>s.id===id);
 const categories=()=>state.data.categories||[...new Set(sessions().map(s=>s.category))];
@@ -1033,10 +1034,10 @@ async function authInit(){
   if(state.auth&&!state.auth.started_at){state.auth.started_at=Date.now();setStore("jmhub.auth",state.auth)}
   if(state.auth&&sessionExpired()){state.auth=null;state.remote.token="";try{localStorage.removeItem("jmhub.auth")}catch(e){}}
   await authRefreshIfNeeded();
-  if(state.auth){state.remote.token=state.auth.access_token;await loadProfile();await registerDevice()}
+  if(state.auth){state.remote.token=state.auth.access_token;await loadProfile();await registerDevice();await sbPull(false)}
   updateAuthUI();
 }
-function logoutAuth(){state.auth=null;state.remote.token="";try{localStorage.removeItem("jmhub.auth")}catch(e){}updateAuthUI();route();toast("Logout")}
+function logoutAuth(){state.auth=null;state.remote.token="";state.data=clone(EMBEDDED);try{localStorage.removeItem("jmhub.auth");localStorage.removeItem(DATA_KEY)}catch(e){}lockApp();showLockAuth("Login untuk mengakses knowledge.");updateAuthUI();route();toast("Logout")}
 function requireAuth(){if(state.auth)return true;openAuthModal();toast("Login dulu untuk mengedit");return false}
 
 /* ---------- Supabase shared sync (publishable key + authenticated editor) ---------- */
@@ -1049,9 +1050,10 @@ function sbHeaders(auth){
 function sbStatus(txt,ok){state.remote.status=txt;const el=$("#sbStatus");if(el){el.textContent=txt;el.dataset.ok=ok?"1":"0"}updateSyncPill()}
 async function sbPull(explicit){
   if(!sbBase()||!state.remote.cfg.key){if(explicit)toast("Isi URL dan publishable key dulu");return}
+  if(!state.auth){if(explicit)toast("Login dulu untuk memuat knowledge");return}
   try{
     sbStatus("Menarik data…");
-    const r=await fetch(sbBase()+"/rest/v1/hub_state?id=eq.main&select=data,updated_at",{headers:sbHeaders(false)});
+    const r=await fetch(sbBase()+"/rest/v1/hub_state?id=eq.main&select=data,updated_at",{headers:sbHeaders(true)});
     if(!r.ok)throw new Error(await r.text());
     const rows=await r.json();
     if(!rows.length){sbStatus("Terhubung · belum ada data remote",true);if(explicit)toast("Remote masih kosong");return}
@@ -1093,7 +1095,7 @@ async function sbLogin(){
 function sbLogout(){state.remote.token="";sessionStorage.removeItem("jmhub.sb.token");sbStatus("Belum terhubung");route()}
 function startRemote(){
   const cfg=state.remote.cfg||{};
-  if(!cfg.url||!cfg.key)return;
+  if(!cfg.url||!cfg.key||!state.auth)return;
   clearInterval(state.remote.timer);
   state.remote.timer=setInterval(()=>{if(!state.dirty)sbPull(false)},8000);
   sbPull(false);
@@ -1235,8 +1237,9 @@ async function lockLogin(){
     const r=await fetch(cfg.url.replace(/\/+$/,"")+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:cfg.key,"Content-Type":"application/json"},body:JSON.stringify({email,password:pass})});
     const j=await r.json();if(!r.ok)throw new Error(j.error_description||j.msg||"Login gagal");
     authSave(j,email,j.user?.id,true);await loadProfile();await registerDevice();updateAuthUI();
+    await sbPull(false);startRemote();
     if(passOK()){document.body.classList.remove("locked");startTracking()}
-    toast("Login berhasil");
+    route();toast("Login berhasil");
   }catch(e){if(msg)msg.textContent=e.message}
 }
 async function init(){

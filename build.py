@@ -923,9 +923,13 @@ def build():
     tmpl=open(os.path.join(BASE,"template.html"),encoding="utf-8").read()
     css=open(os.path.join(BASE,"app.css"),encoding="utf-8").read()
     js=open(os.path.join(BASE,"app.js"),encoding="utf-8").read()
+    # Public HTML shell contains no learning content. Content is fetched from
+    # Supabase only after authentication; knowledge.json in the repo is allowed
+    # to remain public (the content itself is not sensitive).
+    shell={"meta":data["meta"],"categories":[],"sessions":[],"paths":[],"glossary":[],"cheatsheets":[],"sources":[]}
     html=(tmpl.replace("__CSS__",css).replace("__JS__",js)
           .replace("__LOGO__","data:image/png;base64,"+logo64)
-          .replace("__DATA__",json.dumps(data,ensure_ascii=False)))
+          .replace("__DATA__",json.dumps(shell,ensure_ascii=False)))
     with open(os.path.join(BASE,"index.html"),"w",encoding="utf-8") as f: f.write(html)
     # stats report
     stats={

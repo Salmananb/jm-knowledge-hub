@@ -105,7 +105,8 @@ KnowledgeHub/
 │   ├── 1_schema.sql            hub_state
 │   ├── 2_analytics.sql         visits, presence, stats views
 │   ├── 3_auth_devices.sql      profiles, devices, auth-trigger, write lock
-│   └── 4_seed_owner.sql        owner profile seed
+│   ├── 4_seed_owner.sql        owner profile seed
+│   └── 5_protect_content.sql   authenticated-only content read
 ├── scripts/apply_migrations.py applies pending SQL once
 ├── .github/workflows/
 │   ├── pages.yml               build + deploy GitHub Pages
@@ -114,9 +115,10 @@ KnowledgeHub/
 ```
 
 **Where data is saved**
-- Content source: `sources/*.txt` and `knowledge.json` in the repo.
-- Browser edits: `localStorage` (`jmhub.data.v1`), autosaved before sync.
-- Shared content: Supabase `public.hub_state` row `id='main'`.
+- Public HTML shell: no learning content embedded; login is required before data is fetched.
+- Content source: `sources/*.txt` and `knowledge.json` in the repo (public repo is acceptable per current policy).
+- Browser edits: `localStorage` (`jmhub.data.v1`) only for an authenticated session, autosaved before sync.
+- Shared content: Supabase `public.hub_state` row `id='main'`, readable only by `authenticated`.
 - Login session: browser `localStorage` (`jmhub.auth`), 24-hour lifetime.
 - Devices: Supabase `public.devices` (UUID + IP + user-agent).
 - Visits: `public.hub_visits`, `public.hub_presence`; readable only via masked/aggregate views.
