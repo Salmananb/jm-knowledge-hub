@@ -27,7 +27,9 @@ if not URL:
 
 
 def checksum(path):
-    return hashlib.sha256(open(path, "rb").read()).hexdigest()
+    # Normalize line endings so Windows CRLF and Linux LF produce the same hash.
+    data = open(path, "rb").read().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 files = glob.glob(os.path.join("migration", "*.sql"))

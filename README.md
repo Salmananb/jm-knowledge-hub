@@ -186,7 +186,8 @@ The pages build embeds only `SUPABASE_URL` and `SUPABASE_ANON_KEY`. Never put th
 ### Adding a migration
 
 - Files are applied in numeric order: `5_add_x.sql`, `6_add_y.sql`, etc.
-- The runner records each filename in `public.jm_migrations`. Applied files are skipped; new files are applied.
+- The runner records each filename and a SHA-256 checksum in `public.jm_migrations` (line endings normalized).
+- New file → apply. Same checksum → skip. **Changed content on an applied file → logs `UPDATE old -> new`, re-applies it, and replaces the checksum.** This is why editing an applied migration is detected instead of silently skipped.
 - The workflow triggers on any change under `migration/`, `scripts/apply_migrations.py`, or the workflow file.
 - Manual run:
   ```bash
