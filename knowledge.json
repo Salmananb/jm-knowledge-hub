@@ -3,7 +3,7 @@
   "title": "Jasa Marga Knowledge Hub",
   "subtitle": "Corporate Learning Knowledge Platform",
   "version": "1.0.0",
-  "builtAt": "2026-12-08T18:48:53.788075",
+  "builtAt": "2026-12-08T19:00:37.034945",
   "description": "Knowledge hub dari 23 catatan sesi Kejasamargaan Day 1–Day 5.",
   "sourceCount": 23,
   "supabase": {
@@ -9952,6 +9952,2829 @@
   {
    "term": "MTN",
    "definition": "Medium Term Notes; surat utang jangka menengah."
+  }
+ ],
+ "cheatsheets": [
+  {
+   "id": "cs-d1-1",
+   "sessionId": "d1-1",
+   "title": "Sesi 1 Day 1 - STO Group (Pak Yusuf)",
+   "subtitle": "Cheat sheet ringkas sesi",
+   "sections": [
+    {
+     "heading": "Ringkasan singkat",
+     "type": "p",
+     "text": "- Tugasnya memimpin, merencanakan, dan implementasi transformasi di JM\n- Sama seperti di atas, evaluasi proses bisnis perusahaan di level strategis\n- Sama seperti di atas, pada budaya perusahaan"
+    },
+    {
+     "heading": "Yang harus dipahami",
+     "type": "ul",
+     "items": [
+      "STO memimpin, merencanakan, dan mengimplementasikan transformasi JM di level strategis.",
+      "MOVE = Modern, Optimis, Valuable, Excellence; tiap nilai punya perilaku Do dan Don't.",
+      "Standarisasi proses bisnis memakai daftar induk proses, BPMN, RCM, dan RASCI.",
+      "Infrastruktur bergeser ke infraculture: layanan dan pengalaman jadi bagian nilai."
+     ]
+    },
+    {
+     "heading": "Topik per bagian",
+     "type": "table",
+     "headers": [
+      "Topik",
+      "Poin utama"
+     ],
+     "rows": [
+      [
+       "Penjelasan oleh STO Group (Pak Yusuf)",
+       "- Tugasnya memimpin, merencanakan, dan implementasi transformasi di JM - Sama seperti di atas, evaluasi proses bisnis perusahaan di level strategis - Sama seperti di atas, pada budaya perusahaan"
+      ],
+      [
+       "Core Value JM (MOVE)",
+       "Modern: Terbuka terhadap perubahan zaman  Do:  - Inovatif - Gercep - Terus Belajar  Don't  - Lamban - Enggan Berubah - Malas  Optimis  Sikap positif dalam memandang tantangan dan perubahan  Do:  - Antusias - Tangguh - Pe…"
+      ],
+      [
+       "Standarisasi Proses Bisnis",
+       "- Daftar Induk proses bisnis (Level 0 - level 3) - Flowchart (BPMN) (Level 4) - Risk control matrix (RCM) - RASCI Matrix  Infrastruktur diubah menjadi Infraculture oleh Pak Rivan dengan niat bahwa lebih dari infrastruktu…"
+      ],
+      [
+       "Bisnis Konsesi",
+       ": Optimalisasi kinerja portofolio konsesi jalan tol  Bisnis Pendukung jalan tol: Ekspansi pasar melalui pemanfaatan unique selling point dari service provider  Bisnis Prospektif: Meningkatkan utilisasi aset non tol untuk…"
+      ]
+     ]
+    },
+    {
+     "heading": "Istilah kunci",
+     "type": "ul",
+     "items": [
+      "ATIS: Advanced Traveler Information System.",
+      "ATA: Accounting & Tax Group."
+     ]
+    },
+    {
+     "heading": "Cek pemahaman",
+     "type": "ul",
+     "items": [
+      "Jelaskan inti topik: Penjelasan oleh STO Group (Pak Yusuf)",
+      "Jelaskan inti topik: Core Value JM (MOVE)",
+      "Jelaskan inti topik: Standarisasi Proses Bisnis",
+      "Jelaskan inti topik: Bisnis Konsesi"
+     ]
+    },
+    {
+     "heading": "Sumber",
+     "type": "ul",
+     "items": [
+      "Day 1 - Kejasamargaan.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cs-d1-2",
+   "sessionId": "d1-2",
+   "title": "Sesi 2 Day 1 - Sharing Session Dirut (Pak Rivan)",
+   "subtitle": "Cheat sheet ringkas sesi",
+   "sections": [
+    {
+     "heading": "Ringkasan singkat",
+     "type": "p",
+     "text": "Tanggal IPO JM 12 Nov 2007\n\n36 ruas jalan tol (1736 KM) hak konsesi"
+    },
+    {
+     "heading": "Yang harus dipahami",
+     "type": "ul",
+     "items": [
+      "36 ruas / 1.736 km hak konsesi; 13 mature; 3,6 juta kendaraan per hari.",
+      "Tantangan utama: mengelola asimetri perilaku pengguna jalan tol.",
+      "Visi: customer centric, data driven, connected ecosystem.",
+      "Perubahan paradigma: awareness → kapabilitas → implementasi; dari monitoring ke predicting."
+     ]
+    },
+    {
+     "heading": "Topik per bagian",
+     "type": "table",
+     "headers": [
+      "Topik",
+      "Poin utama"
+     ],
+     "rows": [
+      [
+       "Sharing Session Dirut (Pak Rivan)",
+       "Tanggal IPO JM 12 Nov 2007  36 ruas jalan tol (1736 KM) hak konsesi  Kenaikan harga tol:  - Inflasi - SPM (Standar Pelayanan Minimum) - Ada konsesi yang panjang, dilihat dari willing to pay di suatu daerah, dan tidak dib…"
+      ],
+      [
+       "Empat lensa",
+       "Spasial dan konektivitas:  - Ring (Ring dalam kota, JORR, Ring luar kota) - Spasial (Bogor, Bandung)  Perilaku pengguna  - Commuter - Logistik"
+      ],
+      [
+       "Smart Toll Road Ecosystem Concept",
+       "- Smart digital system   - Sensor, kamera, AI, Weigh In Motion, Big data, ITS, Real Time melalui Travoy - Green Ecosystem   - Kalkulasi jejak karbon realtime, EV tracking untuk SPKLU - Social economic multiplier   - Data…"
+      ],
+      [
+       "Visi JM ke depan",
+       "- Customer Centric - Data Driven - Connected Ecosystem"
+      ],
+      [
+       "Transformasi melalui shifting paradigm",
+       "Infrastructure -> infraculture  Physical, Critical Trust, Experience, Value  Asset Services"
+      ],
+      [
+       "JMTC",
+       "3500+ CCTV  341 DMS  509 GPS  7 WIM  Semua itu lalu lintas  28 Speed Cam  117 ITA  246 Radar  114 IMS  Semua itu smart CCTV  - Sumber data lapangan - Suara pelanggan - Proses data dan analisis  From monitoring to predict…"
+      ],
+      [
+       "TROOPS",
+       "(Toll Road Real-time Operation Oversight Performance System)"
+      ],
+      [
+       "Yang harus dijaga",
+       "- Safer Journey - Seamless Service - Predictable Travel - Comfort Travel  Plan -> Act -> Evaluate -> Improve  Perubahan paradigma dimulai dari awareness, lalu ke peningkatan kapabilitas, dan implementasi"
+      ]
+     ]
+    },
+    {
+     "heading": "Alur / proses",
+     "type": "ol",
+     "items": [
+      "Infrastructure → infraculture",
+      "Plan → Act → Evaluate → Improve"
+     ]
+    },
+    {
+     "heading": "Istilah kunci",
+     "type": "ul",
+     "items": [
+      "SPM: Standar Pelayanan Minimal yang wajib dipenuhi dalam penyelenggaraan jalan tol.",
+      "WIM: Weigh In Motion; pengukuran berat kendaraan saat bergerak.",
+      "TROOPS: Tollroad Real-Time Operational Oversight Performance System.",
+      "JMTC: Jasa Marga Tollroad Command Center; pusat kendali operasional.",
+      "ITS: Intelligent Transportation System.",
+      "DMS: Dynamic Message Sign; papan informasi lalu lintas dinamis.",
+      "ATA: Accounting & Tax Group.",
+      "RUP: Rencana Umum Pengadaan.",
+      "MT: Management Trainee."
+     ]
+    },
+    {
+     "heading": "Cek pemahaman",
+     "type": "ul",
+     "items": [
+      "Jelaskan inti topik: Sharing Session Dirut (Pak Rivan)",
+      "Jelaskan inti topik: Empat lensa",
+      "Jelaskan inti topik: Smart Toll Road Ecosystem Concept",
+      "Jelaskan inti topik: Visi JM ke depan",
+      "Jelaskan inti topik: Transformasi melalui shifting paradigm",
+      "Jelaskan inti topik: JMTC"
+     ]
+    },
+    {
+     "heading": "Sumber",
+     "type": "ul",
+     "items": [
+      "Day 1 - Kejasamargaan.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cs-d1-3",
+   "sessionId": "d1-3",
+   "title": "Sesi 3 Day 1 - Sustainability, Communication & Corporate Affairs (CCO)",
+   "subtitle": "Cheat sheet ringkas sesi",
+   "sections": [
+    {
+     "heading": "Ringkasan singkat",
+     "type": "p",
+     "text": "Dept 01\n\n- ESG dan TJSL\n  - Substansi dan pondasi keberlanjutan"
+    },
+    {
+     "heading": "Yang harus dipahami",
+     "type": "ul",
+     "items": [
+      "Empat fungsi CCO: ESG/TJSL, corporate branding, corporate communication, corporate affairs & protocol.",
+      "Branding menjawab positioning dan diferensiasi; communication mengendalikan narasi dan kepercayaan.",
+      "Media relation berjalan: planning → execution → amplifying → monitoring & evaluation.",
+      "Mitigasi gesekan sosial penting dalam pembukaan lahan jalan tol."
+     ]
+    },
+    {
+     "heading": "Topik per bagian",
+     "type": "table",
+     "headers": [
+      "Topik",
+      "Poin utama"
+     ],
+     "rows": [
+      [
+       "Sharing session dari Pengelolaan Sustainability, Communication, Continuity Development (CCO)",
+       "Dept 01  - ESG dan TJSL   - Substansi dan pondasi keberlanjutan  Dept 02  - Corporate Branding   - Diferensiasi dan persepsi publik  Dept 03  - Corporate Communication   - Pengendali narasi dan pelindung kepercayaan  Dep…"
+      ],
+      [
+       "Corporate Branding",
+       "Kita ingin dilihat seperti apa, positioning-nya di mana dan seperti apa, perbedaan kita dengan kompetitor"
+      ],
+      [
+       "Corporate Communication",
+       "- Management Narasi - Media relation (kanal digital dan internal) - Crisis Communication"
+      ],
+      [
+       "Media Relation",
+       "Planning -> Execution -> Amplifying -> Monitoring and Evaluation  - Press release - Press conference - Media briefing - Media placement - Media interceptor - Media gathering - Media visit"
+      ]
+     ]
+    },
+    {
+     "heading": "Alur / proses",
+     "type": "ol",
+     "items": [
+      "Planning → Execution → Amplifying → Monitoring and Evaluation"
+     ]
+    },
+    {
+     "heading": "Istilah kunci",
+     "type": "ul",
+     "items": []
+    },
+    {
+     "heading": "Cek pemahaman",
+     "type": "ul",
+     "items": [
+      "Jelaskan inti topik: Sharing session dari Pengelolaan Sustainability, Communication, Continuity Development (CCO)",
+      "Jelaskan inti topik: Corporate Branding",
+      "Jelaskan inti topik: Corporate Communication",
+      "Jelaskan inti topik: Media Relation"
+     ]
+    },
+    {
+     "heading": "Sumber",
+     "type": "ul",
+     "items": [
+      "Day 1 - Kejasamargaan.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cs-d1-4",
+   "sessionId": "d1-4",
+   "title": "Sesi 4 Day 1 - Corporate Planning (CPP) (Ricky Ricardo)",
+   "subtitle": "Cheat sheet ringkas sesi",
+   "sections": [
+    {
+     "heading": "Ringkasan singkat",
+     "type": "p",
+     "text": "Mengenal bisnis dan arah masa depan JM\n\nBisnis dan portofolio"
+    },
+    {
+     "heading": "Yang harus dipahami",
+     "type": "ul",
+     "items": [
+      "Jaringan JM tersebar dari Medan, Balikpapan, Manado, sampai Bali; ±1.736 km hak konsesi.",
+      "Lima ruas belum selesai: Jogja–Solo, Jogja–Bawen, Japek II Selatan, Prosiwangi, Patimban.",
+      "Roadmap: perkuat portofolio (2026–2030), perluas layanan/pasar, lalu Infrastructure as a Service global.",
+      "CPP menjaga strategi tetap terhubung dengan eksekusi lewat planning, portfolio, dan performance review."
+     ]
+    },
+    {
+     "heading": "Topik per bagian",
+     "type": "table",
+     "headers": [
+      "Topik",
+      "Poin utama"
+     ],
+     "rows": [
+      [
+       "Sharing Session Ricky Ricardo (Group Head Corporate Planning) CPP",
+       "Mengenal bisnis dan arah masa depan JM  Bisnis dan portofolio  Arah strategis  Outlook  Skala jaringan Indonesia: ujung barat (Medan), Kalimantan (Balikpapan), Sulawesi (Manado), Bali  +- 1736 KM hak konsesi (hak untuk m…"
+      ],
+      [
+       "Bisnis konsesi",
+       "14 anak perusahaan  4 asosiasi  5 aset keuangan  8 anak perusahaan PT JTT  3 asosiasi di bawah PT JTT  Bisnis pengoperasian, preservasi, prospektif  3 anak perusahaan  3 aset keuangan  2 anak perusahaan PT JMRB  2 asosia…"
+      ],
+      [
+       "RJPP = Rencana jangka panjang perusahaan",
+       "Visi = Inovasi menuju peningkatan nilai yang berkelanjutan"
+      ],
+      [
+       "Roadmap JM",
+       "- Fase 1 (2026-2030) Perkuat portofolio dan layanan - Fase 2 Perluas layanan serta pasar - Fase 3 Infrastructure as a Service global"
+      ],
+      [
+       "Tugas CPP",
+       "Menjaga strategi tetap terhubung dengan eksekusi  - Strategic Planning - Portfolio Management - Corporate Performance Review"
+      ],
+      [
+       "Greenfield = Bangun tol dari 0",
+       "Brownfield = Akuisisi punya orang"
+      ],
+      [
+       "Pahami konteks",
+       "Gunakan data  Pikirkan dampak"
+      ]
+     ]
+    },
+    {
+     "heading": "Alur / proses",
+     "type": "ol",
+     "items": [
+      "Kajian → konstruksi → Operasi → Optimisasi"
+     ]
+    },
+    {
+     "heading": "Istilah kunci",
+     "type": "ul",
+     "items": [
+      "RJPP: Rencana Jangka Panjang Perusahaan; dasar penyusunan RSTI dan RKAP.",
+      "Greenfield: Pengembangan jalan tol baru dari nol.",
+      "Brownfield: Akuisisi atau pengambilalihan jalan tol yang sudah ada.",
+      "ROW: Right of Way: ruang/bidang tanah yang diperlukan untuk jalan tol.",
+      "ATA: Accounting & Tax Group."
+     ]
+    },
+    {
+     "heading": "Cek pemahaman",
+     "type": "ul",
+     "items": [
+      "Jelaskan inti topik: Sharing Session Ricky Ricardo (Group Head Corporate Planning) CPP",
+      "Jelaskan inti topik: Bisnis konsesi",
+      "Jelaskan inti topik: RJPP = Rencana jangka panjang perusahaan",
+      "Jelaskan inti topik: Roadmap JM",
+      "Jelaskan inti topik: Tugas CPP",
+      "Jelaskan inti topik: Greenfield = Bangun tol dari 0"
+     ]
+    },
+    {
+     "heading": "Sumber",
+     "type": "ul",
+     "items": [
+      "Day 1 - Kejasamargaan.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cs-d2-1",
+   "sessionId": "d2-1",
+   "title": "Sesi 1 Day 2 - Concession Business Planning (Pak Fahmi)",
+   "subtitle": "Cheat sheet ringkas sesi",
+   "sections": [
+    {
+     "heading": "Ringkasan singkat",
+     "type": "p",
+     "text": "- Amanah dari Danantara: Jasa Marga fokus mengambil alih jalan tol eksisting, alias brownfield.\n- Greenfield makin sulit karena banyak proyek tidak feasible secara bisnis dalam kondisi ekonomi sekarang.\n- Struktur organisasi Jasa Marga relatif lebih kecil dibanding perusahaan lain. Koordinasi antar divisi bisa lebih intens, dan ini membuka ruang pembelajaran lintas divisi."
+    },
+    {
+     "heading": "Yang harus dipahami",
+     "type": "ul",
+     "items": [
+      "JM fokus mengambil alih jalan tol eksisting (brownfield) karena greenfield makin sulit feasible.",
+      "Kenaikan tarif tiap dua tahun harus memenuhi SPM; kompensasi bisa diajukan bila ada kebijakan pemerintah.",
+      "Indikator akuisisi: EBITDA margin > 50%, ICR > 1x, Net Debt/EBITDA < 15x."
+     ]
+    },
+    {
+     "heading": "Topik per bagian",
+     "type": "table",
+     "headers": [
+      "Topik",
+      "Poin utama"
+     ],
+     "rows": [
+      [
+       "Arah dan fokus bisnis Jasa Marga",
+       "- Amanah dari Danantara: Jasa Marga fokus mengambil alih jalan tol eksisting, alias brownfield. - Greenfield makin sulit karena banyak proyek tidak feasible secara bisnis dalam kondisi ekonomi sekarang. - Struktur organi…"
+      ],
+      [
+       "Fungsi dan lingkup tugas",
+       "- Kinerja dan optimalisasi bisnis. - Administrasi korporasi. - Monitoring kinerja operasi dan konstruksi. - Investasi brownfield."
+      ],
+      [
+       "Kompensasi tarif dan kebijakan pemerintah",
+       "- Kementerian Keuangan bisa meminta kompensasi di luar ketentuan PPJT. - Contohnya akses jalan tol Summarecon Sentul. Kalau ada kebijakan atau permintaan dari pemerintah, kompensasi tarif bisa diajukan. - Kenaikan tarif …"
+      ],
+      [
+       "Portofolio konsesi",
+       "- 13 ruas tol dengan masa konsesi berakhir tahun 2044."
+      ],
+      [
+       "Karakteristik siklus bisnis jalan tol",
+       "- Construction: tahap pembangunan dengan arus kas negatif (negative cash flow). - Payback Period: tahap pengembalian investasi. - Mature Period: jalan tol sudah mencapai kondisi bisnis yang matang dan menghasilkan arus k…"
+      ],
+      [
+       "Penilaian potensi akuisisi saham",
+       "Beberapa indikator yang dipakai:  - EBITDA Margin > 50%. - Interest Coverage Ratio (ICR) > 1x. - Net Debt to EBITDA < 15x."
+      ]
+     ]
+    },
+    {
+     "heading": "Istilah kunci",
+     "type": "ul",
+     "items": [
+      "SPM: Standar Pelayanan Minimal yang wajib dipenuhi dalam penyelenggaraan jalan tol.",
+      "Greenfield: Pengembangan jalan tol baru dari nol.",
+      "Brownfield: Akuisisi atau pengambilalihan jalan tol yang sudah ada.",
+      "ROW: Right of Way: ruang/bidang tanah yang diperlukan untuk jalan tol.",
+      "EBITDA: Earnings Before Interest, Taxes, Depreciation, and Amortization.",
+      "ICR: Interest Coverage Ratio; indikator kemampuan membayar bunga.",
+      "ATA: Accounting & Tax Group."
+     ]
+    },
+    {
+     "heading": "Cek pemahaman",
+     "type": "ul",
+     "items": [
+      "Jelaskan inti topik: Arah dan fokus bisnis Jasa Marga",
+      "Jelaskan inti topik: Fungsi dan lingkup tugas",
+      "Jelaskan inti topik: Kompensasi tarif dan kebijakan pemerintah",
+      "Jelaskan inti topik: Portofolio konsesi",
+      "Jelaskan inti topik: Karakteristik siklus bisnis jalan tol",
+      "Jelaskan inti topik: Penilaian potensi akuisisi saham"
+     ]
+    },
+    {
+     "heading": "Sumber",
+     "type": "ul",
+     "items": [
+      "Sesi 1 Day 2 - Concession Business Planning (Pak Fahmi).txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cs-d2-2",
+   "sessionId": "d2-2",
+   "title": "Sesi 2 Day 2 - Trans Jawa Toll (JTT) (Pak Deri)",
+   "subtitle": "Cheat sheet ringkas sesi",
+   "sections": [
+    {
+     "heading": "Ringkasan singkat",
+     "type": "p",
+     "text": "JTT memiliki empat kelompok ruas tol:\n\n- Jakarta - Cikampek.\n- Palimanan - Kanci.\n- Semarang A, B, dan C.\n- Surabaya - Gempol."
+    },
+    {
+     "heading": "Yang harus dipahami",
+     "type": "ul",
+     "items": [
+      "JTT mengelola empat kelompok ruas: Jakarta–Cikampek, Palimanan–Kanci, Semarang A/B/C, Surabaya–Gempol.",
+      "Penguatan portofolio 2024 lewat buyback RDPT MIET dan KIK DINFRA serta akuisisi PT LMJ dan PT TOL.",
+      "Operasional didukung JMTO, JMTM, dan JMRB dengan SLA sebagai dasar standar layanan.",
+      "Fokus JTT adalah ruas operasional, bukan ruas konstruksi seperti Probolinggo–Banyuwangi."
+     ]
+    },
+    {
+     "heading": "Topik per bagian",
+     "type": "table",
+     "headers": [
+      "Topik",
+      "Poin utama"
+     ],
+     "rows": [
+      [
+       "Profil dan kepemilikan ruas tol",
+       "JTT memiliki empat kelompok ruas tol:  - Jakarta - Cikampek. - Palimanan - Kanci. - Semarang A, B, dan C. - Surabaya - Gempol."
+      ],
+      [
+       "Perkembangan dan penguatan portofolio",
+       "- Tahun 2024 dilakukan penguatan portofolio. - Buyback investasi Jasa Marga pada RDPT MIET dan KIK DINFRA. - Akuisisi PT LMJ dan PT TOL. - Milestone terakhir JTT pada tahun 2019 adalah pengembangan MBZ."
+      ],
+      [
+       "Service provider",
+       "Dalam menjalankan operasionalnya, JTT didukung oleh beberapa service provider dari lingkungan Jasa Marga:  - JMTO. - JMTM. - JMRB.  Hubungan dengan service provider diatur melalui SLA (Service Level Agreement) sebagai da…"
+      ],
+      [
+       "Spin off",
+       "- Spin off adalah proses pemekaran atau pemisahan suatu unit bisnis menjadi perusahaan tersendiri. - Pemisahan dapat membentuk anak perusahaan maupun cucu perusahaan. - Dalam prosesnya, dapat dilakukan pelepasan sebagian…"
+      ],
+      [
+       "Pengembangan dan pengelolaan ruas tol",
+       "Jalan Tol Probolinggo - Banyuwangi menjadi salah satu contoh ruas tol yang tidak berada di bawah JTT.  Salah satu pertimbangan yang perlu dipahami adalah perbedaan fokus pengelolaan berdasarkan tahapan pengembangan jalan…"
+      ]
+     ]
+    },
+    {
+     "heading": "Istilah kunci",
+     "type": "ul",
+     "items": [
+      "SLA: Service Level Agreement; standar layanan dan target kinerja.",
+      "ATA: Accounting & Tax Group.",
+      "RAB: Rencana Anggaran Biaya.",
+      "MT: Management Trainee."
+     ]
+    },
+    {
+     "heading": "Cek pemahaman",
+     "type": "ul",
+     "items": [
+      "Jelaskan inti topik: Profil dan kepemilikan ruas tol",
+      "Jelaskan inti topik: Perkembangan dan penguatan portofolio",
+      "Jelaskan inti topik: Service provider",
+      "Jelaskan inti topik: Spin off",
+      "Jelaskan inti topik: Pengembangan dan pengelolaan ruas tol"
+     ]
+    },
+    {
+     "heading": "Sumber",
+     "type": "ul",
+     "items": [
+      "Sesi 2 Day 2 - Trans Jawa Toll (JTT) (Pak Deri).txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cs-d2-3",
+   "sessionId": "d2-3",
+   "title": "Sesi 3 Day 2 - Tollroad Project Development (TPD)",
+   "subtitle": "Cheat sheet ringkas sesi",
+   "sections": [
+    {
+     "heading": "Ringkasan singkat",
+     "type": "p",
+     "text": "- TPD berfokus pada pengembangan jalan tol baru (Greenfield).\n- Memiliki market share terbesar dalam kegiatan pengembangan proyek jalan tol.\n- Pengembangan bisnis tidak hanya mencakup pembangunan jalan tol, tapi juga potensi bisnis yang ada di dalam maupun di sekitar jalan tol.\n- Pengembangan proyek mempertimbangkan aspek teknis, ekonomi, komersial, hukum, lingkungan, dan investasi."
+    },
+    {
+     "heading": "Yang harus dipahami",
+     "type": "ul",
+     "items": [
+      "TPD fokus greenfield dan punya market share terbesar dalam pengembangan proyek jalan tol.",
+      "Hak pengusahaan bisa diperoleh lewat tender, solicited, unsolicited, atau akuisisi korporasi.",
+      "Pre-FS menilai potensi awal; FS mengkaji hukum, teknis, ekonomi, lingkungan, risiko, dan jaminan pemerintah.",
+      "Pengelolaan lingkungan mengikuti AMDAL (KA-ANDAL, ANDAL, RKL, RPL) dan laporan RKL-RPL tiap enam bulan."
+     ]
+    },
+    {
+     "heading": "Topik per bagian",
+     "type": "table",
+     "headers": [
+      "Topik",
+      "Poin utama"
+     ],
+     "rows": [
+      [
+       "Fokus dan lingkup bisnis",
+       "- TPD berfokus pada pengembangan jalan tol baru (Greenfield). - Memiliki market share terbesar dalam kegiatan pengembangan proyek jalan tol. - Pengembangan bisnis tidak hanya mencakup pembangunan jalan tol, tapi juga pot…"
+      ],
+      [
+       "Skema kerja sama dan investasi",
+       "- Salah satu skema pengembangan jalan tol adalah KPBU (Kerja Sama Pemerintah dengan Badan Usaha). - KPBU adalah bentuk kerja sama antara pemerintah dan badan usaha dalam penyediaan infrastruktur untuk kepentingan publik.…"
+      ],
+      [
+       "Cara memperoleh hak pengusahaan jalan tol",
+       "- Tender investasi: badan usaha mengikuti proses tender untuk mendapat hak pengusahaan jalan tol. - Prakarsa pemerintah (Solicited): proyek berasal dari inisiatif dan perencanaan pemerintah. - Prakarsa badan usaha (Unsol…"
+      ],
+      [
+       "Pra-studi kelayakan (Pre-Feasibility Study)",
+       "Pra-studi kelayakan adalah tahap awal untuk menilai potensi suatu proyek sebelum dilanjutkan ke studi kelayakan menyeluruh.  Tahapan pelaksanaannya:  - Pengumpulan data sekunder. - Pengolahan data sekunder. - Kajian dan …"
+      ],
+      [
+       "Studi kelayakan (Feasibility Study)",
+       "Studi kelayakan adalah kajian lebih mendalam untuk memastikan proyek bisa dilaksanakan dari berbagai aspek.  Tahapannya:  - Pendahuluan. - Kajian hukum dan kelembagaan. - Kajian teknis (Document-Based Design). - Kajian e…"
+      ],
+      [
+       "Penyusunan dan evaluasi dokumen perencanaan dan perancangan teknis",
+       "Tahap ini fokus menyusun perencanaan teknis jalan tol sebelum masuk ke konstruksi.  Lingkup kegiatannya:  - Penyusunan rencana kerja. - Penyusunan kriteria desain. - Pelaksanaan survei lapangan. - Pelaksanaan analisis da…"
+      ],
+      [
+       "Pengelolaan dampak lingkungan",
+       "Pengelolaan lingkungan jadi aspek penting dalam pengembangan jalan tol, mulai dari perencanaan, pembangunan, sampai operasional.  1. Tahap perencanaan  Pada tahap ini disusun AMDAL (Analisis Mengenai Dampak Lingkungan Hi…"
+      ],
+      [
+       "Pengadaan dan pembebasan lahan",
+       "- Salah satu tahapan penting dalam pembangunan jalan tol adalah pengadaan tanah untuk kebutuhan pembangunan. - Penlok (Penetapan Lokasi) adalah penetapan lokasi pembangunan untuk kepentingan umum, termasuk pembangunan ja…"
+      ],
+      [
+       "Istilah penting",
+       "- Greenfield: pengembangan proyek jalan tol baru. - KPBU: Kerja Sama Pemerintah dengan Badan Usaha. - BUJT: Badan Usaha Jalan Tol. - Solicited: proyek yang diprakarsai pemerintah. - Unsolicited: proyek yang diprakarsai b…"
+      ]
+     ]
+    },
+    {
+     "heading": "Istilah kunci",
+     "type": "ul",
+     "items": [
+      "BUJT: Badan Usaha Jalan Tol yang memegang hak pengusahaan jalan tol.",
+      "KPBU: Kerja Sama Pemerintah dengan Badan Usaha dalam penyediaan infrastruktur.",
+      "Greenfield: Pengembangan jalan tol baru dari nol.",
+      "ROW: Right of Way: ruang/bidang tanah yang diperlukan untuk jalan tol.",
+      "AMDAL: Analisis Mengenai Dampak Lingkungan Hidup.",
+      "KA-ANDAL: Kerangka Acuan Analisis Dampak Lingkungan Hidup.",
+      "ANDAL: Analisis Dampak Lingkungan Hidup.",
+      "RKL: Rencana Pengelolaan Lingkungan Hidup.",
+      "RPL: Rencana Pemantauan Lingkungan Hidup.",
+      "Penlok: Penetapan Lokasi untuk pengadaan tanah pembangunan jalan tol."
+     ]
+    },
+    {
+     "heading": "Cek pemahaman",
+     "type": "ul",
+     "items": [
+      "Jelaskan inti topik: Fokus dan lingkup bisnis",
+      "Jelaskan inti topik: Skema kerja sama dan investasi",
+      "Jelaskan inti topik: Cara memperoleh hak pengusahaan jalan tol",
+      "Jelaskan inti topik: Pra-studi kelayakan (Pre-Feasibility Study)",
+      "Jelaskan inti topik: Studi kelayakan (Feasibility Study)",
+      "Jelaskan inti topik: Penyusunan dan evaluasi dokumen perencanaan dan perancangan teknis"
+     ]
+    },
+    {
+     "heading": "Sumber",
+     "type": "ul",
+     "items": [
+      "Sesi 3 Day 2 Tollroad Project Development (TPD).txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cs-d2-4",
+   "sessionId": "d2-4",
+   "title": "Sesi 4 Day 2 - Jasa Marga Related Business (JMRB) (Mba Ria Allo)",
+   "subtitle": "Cheat sheet ringkas sesi",
+   "sections": [
+    {
+     "heading": "Ringkasan singkat",
+     "type": "p",
+     "text": "- JMRB merupakan penggerak pendapatan non-tol di lingkungan Jasa Marga Group.\n- Kepemilikan saham JMRB sebesar 99,94% dimiliki Jasa Marga.\n- Total aset JMRB mencapai sekitar Rp2,4 triliun.\n- Mengelola 26 rest area.\n- Memiliki tiga lini bisnis utama.\n- JMRB didirikan untuk memaksimalkan peluang bisnis di luar bisnis utama jalan tol.\n- Posisinya strategis karena menjadi salah satu entitas di Jasa Marga Group yang berinteraksi langsung dengan pengguna jalan tol lewat layanan dan fasilitas rest area."
+    },
+    {
+     "heading": "Yang harus dipahami",
+     "type": "ul",
+     "items": [
+      "JMRB 99,94% milik JM, aset ±Rp2,4 triliun, mengelola 26 rest area (25 penuh, 1 kerja sama).",
+      "Tiga poros: rest area, pengembangan area, serta iklan/utilitas/lainnya.",
+      "TIP tipe A punya SPBU; tipe B tanpa SPBU; tipe C fasilitas terbatas/sementara.",
+      "Lebih dari 30% lahan dialokasikan untuk UMKM; operasional dipantau Smart Monitoring 24/7."
+     ]
+    },
+    {
+     "heading": "Topik per bagian",
+     "type": "table",
+     "headers": [
+      "Topik",
+      "Poin utama"
+     ],
+     "rows": [
+      [
+       "Profil dan peran JMRB",
+       "- JMRB merupakan penggerak pendapatan non-tol di lingkungan Jasa Marga Group. - Kepemilikan saham JMRB sebesar 99,94% dimiliki Jasa Marga. - Total aset JMRB mencapai sekitar Rp2,4 triliun. - Mengelola 26 rest area. - Mem…"
+      ],
+      [
+       "Tiga poros bisnis JMRB",
+       "- Rest Area: pengelolaan dan pengembangan tempat istirahat dan pelayanan (TIP) di sepanjang jalan tol. - Pengembangan Area: optimalisasi dan pengembangan potensi kawasan di sekitar aset Jasa Marga. - Iklan, Utilitas, dan…"
+      ],
+      [
+       "Pengelolaan rest area",
+       "- JMRB mengelola total 26 rest area. - 25 rest area dikelola sepenuhnya oleh JMRB. - Satu rest area dikelola lewat kerja sama antara JMRB dan mitra."
+      ],
+      [
+       "Klasifikasi rest area berdasarkan standar PU",
+       "Ada tiga tipe tempat istirahat dan pelayanan (TIP) berdasarkan klasifikasi yang dipakai dalam penyelenggaraan jalan tol:  - Tipe A: rest area dengan fasilitas paling lengkap, termasuk SPBU, fasilitas umum, tempat makan, …"
+      ],
+      [
+       "Pengembangan bisnis dan sumber pendapatan",
+       "JMRB mengembangkan berbagai peluang bisnis untuk meningkatkan pendapatan non-tol, salah satunya lewat optimalisasi rest area.  Pengembangan bisnis lewat Travoy Rest:  - Tenant Food and Beverage (F&B): kerja sama dengan t…"
+      ],
+      [
+       "Standar operasional dan dukungan UMKM",
+       "- JMRB menerapkan standar operasional untuk menjaga kualitas layanan dan fasilitas rest area. - Mendukung pengembangan UMKM lewat penyediaan ruang usaha bagi pelaku usaha kecil dan menengah. - Lebih dari 30% alokasi laha…"
+      ],
+      [
+       "Peta jalan investasi portofolio",
+       "JMRB punya peluang pengembangan investasi dan diversifikasi bisnis lewat beberapa sektor:  - Wisata tematik: mengembangkan kawasan wisata dengan tema dan daya tarik tertentu. - Industrial Hub: pengembangan kawasan indust…"
+      ],
+      [
+       "Transformasi rest area",
+       "Salah satu arah pengembangan JMRB adalah mengubah konsep rest area dari sekadar tempat singgah menjadi kawasan yang punya nilai ekonomi dan daya tarik tersendiri.  - Transit Area: rest area berfungsi sebagai tempat istir…"
+      ]
+     ]
+    },
+    {
+     "heading": "Istilah kunci",
+     "type": "ul",
+     "items": [
+      "ATA: Accounting & Tax Group.",
+      "RUP: Rencana Umum Pengadaan."
+     ]
+    },
+    {
+     "heading": "Cek pemahaman",
+     "type": "ul",
+     "items": [
+      "Jelaskan inti topik: Profil dan peran JMRB",
+      "Jelaskan inti topik: Tiga poros bisnis JMRB",
+      "Jelaskan inti topik: Pengelolaan rest area",
+      "Jelaskan inti topik: Klasifikasi rest area berdasarkan standar PU",
+      "Jelaskan inti topik: Pengembangan bisnis dan sumber pendapatan",
+      "Jelaskan inti topik: Standar operasional dan dukungan UMKM"
+     ]
+    },
+    {
+     "heading": "Sumber",
+     "type": "ul",
+     "items": [
+      "Sesi 4 Day 2 - Jasa Marga Related Business (JMRB) (Mba Ria Allo).txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cs-d2-5",
+   "sessionId": "d2-5",
+   "title": "Sesi 5 Day 2 - Non-Concession Business Management and Investment Group (NCB) (Syafira)",
+   "subtitle": "Cheat sheet ringkas sesi",
+   "sections": [
+    {
+     "heading": "Ringkasan singkat",
+     "type": "p",
+     "text": "- NCB (Non-Concession Business Management and Investment Group) berfokus pada pengelolaan bisnis non-konsesi dan investasi di lingkungan Jasa Marga Group.\n- Berperan dalam pembinaan service provider, khususnya PT JMTM dan PT JMTO.\n- Jalan tol adalah bisnis yang terikat masa konsesi. Tapi selama masih beroperasi, selalu dibutuhkan aktivitas pendukung supaya operasional, pemeliharaan, dan pelayanan tetap berjalan.\n- NCB berperan mengendalikan lini bisnis prospektif, pengoperasian, serta preservasi jalan tol Jasa Marga.\n- Tupoksi adalah singkatan dari Tugas Pokok dan Fungsi, yaitu uraian tanggung jawab dan ruang lingkup pekerjaan suatu unit organisasi."
+    },
+    {
+     "heading": "Yang harus dipahami",
+     "type": "ul",
+     "items": [
+      "NCB mengendalikan lini bisnis prospektif, pengoperasian, dan preservasi; membina JMTM dan JMTO.",
+      "Ekosistem: JM sebagai asset owner, regional/BUJT/anak usaha sebagai asset manager, JMTO/JMTM sebagai service provider.",
+      "Layanan digital JMTO: JMTC, Call Center 14080, Travoy, resi digital, dan derek online.",
+      "Streamlining menyederhanakan struktur/proses; entitas tercatat AJP dan JRB (perlu konfirmasi nama resmi)."
+     ]
+    },
+    {
+     "heading": "Topik per bagian",
+     "type": "table",
+     "headers": [
+      "Topik",
+      "Poin utama"
+     ],
+     "rows": [
+      [
+       "Profil dan lingkup NCB",
+       "- NCB (Non-Concession Business Management and Investment Group) berfokus pada pengelolaan bisnis non-konsesi dan investasi di lingkungan Jasa Marga Group. - Berperan dalam pembinaan service provider, khususnya PT JMTM da…"
+      ],
+      [
+       "Ekosistem pengelolaan jalan tol",
+       "Ada tiga entitas utama dalam ekosistem pengelolaan jalan tol Jasa Marga:  1. Asset Owner - Jasa Marga (JM) - Bertindak sebagai pemilik aset jalan tol. - Memiliki tanggung jawab terhadap pengelolaan dan optimalisasi aset.…"
+      ],
+      [
+       "Ekosistem digital PT JMTO",
+       "PT JMTO mengembangkan ekosistem layanan digital untuk mendukung operasional jalan tol dan meningkatkan pelayanan kepada pengguna.  - JMTC (Jasa Marga Tollroad Command Center): pusat kendali dan pemantauan operasional jal…"
+      ],
+      [
+       "JM Tollroad Maintenance (JMTM)",
+       "PT JMTM adalah salah satu anak perusahaan pendukung bisnis konsesi Jasa Marga yang fokus pada pemeliharaan dan preservasi infrastruktur jalan tol.  Lingkup bisnis dan layanannya:  - Asset Management: pengelolaan dan pema…"
+      ],
+      [
+       "Streamlining di NCB",
+       "- Streamlining adalah upaya menyederhanakan struktur organisasi, proses bisnis, atau portofolio perusahaan untuk meningkatkan efisiensi dan efektivitas pengelolaan bisnis. - Dalam konteks NCB, ada pembahasan mengenai pen…"
+      ]
+     ]
+    },
+    {
+     "heading": "Istilah kunci",
+     "type": "ul",
+     "items": [
+      "BUJT: Badan Usaha Jalan Tol yang memegang hak pengusahaan jalan tol.",
+      "JMTC: Jasa Marga Tollroad Command Center; pusat kendali operasional.",
+      "ATA: Accounting & Tax Group.",
+      "MT: Management Trainee."
+     ]
+    },
+    {
+     "heading": "Cek pemahaman",
+     "type": "ul",
+     "items": [
+      "Jelaskan inti topik: Profil dan lingkup NCB",
+      "Jelaskan inti topik: Ekosistem pengelolaan jalan tol",
+      "Jelaskan inti topik: Ekosistem digital PT JMTO",
+      "Jelaskan inti topik: JM Tollroad Maintenance (JMTM)",
+      "Jelaskan inti topik: Streamlining di NCB"
+     ]
+    },
+    {
+     "heading": "Sumber",
+     "type": "ul",
+     "items": [
+      "Sesi 5 Day 2 - Non-Concession Business Management and Investment Group (NCB) (Syafira).txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cs-d2-6",
+   "sessionId": "d2-6",
+   "title": "Sesi 6 Day 2 - IT Group (Dept Head: Bu Ayu)",
+   "subtitle": "Cheat sheet ringkas sesi",
+   "sections": [
+    {
+     "heading": "Ringkasan singkat",
+     "type": "p",
+     "text": "Bertanggung jawab atas perencanaan strategis teknologi informasi, penyusunan arsitektur TI, serta perencanaan program dan investasi TI agar selaras dengan arah bisnis perusahaan.\n\nAlur kerja:"
+    },
+    {
+     "heading": "Yang harus dipahami",
+     "type": "ul",
+     "items": [
+      "IT Planning menurunkan RSTI dari RJPP, lalu menerjemahkannya jadi RKAP TI.",
+      "IT Development memakai Waterfall dan Agile sesuai kebutuhan proyek.",
+      "IT Support menangani Service Desk, SLA, keamanan, backup, dan DRC.",
+      "IT Control & Compliance menjaga tata kelola, risiko, akses, audit, dan data."
+     ]
+    },
+    {
+     "heading": "Topik per bagian",
+     "type": "table",
+     "headers": [
+      "Topik",
+      "Poin utama"
+     ],
+     "rows": [
+      [
+       "IT Planning Department",
+       "Bertanggung jawab atas perencanaan strategis teknologi informasi, penyusunan arsitektur TI, serta perencanaan program dan investasi TI agar selaras dengan arah bisnis perusahaan.  Alur kerja:  - Strategi dan arsitektur T…"
+      ],
+      [
+       "IT Development Department",
+       "Bertanggung jawab atas pengembangan aplikasi dan sistem informasi perusahaan, mulai dari perancangan sampai aplikasi siap dipakai.  Tahapan pengembangan:  - Desain dan dokumentasi: menyusun desain sistem, kebutuhan fungs…"
+      ],
+      [
+       "IT Support and Services Department",
+       "Bertanggung jawab atas layanan dukungan teknologi informasi bagi karyawan dan unit kerja, termasuk penanganan kendala perangkat maupun aplikasi.  Lingkup pekerjaan:  - Kebutuhan dan perubahan: menerima serta mengelola pe…"
+      ],
+      [
+       "IT Control and Compliance Department",
+       "Bertanggung jawab memastikan pengelolaan teknologi informasi berjalan sesuai tata kelola, kebijakan, standar keamanan, dan ketentuan yang berlaku.  Lingkup pekerjaan:  - Tata kelola dan risiko: mengelola tata kelola TI s…"
+      ],
+      [
+       "IT R&D Management Department",
+       "- IT R&D adalah singkatan dari Information Technology Research and Development. - Fokus pada penelitian, eksplorasi, dan pengembangan teknologi informasi untuk mendukung kebutuhan serta inovasi perusahaan. - Menjadi sala…"
+      ],
+      [
+       "Layanan Bantuan TI (Help Desk)",
+       "Kalau karyawan butuh bantuan terkait teknologi informasi, bisa menghubungi layanan Help Desk.  Contoh kebutuhan yang bisa disampaikan:  - Permintaan instalasi aplikasi. - Kendala pada laptop atau perangkat kerja. - Perma…"
+      ]
+     ]
+    },
+    {
+     "heading": "Alur / proses",
+     "type": "ol",
+     "items": [
+      "RJPP → RSTI → RKAP TI"
+     ]
+    },
+    {
+     "heading": "Istilah kunci",
+     "type": "ul",
+     "items": [
+      "RJPP: Rencana Jangka Panjang Perusahaan; dasar penyusunan RSTI dan RKAP.",
+      "RSTI: Rencana Strategis Teknologi Informasi, diturunkan dari RJPP.",
+      "RKAP TI: Rencana Kerja dan Anggaran Perusahaan bidang Teknologi Informasi.",
+      "SLA: Service Level Agreement; standar layanan dan target kinerja.",
+      "ATA: Accounting & Tax Group."
+     ]
+    },
+    {
+     "heading": "Cek pemahaman",
+     "type": "ul",
+     "items": [
+      "Jelaskan inti topik: IT Planning Department",
+      "Jelaskan inti topik: IT Development Department",
+      "Jelaskan inti topik: IT Support and Services Department",
+      "Jelaskan inti topik: IT Control and Compliance Department",
+      "Jelaskan inti topik: IT R&D Management Department",
+      "Jelaskan inti topik: Layanan Bantuan TI (Help Desk)"
+     ]
+    },
+    {
+     "heading": "Sumber",
+     "type": "ul",
+     "items": [
+      "Sesi 6 Day 2 - IT Group (Dept Head Bu Ayu).txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cs-d3-1",
+   "sessionId": "d3-1",
+   "title": "Sesi 1 Day 3 - Jasa Marga Learning Institute (JMLI)",
+   "subtitle": "Cheat sheet ringkas sesi",
+   "sections": [
+    {
+     "heading": "Ringkasan singkat",
+     "type": "p",
+     "text": "JMLI itu urusan pengembangan SDM JM. Mulai dari naikin kompetensi, jalur karier, sampai pemenuhan kebutuhan SDM perusahaan.\n\nRuang lingkupnya:"
+    },
+    {
+     "heading": "Yang harus dipahami",
+     "type": "ul",
+     "items": [
+      "JMLI mengelola learning, beasiswa, asesmen, rekrutmen, Jet Roadster, JM Click, dan magang.",
+      "Program L&D: Primary, Booster, Improvement.",
+      "LNA dilakukan di level corporate, unit, dan individual.",
+      "Lima Learning Academy: Project, Leadership, Business Support, Technological Innovation, Operational Services."
+     ]
+    },
+    {
+     "heading": "Topik per bagian",
+     "type": "table",
+     "headers": [
+      "Topik",
+      "Poin utama"
+     ],
+     "rows": [
+      [
+       "Tugas utama JMLI Group",
+       "JMLI itu urusan pengembangan SDM JM. Mulai dari naikin kompetensi, jalur karier, sampai pemenuhan kebutuhan SDM perusahaan.  Ruang lingkupnya:  - Learning: jalanin program pembelajaran dan pengembangan kompetensi karyawa…"
+      ],
+      [
+       "Learning & Development Program",
+       "Tiga kategori utama:  - Primary Program: pembelajaran utama, buat kompetensi dasar dan kompetensi yang dipakai di kerjaan - Booster Program: program tambahan buat memperkuat dan naikin kompetensi yang sudah dimiliki kary…"
+      ],
+      [
+       "Visi Jasa Marga 2024-2029",
+       "\"Mendorong peningkatan manfaat yang berkelanjutan bagi masyarakat.\"  Visi ini jadi salah satu arah perusahaan dalam bisnis dan pengembangan organisasi. Pengembangan kompetensi SDM masuk juga di situ, biar kapabilitasnya …"
+      ],
+      [
+       "Learning Need Analysis (LNA)",
+       "Intinya cari kesenjangan antara kompetensi yang dimiliki sekarang sama kompetensi yang dibutuhkan.  Tiga tingkatan:  - Corporate: kesenjangan kompetensi di level perusahaan secara keseluruhan. Terkait strategi, visi, dan…"
+      ],
+      [
+       "Learning Academy",
+       "Dikelompokkan berdasarkan bidang kompetensi dan kebutuhan perusahaan. Limanya:  - Project Development: pengelolaan, perencanaan, dan pelaksanaan proyek - Leadership Development: kepemimpinan, kelola tim, ambil keputusan,…"
+      ],
+      [
+       "Competency-Based Curriculum",
+       "Penyusunan kurikulum pembelajaran yang berorientasi pada pengembangan kompetensi.  Prinsipnya:  \"Learn today, grow competency, advance your career tomorrow.\"  Belajar tidak cuma nambah pengetahuan, tapi naikin kompetensi…"
+      ],
+      [
+       "Job Grade",
+       "Struktur jenjang jabatan JM:  Job Grade    Jabatan BOD-6        Officer BOD-5        Senior Officer BOD-4        Assistant BOD-3        Manager / Specialist BOD-2        Department Head / Senior Specialist BOD-1        S…"
+      ],
+      [
+       "Program Beasiswa",
+       "Salah satu dukungan perusahaan buat naikin pendidikan dan kompetensi karyawan.  Bidangnya:  - Civil / Transportation Engineering: teknik sipil dan transportasi, relevan dengan bisnis utama JM, khususnya infrastruktur dan…"
+      ]
+     ]
+    },
+    {
+     "heading": "Istilah kunci",
+     "type": "ul",
+     "items": [
+      "ROW: Right of Way: ruang/bidang tanah yang diperlukan untuk jalan tol.",
+      "ATA: Accounting & Tax Group.",
+      "LNA: Learning Need Analysis."
+     ]
+    },
+    {
+     "heading": "Cek pemahaman",
+     "type": "ul",
+     "items": [
+      "Jelaskan inti topik: Tugas utama JMLI Group",
+      "Jelaskan inti topik: Learning & Development Program",
+      "Jelaskan inti topik: Visi Jasa Marga 2024-2029",
+      "Jelaskan inti topik: Learning Need Analysis (LNA)",
+      "Jelaskan inti topik: Learning Academy",
+      "Jelaskan inti topik: Competency-Based Curriculum"
+     ]
+    },
+    {
+     "heading": "Sumber",
+     "type": "ul",
+     "items": [
+      "Sesi 1 Day 3 - Jasa Marga Learning Institute (JMLI).txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cs-d3-2",
+   "sessionId": "d3-2",
+   "title": "Sesi 2 Day 3 - Direktorat Operasi (Pak Yoga Tri Anggora)",
+   "subtitle": "Cheat sheet ringkas sesi",
+   "sections": [
+    {
+     "heading": "Ringkasan singkat",
+     "type": "p",
+     "text": "Tugasnya mastiin operasional jalan tol jalan baik: pelayanan ke pengguna jalan, kelola informasi lalu lintas, sampai pemanfaatan teknologi buat dukung operasional.\n\nTiga fungsi utama:"
+    },
+    {
+     "heading": "Yang harus dipahami",
+     "type": "ul",
+     "items": [
+      "Direktorat Operasi menangani pelayanan, data/pemodelan lalu lintas, dan teknologi operasional.",
+      "Masa konsesi ±40 tahun; tarif disesuaikan tiap dua tahun dengan tetap memenuhi SPM.",
+      "Empat segmen pengguna: peak traveler, daily commuter, occasional user, leisure traveler.",
+      "Teknologi kunci: JMTC, ITS/JID, DMS, DSC, WIM, iRAP, SLFF, MLFF, RFID, AVC, TROOPS."
+     ]
+    },
+    {
+     "heading": "Topik per bagian",
+     "type": "table",
+     "headers": [
+      "Topik",
+      "Poin utama"
+     ],
+     "rows": [
+      [
+       "Fungsi Direktorat Operasi",
+       "Tugasnya mastiin operasional jalan tol jalan baik: pelayanan ke pengguna jalan, kelola informasi lalu lintas, sampai pemanfaatan teknologi buat dukung operasional.  Tiga fungsi utama:  - Pelayanan Jalan Tol: pelayanan ke…"
+      ],
+      [
+       "Tugas Direktorat Operasi",
+       "Ruang lingkup tugas utamanya:  - Operasional dan Pemeliharaan: operasional jalan tol sesuai standar, dukung pemeliharaan fasilitas dan infrastruktur operasional - Data, Analisis, dan Proyeksi: kumpulkan, olah, analisis, …"
+      ],
+      [
+       "Mekanisme Lelang Konsesi Jalan Tol",
+       "BPJT (Badan Pengatur Jalan Tol), di bawah Kementerian Pekerjaan Umum, yang nyelenggarakan lelang konsesi jalan tol.  Beberapa poin:  - Masa Konsesi: rata-rata sekitar 40 tahun. Badan usaha jalan tol dapet hak kelola jala…"
+      ],
+      [
+       "Ruang Lingkup Layanan Jalan Tol",
+       "Layanan dibagi berdasarkan jenis pelayanan dan fungsi yang menjalankannya:  - Layanan Lalu Lintas dan Informasi: ranah Direktorat Operasi. Pemantauan kondisi lalu lintas, penyampaian informasi ke pengguna jalan, penangan…"
+      ],
+      [
+       "Proses Bisnis Direktorat Operasi",
+       "Didukung beberapa entitas di Jasa Marga Group:  - JMTO: dukung kegiatan operasional jalan tol, termasuk kelola transaksi, pelayanan lalu lintas, dan operasional jalan tol - JMTM: dukung kegiatan pemeliharaan dan pengelol…"
+      ],
+      [
+       "Segmentasi Pengguna Jalan dan Pain Points",
+       "Biar kualitas layanan naik, JM perlu paham karakter dan kebutuhan tiap kelompok:  - Peak Traveler: perjalanan di periode mobilitas tinggi atau waktu puncak. Tantangannya kepadatan lalu lintas dan butuh info kondisi jalan…"
+      ],
+      [
+       "Arah Visi Pengembangan Jasa Marga",
+       "Tiga arah utama:  - Customer Centric: kebutuhan dan pengalaman pengguna jalan jadi salah satu fokus utama pengembangan layanan - Data Driven: data jadi dasar analisis, evaluasi, proyeksi, dan pengambilan keputusan operas…"
+      ],
+      [
+       "Penguatan Teknologi Operasional",
+       "JM naikin teknologi lewat pengembangan pusat kendali dan sistem informasi lalu lintas."
+      ],
+      [
+       "Pengembangan Informasi Lalu Lintas Dinamis",
+       "Informasi dinamis dibuat supaya lebih responsif terhadap kondisi aktual di jalan tol.  Beberapa teknologi:  - Dynamic Message Sign (DMS): papan informasi elektronik yang bisa menampilkan info lalu lintas secara dinamis, …"
+      ],
+      [
+       "Peningkatan Keselamatan Jalan",
+       "Keselamatan salah satu aspek penting dalam pengelolaan jalan tol. Teknologi dan data dipakai buat identifikasi potensi risiko dan naikin standar keselamatan.  Beberapa teknologi dan pendekatan:  - Weigh In Motion (WIM): …"
+      ]
+     ]
+    },
+    {
+     "heading": "Istilah kunci",
+     "type": "ul",
+     "items": [
+      "SPM: Standar Pelayanan Minimal yang wajib dipenuhi dalam penyelenggaraan jalan tol.",
+      "BPJT: Badan Pengatur Jalan Tol di bawah Kementerian Pekerjaan Umum.",
+      "ANDAL: Analisis Dampak Lingkungan Hidup.",
+      "SLFF: Single Lane Free Flow: transaksi tanpa berhenti penuh di satu lajur.",
+      "MLFF: Multi Lane Free Flow: transaksi tanpa berhenti di beberapa lajur.",
+      "RFID: Radio Frequency Identification untuk identifikasi kendaraan.",
+      "AVC: Automated Vehicle Classification; klasifikasi kendaraan otomatis.",
+      "WIM: Weigh In Motion; pengukuran berat kendaraan saat bergerak.",
+      "ODOL: Over Dimension Over Loading; kendaraan melebihi dimensi/muatan.",
+      "iRAP: International Road Assessment Programme; penilaian keselamatan jalan dengan Star Rating."
+     ]
+    },
+    {
+     "heading": "Cek pemahaman",
+     "type": "ul",
+     "items": [
+      "Jelaskan inti topik: Fungsi Direktorat Operasi",
+      "Jelaskan inti topik: Tugas Direktorat Operasi",
+      "Jelaskan inti topik: Mekanisme Lelang Konsesi Jalan Tol",
+      "Jelaskan inti topik: Ruang Lingkup Layanan Jalan Tol",
+      "Jelaskan inti topik: Proses Bisnis Direktorat Operasi",
+      "Jelaskan inti topik: Segmentasi Pengguna Jalan dan Pain Points"
+     ]
+    },
+    {
+     "heading": "Sumber",
+     "type": "ul",
+     "items": [
+      "Sesi 2 Day 3 - Direktorat Operasi (Pak Yoga Tri Anggora).txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cs-d3-3",
+   "sessionId": "d3-3",
+   "title": "Sesi 3 Day 3 - Accounting & Tax Group (ATA)",
+   "subtitle": "Cheat sheet ringkas sesi",
+   "sections": [
+    {
+     "heading": "Ringkasan singkat",
+     "type": "p",
+     "text": "ATA ngelola dan ngawasin aktivitas keuangan perusahaan. Ruang lingkupnya:\n\n- Transaksi Keuangan: kelola transaksi keuangan JM, mulai dari terima dokumen, verifikasi, pencatatan, sampai penyelesaian pembayaran\n- Cash Flow Management: kelola arus kas supaya dana tersedia buat kebutuhan operasional maupun kewajiban perusahaan\n- Accounting: catat, klasifikasi, olah, dan laporin transaksi keuangan sebagai dasar laporan keuangan perusahaan\n- Tax: kelola kewajiban pajak perusahaan, termasuk hitung, potong, pungut, bayar, dan lapor sesuai ketentuan"
+    },
+    {
+     "heading": "Yang harus dipahami",
+     "type": "ul",
+     "items": [
+      "ATA mencakup transaksi keuangan, cash flow, accounting, dan tax.",
+      "Tiga jenis transaksi: pembayaran, uang muka, reimbursement.",
+      "Tujuh jenis pajak: PPh 21/26, PPh 22, PPh 4(2), PPN, PBB, PPh 25, PPh 29.",
+      "Akuntansi konsesi punya dua fase: konstruksi (pendapatan konstruksi) dan operasi (pendapatan tol)."
+     ]
+    },
+    {
+     "heading": "Topik per bagian",
+     "type": "table",
+     "headers": [
+      "Topik",
+      "Poin utama"
+     ],
+     "rows": [
+      [
+       "Lingkup tugas Accounting & Tax Group",
+       "ATA ngelola dan ngawasin aktivitas keuangan perusahaan. Ruang lingkupnya:  - Transaksi Keuangan: kelola transaksi keuangan JM, mulai dari terima dokumen, verifikasi, pencatatan, sampai penyelesaian pembayaran - Cash Flow…"
+      ],
+      [
+       "Jenis transaksi pembayaran ATA",
+       "Tiga jenis yang dikelola:  - Pembayaran: bayar langsung ke vendor atau pihak terkait atas barang maupun jasa yang sudah diberikan ke perusahaan - Uang Muka: kasih sejumlah dana di awal ke pihak yang butuh, buat dukung pe…"
+      ],
+      [
+       "Flow transaksi keuangan",
+       "Melibatkan vendor, unit kerja, sampai ATA. Alurnya:  Vendor Pengajuan tagihan atau dokumen transaksi  -> Unit Kerja Jasa Marga Pengajuan dan pemeriksaan kebutuhan transaksi  -> Procurement / Field Asset Terlibat dalam pe…"
+      ],
+      [
+       "Alur verifikasi dokumen",
+       "Sebelum transaksi diproses lanjut, dokumen lewat verifikasi dulu:  1. Unit Kerja Jasa Marga: siapin dan ajukan dokumen transaksi beserta kelengkapan pendukung 2. Payable Department: periksa dokumen dan kelengkapan admini…"
+      ],
+      [
+       "Jenis pajak",
+       "Beberapa jenis pajak dalam kegiatan bisnis dan operasional JM:  Jenis Pajak    Keterangan Umum PPh 21/26      Pajak penghasilan terkait penghasilan orang pribadi, termasuk pihak dalam dan luar negeri sesuai ketentuan PPh…"
+      ],
+      [
+       "Perencanaan dan pengendalian transaksi",
+       "Ada fungsi Revenue Control Department yang berkaitan dengan pengendalian penerimaan pendapatan."
+      ],
+      [
+       "Pengelolaan kas (Cash Management)",
+       "Aktivitas buat mastiin ketersediaan dan penggunaan dana sesuai kebutuhan.  Beberapa aktivitas utama:  - Perencanaan Dana: perkirakan kebutuhan dana dari rencana kegiatan, kewajiban pembayaran, dan proyeksi arus kas - Pen…"
+      ],
+      [
+       "Pengertian dan fungsi akuntansi",
+       "Akuntansi itu sistem buat kelola informasi keuangan perusahaan lewat proses yang terstruktur.  Lima tahapannya:  1. Mengidentifikasi: kenali transaksi atau kejadian ekonomi yang berdampak ke kondisi keuangan perusahaan 2…"
+      ],
+      [
+       "Akuntansi dalam fase konsesi jalan tol",
+       "Pemerintah kasih hak konsesi ke badan usaha jalan tol buat bangun dan/atau kelola jalan tol dalam jangka waktu tertentu, sesuai perjanjian konsesi.  Dua fase utama:"
+      ]
+     ]
+    },
+    {
+     "heading": "Istilah kunci",
+     "type": "ul",
+     "items": [
+      "ROW: Right of Way: ruang/bidang tanah yang diperlukan untuk jalan tol.",
+      "ATA: Accounting & Tax Group.",
+      "PPh 21/26: Pajak penghasilan atas penghasilan orang pribadi, dalam dan luar negeri.",
+      "PPh 22: Pajak penghasilan terkait impor dan transaksi tertentu.",
+      "PPh 4(2): Pajak penghasilan final untuk objek tertentu.",
+      "PPN: Pajak Pertambahan Nilai atas barang/jasa kena pajak.",
+      "PBB: Pajak Bumi dan Bangunan.",
+      "PPh 25: Angsuran pajak penghasilan berkala.",
+      "PPh 29: Kekurangan pembayaran pajak penghasilan tahunan.",
+      "RUP: Rencana Umum Pengadaan."
+     ]
+    },
+    {
+     "heading": "Cek pemahaman",
+     "type": "ul",
+     "items": [
+      "Jelaskan inti topik: Lingkup tugas Accounting & Tax Group",
+      "Jelaskan inti topik: Jenis transaksi pembayaran ATA",
+      "Jelaskan inti topik: Flow transaksi keuangan",
+      "Jelaskan inti topik: Alur verifikasi dokumen",
+      "Jelaskan inti topik: Jenis pajak",
+      "Jelaskan inti topik: Perencanaan dan pengendalian transaksi"
+     ]
+    },
+    {
+     "heading": "Sumber",
+     "type": "ul",
+     "items": [
+      "Sesi 3 Day 3 - Accounting & Tax Group (ATA).txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cs-d3-4",
+   "sessionId": "d3-4",
+   "title": "Sesi 4 Day 3 - Operation & Maintenance Management Group (OMM) (Pak I Ketut Adiputra Karang)",
+   "subtitle": "Cheat sheet ringkas sesi",
+   "sections": [
+    {
+     "heading": "Ringkasan singkat",
+     "type": "p",
+     "text": "Arah pengembangan JM dibagi tiga tahap berdasarkan jangka waktu."
+    },
+    {
+     "heading": "Yang harus dipahami",
+     "type": "ul",
+     "items": [
+      "Tiga horizon: optimize existing portfolio (2025–2029), expand offering (2030–2034), global infrastructure as a service (2035–2040).",
+      "OMM punya Toll Collection, Traffic System, Maintenance, dan Traffic Data Modelling.",
+      "SPM punya delapan aspek: kondisi jalan, kecepatan, aksesibilitas, keselamatan, mobilitas, unit pertolongan, lingkungan, rest area.",
+      "OMM mengawasi; JMTM mengeksekusi pemeliharaan di lapangan."
+     ]
+    },
+    {
+     "heading": "Topik per bagian",
+     "type": "table",
+     "headers": [
+      "Topik",
+      "Poin utama"
+     ],
+     "rows": [
+      [
+       "Inisiatif strategis bidang operasi dan preservasi",
+       "Arah pengembangan JM dibagi tiga tahap berdasarkan jangka waktu."
+      ],
+      [
+       "Struktur Operation & Maintenance Management Group",
+       "OMM punya empat fungsi utama:  - Toll Collection: kelola sistem dan proses pengumpulan pendapatan tol, termasuk pengembangan sistem transaksi dan pengendalian penerimaan - Traffic System: kelola sistem lalu lintas dan pe…"
+      ],
+      [
+       "Layanan operasional jalan tol",
+       "Empat kelompok layanan:  - Layanan Lalu Lintas dan Informasi: pemantauan kondisi lalu lintas, pengaturan arus kendaraan, penanganan gangguan, penyampaian informasi ke pengguna jalan - Layanan Transaksi: pengumpulan tarif…"
+      ],
+      [
+       "Standar Pelayanan Minimal (SPM)",
+       "SPM jadi acuan dalam penyelenggaraan pelayanan jalan tol. Pemenuhannya perlu biar pengguna dapet pelayanan sesuai standar yang ditetapkan.  Delapan aspeknya:  1. Kondisi Jalan Tol: kondisi fisik jalan tetap terjaga dan m…"
+      ],
+      [
+       "Toll Collection Department",
+       "Fokusnya kelola sistem transaksi dan pengumpulan pendapatan tol."
+      ],
+      [
+       "Traffic System Department",
+       "Fokusnya kelola lalu lintas, keselamatan, dan penyediaan informasi buat pengguna jalan tol.  Beberapa isu dan tantangan:"
+      ],
+      [
+       "Maintenance Department",
+       "Fokusnya kelola pemeliharaan dan preservasi infrastruktur jalan tol.  Ada perbedaan antara preservasi dan maintenance:  - Preservasi: upaya pertahankan kondisi infrastruktur yang sudah ada supaya tetap baik dan cegah pen…"
+      ],
+      [
+       "Proses bisnis manajemen layanan pemeliharaan",
+       "Siklusnya berkesinambungan:  1. Perencanaan: identifikasi kebutuhan pemeliharaan, tentukan prioritas pekerjaan, susun rencana kegiatan berdasarkan kondisi infrastruktur 2. Pelaksanaan: jalankan kegiatan pemeliharaan dan …"
+      ],
+      [
+       "Teknologi pendukung preservasi",
+       "JM pakai berbagai teknologi dan sistem digital buat dukung pemeliharaan dan preservasi jalan tol."
+      ]
+     ]
+    },
+    {
+     "heading": "Alur / proses",
+     "type": "ol",
+     "items": [
+      "Jadi pengelolaan pemeliharaan bukan cuma kegiatan pas kerusakan terjadi, tapi siklus berkelanjutan: Perencanaan → Pelaksanaan → Pengendalian → Pengelolaan Dukungan → evaluasi → perencanaan lagi."
+     ]
+    },
+    {
+     "heading": "Istilah kunci",
+     "type": "ul",
+     "items": [
+      "SPM: Standar Pelayanan Minimal yang wajib dipenuhi dalam penyelenggaraan jalan tol.",
+      "SISPULTOL: Sistem Pengumpulan Tol.",
+      "ODOL: Over Dimension Over Loading; kendaraan melebihi dimensi/muatan.",
+      "EWS: Early Warning System untuk peringatan dini kondisi operasional.",
+      "PJU: Penerangan Jalan Umum.",
+      "JIMMS: Jasa Marga Integrated Maintenance Management System.",
+      "ATIS: Advanced Traveler Information System.",
+      "ATA: Accounting & Tax Group.",
+      "MT: Management Trainee."
+     ]
+    },
+    {
+     "heading": "Cek pemahaman",
+     "type": "ul",
+     "items": [
+      "Jelaskan inti topik: Inisiatif strategis bidang operasi dan preservasi",
+      "Jelaskan inti topik: Struktur Operation & Maintenance Management Group",
+      "Jelaskan inti topik: Layanan operasional jalan tol",
+      "Jelaskan inti topik: Standar Pelayanan Minimal (SPM)",
+      "Jelaskan inti topik: Toll Collection Department",
+      "Jelaskan inti topik: Traffic System Department"
+     ]
+    },
+    {
+     "heading": "Sumber",
+     "type": "ul",
+     "items": [
+      "Sesi 4 Day 3 - Operation & Maintenance Management Group (OMM) (Pak I Ketut Adiputra Karang).txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cs-d3-5",
+   "sessionId": "d3-5",
+   "title": "Sesi 5 Day 3 - JMTO - Edukasi Command Center dan Travoy (Pak Sendi)",
+   "subtitle": "Cheat sheet ringkas sesi",
+   "sections": [
+    {
+     "heading": "Ringkasan singkat",
+     "type": "p",
+     "text": "JMTO bagian dari Jasa Marga Group yang dukung kegiatan operasional jalan tol.\n\nSalah satu hal pentingnya: pakai teknologi buat pantau lalu lintas, kelola informasi, dan dukung koordinasi penanganan kondisi di lapangan."
+    },
+    {
+     "heading": "Yang harus dipahami",
+     "type": "ul",
+     "items": [
+      "JMTC dijuluki The Eye of Tollroad: pusat informasi dan pengendalian lalu lintas terintegrasi.",
+      "AI CCTV mendeteksi insiden, kemacetan, motor, volume, plat nomor, parkir liar, orang, dan lubang.",
+      "Alur data: CCTV/Radar/ITA/GPS → JMTC → Travoy.",
+      "One Call Center 133 menerapkan service excellent, percakapan terekam, akurasi informasi, dan omnichannel."
+     ]
+    },
+    {
+     "heading": "Topik per bagian",
+     "type": "table",
+     "headers": [
+      "Topik",
+      "Poin utama"
+     ],
+     "rows": [
+      [
+       "Jasa Marga Tollroad Operator (JMTO)",
+       "JMTO bagian dari Jasa Marga Group yang dukung kegiatan operasional jalan tol.  Salah satu hal pentingnya: pakai teknologi buat pantau lalu lintas, kelola informasi, dan dukung koordinasi penanganan kondisi di lapangan.  …"
+      ],
+      [
+       "Jasa Marga Tollroad Command Center (JMTC)",
+       "JMTC itu pusat informasi dan pengendalian lalu lintas yang terintegrasi.  Julukannya:  \"The Eye of Tollroad\"  Julukan itu gambarin perannya sebagai pusat pemantauan kondisi jalan tol dari berbagai sumber informasi dan te…"
+      ],
+      [
+       "Pemanfaatan Artificial Intelligence pada CCTV",
+       "Salah satu pengembangan teknologi yang dibahas: pakai AI di sistem CCTV buat bantu pantau kondisi jalan tol.  Pakai computer vision dan pengolahan video, CCTV tidak cuma jadi alat pantau visual, tapi juga bisa deteksi be…"
+      ],
+      [
+       "Advanced Traveler Information System (ATIS)",
+       "ATIS itu pendekatan kasih informasi perjalanan ke pengguna jalan dengan memanfaatkan teknologi dan integrasi data lalu lintas.  Tujuannya: mastiin pengguna dapet informasi yang relevan buat bantu rencanakan dan jalanin p…"
+      ],
+      [
+       "Integrasi data dan informasi operasional",
+       "Konsep utamanya: berbagai sumber data operasional dikumpulkan, diproses, terus disampaikan lagi ke pengguna jalan.  Tiga tahapannya:  INPUT - Pengumpulan Data  Berbagai sumber dikumpulkan biar dapet gambaran kondisi aktu…"
+      ],
+      [
+       "Travoy sebagai kanal informasi pengguna jalan",
+       "Travoy itu aplikasi layanan digital Jasa Marga, salah satu media penyampaian informasi ke pengguna jalan tol.  Aplikasi ini bagian dari ekosistem layanan informasi perjalanan yang didukung data operasional dan pemantauan…"
+      ],
+      [
+       "One Call Center 133",
+       "One Call Center 133 itu pusat komunikasi Jasa Marga buat layani kebutuhan informasi dan komunikasi pengguna jalan tol.  Jadi salah satu kanal komunikasi langsung antara pengguna dan pengelola jalan tol.  Beberapa prinsip…"
+      ]
+     ]
+    },
+    {
+     "heading": "Alur / proses",
+     "type": "ol",
+     "items": [
+      "Input → Process → Outcome"
+     ]
+    },
+    {
+     "heading": "Istilah kunci",
+     "type": "ul",
+     "items": [
+      "JMTC: Jasa Marga Tollroad Command Center; pusat kendali operasional.",
+      "ATIS: Advanced Traveler Information System.",
+      "ATA: Accounting & Tax Group.",
+      "MT: Management Trainee.",
+      "TCO: Total Cost of Ownership."
+     ]
+    },
+    {
+     "heading": "Cek pemahaman",
+     "type": "ul",
+     "items": [
+      "Jelaskan inti topik: Jasa Marga Tollroad Operator (JMTO)",
+      "Jelaskan inti topik: Jasa Marga Tollroad Command Center (JMTC)",
+      "Jelaskan inti topik: Pemanfaatan Artificial Intelligence pada CCTV",
+      "Jelaskan inti topik: Advanced Traveler Information System (ATIS)",
+      "Jelaskan inti topik: Integrasi data dan informasi operasional",
+      "Jelaskan inti topik: Travoy sebagai kanal informasi pengguna jalan"
+     ]
+    },
+    {
+     "heading": "Sumber",
+     "type": "ul",
+     "items": [
+      "Sesi 5 Day 3 - JMTO - Edukasi Command Center dan Travoy (Pak Sendi).txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cs-d3-6",
+   "sessionId": "d3-6",
+   "title": "Sesi 6 Day 3 - JMTM (Jasa Marga Tollroad Maintenance) (Cindo Riswina)",
+   "subtitle": "Cheat sheet ringkas sesi",
+   "sections": [
+    {
+     "heading": "Ringkasan singkat",
+     "type": "p",
+     "text": "JMTM bagian dari Jasa Marga Group yang fokus kelola preservasi dan pemeliharaan jalan tol.\n\nTugasnya mastiin aset infrastruktur tol tetap laik fungsi, aman, nyaman, dan memenuhi SPM."
+    },
+    {
+     "heading": "Yang harus dipahami",
+     "type": "ul",
+     "items": [
+      "JMTM mengelola preservasi ±1.285 km atau ±42% jalan tol JM di Sumatra, Sulawesi, Kalimantan, Jawa, dan Bali.",
+      "SPM mencakup kondisi jalan (zero pothole, kekesatan >0,33 mm—perlu konfirmasi satuan), kelancaran, kenyamanan, keselamatan.",
+      "Tantangan: ODOL, iklim, window time, usia aset, keterbatasan sumber daya.",
+      "Teknologi: iRAP, EWS, Smart PJU, Travoy Patch, ICARO, Bridge Inspection Truck."
+     ]
+    },
+    {
+     "heading": "Topik per bagian",
+     "type": "table",
+     "headers": [
+      "Topik",
+      "Poin utama"
+     ],
+     "rows": [
+      [
+       "Peran JMTM dalam Jasa Marga Group",
+       "JMTM bagian dari Jasa Marga Group yang fokus kelola preservasi dan pemeliharaan jalan tol.  Tugasnya mastiin aset infrastruktur tol tetap laik fungsi, aman, nyaman, dan memenuhi SPM.  Di ekosistem JM, JMTM dukung keberla…"
+      ],
+      [
+       "Cakupan pengelolaan JMTM",
+       "JMTM kelola preservasi sekitar 1.285 km jalan tol, atau kurang lebih 42% dari total jalan tol JM, sesuai materi yang disampaikan.  Wilayahnya:  - Sumatra - Sulawesi - Kalimantan - Jawa - Bali  Cakupan ini nunjukin pekerj…"
+      ],
+      [
+       "Layanan JMTM",
+       "Beberapa layanan utama:  - Preservasi jalan tol: jaga kondisi jalan dan aset infrastruktur supaya tetap memenuhi standar pelayanan - Survei jalan: periksa dan kumpulkan data kondisi jalan buat dasar evaluasi serta perenc…"
+      ],
+      [
+       "Standar Pelayanan Minimal (SPM) jalan tol",
+       "SPM jadi acuan biar jalan tol kasih pelayanan sesuai standar. Beberapa aspeknya:  1. Kondisi jalan tol  - Mastain kondisi permukaan jalan tetap baik - Perhatiin parameter kekesatan jalan. Angka yang disampaikan di materi…"
+      ],
+      [
+       "Tantangan dalam pengelolaan preservasi",
+       "Beberapa tantangan yang dihadapi JMTM:  - Kendaraan ODOL (Over Dimension Over Loading): dimensi atau muatan berlebih bisa percepat kerusakan jalan dan naikin beban infrastruktur - Perubahan lingkungan dan iklim: cuaca, c…"
+      ],
+      [
+       "Proses bisnis Asset Management",
+       "Asset Management itu pengelolaan aset secara berkelanjutan, dari pendataan kondisi sampai pelaksanaan pekerjaan dan pembayaran.  Alurnya:  Inventarisasi Aset -> Inspeksi Aset -> Perencanaan Program -> Persetujuan -> Pers…"
+      ],
+      [
+       "Proses bisnis JMTM sebagai General Contractor",
+       "Selain kelola aset, JMTM juga bisa jadi General Contractor atau kontraktor umum dalam pelaksanaan proyek.  Alurnya:  Pra-Kontrak -> Pelaksanaan Proyek -> Adendum?    -> Ya: Proses Adendum    -> Tidak: lanjut -> Provision…"
+      ],
+      [
+       "Teknologi dan inovasi pendukung preservasi",
+       "JMTM pakai teknologi buat naikin akurasi inspeksi, percepat pekerjaan pemeliharaan, dan bantu keputusan berdasarkan kondisi aktual aset."
+      ]
+     ]
+    },
+    {
+     "heading": "Alur / proses",
+     "type": "ol",
+     "items": [
+      "Inventarisasi Aset → Inspeksi Aset → Perencanaan Program → Persetujuan → Persiapan Pekerjaan → Kontrak → Eksekusi Pekerjaan → Serah Terima → Pembayaran → Kembali ke Inventarisasi dan Inspeksi",
+      "Pra-Kontrak → Pelaksanaan Proyek → Adendum? → Ya: Proses Adendum → Tidak: lanjut → Provisional Hand Over (PHO) → Masa Pemeliharaan → Final Hand Over (FHO)"
+     ]
+    },
+    {
+     "heading": "Istilah kunci",
+     "type": "ul",
+     "items": [
+      "SPM: Standar Pelayanan Minimal yang wajib dipenuhi dalam penyelenggaraan jalan tol.",
+      "ODOL: Over Dimension Over Loading; kendaraan melebihi dimensi/muatan.",
+      "iRAP: International Road Assessment Programme; penilaian keselamatan jalan dengan Star Rating.",
+      "EWS: Early Warning System untuk peringatan dini kondisi operasional.",
+      "PJU: Penerangan Jalan Umum.",
+      "ATA: Accounting & Tax Group.",
+      "MT: Management Trainee."
+     ]
+    },
+    {
+     "heading": "Cek pemahaman",
+     "type": "ul",
+     "items": [
+      "Jelaskan inti topik: Peran JMTM dalam Jasa Marga Group",
+      "Jelaskan inti topik: Cakupan pengelolaan JMTM",
+      "Jelaskan inti topik: Layanan JMTM",
+      "Jelaskan inti topik: Standar Pelayanan Minimal (SPM) jalan tol",
+      "Jelaskan inti topik: Tantangan dalam pengelolaan preservasi",
+      "Jelaskan inti topik: Proses bisnis Asset Management"
+     ]
+    },
+    {
+     "heading": "Sumber",
+     "type": "ul",
+     "items": [
+      "Sesi 6 Day 3 - JMTM (Jasa Marga Tollroad Maintenance) (Cindo Riswina).txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cs-d4-1",
+   "sessionId": "d4-1",
+   "title": "Sesi 1 Day 4 - Direktur Keuangan dan Manajemen Risiko (Pak Sigit Prastowo)",
+   "subtitle": "Cheat sheet ringkas sesi",
+   "sections": [
+    {
+     "heading": "Ringkasan singkat",
+     "type": "p",
+     "text": "Pak Sigit bagi perjalanan karier profesionalnya, terutama di perbankan, khususnya BNI periode 1997–2015.\n\nMulai dari level entry sampai duduk di posisi pimpinan (Head), dengan berbagai pengalaman dan tanggung jawab di bidang keuangan, perbankan, dan manajemen."
+    },
+    {
+     "heading": "Yang harus dipahami",
+     "type": "ul",
+     "items": [
+      "Karier dimulai di BNI 1997–2015, lalu DKI, BNI, Mandiri, SIG, dan JM.",
+      "Tiga pesan: terus belajar dan bekerja sama, think like an owner, jaga integritas dan ikuti proses.",
+      "Risiko kini bagian dari strategi untuk value creation, bukan sekadar penghambat.",
+      "Manajemen risiko membantu menemukan peluang dan meningkatkan nilai bisnis."
+     ]
+    },
+    {
+     "heading": "Topik per bagian",
+     "type": "table",
+     "headers": [
+      "Topik",
+      "Poin utama"
+     ],
+     "rows": [
+      [
+       "Profil dan perjalanan karier",
+       "Pak Sigit bagi perjalanan karier profesionalnya, terutama di perbankan, khususnya BNI periode 1997–2015.  Mulai dari level entry sampai duduk di posisi pimpinan (Head), dengan berbagai pengalaman dan tanggung jawab di bi…"
+      ],
+      [
+       "Tantangan di setiap perusahaan",
+       "Tiap perusahaan punya tantangan, karakteristik, dan kondisi bisnis beda. Pengalaman di beberapa perusahaan kasih perspektif yang beda juga dalam menghadapi tantangan organisasi.  - DKI: perusahaan relatif kecil, di tenga…"
+      ],
+      [
+       "Perjalanan karier Pak Sigit Prastowo",
+       "Rangkuman dari profil profesional dan riwayat jabatan yang dipublikasikan.  BNI (1997–2015)  Mulai karier di BNI dan berkembang lewat berbagai posisi sampai level Senior Vice President.  - 1997: mulai jalan profesional d…"
+      ],
+      [
+       "Pesan untuk Roadster 2026",
+       "Tiga pesan buat peserta MT:  1. Terus belajar dan bekerja sama. Jangan berhenti kembangkan diri, dan bangun kolaborasi dengan orang lain 2. Think Like an Owner. Punya rasa tanggung jawab dan paham perusahaan secara menye…"
+      ],
+      [
+       "Manajemen risiko",
+       "Manajemen risiko punya peran strategis di perusahaan.  Pergeseran paradigma:  - Dahulu sering dipandang sebagai beban atau penghambat bisnis - Sekarang harus jadi bagian dari strategi perusahaan buat naikin nilai jual (v…"
+      ]
+     ]
+    },
+    {
+     "heading": "Istilah kunci",
+     "type": "ul",
+     "items": [
+      "ATA: Accounting & Tax Group.",
+      "MT: Management Trainee."
+     ]
+    },
+    {
+     "heading": "Cek pemahaman",
+     "type": "ul",
+     "items": [
+      "Jelaskan inti topik: Profil dan perjalanan karier",
+      "Jelaskan inti topik: Tantangan di setiap perusahaan",
+      "Jelaskan inti topik: Perjalanan karier Pak Sigit Prastowo",
+      "Jelaskan inti topik: Pesan untuk Roadster 2026",
+      "Jelaskan inti topik: Manajemen risiko"
+     ]
+    },
+    {
+     "heading": "Sumber",
+     "type": "ul",
+     "items": [
+      "Sesi 1 Day 4 - Direktur Keuangan dan Manajemen Risiko (Pak Sigit Prastowo).txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cs-d4-2",
+   "sessionId": "d4-2",
+   "title": "Sesi 2 Day 4 - Risk, Quality, Health, Safety and Environment (RQHSE) (Dwi Lusyana)",
+   "subtitle": "Cheat sheet ringkas sesi",
+   "sections": [
+    {
+     "heading": "Ringkasan singkat",
+     "type": "p",
+     "text": "Empat departemen di lingkup fungsi RQHSE:\n\n1. Risk Strategy and Business Department\n2. Risk Planning and Reporting Department\n3. QHSE Management Department\n4. Internal Control over Financial Reporting (ICOFR)"
+    },
+    {
+     "heading": "Yang harus dipahami",
+     "type": "ul",
+     "items": [
+      "RQHSE mencakup Risk Strategy & Business, Risk Planning & Reporting, QHSE Management, dan ICOFR.",
+      "Risiko = uncertainty that matters; dikelola lewat enam pertanyaan berulang.",
+      "Risk appetite, tolerance, dan capacity harus selaras; risiko milik semua level.",
+      "Budaya sadar risiko butuh tone at the top, keputusan berbasis risiko, pencegahan dini, dan komunikasi terbuka."
+     ]
+    },
+    {
+     "heading": "Topik per bagian",
+     "type": "table",
+     "headers": [
+      "Topik",
+      "Poin utama"
+     ],
+     "rows": [
+      [
+       "Struktur dan ruang lingkup RQHSE",
+       "Empat departemen di lingkup fungsi RQHSE:  1. Risk Strategy and Business Department 2. Risk Planning and Reporting Department 3. QHSE Management Department 4. Internal Control over Financial Reporting (ICOFR)  Fungsinya:…"
+      ],
+      [
+       "Understanding Risk",
+       "\"Risk comes from not knowing what you're doing.\"  Risiko juga dipahami sebagai:  \"Uncertainty that matters.\"  Artinya: ketidakpastian yang bisa pengaruhi pencapaian tujuan perusahaan. Tidak semua ketidakpastian punya dam…"
+      ],
+      [
+       "Natural Process of Risk Management",
+       "Manajemen risiko itu proses berkelanjutan, enam pertanyaan dasar:  1. What am I trying to achieve? — apa tujuan yang mau dicapai 2. What might affect me? — faktor apa yang bisa pengaruhi tujuan itu 3. Which one is the mo…"
+      ],
+      [
+       "Balancing Risk",
+       "Perusahaan perlu seimbang antara berani ambil risiko dan kemampuan menanggung konsekuensinya.  Tiga konsep:  - Risk Appetite: tingkat risiko yang bersedia diambil perusahaan buat capai tujuan bisnis - Risk Tolerance: bat…"
+      ],
+      [
+       "Risk Owner (pemilik risiko)",
+       "Manajemen risiko tanggung jawab bersama di semua tingkatan, bukan cuma departemen manajemen risiko.  Tingkatannya:  1. Corporate Level 2. Division Level 3. Department Level 4. Section Level 5. Individual Level  Tiap ting…"
+      ],
+      [
+       "Budaya sadar risiko (Risk Awareness Culture)",
+       "Empat elemen yang tercatat:  1. Commitment from the Tone at the Top: komitmen dan keteladanan pimpinan dalam menerapkan manajemen risiko 2. Risk-Based Decision Management: tiap keputusan mempertimbangkan risiko yang mung…"
+      ],
+      [
+       "Issue dan Black Swan",
+       "- Issue: permasalahan yang pernah terjadi sebelumnya. Kejadian berikutnya tidak harus punya kondisi atau karakteristik yang sama persis - Black Swan: peristiwa sangat tidak terduga, di luar ekspektasi umum, dan dampaknya…"
+      ],
+      [
+       "Internal Control over Financial Reporting (ICOFR)",
+       "Sistem pengendalian internal biar proses pelaporan keuangan jalan andal, akurat, dan sesuai ketentuan.  Tahapan yang dibahas:  1. Identifikasi Risiko (Risk Identification) 2. Penilaian Risiko (Risk Assessment) 3. Mitigas…"
+      ],
+      [
+       "Disaster Management",
+       "Pengelolaan risiko dan penanganan keadaan darurat secara berkelanjutan.  Siklusnya (disaster management cycle):  1. Mitigation: kurangi potensi dampak bencana 2. Preparedness: siapkan sumber daya, prosedur, dan kesiapan …"
+      ],
+      [
+       "SIAP (Sadar, Ingatkan, Panggil)",
+       "Pengingat sederhana buat bangun budaya keselamatan:  - Sadar: punya kesadaran terhadap kondisi lingkungan dan potensi bahaya di sekitar - Ingatkan: ingatkan orang lain kalau lihat tindakan atau kondisi yang bisa membahay…"
+      ]
+     ]
+    },
+    {
+     "heading": "Istilah kunci",
+     "type": "ul",
+     "items": [
+      "ANDAL: Analisis Dampak Lingkungan Hidup.",
+      "ATA: Accounting & Tax Group.",
+      "ICOFR: Internal Control over Financial Reporting."
+     ]
+    },
+    {
+     "heading": "Cek pemahaman",
+     "type": "ul",
+     "items": [
+      "Jelaskan inti topik: Struktur dan ruang lingkup RQHSE",
+      "Jelaskan inti topik: Understanding Risk",
+      "Jelaskan inti topik: Natural Process of Risk Management",
+      "Jelaskan inti topik: Balancing Risk",
+      "Jelaskan inti topik: Risk Owner (pemilik risiko)",
+      "Jelaskan inti topik: Budaya sadar risiko (Risk Awareness Culture)"
+     ]
+    },
+    {
+     "heading": "Sumber",
+     "type": "ul",
+     "items": [
+      "Sesi 2 Day 4 - Risk, Quality, Health, Safety and Environment (RQHSE) (Dwi Lusyana).txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cs-d4-3",
+   "sessionId": "d4-3",
+   "title": "Sesi 3 Day 4 - Human Capital dan The 7 Habits of Highly Effective People (Pak Riksa Prakoso)",
+   "subtitle": "Cheat sheet ringkas sesi",
+   "sections": [
+    {
+     "heading": "Ringkasan singkat",
+     "type": "p",
+     "text": "Peserta MT diapresiasi. Harapannya, semua bisa menyelesaikan rangkaian program dan lulus bersama sebagai satu angkatan.\n\nSemua dapat kesempatan belajar, materi, dan proses yang sama. Jadi usaha tiap orang juga harus sama, supaya hasil akhirnya optimal."
+    },
+    {
+     "heading": "Yang harus dipahami",
+     "type": "ul",
+     "items": [
+      "Human Capital jadi enabler transformasi, bukan hanya fungsi administratif.",
+      "Tujuh kebiasaan dibagi Private Victory, Public Victory, dan Renewal.",
+      "Proaktif berarti memilih respons dan fokus pada circle of influence.",
+      "Budaya berhasil bila terlihat dalam perilaku, kerja sama, konsistensi kinerja, dan hasil organisasi."
+     ]
+    },
+    {
+     "heading": "Topik per bagian",
+     "type": "table",
+     "headers": [
+      "Topik",
+      "Poin utama"
+     ],
+     "rows": [
+      [
+       "Pembukaan",
+       "Peserta MT diapresiasi. Harapannya, semua bisa menyelesaikan rangkaian program dan lulus bersama sebagai satu angkatan.  Semua dapat kesempatan belajar, materi, dan proses yang sama. Jadi usaha tiap orang juga harus sama…"
+      ],
+      [
+       "Perjalanan karier dan terus belajar",
+       "Pembicara pernah duduk di posisi peserta sekarang: baru lulus, mulai karier.  Karier tidak selalu sesuai latar belakang pendidikan atau cita-cita awal. Pembicara dulunya tertarik perbankan, tapi akhirnya jalur yang dijal…"
+      ],
+      [
+       "Kesempatan karier dan pengembangan talenta di JM",
+       "Jalur karier terbuka. Tidak berhenti di satu jabatan atau level.  Yang naik level adalah karyawan yang menunjukkan kinerja, potensi, kompetensi, dan perilaku sesuai nilai perusahaan.  Yang dipakai buat pertimbangan penge…"
+      ],
+      [
+       "Peran Direktorat Human Capital",
+       "Human Capital mengelola dan mengembangkan SDM di Jasa Marga Group. Tidak cuma rekrutmen, tapi seluruh perjalanan karyawan di perusahaan."
+      ],
+      [
+       "Transformasi budaya dan orientasi pelanggan",
+       "Transformasi harus berangkat dari kebutuhan pelanggan. Di bisnis jalan tol, pengguna jalan adalah pelanggan utama.  Jadi inovasi tidak boleh cuma berangkat dari keinginan internal. Pahami dulu apa yang benar-benar dibutu…"
+      ],
+      [
+       "The 7 Habits of Highly Effective People",
+       "Kebiasaan ini bisa dipakai di hidup sehari-hari, proses belajar, maupun kerja.  Tiga tahap besarnya:  - Private Victory: mengelola diri sendiri - Public Victory: membangun hubungan dan kerja sama - Renewal: menjaga dan m…"
+      ],
+      [
+       "Penerapan kebiasaan di program MT",
+       ""
+      ],
+      [
+       "Tanya jawab",
+       ""
+      ],
+      [
+       "Pesan utama",
+       "- Bersyukur lewat tindakan: kesempatan MT dibalas dengan keseriusan, fokus, dan usaha terbaik - Punya tujuan jelas: mimpi jangan dibatasi, tapi turunkan ke langkah realistis dan terukur - Ambil tanggung jawab atas diri s…"
+      ],
+      [
+       "Kesimpulan",
+       "Sukses MT tidak cuma ditentukan kemampuan teknis atau hasil evaluasi. Peserta juga perlu bangun karakter, kebiasaan kerja efektif, daya adaptasi, dan kemauan kolaborasi.  Di Jasa Marga, semua itu diarahkan buat dukung tr…"
+      ]
+     ]
+    },
+    {
+     "heading": "Istilah kunci",
+     "type": "ul",
+     "items": [
+      "ROW: Right of Way: ruang/bidang tanah yang diperlukan untuk jalan tol.",
+      "ANDAL: Analisis Dampak Lingkungan Hidup.",
+      "iRAP: International Road Assessment Programme; penilaian keselamatan jalan dengan Star Rating.",
+      "ATIS: Advanced Traveler Information System.",
+      "ITS: Intelligent Transportation System.",
+      "ATA: Accounting & Tax Group.",
+      "RUP: Rencana Umum Pengadaan.",
+      "MT: Management Trainee."
+     ]
+    },
+    {
+     "heading": "Cek pemahaman",
+     "type": "ul",
+     "items": [
+      "Jelaskan inti topik: Pembukaan",
+      "Jelaskan inti topik: Perjalanan karier dan terus belajar",
+      "Jelaskan inti topik: Kesempatan karier dan pengembangan talenta di JM",
+      "Jelaskan inti topik: Peran Direktorat Human Capital",
+      "Jelaskan inti topik: Transformasi budaya dan orientasi pelanggan",
+      "Jelaskan inti topik: The 7 Habits of Highly Effective People"
+     ]
+    },
+    {
+     "heading": "Sumber",
+     "type": "ul",
+     "items": [
+      "Sesi 3 Day 4 - Human Capital dan The 7 Habits of Highly Effective People (Pak Riksa Prakoso).txt · 4 Desember 2026"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cs-d4-4",
+   "sessionId": "d4-4",
+   "title": "Sesi 4 Day 4 - Customer Experience Management Group (Pak Ari)",
+   "subtitle": "Cheat sheet ringkas sesi",
+   "sections": [
+    {
+     "heading": "Ringkasan singkat",
+     "type": "p",
+     "text": "Customer Experience Management Group punya tiga fungsi utama:\n\n1. Pengelolaan Pengalaman Pengguna Jalan Tol (Customer Experience): kelola dan naikin pengalaman pengguna jalan tol saat pakai layanan Jasa Marga\n2. Pengelolaan Inovasi (Innovation Management): dorong pengembangan inovasi buat naikin kualitas layanan, efektivitas operasional, dan daya saing perusahaan\n3. Pengelolaan Marketing Komersial (Commercial Marketing Management): kelola strategi pemasaran komersial dan optimalkan potensi aset serta layanan komersial Jasa Marga Group"
+    },
+    {
+     "heading": "Yang harus dipahami",
+     "type": "ul",
+     "items": [
+      "Tiga fungsi: customer experience, innovation management, commercial marketing.",
+      "Transformasi pengalaman: EX → CX → BX → MX → TX dengan prinsip Melayani Sepenuh Hati.",
+      "Customer journey 10 tahap, dari pre-journey sampai post-journey.",
+      "CX100 diukur lewat Ease, Emotion, Effectiveness."
+     ]
+    },
+    {
+     "heading": "Topik per bagian",
+     "type": "table",
+     "headers": [
+      "Topik",
+      "Poin utama"
+     ],
+     "rows": [
+      [
+       "Fungsi utama",
+       "Customer Experience Management Group punya tiga fungsi utama:  1. Pengelolaan Pengalaman Pengguna Jalan Tol (Customer Experience): kelola dan naikin pengalaman pengguna jalan tol saat pakai layanan Jasa Marga 2. Pengelol…"
+      ],
+      [
+       "Strategi transformasi layanan dan mitigasi",
+       "Konsep utamanya:  Melayani Sepenuh Hati  Transformasi pengalaman lewat tahapan:  EX -> CX -> BX -> MX -> TX  - EX (Employee Experience): pengalaman karyawan bekerja dan kasih pelayanan - CX (Customer Experience): pengala…"
+      ],
+      [
+       "Strategi Total Excellence",
+       "Fokusnya naikin kualitas pengalaman secara menyeluruh lewat empat pendekatan:  1. EX – Employee Experience: peningkatan Human Capital Department secara end-to-end biar pengalaman karyawan lebih baik 2. CX – Customer Expe…"
+      ],
+      [
+       "Rangkuman program kerja",
+       "Program kerja Customer Experience Management Group:  1. Transformasi ekosistem layanan 2. Pengembangan dan pengelolaan inovasi 3. Strategi komersial 4. Pengembangan roadmap Travoy"
+      ],
+      [
+       "Customer Journey Map",
+       "Dipakai buat paham seluruh tahapan perjalanan pengguna jalan tol, dari sebelum masuk tol sampai habis perjalanan.  Alur perjalannya:  1. Pre-Journey: tahap sebelum pengguna mulai perjalanan 2. Masuk Jalan Tol: pengguna m…"
+      ],
+      [
+       "CX100",
+       "Indikator buat ukur pengalaman pelanggan lewat tiga aspek:  - Ease: kemudahan pengguna akses dan pakai layanan - Emotion: perasaan dan respons emosional pengguna selama dapat layanan - Effectiveness: efektivitas layanan …"
+      ],
+      [
+       "Innovation Management Department",
+       "Berperan dorong pengembangan inovasi lewat kompetisi dan kolaborasi di berbagai tingkatan.  Wadah kompetisi inovasi:  1. JMIC (Jasa Marga Innovation Competition) – Internal    Kompetisi inovasi di lingkungan internal JM.…"
+      ],
+      [
+       "Overview Commercial Management",
+       "Fokusnya kembangkan potensi komersial dan optimalkan aset perusahaan, terutama di rest area dan layanan digital.  Ruang lingkup kerja:  1. Pedoman Standardisasi Pelayanan dan Desain Rest Area JM Group    Susun pedoman st…"
+      ]
+     ]
+    },
+    {
+     "heading": "Alur / proses",
+     "type": "ol",
+     "items": [
+      "EX → CX → BX → MX → TX"
+     ]
+    },
+    {
+     "heading": "Istilah kunci",
+     "type": "ul",
+     "items": [
+      "ATA: Accounting & Tax Group.",
+      "CX100: Indikator pengalaman pelanggan: Ease, Emotion, Effectiveness.",
+      "JMIC: Jasa Marga Innovation Competition.",
+      "TKMPN: Temu Karya Mutu dan Produktivitas Nasional.",
+      "I2RI: Indonesia Infrastructure Research and Innovation Institute."
+     ]
+    },
+    {
+     "heading": "Cek pemahaman",
+     "type": "ul",
+     "items": [
+      "Jelaskan inti topik: Fungsi utama",
+      "Jelaskan inti topik: Strategi transformasi layanan dan mitigasi",
+      "Jelaskan inti topik: Strategi Total Excellence",
+      "Jelaskan inti topik: Rangkuman program kerja",
+      "Jelaskan inti topik: Customer Journey Map",
+      "Jelaskan inti topik: CX100"
+     ]
+    },
+    {
+     "heading": "Sumber",
+     "type": "ul",
+     "items": [
+      "Sesi 4 Day 4 - Customer Experience Management Group (Pak Ari).txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cs-d4-5",
+   "sessionId": "d4-5",
+   "title": "Sesi 5 Day 4 - Corporate Finance and Investor Relations Group (CFI) (Mba Hanif)",
+   "subtitle": "Cheat sheet ringkas sesi",
+   "sections": [
+    {
+     "heading": "Ringkasan singkat",
+     "type": "p",
+     "text": "JSMR punya tiga lini bisnis utama:\n\n1. Lini Bisnis Konsesi Jalan Tol: kelola hak konsesi atas pembangunan dan pengusahaan jalan tol\n2. Lini Bisnis Operasi: kelola operasional jalan tol, termasuk pelayanan dan pemeliharaan infrastruktur\n3. Lini Bisnis Prospektif: kembangkan peluang bisnis baru dan potensi usaha buat dukung pertumbuhan perusahaan ke depan"
+    },
+    {
+     "heading": "Yang harus dipahami",
+     "type": "ul",
+     "items": [
+      "Tiga lini bisnis: konsesi, operasi, dan prospektif.",
+      "Lima proyek prioritas total 321,12 km dengan nilai Rp95,994 T.",
+      "Pendanaan: perbankan Rp89,382 T dan pasar modal Rp5,378 T; total Rp94,760 T.",
+      "Instrumen korporasi: obligasi, sukuk, MTN; proyek: obligasi proyek/MTN dan KIK-EBA."
+     ]
+    },
+    {
+     "heading": "Topik per bagian",
+     "type": "table",
+     "headers": [
+      "Topik",
+      "Poin utama"
+     ],
+     "rows": [
+      [
+       "Lini bisnis Jasa Marga",
+       "JSMR punya tiga lini bisnis utama:  1. Lini Bisnis Konsesi Jalan Tol: kelola hak konsesi atas pembangunan dan pengusahaan jalan tol 2. Lini Bisnis Operasi: kelola operasional jalan tol, termasuk pelayanan dan pemeliharaa…"
+      ],
+      [
+       "Proyek jalan tol",
+       "Lima proyek yang diproyeksikan segera selesai:  Proyek                          Panjang      Nilai Investasi Japek II Selatan                62 km        Rp24,225 T Yogyakarta–Bawen                75,82 km     Rp26,504 T…"
+      ],
+      [
+       "Funding (pendanaan)",
+       "Sumber pendanaan buat kebutuhan pembiayaan perusahaan dan anak usaha:  Sumber Pendanaan        Induk        Anak Perusahaan Perbankan               Rp3,130 T    Rp86,252 T Pasar Modal             Rp4,614 T    Rp764 M  To…"
+      ],
+      [
+       "Peran Corporate Finance and Investor Relations Group",
+       "Tiga departemen utama:  1. Strategic Finance and Capital Department 2. Corporate Banking Department 3. Investor Relations Department  Grup ini kelola strategi keuangan, cari pendanaan, jaga hubungan dengan lembaga perban…"
+      ],
+      [
+       "Strategic Finance and Capital Market Department",
+       "Menangani strategi pendanaan lewat beberapa instrumen, di level korporasi maupun proyek."
+      ],
+      [
+       "Key factors keberhasilan perolehan pendanaan",
+       "Lima faktor utama:  1. Feedback dari investor dan pihak terkait: pahami masukan, kebutuhan, dan ekspektasi investor serta pemangku kepentingan lain 2. Sesuaikan kebutuhan perusahaan dengan aspirasi investor: strategi pen…"
+      ]
+     ]
+    },
+    {
+     "heading": "Istilah kunci",
+     "type": "ul",
+     "items": [
+      "ROW: Right of Way: ruang/bidang tanah yang diperlukan untuk jalan tol.",
+      "ATA: Accounting & Tax Group.",
+      "RUP: Rencana Umum Pengadaan.",
+      "MT: Management Trainee.",
+      "KIK-EBA: Kontrak Investasi Kolektif Efek Beragun Aset.",
+      "MTN: Medium Term Notes; surat utang jangka menengah."
+     ]
+    },
+    {
+     "heading": "Cek pemahaman",
+     "type": "ul",
+     "items": [
+      "Jelaskan inti topik: Lini bisnis Jasa Marga",
+      "Jelaskan inti topik: Proyek jalan tol",
+      "Jelaskan inti topik: Funding (pendanaan)",
+      "Jelaskan inti topik: Peran Corporate Finance and Investor Relations Group",
+      "Jelaskan inti topik: Strategic Finance and Capital Market Department",
+      "Jelaskan inti topik: Key factors keberhasilan perolehan pendanaan"
+     ]
+    },
+    {
+     "heading": "Sumber",
+     "type": "ul",
+     "items": [
+      "Sesi 5 Day 4 - Corporate Finance and Investor Relations Group (CFI) (Mba Hanif).txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cs-d5-1",
+   "sessionId": "d5-1",
+   "title": "Sesi 1 Day 5 - Human Capital Development (HCD) (Bu April)",
+   "subtitle": "Cheat sheet ringkas sesi",
+   "sections": [
+    {
+     "heading": "Ringkasan singkat",
+     "type": "p",
+     "text": "Lihat topik di bawah."
+    },
+    {
+     "heading": "Yang harus dipahami",
+     "type": "ul",
+     "items": [
+      "Empat strategic objectives: layanan aman berstandar global, keunggulan operasional/komersial, disiplin finansial, pertumbuhan berkelanjutan.",
+      "Tiga peran strategis: asset owner, asset manager, service provider.",
+      "Empat tantangan HC: agility, future-ready capabilities, talent readiness, performance & culture.",
+      "Tujuh sistem HC: arsitektur & EVP, talent, performance, reward, environment, learning, information system."
+     ]
+    },
+    {
+     "heading": "Topik per bagian",
+     "type": "table",
+     "headers": [
+      "Topik",
+      "Poin utama"
+     ],
+     "rows": [
+      [
+       "HC Ecosystem",
+       ""
+      ],
+      [
+       "Fungsi strategis Jasa Marga (RJPP 2026–2030)",
+       "Dua fungsi utama:  1. Pengoperasian Jalan Tol: kelola kegiatan operasional supaya layanan jalan aman, nyaman, dan optimal 2. Investasi Jalan Tol: kelola investasi dan pengembangan bisnis jalan tol buat dukung pertumbuhan…"
+      ],
+      [
+       "HC Challenges",
+       "Tantangan Human Capital dalam dukung pencapaian strategi perusahaan:  1. Organization Agility & Alignment: bangun organisasi adaptif, fleksibel, dan selaras dengan arah strategis 2. Strategic & Future-Ready Capabilities:…"
+      ],
+      [
+       "JM Strategic Roles",
+       "Tiga peran strategis dalam pengelolaan bisnis jalan tol:"
+      ],
+      [
+       "Segmen ruas jalan tol",
+       "Segmen Ruas / Representative Office (RO)  Segmen ruas itu pengelompokan atau pengelolaan ruas tol yang dulu dimiliki atau dikelola JM, tapi kemudian dilepas atau berubah pengelolaannya karena ketentuan atau regulasi tert…"
+      ],
+      [
+       "JM Human Capital Management System",
+       "Sistem pengelolaan Human Capital Jasa Marga:  1. Create HC Architecture & Employee Value Proposition: bangun arsitektur Human Capital dan rumuskan nilai yang ditawarkan ke karyawan 2. Develop Talent Management System: ke…"
+      ]
+     ]
+    },
+    {
+     "heading": "Istilah kunci",
+     "type": "ul",
+     "items": [
+      "RJPP: Rencana Jangka Panjang Perusahaan; dasar penyusunan RSTI dan RKAP.",
+      "SPM: Standar Pelayanan Minimal yang wajib dipenuhi dalam penyelenggaraan jalan tol.",
+      "ANDAL: Analisis Dampak Lingkungan Hidup.",
+      "ATA: Accounting & Tax Group.",
+      "EVP: Employee Value Proposition.",
+      "TCO: Total Cost of Ownership."
+     ]
+    },
+    {
+     "heading": "Cek pemahaman",
+     "type": "ul",
+     "items": [
+      "Jelaskan inti topik: HC Ecosystem",
+      "Jelaskan inti topik: Fungsi strategis Jasa Marga (RJPP 2026–2030)",
+      "Jelaskan inti topik: HC Challenges",
+      "Jelaskan inti topik: JM Strategic Roles",
+      "Jelaskan inti topik: Segmen ruas jalan tol",
+      "Jelaskan inti topik: JM Human Capital Management System"
+     ]
+    },
+    {
+     "heading": "Sumber",
+     "type": "ul",
+     "items": [
+      "Sesi 1 Day 5 - Human Capital Development (HCD) (Bu April).txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cs-d5-2",
+   "sessionId": "d5-2",
+   "title": "Sesi 2 Day 5 - Human Capital Services (HCS) (Bu Windharti)",
+   "subtitle": "Cheat sheet ringkas sesi",
+   "sections": [
+    {
+     "heading": "Ringkasan singkat",
+     "type": "p",
+     "text": "Sesi ini soal fasilitas, benefit, kompensasi, dan kesejahteraan karyawan JM — khususnya hak dan fasilitas yang didapat setelah berstatus Karyawan Tetap (Kartap).\n\nHuman Capital Services mengelola layanan kepegawaian, administrasi kompensasi, benefit, dan fasilitas penunjang kesejahteraan."
+    },
+    {
+     "heading": "Yang harus dipahami",
+     "type": "ul",
+     "items": [
+      "Penghasilan = P1 gaji pokok + P2 tunjangan posisi + P3 insentif kinerja.",
+      "Payroll maksimal akhir bulan (normal tanggal 25); penyesuaian gaji 1 April.",
+      "THR 2x gaji setelah masa kerja minimal 1 tahun; di bawah 1 tahun proporsional.",
+      "Benefit mencakup financial, health & welfare, facilities, engagement; ada komunitas E-Sports dan layanan Rosalia."
+     ]
+    },
+    {
+     "heading": "Topik per bagian",
+     "type": "table",
+     "headers": [
+      "Topik",
+      "Poin utama"
+     ],
+     "rows": [
+      [
+       "Gambaran umum Human Capital Services",
+       "Sesi ini soal fasilitas, benefit, kompensasi, dan kesejahteraan karyawan JM — khususnya hak dan fasilitas yang didapat setelah berstatus Karyawan Tetap (Kartap).  Human Capital Services mengelola layanan kepegawaian, adm…"
+      ],
+      [
+       "Struktur komponen penghasilan (Salary)",
+       "Tiga bagian utama:  - P1 – Gaji Pokok: penghasilan dasar sebagai kompensasi atas pekerjaan dan status kepegawaian - P2 – Tunjangan Posisi: tunjangan berdasarkan posisi atau jabatan yang diemban - P3 – Insentif Kinerja: i…"
+      ],
+      [
+       "Sistem pembayaran gaji (Payroll)",
+       "- Pembayaran paling lambat akhir bulan - Tanggal normalnya sekitar 25 tiap bulan  Jadi karyawan bisa perkirakan gaji masuk tiap bulan, dengan tanggal 25 sebagai jadwal normal."
+      ],
+      [
+       "Kenaikan dan penyesuaian gaji",
+       "- Tanggal penyesuaian: 1 April tiap tahun - Penyesuaian mengikuti kebijakan perusahaan  Ini bagian dari pengelolaan kompensasi biar penghasilan tetap sesuai kebijakan dan kondisi yang berlaku.  Penyesuaian tahunan tidak …"
+      ],
+      [
+       "Tunjangan Hari Raya (THR)",
+       "Benefit tahunan yang dikasih menjelang hari raya keagamaan.  - Masa kerja minimal 1 tahun: THR 2 kali gaji - Masa kerja kurang dari 1 tahun: THR proporsional sesuai masa kerja  Jadi masa kerja jadi salah satu penentu bes…"
+      ],
+      [
+       "Tunjangan pajak",
+       "JM juga sediakan tunjangan pajak sebagai bagian dari benefit. Umumnya berkaitan dengan dukungan perusahaan atas kewajiban pajak penghasilan karyawan.  Metode yang biasa dipakai dalam penggajian:  - Gross: pajak ditanggun…"
+      ],
+      [
+       "Employee Benefits & Facilities",
+       "Fokusnya benefit setelah status Kartap.  Kategori benefit perusahaan:  - Financial Benefits: kompensasi, tunjangan, insentif, THR - Health & Welfare: fasilitas kesehatan dan program kesejahteraan - Employee Facilities: f…"
+      ],
+      [
+       "Employee Clubs & Communities",
+       "JM punya klub dan komunitas internal buat salurkan minat, hobi, dan interaksi sosial di luar pekerjaan.  Yang menarik: ada komunitas E-Sports. Agak tidak terduga, karena aktivitas komunitas perusahaan ternyata tidak cuma…"
+      ],
+      [
+       "Poin penting yang perlu diingat",
+       "- P1: gaji pokok - P2: tunjangan posisi - P3: insentif kinerja unit dan individu - Payroll: maksimal akhir bulan, normal sekitar tanggal 25 - Penyesuaian gaji: 1 April - THR: 2 kali gaji setelah masa kerja minimal 1 tahu…"
+      ],
+      [
+       "Penghargaan masa kerja (Long Service Award)",
+       "JM kasih apresiasi berdasarkan masa pengabdian.  - Karyawan dengan masa kerja sekitar 25–35 tahun dapat penghargaan emas seberat 35 gram, sesuai informasi di sesi - Ini bentuk apresiasi atas loyalitas, dedikasi, dan kont…"
+      ]
+     ]
+    },
+    {
+     "heading": "Istilah kunci",
+     "type": "ul",
+     "items": [
+      "ITS: Intelligent Transportation System.",
+      "ATA: Accounting & Tax Group.",
+      "EVP: Employee Value Proposition.",
+      "Kartap: Karyawan Tetap.",
+      "THR: Tunjangan Hari Raya."
+     ]
+    },
+    {
+     "heading": "Cek pemahaman",
+     "type": "ul",
+     "items": [
+      "Jelaskan inti topik: Gambaran umum Human Capital Services",
+      "Jelaskan inti topik: Struktur komponen penghasilan (Salary)",
+      "Jelaskan inti topik: Sistem pembayaran gaji (Payroll)",
+      "Jelaskan inti topik: Kenaikan dan penyesuaian gaji",
+      "Jelaskan inti topik: Tunjangan Hari Raya (THR)",
+      "Jelaskan inti topik: Tunjangan pajak"
+     ]
+    },
+    {
+     "heading": "Sumber",
+     "type": "ul",
+     "items": [
+      "Sesi 2 Day 5 - Human Capital Services (HCS) (Bu Windharti).txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cs-d5-3",
+   "sessionId": "d5-3",
+   "title": "Sesi 3 Day 5 - Procurement & Fixed Asset Group (PFA)",
+   "subtitle": "Cheat sheet ringkas sesi",
+   "sections": [
+    {
+     "heading": "Ringkasan singkat",
+     "type": "p",
+     "text": "Sesi ini soal peran PFA dalam pengadaan barang dan jasa serta pengelolaan aset JM. Mulai dari identifikasi kebutuhan sampai serah terima, regulasi, e-procurement, DRJM, dan metode pemilihan penyedia."
+    },
+    {
+     "heading": "Yang harus dipahami",
+     "type": "ul",
+     "items": [
+      "PFA mengelola pengadaan, pemilihan penyedia, data vendor, aset, sarana prasarana, logistik, dan arsip.",
+      "Regulasi: PER-2/MBU/03/2023 (eksternal) dan SK 110/KPTS/2023 (internal).",
+      "E2E: identifikasi → perencanaan → persiapan → pemilihan → kontrak → serah terima & pembayaran.",
+      "VfM menyeimbangkan biaya, kualitas, manfaat, dan risiko—bukan sekadar harga termurah."
+     ]
+    },
+    {
+     "heading": "Topik per bagian",
+     "type": "table",
+     "headers": [
+      "Topik",
+      "Poin utama"
+     ],
+     "rows": [
+      [
+       "Peran Procurement & Fixed Asset (PFA)",
+       "Lima peran utama:  1. Perencanaan dan Kebijakan Pengadaan - Susun rencana pengadaan berdasarkan kebutuhan perusahaan - Tetapkan kebijakan dan prosedur biar proses efektif, transparan, dan sesuai regulasi - Pastikan penga…"
+      ],
+      [
+       "Hubungan procurement dengan unit kerja",
+       "- Unit Kerja Pengguna: yang butuh barang atau jasa buat dukung operasional dan bisnis. Menentukan spesifikasi dan kebutuhan - Unit Kerja Inisiator: yang menginisiasi atau mengusulkan kebutuhan pengadaan, lalu menyampaika…"
+      ],
+      [
+       "Landasan dan regulasi pengadaan",
+       ""
+      ],
+      [
+       "End-to-End (E2E) Procurement Process",
+       "Enam tahapan:  1. Identifikasi Kebutuhan: lihat barang atau jasa yang dibutuhkan dari kebutuhan operasional dan bisnis 2. Perencanaan Pengadaan: susun rencana, tentukan anggaran, spesifikasi awal, jadwal, dan metode 3. P…"
+      ],
+      [
+       "Value for Money (VfM)",
+       "Prinsip pengadaan buat dapet nilai terbaik dengan perhatikan biaya, kualitas, manfaat, dan risiko sepanjang siklus.  Bukan sekadar cari harga termurah, tapi solusi yang kasih manfaat paling optimal terhadap biaya yang di…"
+      ],
+      [
+       "E-Procurement Jasa Marga",
+       "Sistem pengadaan elektronik biar proses lebih transparan, efisien, terdokumentasi, dan mudah dipantau.  Alurnya:  1. DRJM – Daftar Rekanan Jasa Marga: database penyedia yang sudah daftar dan lewat verifikasi serta kualif…"
+      ],
+      [
+       "DRJM (Daftar Rekanan Jasa Marga)",
+       ""
+      ],
+      [
+       "RUP (Rencana Umum Pengadaan)",
+       ""
+      ],
+      [
+       "Metode pengadaan barang dan jasa",
+       "Pemilihan metode disesuaikan dengan karakteristik kebutuhan, kompleksitas, nilai, kondisi pasar, dan ketentuan."
+      ],
+      [
+       "Perbandingan metode pengadaan",
+       "- Tender Umum: kompetisi terbuka bagi penyedia yang memenuhi syarat - Tender Terbatas: kompetisi dengan peserta dibatasi berdasarkan kualifikasi - Penunjukan Langsung: tunjuk penyedia tertentu berdasarkan alasan yang dip…"
+      ]
+     ]
+    },
+    {
+     "heading": "Alur / proses",
+     "type": "ol",
+     "items": [
+      "Identifikasi kebutuhan → Inisiasi pengadaan → Procurement pilih penyedia → Penyedia kerjakan → Keuangan proses pembayaran",
+      "Contoh pengadaan komputer kantor: identifikasi kebutuhan → tentukan jumlah, spesifikasi, anggaran, jadwal → siapkan dokumen dan syarat teknis → seleksi penyedia → tetapkan penyedia dan tanda tangan kontrak → periksa perangkat yang diterima, lalu bayar.",
+      "Procurement bukan sekadar beli barang atau pilih vendor. Ini proses terintegrasi: identifikasi kebutuhan → perencanaan anggaran → pemilihan penyedia → pengendalian kontrak → serah terima dan pembayaran."
+     ]
+    },
+    {
+     "heading": "Istilah kunci",
+     "type": "ul",
+     "items": [
+      "ATIS: Advanced Traveler Information System.",
+      "ATA: Accounting & Tax Group.",
+      "DRJM: Daftar Rekanan Jasa Marga; database penyedia.",
+      "RUP: Rencana Umum Pengadaan.",
+      "RAB: Rencana Anggaran Biaya.",
+      "VfM: Value for Money: nilai optimal atas biaya, kualitas, manfaat, dan risiko."
+     ]
+    },
+    {
+     "heading": "Cek pemahaman",
+     "type": "ul",
+     "items": [
+      "Jelaskan inti topik: Peran Procurement & Fixed Asset (PFA)",
+      "Jelaskan inti topik: Hubungan procurement dengan unit kerja",
+      "Jelaskan inti topik: Landasan dan regulasi pengadaan",
+      "Jelaskan inti topik: End-to-End (E2E) Procurement Process",
+      "Jelaskan inti topik: Value for Money (VfM)",
+      "Jelaskan inti topik: E-Procurement Jasa Marga"
+     ]
+    },
+    {
+     "heading": "Sumber",
+     "type": "ul",
+     "items": [
+      "Sesi 3 Day 5 - Procurement & Fixed Asset Group (PFA).txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cs-d5-4",
+   "sessionId": "d5-4",
+   "title": "Sesi 4 Day 5 - Legal and Compliance Group",
+   "subtitle": "Cheat sheet ringkas sesi",
+   "sections": [
+    {
+     "heading": "Ringkasan singkat",
+     "type": "p",
+     "text": "Empat departemen di bawah Legal and Compliance:\n\n- Litigation: Wildan Firdaus\n- Regulation: RR Rizky Putri M\n- Governance & Compliance: Ardanty Sista H\n- Corporate Legal: Rezy Remadhani P"
+    },
+    {
+     "heading": "Yang harus dipahami",
+     "type": "ul",
+     "items": [
+      "Empat departemen: Litigation, Corporate Legal, Regulation, Governance & Compliance.",
+      "Regulasi jalan tol berkembang dari operator tunggal (1978–1987) ke operator murni (2004–sekarang).",
+      "Enam bentuk fraud: korupsi, penipuan/manipulasi, kecurangan laporan, penyalahgunaan aset, pembocoran rahasia, perbuatan setara.",
+      "5 NO's + pelaporan gratifikasi maksimal 30 hari kerja lewat WBS/formulir."
+     ]
+    },
+    {
+     "heading": "Topik per bagian",
+     "type": "table",
+     "headers": [
+      "Topik",
+      "Poin utama"
+     ],
+     "rows": [
+      [
+       "Struktur dan komposisi",
+       "Empat departemen di bawah Legal and Compliance:  - Litigation: Wildan Firdaus - Regulation: RR Rizky Putri M - Governance & Compliance: Ardanty Sista H - Corporate Legal: Rezy Remadhani P  Komposisi karyawan total 23 ora…"
+      ],
+      [
+       "Proses bisnis dan pemangku kepentingan",
+       "Input: unit kerja, direksi, dewan komisaris, anak perusahaan dan subsiding, otoritas jasa keuangan, Danantara, kementerian PU/BPJT, kejaksaan, mitra usaha (konsorsium/BUMN), dan kreditur.  Proses inti: 21 prosedur PD-LCO…"
+      ],
+      [
+       "Sejarah regulasi jalan tol",
+       "- Periode I (1978–1987): UU No. 13 Tahun 1980 tentang Jalan. Peran JM: operator tunggal jalan tol - Periode II (1987–2004): UU No. 13/1980, PP No. 8/1990, PP No. 40/2001. JM jadi operator dan otorisator jalan tol; pemeri…"
+      ],
+      [
+       "Regulasi core business",
+       "Jalan tol: UU No. 38/2004, PP No. 23/2024, Perpres No. 38/2015, Permen PUPR No. 11/PRT/M/2006, 16/PRT/M/2014, 18/PRT/M/2014, 28/2020, Kepmenkimpraswil No. 354/KPTS/M/2001, dan UU No. 19/1999.  BUMN: UU No. 19/2003, PP No…"
+      ],
+      [
+       "Litigation Department",
+       "Tujuh lingkup tugas:  1. Kembangkan dan susun standarisasi pelayanan bantuan hukum serta dokumentasi litigasi 2. Kelola, evaluasi, dan tangani layanan bantuan hukum internal/eksternal perusahaan 3. Kaji dan rekomendasika…"
+      ],
+      [
+       "Corporate Legal Department",
+       "Empat lingkup tugas:  1. Susun dan evaluasi prosedur atau standar draf perjanjian serta dokumen hukum perusahaan (BA, Surat Kuasa, Surat Pernyataan, dll.) 2. Review aspek hukum draf perjanjian/kontrak dan dokumen perusah…"
+      ],
+      [
+       "Regulation Department",
+       "Enam lingkup tugas:  1. Kendalikan pengembangan, penyusunan, dan evaluasi standarisasi kebijakan pelayanan perancangan peraturan internal 2. Kendalikan, evaluasi, dan kelola kajian hukum dampak peraturan eksternal 3. Lak…"
+      ],
+      [
+       "Governance & Compliance Department",
+       "Tiga bidang:  Governance  - Pastikan proses bisnis jalan sesuai prinsip GCG - Mutakhirkan kebijakan GCG terhadap peraturan eksternal yang berlaku di Indonesia - Tangani Whistleblowing System (WBS) - Dokumentasikan risala…"
+      ],
+      [
+       "Kebijakan anti fraud JM",
+       "Dasar penetapan 1 Oktober 2026: SK Bersama No. KEP-126/X/2026 dan 143/KPTS/2026, selaras ISO 37001:2025.  Definisi fraud: penyimpangan atau pembiaran disengaja demi keuntungan tidak sah.  Ruang lingkup: seluruh Insan Jas…"
+      ],
+      [
+       "Prinsip utama: 5 NO's",
+       "1. No Bribery: larangan segala bentuk suap-menyuap dan pemerasan 2. No Kickback: larangan komisi atau tanda terima kasih tidak sah 3. No Gift: larangan hadiah atau gratifikasi yang melanggar aturan 4. No Luxurious Hospit…"
+      ]
+     ]
+    },
+    {
+     "heading": "Alur / proses",
+     "type": "ol",
+     "items": [
+      "Alurnya: sengketa atau panggilan sidang masuk ke unit kerja → koordinasi ke LCO → tim Litigation mendampingi atau mewakili perusahaan, di dalam maupun di luar pengadilan. Contoh: unit kerja terima panggilan dari Komisi Informasi, lalu Litigation mendampingi.",
+      "Alurnya: ada aturan eksternal baru → kaji dampaknya ke perusahaan → sesuaikan aturan internal → dokumentasikan di JDIH dan sosialisasikan."
+     ]
+    },
+    {
+     "heading": "Istilah kunci",
+     "type": "ul",
+     "items": [
+      "BPJT: Badan Pengatur Jalan Tol di bawah Kementerian Pekerjaan Umum.",
+      "ATA: Accounting & Tax Group.",
+      "SMAP: Sistem Manajemen Anti Penyuapan berbasis ISO 37001.",
+      "WBS: Whistleblowing System.",
+      "GCG: Good Corporate Governance.",
+      "RUP: Rencana Umum Pengadaan."
+     ]
+    },
+    {
+     "heading": "Cek pemahaman",
+     "type": "ul",
+     "items": [
+      "Jelaskan inti topik: Struktur dan komposisi",
+      "Jelaskan inti topik: Proses bisnis dan pemangku kepentingan",
+      "Jelaskan inti topik: Sejarah regulasi jalan tol",
+      "Jelaskan inti topik: Regulasi core business",
+      "Jelaskan inti topik: Litigation Department",
+      "Jelaskan inti topik: Corporate Legal Department"
+     ]
+    },
+    {
+     "heading": "Sumber",
+     "type": "ul",
+     "items": [
+      "Sesi 4 Day 5 - Legal and Compliance Group.txt · 7 Desember 2026"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cs-d6-1",
+   "sessionId": "d6-1",
+   "title": "Pelatihan Microsoft Office Intermediate",
+   "subtitle": "Cheat sheet detail Excel & Word Intermediate (tanpa VBA)",
+   "sections": [
+    {
+     "heading": "Cara memakai cheat sheet ini",
+     "type": "ol",
+     "items": [
+      "Baca bagian konsep dulu, lalu buka Excel/Word dan praktikkan contoh yang sama.",
+      "Untuk setiap fungsi, pahami tiga hal: kapan dipakai, sintaksnya, dan apa hasilnya.",
+      "Jangan hafal semua sekaligus. Kuasai IF, lookup, Pivot, Styles, dan Mail Merge lebih dulu.",
+      "Setelah praktik, cek bagian kesalahan umum agar tidak mengulang masalah yang sama.",
+      "Gunakan bagian latihan terbimbing sebagai ujian kecil sebelum post-test."
+     ]
+    },
+    {
+     "heading": "Excel — fungsi logika (detail)",
+     "type": "table",
+     "headers": [
+      "Fungsi",
+      "Sintaks",
+      "Contoh",
+      "Penjelasan"
+     ],
+     "rows": [
+      [
+       "IF",
+       "=IF(kondisi, nilai_jika_benar, nilai_jika_salah)",
+       "=IF(A2>=75,\"Lulus\",\"Tidak\")",
+       "Dipakai saat hanya ada satu syarat. Hasil bisa teks, angka, atau referensi sel."
+      ],
+      [
+       "Nested IF",
+       "=IF(k1,v1,IF(k2,v2,v3))",
+       "=IF(A2>=90,\"A\",IF(A2>=75,\"B\",\"C\"))",
+       "Dipakai untuk beberapa tingkat nilai. Susun dari syarat paling ketat ke paling longgar."
+      ],
+      [
+       "AND",
+       "=AND(k1,k2,...)",
+       "=IF(AND(A2>=75,B2>=75),\"Lulus\",\"Tidak\")",
+       "Semua syarat harus benar. Cocok untuk kelulusan yang butuh nilai dan kehadiran."
+      ],
+      [
+       "OR",
+       "=OR(k1,k2,...)",
+       "=IF(OR(A2=\"A\",A2=\"B\"),\"Prioritas\",\"Normal\")",
+       "Cukup satu syarat benar. Cocok untuk kategori yang punya beberapa pemicu."
+      ],
+      [
+       "IFERROR",
+       "=IFERROR(rumus, nilai_pengganti)",
+       "=IFERROR(VLOOKUP(A2,D:F,2,FALSE),\"Tidak ditemukan\")",
+       "Mengganti #N/A atau #VALUE! dengan pesan yang lebih mudah dipahami."
+      ]
+     ]
+    },
+    {
+     "heading": "Excel — lookup & referensi (detail)",
+     "type": "table",
+     "headers": [
+      "Fungsi",
+      "Sintaks",
+      "Contoh",
+      "Catatan penting"
+     ],
+     "rows": [
+      [
+       "VLOOKUP",
+       "=VLOOKUP(nilai_kunci, range_tabel, nomor_kolom, FALSE)",
+       "=VLOOKUP(A2,$D$2:$F$100,3,FALSE)",
+       "Kolom kunci harus di paling kiri. FALSE = exact match. Kunci range dengan $ agar tidak bergeser."
+      ],
+      [
+       "HLOOKUP",
+       "=HLOOKUP(nilai_kunci, range, nomor_baris, FALSE)",
+       "=HLOOKUP(B1,$B$2:$H$5,4,FALSE)",
+       "Versi horizontal dari VLOOKUP; kunci ada di baris paling atas."
+      ],
+      [
+       "XLOOKUP",
+       "=XLOOKUP(nilai_kunci, range_kunci, range_hasil, \"Tidak ada\")",
+       "=XLOOKUP(A2,D:D,F:F,\"Tidak ada\")",
+       "Lebih fleksibel dari VLOOKUP; tidak tergantung posisi kolom. Tersedia di Excel versi baru."
+      ],
+      [
+       "INDEX",
+       "=INDEX(range_hasil, nomor_baris, [nomor_kolom])",
+       "=INDEX(F:F,MATCH(A2,D:D,0))",
+       "Mengambil nilai pada posisi tertentu dari range hasil."
+      ],
+      [
+       "MATCH",
+       "=MATCH(nilai_kunci, range_kunci, 0)",
+       "=MATCH(A2,D:D,0)",
+       "Mencari posisi nilai. Angka 0 berarti exact match."
+      ],
+      [
+       "INDEX + MATCH",
+       "=INDEX(hasil, MATCH(kunci, range_kunci, 0))",
+       "=INDEX(F:F,MATCH(A2,D:D,0))",
+       "Kombinasi lookup dua arah; lebih aman saat kolom bergeser."
+      ]
+     ]
+    },
+    {
+     "heading": "Excel — bersihkan & standarkan data",
+     "type": "table",
+     "headers": [
+      "Alat",
+      "Contoh",
+      "Kapan dipakai",
+      "Tips"
+     ],
+     "rows": [
+      [
+       "TRIM",
+       "=TRIM(A2)",
+       "Ada spasi ganda atau spasi di ujung teks",
+       "Bandingkan LEN sebelum/sesudah untuk melihat selisih."
+      ],
+      [
+       "CLEAN",
+       "=CLEAN(A2)",
+       "Data impor punya karakter aneh/tak terlihat",
+       "Gabungkan dengan TRIM: =TRIM(CLEAN(A2))."
+      ],
+      [
+       "PROPER / UPPER / LOWER",
+       "=PROPER(A2)",
+       "Nama atau kategori ditulis tidak konsisten",
+       "PROPER untuk nama, UPPER untuk kode, LOWER untuk email."
+      ],
+      [
+       "SUBSTITUTE",
+       "=SUBSTITUTE(A2,\".\",\"\")",
+       "Mau menghapus titik, spasi, atau simbol tertentu",
+       "Bisa bersarang untuk beberapa simbol."
+      ],
+      [
+       "Text to Columns",
+       "Data > Text to Columns",
+       "Satu kolom berisi beberapa informasi",
+       "Pilih delimiter yang benar; cek preview sebelum Next."
+      ],
+      [
+       "Remove Duplicates",
+       "Data > Remove Duplicates",
+       "Ada baris yang berulang",
+       "Pilih kolom kunci dengan hati-hati; backup data dulu."
+      ],
+      [
+       "Filter / Sort",
+       "Data > Filter / Sort",
+       "Mencari nilai kosong atau tidak wajar",
+       "Sort A-Z untuk melihat pola; filter blanks untuk cek data hilang."
+      ],
+      [
+       "Data Validation",
+       "Data > Data Validation",
+       "Ingin membatasi input ke depan",
+       "Tetapkan tipe data, rentang, dan pesan error yang jelas."
+      ]
+     ]
+    },
+    {
+     "heading": "Excel — Pivot Table langkah demi langkah",
+     "type": "ol",
+     "items": [
+      "Pastikan data berbentuk tabel: satu baris header, tidak ada baris/kolom kosong di tengah, dan tiap kolom berisi satu jenis informasi.",
+      "Klik salah satu sel data, lalu Insert > PivotTable > New Worksheet.",
+      "Tentukan field: Rows untuk kategori, Columns untuk pembanding, Values untuk angka yang dihitung, Filters untuk menyaring.",
+      "Ganti agregasi Values dari Sum ke Count/Average jika data bukan angka yang perlu dijumlahkan.",
+      "Buat PivotChart dari PivotTable agar tren dan perbandingan lebih mudah dibaca.",
+      "Tambahkan Slicer (Insert > Slicer) supaya filter bisa diklik langsung.",
+      "Rapikan angka: Format Cells, hilangkan desimal yang tidak perlu, dan beri label satuan.",
+      "Refresh PivotTable setiap data sumber berubah (PivotTable Analyze > Refresh)."
+     ]
+    },
+    {
+     "heading": "Excel — forecasting & dashboard",
+     "type": "ol",
+     "items": [
+      "Forecasting: susun data historis dalam urutan waktu yang konsisten (harian/bulanan), tanpa baris kosong.",
+      "Pilih range data, lalu Data > Forecast Sheet. Excel membuat sheet baru berisi proyeksi dan grafik.",
+      "Atur Forecast End dan Confidence Interval; semakin lebar interval, semakin besar ketidakpastian.",
+      "Baca hasil sebagai perkiraan, bukan kepastian. Jelaskan asumsi datanya.",
+      "Dashboard: tentukan 3–5 KPI utama, lalu pilih grafik yang paling tepat (line untuk tren, bar untuk perbandingan, donut untuk proporsi).",
+      "Susun layout: judul dan periode di atas, KPI di baris pertama, grafik detail di bawah, slicer di sisi yang mudah dijangkau.",
+      "Beri satuan, sumber data, dan tanggal update. Hindari grafik 3D dan warna berlebihan."
+     ]
+    },
+    {
+     "heading": "Word — dokumen profesional (detail)",
+     "type": "table",
+     "headers": [
+      "Fitur",
+      "Langkah",
+      "Penjelasan",
+      "Tips"
+     ],
+     "rows": [
+      [
+       "Styles",
+       "Home > Styles > Heading 1/2/3",
+       "Menyamakan format judul dan subjudul di seluruh dokumen",
+       "Gunakan Heading untuk struktur, bukan sekadar memperbesar font."
+      ],
+      [
+       "Table of Contents",
+       "References > Table of Contents > Automatic",
+       "Membuat daftar isi dari Heading Styles",
+       "Update Field setelah menambah/menghapus bagian."
+      ],
+      [
+       "Multilevel Numbering",
+       "Home > Multilevel List",
+       "Penomoran bab, subbab, dan poin yang konsisten",
+       "Hubungkan level list ke Heading agar nomor ikut struktur."
+      ],
+      [
+       "Section Break",
+       "Layout > Breaks > Next Page",
+       "Memisahkan bagian dengan header/footer atau orientasi berbeda",
+       "Section Break berbeda dari Page Break; pilih sesuai kebutuhan."
+      ],
+      [
+       "Header & Footer",
+       "Insert > Header / Footer",
+       "Menampilkan judul, halaman, atau logo di setiap halaman",
+       "Matikan Link to Previous jika tiap section butuh header berbeda."
+      ],
+      [
+       "Footnotes",
+       "References > Insert Footnote",
+       "Catatan tambahan di bawah halaman",
+       "Gunakan untuk sumber atau penjelasan singkat, bukan isi utama."
+      ],
+      [
+       "Captions",
+       "References > Insert Caption",
+       "Label otomatis untuk gambar/tabel",
+       "Pilih posisi caption dan konsisten di seluruh dokumen."
+      ],
+      [
+       "Cross-reference",
+       "References > Cross-reference",
+       "Rujukan otomatis ke bab, gambar, atau tabel",
+       "Update field setelah nomor berubah."
+      ]
+     ]
+    },
+    {
+     "heading": "Word — Mail Merge langkah demi langkah",
+     "type": "ol",
+     "items": [
+      "Siapkan sumber data di Excel: satu baris header, satu baris per penerima, tidak ada kolom gabungan.",
+      "Buka dokumen utama di Word, lalu Mailings > Start Mail Merge > Letters (atau Labels/Envelopes).",
+      "Pilih Select Recipients > Use an Existing List, lalu pilih file Excel dan sheet yang benar.",
+      "Letakkan kursor, klik Insert Merge Field untuk menyisipkan nama, alamat, atau field lain.",
+      "Klik Preview Results dan cek beberapa penerima; pastikan tidak ada field kosong atau salah posisi.",
+      "Atur Finish & Merge > Edit Individual Documents untuk memeriksa semua hasil sebelum mencetak.",
+      "Cetak atau kirim. Simpan dokumen utama agar bisa dipakai lagi dengan sumber data baru."
+     ]
+    },
+    {
+     "heading": "Word — review & kolaborasi",
+     "type": "table",
+     "headers": [
+      "Alat",
+      "Fungsi",
+      "Cara pakai",
+      "Tips"
+     ],
+     "rows": [
+      [
+       "Track Changes",
+       "Merekam setiap perubahan",
+       "Review > Track Changes",
+       "Gunakan nama penulis yang jelas; terima/tolak revisi satu per satu."
+      ],
+      [
+       "Comments",
+       "Catatan tanpa mengubah isi",
+       "Review > New Comment",
+       "Selesaikan komentar yang sudah ditangani agar dokumen tidak penuh."
+      ],
+      [
+       "Compare / Combine",
+       "Membandingkan dua versi",
+       "Review > Compare > Compare Documents",
+       "Simpan versi asli dan versi revisi dengan nama file yang jelas."
+      ],
+      [
+       "Master Document",
+       "Menggabungkan beberapa dokumen",
+       "View > Outline > Show Document > Insert",
+       "Gunakan untuk dokumen besar; simpan semua subdokumen di folder yang sama."
+      ],
+      [
+       "OneDrive",
+       "Penyimpanan dan versi cloud",
+       "File > Save As > OneDrive",
+       "Aktifkan AutoSave dan cek version history bila perlu."
+      ],
+      [
+       "SharePoint",
+       "Kolaborasi tim",
+       "File > Save As > SharePoint site",
+       "Atur izin akses: siapa yang boleh edit dan siapa hanya melihat."
+      ]
+     ]
+    },
+    {
+     "heading": "Shortcut yang paling sering dipakai",
+     "type": "table",
+     "headers": [
+      "Shortcut",
+      "Fungsi",
+      "Berlaku di"
+     ],
+     "rows": [
+      [
+       "Ctrl + C / V / X",
+       "Copy, paste, cut",
+       "Excel & Word"
+      ],
+      [
+       "Ctrl + Z / Y",
+       "Undo / redo",
+       "Excel & Word"
+      ],
+      [
+       "Ctrl + S",
+       "Simpan",
+       "Excel & Word"
+      ],
+      [
+       "Ctrl + F",
+       "Cari",
+       "Excel & Word"
+      ],
+      [
+       "Ctrl + Arrow",
+       "Lompat ke ujung data",
+       "Excel"
+      ],
+      [
+       "Ctrl + Shift + L",
+       "Aktifkan filter",
+       "Excel"
+      ],
+      [
+       "Alt + =",
+       "AutoSum",
+       "Excel"
+      ],
+      [
+       "F4",
+       "Ubah referensi absolut / ulangi aksi",
+       "Excel & Word"
+      ],
+      [
+       "Ctrl + Enter",
+       "Isi semua sel terpilih",
+       "Excel"
+      ],
+      [
+       "Ctrl + Shift + N",
+       "Format normal (Word)",
+       "Word"
+      ]
+     ]
+    },
+    {
+     "heading": "Latihan terbimbing (30–45 menit)",
+     "type": "ol",
+     "items": [
+      "Buat tabel 20 baris berisi nama, divisi, nilai, dan tanggal. Bersihkan spasi dengan TRIM dan duplikat dengan Remove Duplicates.",
+      "Buat kolom Status dengan IF dan kolom Kategori dengan nested IF/AND.",
+      "Buat tabel referensi kecil, lalu ambil nilai menggunakan VLOOKUP dan INDEX+MATCH.",
+      "Buat Pivot Table: jumlah peserta per divisi dan rata-rata nilai per kategori.",
+      "Buat PivotChart dan Slicer, lalu susun dashboard sederhana dengan 3 KPI.",
+      "Buat data historis 12 bulan dan coba Forecast Sheet.",
+      "Di Word, buat dokumen 5 halaman dengan Heading, TOC, footnote, caption, dan nomor halaman.",
+      "Buat surat Mail Merge dari data Excel dan review hasilnya dengan Track Changes."
+     ]
+    },
+    {
+     "heading": "Kesalahan umum yang harus dihindari",
+     "type": "ul",
+     "items": [
+      "VLOOKUP gagal karena kolom kunci tidak di paling kiri atau range tidak dikunci dengan $.",
+      "IF bersarang sulit dibaca karena urutan syarat tidak dari ketat ke longgar.",
+      "PivotTable tidak ter-refresh setelah data sumber berubah.",
+      "Angka terbaca sebagai teks karena ada spasi/karakter tersembunyi; bersihkan dengan TRIM/CLEAN.",
+      "TOC atau cross-reference tidak update setelah dokumen berubah; klik Update Field.",
+      "Mail Merge salah karena header Excel tidak konsisten atau ada baris kosong.",
+      "Dokumen Word dipecah dengan Page Break padahal butuh Section Break untuk header/footer berbeda."
+     ]
+    },
+    {
+     "heading": "Batas materi ini",
+     "type": "ul",
+     "items": [
+      "Sesi ini berhenti sebelum VBA/Macro.",
+      "Fokus Excel: data cleaning, logika, lookup, Pivot, forecasting, dashboard.",
+      "Fokus Word: formatting, dokumen profesional, daftar/tabel, Mail Merge, kolaborasi."
+     ]
+    }
+   ]
   }
  ],
  "sources": [

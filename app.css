@@ -347,8 +347,12 @@ body:not(.locked) .lock-screen{display:none}
   .topsearch{display:none}
   .save-pill{display:none}
 }
+.cheat-sec{padding:4px 0 14px;border-bottom:1px solid var(--line)}
+.cheat-sec:last-child{border-bottom:0}
+.cheat-sec h2{font-size:18px;margin:18px 0 8px;color:var(--accent)}
+.cheat-sec li{margin:5px 0}
 @media print{
-  .sidebar,.topbar,.toc,.toc-inline,.resume,.finish,.hero-actions,.session-head .actions,.edit-only{display:none!important}
+  .sidebar,.topbar,.toc,.toc-inline,.resume,.finish,.hero-actions,.session-head .actions,.edit-only,.searchbox{display:none!important}
   .app{display:block}
   .content{padding:0;max-width:none}
   body{background:#fff;color:#000}

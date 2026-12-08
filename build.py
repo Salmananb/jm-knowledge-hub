@@ -740,6 +740,168 @@ def build():
       {"id":"path-office","title":"Microsoft Office Intermediate","description":"Excel data management, analytics, dashboard, dan Word professional documents.","sessions":["d6-1"],"icon":"06"},
     ]
 
+    office_sections=[
+      {"heading":"Cara memakai cheat sheet ini","type":"ol","items":[
+        "Baca bagian konsep dulu, lalu buka Excel/Word dan praktikkan contoh yang sama.",
+        "Untuk setiap fungsi, pahami tiga hal: kapan dipakai, sintaksnya, dan apa hasilnya.",
+        "Jangan hafal semua sekaligus. Kuasai IF, lookup, Pivot, Styles, dan Mail Merge lebih dulu.",
+        "Setelah praktik, cek bagian kesalahan umum agar tidak mengulang masalah yang sama.",
+        "Gunakan bagian latihan terbimbing sebagai ujian kecil sebelum post-test.",
+      ]},
+      {"heading":"Excel — fungsi logika (detail)","type":"table",
+       "headers":["Fungsi","Sintaks","Contoh","Penjelasan"],
+       "rows":[
+         ["IF","=IF(kondisi, nilai_jika_benar, nilai_jika_salah)","=IF(A2>=75,\"Lulus\",\"Tidak\")","Dipakai saat hanya ada satu syarat. Hasil bisa teks, angka, atau referensi sel."],
+         ["Nested IF","=IF(k1,v1,IF(k2,v2,v3))","=IF(A2>=90,\"A\",IF(A2>=75,\"B\",\"C\"))","Dipakai untuk beberapa tingkat nilai. Susun dari syarat paling ketat ke paling longgar."],
+         ["AND","=AND(k1,k2,...)","=IF(AND(A2>=75,B2>=75),\"Lulus\",\"Tidak\")","Semua syarat harus benar. Cocok untuk kelulusan yang butuh nilai dan kehadiran."],
+         ["OR","=OR(k1,k2,...)","=IF(OR(A2=\"A\",A2=\"B\"),\"Prioritas\",\"Normal\")","Cukup satu syarat benar. Cocok untuk kategori yang punya beberapa pemicu."],
+         ["IFERROR","=IFERROR(rumus, nilai_pengganti)","=IFERROR(VLOOKUP(A2,D:F,2,FALSE),\"Tidak ditemukan\")","Mengganti #N/A atau #VALUE! dengan pesan yang lebih mudah dipahami."],
+       ]},
+      {"heading":"Excel — lookup & referensi (detail)","type":"table",
+       "headers":["Fungsi","Sintaks","Contoh","Catatan penting"],
+       "rows":[
+         ["VLOOKUP","=VLOOKUP(nilai_kunci, range_tabel, nomor_kolom, FALSE)","=VLOOKUP(A2,$D$2:$F$100,3,FALSE)","Kolom kunci harus di paling kiri. FALSE = exact match. Kunci range dengan $ agar tidak bergeser."],
+         ["HLOOKUP","=HLOOKUP(nilai_kunci, range, nomor_baris, FALSE)","=HLOOKUP(B1,$B$2:$H$5,4,FALSE)","Versi horizontal dari VLOOKUP; kunci ada di baris paling atas."],
+         ["XLOOKUP","=XLOOKUP(nilai_kunci, range_kunci, range_hasil, \"Tidak ada\")","=XLOOKUP(A2,D:D,F:F,\"Tidak ada\")","Lebih fleksibel dari VLOOKUP; tidak tergantung posisi kolom. Tersedia di Excel versi baru."],
+         ["INDEX","=INDEX(range_hasil, nomor_baris, [nomor_kolom])","=INDEX(F:F,MATCH(A2,D:D,0))","Mengambil nilai pada posisi tertentu dari range hasil."],
+         ["MATCH","=MATCH(nilai_kunci, range_kunci, 0)","=MATCH(A2,D:D,0)","Mencari posisi nilai. Angka 0 berarti exact match."],
+         ["INDEX + MATCH","=INDEX(hasil, MATCH(kunci, range_kunci, 0))","=INDEX(F:F,MATCH(A2,D:D,0))","Kombinasi lookup dua arah; lebih aman saat kolom bergeser."],
+       ]},
+      {"heading":"Excel — bersihkan & standarkan data","type":"table",
+       "headers":["Alat","Contoh","Kapan dipakai","Tips"],
+       "rows":[
+         ["TRIM","=TRIM(A2)","Ada spasi ganda atau spasi di ujung teks","Bandingkan LEN sebelum/sesudah untuk melihat selisih."],
+         ["CLEAN","=CLEAN(A2)","Data impor punya karakter aneh/tak terlihat","Gabungkan dengan TRIM: =TRIM(CLEAN(A2))."],
+         ["PROPER / UPPER / LOWER","=PROPER(A2)","Nama atau kategori ditulis tidak konsisten","PROPER untuk nama, UPPER untuk kode, LOWER untuk email."],
+         ["SUBSTITUTE","=SUBSTITUTE(A2,\".\",\"\")","Mau menghapus titik, spasi, atau simbol tertentu","Bisa bersarang untuk beberapa simbol."],
+         ["Text to Columns","Data > Text to Columns","Satu kolom berisi beberapa informasi","Pilih delimiter yang benar; cek preview sebelum Next."],
+         ["Remove Duplicates","Data > Remove Duplicates","Ada baris yang berulang","Pilih kolom kunci dengan hati-hati; backup data dulu."],
+         ["Filter / Sort","Data > Filter / Sort","Mencari nilai kosong atau tidak wajar","Sort A-Z untuk melihat pola; filter blanks untuk cek data hilang."],
+         ["Data Validation","Data > Data Validation","Ingin membatasi input ke depan","Tetapkan tipe data, rentang, dan pesan error yang jelas."],
+       ]},
+      {"heading":"Excel — Pivot Table langkah demi langkah","type":"ol","items":[
+        "Pastikan data berbentuk tabel: satu baris header, tidak ada baris/kolom kosong di tengah, dan tiap kolom berisi satu jenis informasi.",
+        "Klik salah satu sel data, lalu Insert > PivotTable > New Worksheet.",
+        "Tentukan field: Rows untuk kategori, Columns untuk pembanding, Values untuk angka yang dihitung, Filters untuk menyaring.",
+        "Ganti agregasi Values dari Sum ke Count/Average jika data bukan angka yang perlu dijumlahkan.",
+        "Buat PivotChart dari PivotTable agar tren dan perbandingan lebih mudah dibaca.",
+        "Tambahkan Slicer (Insert > Slicer) supaya filter bisa diklik langsung.",
+        "Rapikan angka: Format Cells, hilangkan desimal yang tidak perlu, dan beri label satuan.",
+        "Refresh PivotTable setiap data sumber berubah (PivotTable Analyze > Refresh).",
+      ]},
+      {"heading":"Excel — forecasting & dashboard","type":"ol","items":[
+        "Forecasting: susun data historis dalam urutan waktu yang konsisten (harian/bulanan), tanpa baris kosong.",
+        "Pilih range data, lalu Data > Forecast Sheet. Excel membuat sheet baru berisi proyeksi dan grafik.",
+        "Atur Forecast End dan Confidence Interval; semakin lebar interval, semakin besar ketidakpastian.",
+        "Baca hasil sebagai perkiraan, bukan kepastian. Jelaskan asumsi datanya.",
+        "Dashboard: tentukan 3–5 KPI utama, lalu pilih grafik yang paling tepat (line untuk tren, bar untuk perbandingan, donut untuk proporsi).",
+        "Susun layout: judul dan periode di atas, KPI di baris pertama, grafik detail di bawah, slicer di sisi yang mudah dijangkau.",
+        "Beri satuan, sumber data, dan tanggal update. Hindari grafik 3D dan warna berlebihan.",
+      ]},
+      {"heading":"Word — dokumen profesional (detail)","type":"table",
+       "headers":["Fitur","Langkah","Penjelasan","Tips"],
+       "rows":[
+         ["Styles","Home > Styles > Heading 1/2/3","Menyamakan format judul dan subjudul di seluruh dokumen","Gunakan Heading untuk struktur, bukan sekadar memperbesar font."],
+         ["Table of Contents","References > Table of Contents > Automatic","Membuat daftar isi dari Heading Styles","Update Field setelah menambah/menghapus bagian."],
+         ["Multilevel Numbering","Home > Multilevel List","Penomoran bab, subbab, dan poin yang konsisten","Hubungkan level list ke Heading agar nomor ikut struktur."],
+         ["Section Break","Layout > Breaks > Next Page","Memisahkan bagian dengan header/footer atau orientasi berbeda","Section Break berbeda dari Page Break; pilih sesuai kebutuhan."],
+         ["Header & Footer","Insert > Header / Footer","Menampilkan judul, halaman, atau logo di setiap halaman","Matikan Link to Previous jika tiap section butuh header berbeda."],
+         ["Footnotes","References > Insert Footnote","Catatan tambahan di bawah halaman","Gunakan untuk sumber atau penjelasan singkat, bukan isi utama."],
+         ["Captions","References > Insert Caption","Label otomatis untuk gambar/tabel","Pilih posisi caption dan konsisten di seluruh dokumen."],
+         ["Cross-reference","References > Cross-reference","Rujukan otomatis ke bab, gambar, atau tabel","Update field setelah nomor berubah."],
+       ]},
+      {"heading":"Word — Mail Merge langkah demi langkah","type":"ol","items":[
+        "Siapkan sumber data di Excel: satu baris header, satu baris per penerima, tidak ada kolom gabungan.",
+        "Buka dokumen utama di Word, lalu Mailings > Start Mail Merge > Letters (atau Labels/Envelopes).",
+        "Pilih Select Recipients > Use an Existing List, lalu pilih file Excel dan sheet yang benar.",
+        "Letakkan kursor, klik Insert Merge Field untuk menyisipkan nama, alamat, atau field lain.",
+        "Klik Preview Results dan cek beberapa penerima; pastikan tidak ada field kosong atau salah posisi.",
+        "Atur Finish & Merge > Edit Individual Documents untuk memeriksa semua hasil sebelum mencetak.",
+        "Cetak atau kirim. Simpan dokumen utama agar bisa dipakai lagi dengan sumber data baru.",
+      ]},
+      {"heading":"Word — review & kolaborasi","type":"table",
+       "headers":["Alat","Fungsi","Cara pakai","Tips"],
+       "rows":[
+         ["Track Changes","Merekam setiap perubahan","Review > Track Changes","Gunakan nama penulis yang jelas; terima/tolak revisi satu per satu."],
+         ["Comments","Catatan tanpa mengubah isi","Review > New Comment","Selesaikan komentar yang sudah ditangani agar dokumen tidak penuh."],
+         ["Compare / Combine","Membandingkan dua versi","Review > Compare > Compare Documents","Simpan versi asli dan versi revisi dengan nama file yang jelas."],
+         ["Master Document","Menggabungkan beberapa dokumen","View > Outline > Show Document > Insert","Gunakan untuk dokumen besar; simpan semua subdokumen di folder yang sama."],
+         ["OneDrive","Penyimpanan dan versi cloud","File > Save As > OneDrive","Aktifkan AutoSave dan cek version history bila perlu."],
+         ["SharePoint","Kolaborasi tim","File > Save As > SharePoint site","Atur izin akses: siapa yang boleh edit dan siapa hanya melihat."],
+       ]},
+      {"heading":"Shortcut yang paling sering dipakai","type":"table",
+       "headers":["Shortcut","Fungsi","Berlaku di"],
+       "rows":[
+         ["Ctrl + C / V / X","Copy, paste, cut","Excel & Word"],
+         ["Ctrl + Z / Y","Undo / redo","Excel & Word"],
+         ["Ctrl + S","Simpan","Excel & Word"],
+         ["Ctrl + F","Cari","Excel & Word"],
+         ["Ctrl + Arrow","Lompat ke ujung data","Excel"],
+         ["Ctrl + Shift + L","Aktifkan filter","Excel"],
+         ["Alt + =","AutoSum","Excel"],
+         ["F4","Ubah referensi absolut / ulangi aksi","Excel & Word"],
+         ["Ctrl + Enter","Isi semua sel terpilih","Excel"],
+         ["Ctrl + Shift + N","Format normal (Word)","Word"],
+       ]},
+      {"heading":"Latihan terbimbing (30–45 menit)","type":"ol","items":[
+        "Buat tabel 20 baris berisi nama, divisi, nilai, dan tanggal. Bersihkan spasi dengan TRIM dan duplikat dengan Remove Duplicates.",
+        "Buat kolom Status dengan IF dan kolom Kategori dengan nested IF/AND.",
+        "Buat tabel referensi kecil, lalu ambil nilai menggunakan VLOOKUP dan INDEX+MATCH.",
+        "Buat Pivot Table: jumlah peserta per divisi dan rata-rata nilai per kategori.",
+        "Buat PivotChart dan Slicer, lalu susun dashboard sederhana dengan 3 KPI.",
+        "Buat data historis 12 bulan dan coba Forecast Sheet.",
+        "Di Word, buat dokumen 5 halaman dengan Heading, TOC, footnote, caption, dan nomor halaman.",
+        "Buat surat Mail Merge dari data Excel dan review hasilnya dengan Track Changes.",
+      ]},
+      {"heading":"Kesalahan umum yang harus dihindari","type":"ul","items":[
+        "VLOOKUP gagal karena kolom kunci tidak di paling kiri atau range tidak dikunci dengan $.",
+        "IF bersarang sulit dibaca karena urutan syarat tidak dari ketat ke longgar.",
+        "PivotTable tidak ter-refresh setelah data sumber berubah.",
+        "Angka terbaca sebagai teks karena ada spasi/karakter tersembunyi; bersihkan dengan TRIM/CLEAN.",
+        "TOC atau cross-reference tidak update setelah dokumen berubah; klik Update Field.",
+        "Mail Merge salah karena header Excel tidak konsisten atau ada baris kosong.",
+        "Dokumen Word dipecah dengan Page Break padahal butuh Section Break untuk header/footer berbeda.",
+      ]},
+      {"heading":"Batas materi ini","type":"ul","items":[
+        "Sesi ini berhenti sebelum VBA/Macro.",
+        "Fokus Excel: data cleaning, logika, lookup, Pivot, forecasting, dashboard.",
+        "Fokus Word: formatting, dokumen profesional, daftar/tabel, Mail Merge, kolaborasi.",
+      ]},
+    ]
+    cheatsheets=[]
+    for s in ordered:
+      if s["id"]=="d6-1":
+        cheatsheets.append({"id":"cs-"+s["id"],"sessionId":s["id"],"title":s["title"],
+          "subtitle":"Cheat sheet detail Excel & Word Intermediate (tanpa VBA)",
+          "sections":office_sections})
+        continue
+      txt=json.dumps(s,ensure_ascii=False).lower()
+      terms=[g for g in glossary if g["term"].lower() in txt][:10]
+      overview=(s.get("overview") or (s["topics"][0].get("content","") if s.get("topics") else "")).strip()
+      rows=[]
+      for t in s.get("topics",[])[:10]:
+        snippet=(t.get("content") or " ".join(b.get("text","") for b in t.get("blocks",[]))).strip().replace("\n"," ")
+        rows.append([t["title"], (snippet[:220]+"…") if len(snippet)>220 else snippet])
+      flows=[]
+      for t in s.get("topics",[]):
+        for b in t.get("blocks",[]):
+          if b.get("type")=="flow" and b.get("steps"):
+            flows.append(" → ".join(b["steps"]))
+      sections=[
+        {"heading":"Ringkasan singkat","type":"p","text":overview[:700] if overview else "Lihat topik di bawah."},
+        {"heading":"Yang harus dipahami","type":"ul","items":s.get("takeaways") or s.get("keyTakeaways") or s.get("objectives",[])},
+        {"heading":"Topik per bagian","type":"table","headers":["Topik","Poin utama"],"rows":rows},
+      ]
+      if flows:
+        sections.append({"heading":"Alur / proses","type":"ol","items":flows[:6]})
+      sections += [
+        {"heading":"Istilah kunci","type":"ul","items":[f'{g["term"]}: {g["definition"]}' for g in terms]},
+        {"heading":"Cek pemahaman","type":"ul","items":[f"Jelaskan inti topik: {t['title']}" for t in s.get("topics",[])[:6]]},
+        {"heading":"Sumber","type":"ul","items":[s.get("sourceFile","-")+(" · "+s["date"] if s.get("date") else "")]},
+      ]
+      cheatsheets.append({"id":"cs-"+s["id"],"sessionId":s["id"],"title":s["title"],
+        "subtitle":"Cheat sheet ringkas sesi","sections":sections})
+
     supa_url=os.environ.get("SUPABASE_URL","").strip()
     supa_key=os.environ.get("SUPABASE_ANON_KEY","").strip()
     data={
@@ -748,6 +910,7 @@ def build():
       "sessions":ordered,
       "paths":paths,
       "glossary":glossary,
+      "cheatsheets":cheatsheets,
       "sources":sources,
     }
     with open(os.path.join(BASE,"knowledge.json"),"w",encoding="utf-8") as f:

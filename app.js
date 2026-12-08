@@ -194,6 +194,7 @@ function route(){
   else if(p[0]==="search")view="search";
   else if(p[0]==="paths")view="paths";
   else if(p[0]==="path")view="path";
+  else if(p[0]==="cheatsheet")view="cheatsheet";
   else if(p[0]==="resources")view="resources";
   else if(p[0]==="data")view="data";
   render(view,p,r.q);
@@ -225,6 +226,7 @@ function render(view,parts,q){
   else if(view==="search")c.innerHTML=viewSearch(q);
   else if(view==="paths")c.innerHTML=viewPaths();
   else if(view==="path")c.innerHTML=viewPath(parts[1]);
+  else if(view==="cheatsheet")c.innerHTML=parts[1]?viewCheatsheet(parts[1]):viewCheatsheets();
   else if(view==="resources")c.innerHTML=viewResources();
   else if(view==="data")c.innerHTML=viewData();
   openIds.forEach(id=>{const d=document.getElementById(id);if(d)d.open=true});
@@ -241,6 +243,7 @@ function render(view,parts,q){
   if(view==="data")loadAnalytics();
   if(view==="search")setupSearchView(q);
   if(view==="resources")setupGlossaryFilter();
+  if(view==="cheatsheet")setupCheatFilter();
 }
 
 /* ---------- dashboard ---------- */
@@ -346,6 +349,7 @@ function viewSession(s,path){
       <button class="btn edit-toggle" data-act="edit-mode" aria-pressed="${state.editMode}">✎ Mode edit</button>
       <button class="btn edit-only" data-act="edit-session" data-sid="${esc(s.id)}">Edit sesi</button>
       <button class="btn edit-only" data-act="add-topic" data-sid="${esc(s.id)}">Tambah topik</button>
+      <a class="btn" href="#/cheatsheet/cs-${esc(s.id)}">Cheat sheet</a>
     </div>
   </section>
   ${resume?`<button class="btn resume" data-act="resume" data-target="topic-${esc(resume.id)}">↓ Lanjut dari: ${esc(short(resume.title,60))}</button>`:""}
@@ -450,6 +454,7 @@ function buildIndex(){
       t.children.forEach(c=>arr.push({type:"subtopic",sid:s.id,tid:c.id,parent:t.id,title:c.title,text:blocksToText(c.blocks)}));
     });
   });
+  (state.data.cheatsheets||[]).forEach(c=>arr.push({type:"cheat",sid:c.sessionId,cheatId:c.id,title:"Cheat sheet: "+c.title,text:JSON.stringify(c.sections)}));
   (state.data.glossary||[]).forEach(g=>arr.push({type:"term",title:g.term,text:g.definition}));
   state.indexPath=arr;return arr;
 }
@@ -483,8 +488,8 @@ function snippet(text,q){
   const start=Math.max(0,i-60);return (start>0?"…":"")+t.slice(start,start+180)+(start+180<t.length?"…":"");
 }
 function resultHTML(r,q){
-  const s=r.session;const label=r.type==="session"?"Sesi":r.type==="topic"?"Topik":r.type==="subtopic"?"Subtopik":"Istilah";
-  const href=r.type==="session"?sessionHref(r.sid):r.type==="term"?"#/resources":sessionHref(r.sid,null,r.tid);
+  const s=r.session;const label=r.type==="session"?"Sesi":r.type==="topic"?"Topik":r.type==="subtopic"?"Subtopik":r.type==="cheat"?"Cheat sheet":"Istilah";
+  const href=r.type==="session"?sessionHref(r.sid):r.type==="term"?"#/resources":r.type==="cheat"?`#/cheatsheet/${r.cheatId}`:sessionHref(r.sid,null,r.tid);
   return `<a class="result" href="${href}"><div class="r-top"><span class="chip">${label}</span>${s?`<span class="chip cat">${esc(s.category)}</span><span class="small muted">${esc(dayLabel(s))}</span>`:""}</div><div class="r-title">${highlight(r.title,q)}</div><div class="snippet">${highlight(snippet(r.text,q),q)}</div></a>`;
 }
 function viewSearch(q){
@@ -534,10 +539,40 @@ function viewPath(id){
 }
 
 /* ---------- resources ---------- */
+function viewCheatsheets(){
+  const list=(state.data.cheatsheets||[]).slice().sort((a,b)=>{
+    if(a.sessionId==="d6-1")return -1;if(b.sessionId==="d6-1")return 1;
+    const sa=sessionById(a.sessionId),sb=sessionById(b.sessionId);
+    return (sa?.day||0)-(sb?.day||0)||((sa?.number||0)-(sb?.number||0));
+  });
+  return `<div class="breadcrumb">Knowledge Hub / Cheat sheet</div><h1>Cheat sheet</h1>
+  <p class="muted">Ringkasan belajar untuk semua sesi. Versi Microsoft Office dibuat khusus dan lebih detail: fungsi, contoh, langkah, tips, dan kesalahan umum.</p>
+  <div class="searchbox"><input id="cheatFilter" type="text" placeholder="Cari cheat sheet…" autocomplete="off"><button class="btn" data-act="print">Cetak</button></div>
+  <div id="cheatList" class="path-grid">
+  ${list.map(c=>{const s=sessionById(c.sessionId);const detail=c.sessionId==="d6-1";return `<a class="path-card" href="#/cheatsheet/${c.id}" data-cheat="${esc((c.title+" "+(c.subtitle||"")).toLowerCase())}"><div class="icon">${detail?"XL":"CS"}</div><h3>${esc(c.title.replace(/^Sesi \d+ Day \d+ - /,""))}</h3><div class="small muted">${esc(c.subtitle||"")}</div><div class="chips">${s?`<span class="chip">${esc(dayLabel(s))}</span><span class="chip cat">${esc(s.category)}</span>`:""}${detail?`<span class="chip ok">Detail</span>`:""}</div><div class="steps">${c.sections.length} bagian</div></a>`}).join("")}
+  </div>`;
+}
+function viewCheatsheet(id){
+  const c=(state.data.cheatsheets||[]).find(x=>x.id===id||x.sessionId===id);if(!c)return emptyView("Cheat sheet tidak ditemukan","",`#/cheatsheet`);
+  const s=sessionById(c.sessionId);
+  const sec=sec=>{
+    if(sec.type==="table")return `<div class="table-wrap"><table><thead><tr>${sec.headers.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${sec.rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    if(sec.type==="ol")return `<ol>${sec.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`;
+    if(sec.type==="p")return `<p>${esc(sec.text)}</p>`;
+    return `<ul>${(sec.items||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+  };
+  return `<div class="breadcrumb"><a href="#/cheatsheet">Cheat sheet</a> / ${esc(c.title)}</div>
+  <div class="session-head"><div class="chips">${s?`<span class="chip day">${esc(dayLabel(s))}</span><span class="chip cat">${esc(s.category)}</span>`:""}<span class="chip">${c.sections.length} bagian</span></div><h1>${esc(c.title)}</h1><div class="sub">${esc(c.subtitle||"")}</div><div class="actions"><button class="btn primary" data-act="print">Cetak / PDF</button>${s?`<a class="btn" href="#/session/${s.id}">Buka sesi</a>`:""}<a class="btn" href="#/cheatsheet">Semua cheat sheet</a></div></div>
+  <div class="cheatsheet card" style="margin-top:16px">${c.sections.map(x=>`<section class="cheat-sec"><h2>${esc(x.heading)}</h2>${sec(x)}</section>`).join("")}</div>`;
+}
 function viewResources(){
   return `<div class="breadcrumb">Knowledge Hub / Sumber & istilah</div><h1>Sumber & istilah</h1>
   <div class="grid-2"><div class="card"><h3>Glosarium</h3><input id="glossaryFilter" class="field" style="width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text)" placeholder="Cari istilah…"><div id="glossaryList" class="glossary" style="margin-top:12px">${(state.data.glossary||[]).map(g=>`<div class="gterm" data-term="${esc(g.term.toLowerCase())}"><b>${esc(g.term)}</b><span>${esc(g.definition)}</span></div>`).join("")}</div></div>
   <div class="card"><h3>Perpustakaan sumber</h3><p class="small muted">${len(state.data.sources)} file sumber. Semua konten awal berasal dari file ini.</p><div class="table-wrap"><table><thead><tr><th>File</th><th>Sesi</th><th>Ukuran</th></tr></thead><tbody>${(state.data.sources||[]).map(x=>{const s=sessionById(x.sessionId);return `<tr><td class="mono">${esc(x.file)}</td><td>${s?`<a href="${sessionHref(s.id)}">${esc(s.id)}</a>`:"-"}</td><td>${Math.round(x.bytes/1024)} KB</td></tr>`}).join("")}</tbody></table></div></div></div>`;
+}
+function setupCheatFilter(){
+  const f=$("#cheatFilter");if(!f)return;
+  f.addEventListener("input",()=>{const q=f.value.toLowerCase();$$("#cheatList [data-cheat]").forEach(el=>el.style.display=el.dataset.cheat.includes(q)?"":"none")});
 }
 function setupGlossaryFilter(){
   const f=$("#glossaryFilter");if(!f)return;f.addEventListener("input",()=>{const q=f.value.toLowerCase();$$("#glossaryList .gterm").forEach(el=>el.style.display=el.dataset.term.includes(q)?"":"none")});
@@ -694,6 +729,7 @@ function handleAction(el){
   if(a==="sb-push"){sbPush(false);return}
   if(a==="sb-logout"){sbLogout();return}
   if(a==="analytics-refresh"){loadAnalytics();return}
+  if(a==="print"){window.print();return}
   if(a==="reset"){resetData();return}
   if(a==="map-zoom"){zoomMap(state.map.zoom*(Number(el.dataset.dir)>0?1.15:0.87),$("#mapCanvas").clientWidth/2,$("#mapCanvas").clientHeight/2);return}
   if(a==="map-fit"){fitMap();return}
@@ -1174,6 +1210,6 @@ async function init(){
   route();
   setInterval(()=>{if(state.dirty)saveNow()},5000);
 }
-window.JMHub={state,sessions,sessionById,openTopicForm,renderBlockList,sbPush,sbPull,learningOrder,nextUnfinished,continueTarget,takeawaysOf};
+window.JMHub={state,sessions,sessionById,openTopicForm,renderBlockList,sbPush,sbPull,learningOrder,nextUnfinished,continueTarget,takeawaysOf,viewCheatsheet};
 document.addEventListener("DOMContentLoaded",init);
 })();

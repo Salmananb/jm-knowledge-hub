@@ -26,6 +26,10 @@ The portal opens with a passphrase gate. Only a SHA-256 hash is stored in `app.j
 
 Progress, reading position, and preferences stay in this browser's localStorage.
 
+## Cheat sheets
+
+The **Cheat sheet** page has a compact learning sheet for every session. The Microsoft Office Intermediate sheet is extended: Excel formulas, lookup, data cleaning, Pivot Table, forecasting, dashboard, Word features, Mail Merge, collaboration, shortcuts, guided practice, and common mistakes. It is print/PDF friendly and deliberately stops before VBA.
+
 ## Editing content
 
 Session pages open in reading mode. Turn on `Mode edit` (remembered per browser) to show the editing controls below. Anyone can turn it on.
