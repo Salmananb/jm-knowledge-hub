@@ -14,7 +14,9 @@ A single-file, offline-capable knowledge platform built from the Kejasamargaan t
 
 ## Access lock
 
-The portal opens with a passphrase gate. Only a SHA-256 hash is stored in `app.js`; the passphrase itself is not in the repository. This is a **UI gate**, not encryption: the knowledge data is embedded in the HTML, so anyone with the file can read it. Do not use this as a substitute for real access control.
+**Current temporary mode:** the passphrase alone gives full read + edit access for 24 hours. Email login (magic link/password) is optional. Only a SHA-256 hash of the passphrase is stored in `app.js`.
+
+The public HTML is a shell; learning content is fetched from Supabase after the passphrase. `knowledge.json` in the repo is still public by choice. This is a UI gate, not encryption — anyone with the passphrase can edit. Re-enable authenticated-only writes with the policies described below when email login is stable.
 
 ## Learning flow
 
@@ -28,7 +30,9 @@ Progress, reading position, and preferences stay in this browser's localStorage.
 
 ## Cheat sheets
 
-The **Cheat sheet** page has a compact learning sheet for every session. The Microsoft Office Intermediate sheet is extended: Excel formulas, lookup, data cleaning, Pivot Table, forecasting, dashboard, Word features, Mail Merge, collaboration, shortcuts, guided practice, and common mistakes. It is print/PDF friendly and deliberately stops before VBA.
+The **Cheat sheet** page has a learning sheet for every session. The Microsoft Office Intermediate sheet is extended: Excel formulas, lookup, data cleaning, Pivot Table, forecasting, dashboard, Word features, Mail Merge, collaboration, shortcuts, guided practice, and common mistakes. It is print/PDF friendly and deliberately stops before VBA.
+
+Cheat sheets are editable from the web: **Edit cheat sheet** lets you change the title, subtitle, every section, add/remove/reorder sections, and edit lists, paragraphs, and tables. Changes sync through `hub_state` like other content.
 
 ## Editing content
 
@@ -60,11 +64,11 @@ If browser storage is blocked (private mode / policy), the app still runs but ch
 GitHub Pages alone is static. Supabase is used for real email auth, remembered devices, and the shared knowledge row (`public.hub_state.id = 'main'`).
 
 1. Create a Supabase project.
-2. Run the SQL migrations in order: `migration/1_schema.sql`, `migration/2_analytics.sql`, `migration/3_auth_devices.sql`, then `migration/4_seed_owner.sql`.
+2. Run the SQL migrations in order: `migration/1_schema.sql` through `migration/8_open_edit.sql` (or use the migration workflow).
 3. Set the public config at build time with repository variables `SUPABASE_URL` and `SUPABASE_ANON_KEY`. The site embeds only the publishable key.
 4. Owner account: `pepsimanps4@gmail.com`. Login supports **magic link** and **password**. A session lasts **24 hours**; the access token refreshes automatically each hour, so the user only needs a magic link once per 24 hours. Device ID is remembered; IP/user-agent are stored in `devices`. Set the Supabase **Site URL** and redirect allowlist to `https://mobs3288.github.io/jm-knowledge-hub/` or magic links fall back to `localhost:3000`.
-5. Only authenticated users can edit and push to the shared row. Visitors can read.
-6. The app pulls the remote row on load, polls every 8 seconds, and pushes after local saves. Conflicts are last-write-wins.
+5. **Temporary mode:** passphrase grants full edit; `hub_state` insert/update currently allow the publishable key (migration 8). Email login is optional. To re-enable authenticated-only editing, apply a new migration that restores `to authenticated` policies and revoke anon writes.
+6. The app pulls the remote row after the passphrase, polls every 8 seconds, and pushes after local saves. Conflicts are last-write-wins.
 
 **No quiz feature is implemented here.** Contributors will create quizzes elsewhere, for other people.
 
@@ -73,7 +77,7 @@ GitHub Pages alone is static. Supabase is used for real email auth, remembered d
 - **Never** put the `service_role` / secret key in `index.html`, `app.js`, `knowledge.json`, Git, or the browser. It bypasses RLS.
 - Only the publishable/anon key is allowed client-side.
 - MAC address cannot be read by a browser; device identity is a generated UUID plus IP/user-agent metadata. IP/MAC are not authentication factors.
-- Editing is restricted to authenticated users and the `hub_state` insert/update policies require the authenticated role.
+- **Temporary mode:** anyone with the passphrase can edit; `hub_state` writes are open to the publishable key. Do not treat this as secure access control. Email login is optional and may hit Supabase email rate limits; use password login for the owner.
 - If a secret key has been shared in chat or a screenshot, **rotate it** in Supabase → Project Settings → API.
 - RLS must stay enabled.
 - The static site cannot provide true WebSocket real-time collaboration without a backend. Polling (8 s) is the current implementation.
@@ -107,7 +111,9 @@ KnowledgeHub/
 │   ├── 3_auth_devices.sql      profiles, devices, auth-trigger, write lock
 │   ├── 4_seed_owner.sql        owner profile seed
 │   ├── 5_protect_content.sql   authenticated-only content read
-│   └── 6_editor_role.sql       every non-owner is an editor
+│   ├── 6_editor_role.sql       every non-owner is an editor
+│   ├── 7_public_read.sql       passphrase-only read access
+│   └── 8_open_edit.sql         temporary open editing
 ├── scripts/apply_migrations.py applies pending SQL once
 ├── .github/workflows/
 │   ├── pages.yml               build + deploy GitHub Pages
