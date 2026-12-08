@@ -84,6 +84,21 @@ tour(app,{sid,tid,cid,pid});
 app.visit("#/visuals");
 app.act({act:"edit-cheat",id:csid});
 
+// Quiz: isi datang dari RPC, dan bank soal bisa disunting siapa saja.
+const qid=bad("qid"),question={question_id:qid,session_id:"s2",session_title:bad("qsession"),question:bad("qtext"),options:[bad("qoption"),"b","c","d"],source_ref:bad("qref")};
+const quiz={mode:"latihan",sessionId:"",jetNumber:"",questions:[question],answers:{[qid]:bad("qoption")},
+  checked:{[qid]:{question_id:qid,is_correct:false,correct_answer:bad("qcorrect"),explanation:bad("qexplain")}},
+  checking:"",results:null,saved:null,finished:false,index:0,loading:false,submitting:false,error:"",checkError:bad("qerror"),submitError:"",token:"t"};
+app.hub.state.quiz=quiz;
+app.visit("#/quiz/run?mode=latihan");
+quiz.finished=true;
+app.visit("#/quiz/run?mode=latihan");
+const rowid=bad("rowid");
+app.hub.state.quizEditor={sessionId:"s2",loading:false,error:"",token:"t",distractors:new Map([[rowid,[bad("distractor")]]]),
+  rows:[{id:rowid,session_id:"s2",question:bad("rowquestion"),correct_answer:bad("rowanswer"),explanation:bad("rowexplain"),source_ref:bad("rowref"),active:true}]};
+app.visit("#/quiz/editor");
+app.act({act:"quiz-question-edit",id:rowid});
+
 // `children`/`sources`/`glossary` yang bukan array tetapi punya `length` berisi markup.
 const state=app.hub.state,topic=state.data.sessions[0].topics[0],kids=topic.children;
 topic.children={length:bad("childlen")};
@@ -99,7 +114,8 @@ const leaked=[...found(/<x-([a-z]+)/g)];
 const asText=found(/&lt;x-([a-z]+)/g);
 const missing=["sid","tid","cid","pid","node","day","number","title","cat","speaker","version","built","def","file","icon",
   "csid","charttext","unit","note","label","value","series","center","group","xlabel","ylabel","marker","xaxis","yaxis","step","imglabel","caption","src",
-  "cstitle","cssub","heading","th","td","li","cstext"].filter(n=>!asText.has(n));
+  "cstitle","cssub","heading","th","td","li","cstext",
+  "qid","qsession","qtext","qoption","qref","qcorrect","qexplain","qerror","rowid","distractor","rowquestion","rowanswer","rowexplain","rowref"].filter(n=>!asText.has(n));
 if(leaked.length||missing.length){
   console.error("GAGAL\n  masuk sebagai markup:",leaked.join(", ")||"-","\n  tidak ikut dirender:",missing.join(", ")||"-");
   process.exit(1);
