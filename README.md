@@ -65,12 +65,21 @@ GitHub Pages alone is static. Supabase is used for real email auth, remembered d
 
 1. Create a Supabase project.
 2. Run the SQL migrations in order: `migration/1_schema.sql` through `migration/8_open_edit.sql` (or use the migration workflow).
-3. Set the public config at build time with repository variables `SUPABASE_URL` and `SUPABASE_ANON_KEY`. The site embeds only the publishable key.
-4. Owner account: `pepsimanps4@gmail.com`. Login supports **magic link** and **password**. A session lasts **24 hours**; the access token refreshes automatically each hour, so the user only needs a magic link once per 24 hours. Device ID is remembered; IP/user-agent are stored in `devices`. Set the Supabase **Site URL** and redirect allowlist to `https://mobs3288.github.io/jm-knowledge-hub/` or magic links fall back to `localhost:3000`.
-5. **Temporary mode:** passphrase grants full edit; `hub_state` insert/update currently allow the publishable key (migration 8). Email login is optional. To re-enable authenticated-only editing, apply a new migration that restores `to authenticated` policies and revoke anon writes.
-6. The app pulls the remote row after the passphrase, polls every 8 seconds, and pushes after local saves. Conflicts are last-write-wins.
+3. Run `supabase_quiz.sql` in the Supabase **SQL Editor** to create and seed the quiz question bank and RPC functions.
+4. Set the public config at build time with repository variables `SUPABASE_URL` and `SUPABASE_ANON_KEY`. The site embeds only the publishable key.
+5. Owner account: `pepsimanps4@gmail.com`. Login supports **magic link** and **password**. A session lasts **24 hours**; the access token refreshes automatically each hour, so the user only needs a magic link once per 24 hours. Device ID is remembered; IP/user-agent are stored in `devices`. Set the Supabase **Site URL** and redirect allowlist to `https://mobs3288.github.io/jm-knowledge-hub/` or magic links fall back to `localhost:3000`.
+6. **Temporary mode:** passphrase grants full edit; `hub_state` insert/update currently allow the publishable key (migration 8). Email login is optional. To re-enable authenticated-only editing, apply a new migration that restores `to authenticated` policies and revoke anon writes.
+7. The app pulls the remote row after the passphrase, polls every 8 seconds, and pushes after local saves. Conflicts are last-write-wins.
 
-**No quiz feature is implemented here.** Contributors will create quizzes elsewhere, for other people.
+### Quiz
+
+The **Quiz** page loads questions from Supabase without exposing answer keys to the browser. The overall quiz selects one random question per learning session (25 questions); a session quiz selects 10 random questions. Answers are checked by the `check_quiz_answers` database function, which returns the correct answer and explanation after submission.
+
+1. Run `supabase_quiz.sql` in the Supabase **SQL Editor** to create and seed the question bank and quiz RPC functions.
+2. Configure `SUPABASE_URL` and `SUPABASE_ANON_KEY` as for the shared knowledge base. The local app reads the same saved Supabase connection from **Data & pengaturan**.
+3. Open **Quiz**, choose all sessions or one session, and start. If the SQL has not been applied or the connection is unavailable, the page displays the database error and setup hint.
+
+The browser only sends and receives quiz data through the RPC functions; direct table access is revoked and RLS remains enabled. Never use a `service_role` or secret key in this static app.
 
 ### Security rules
 

@@ -39,6 +39,7 @@ const state={
   map:{expanded:{},zoom:1,px:20,py:20,fitted:false},
   draft:null, modal:null, dirty:false, savedAt:getStore(SAVED_KEY,null),
   indexPath:null,
+  quiz:null,
   remote:{cfg:getStore("jmhub.remote",{url:"",key:""}),token:"",email:"",status:"off",rev:null,timer:null},
   auth:getStore("jmhub.auth",null),
   tracked:false
@@ -211,6 +212,7 @@ function route(){
   else if(p[0]==="paths")view="paths";
   else if(p[0]==="path")view="path";
   else if(p[0]==="cheatsheet")view="cheatsheet";
+  else if(p[0]==="quiz")view="quiz";
   else if(p[0]==="resources")view="resources";
   else if(p[0]==="data")view="data";
   render(view,p,r.q);
@@ -245,6 +247,7 @@ function render(view,parts,q){
   else if(view==="paths")c.innerHTML=viewPaths();
   else if(view==="path")c.innerHTML=viewPath(parts[1]);
   else if(view==="cheatsheet")c.innerHTML=parts[1]?viewCheatsheet(parts[1]):viewCheatsheets();
+  else if(view==="quiz")c.innerHTML=viewQuiz(parts,q);
   else if(view==="resources")c.innerHTML=viewResources();
   else if(view==="data")c.innerHTML=viewData();
   openIds.forEach(id=>{const d=document.getElementById(id);if(d)d.open=true});
@@ -262,6 +265,117 @@ function render(view,parts,q){
   if(view==="search")setupSearchView(q);
   if(view==="resources")setupGlossaryFilter();
   if(view==="cheatsheet")setupCheatFilter();
+}
+
+/* ---------- quiz ---------- */
+function viewQuiz(parts,q){
+  if(parts[1]!=="run")return `
+    <div class="breadcrumb">Knowledge Hub / Quiz</div>
+    <section class="hero quiz-hero">
+      <div class="eyebrow">Uji pemahaman</div>
+      <h1>Quiz Kejasamargaan</h1>
+      <p>Latih pemahaman materi dengan soal pilihan ganda yang diambil secara acak dari bank soal.</p>
+      <div class="hero-actions"><button class="btn primary" data-act="quiz-start">Mulai quiz →</button></div>
+    </section>
+    <section class="quiz-start card">
+      <h2>Pilih cakupan quiz</h2>
+      <p class="muted">Kosongkan pilihan untuk quiz keseluruhan (25 soal, satu dari setiap sesi), atau pilih satu sesi (10 soal).</p>
+      <label for="quizSessionSelect">Sesi</label>
+      <select id="quizSessionSelect" aria-label="Pilih sesi quiz">
+        <option value="">Semua sesi · 25 soal</option>
+        ${learningOrder().filter(id=>{const s=sessionById(id);return s&&s.day>=1&&s.day<=5}).map(id=>{const s=sessionById(id);return `<option value="${esc(s.id)}">${esc(dayLabel(s))} · ${esc(shortTitle(s))}</option>`}).join("")}
+      </select>
+      ${!sbBase()||!state.remote.cfg.key?`<div class="banner info"><span>ℹ️</span><span>Quiz memerlukan Supabase. Isi URL dan publishable key pada <a href="#/data">Data & pengaturan</a>, lalu jalankan <code>supabase_quiz.sql</code> di SQL Editor Supabase.</span></div>`:""}
+    </section>`;
+
+  const sessionId=q.get("session")||"";
+  if(!state.quiz||state.quiz.sessionId!==sessionId){
+    state.quiz={sessionId,questions:[],answers:{},results:null,index:0,loading:false,submitting:false,error:"",token:uid("quiz"),requestStarted:false};
+    if(!sbBase()||!state.remote.cfg.key)state.quiz.error="Supabase belum dikonfigurasi. Isi URL dan publishable key pada Data & pengaturan terlebih dahulu.";
+    else {state.quiz.loading=true;state.quiz.requestStarted=true;loadQuizQuestions(sessionId,state.quiz.token)}
+  }
+  const quiz=state.quiz;
+  const back=`<button class="btn" data-act="quiz-back">← Kembali ke pilihan quiz</button>`;
+  if(quiz.error)return `<div class="breadcrumb"><a href="#/quiz">Quiz</a> / Mulai</div><h1>Quiz Kejasamargaan</h1><div class="banner">${`<span>⚠️</span><span>${esc(quiz.error)}${quiz.error.indexOf("Supabase")!==-1?` <a href="#/data">Buka Data & pengaturan</a> dan periksa URL, publishable key, serta SQL setup.`:""}</span>`}</div><div class="quiz-actions">${back}<button class="btn primary" data-act="quiz-retry">Coba lagi</button></div>`;
+  if(quiz.loading)return `<div class="breadcrumb"><a href="#/quiz">Quiz</a> / Memuat</div><h1>Menyiapkan quiz…</h1><p class="muted">Mengambil soal secara acak dari database Supabase.</p><div class="quiz-loading" role="status">Memuat soal…</div>`;
+  if(quiz.results)return viewQuizResults(quiz);
+  if(!quiz.questions.length)return `<div class="breadcrumb"><a href="#/quiz">Quiz</a> / Mulai</div><h1>Quiz Kejasamargaan</h1><div class="banner"><span>ℹ️</span><span>Belum ada soal aktif untuk pilihan ini. Periksa isi database quiz di Supabase.</span></div>${back}`;
+
+  const question=quiz.questions[quiz.index],answer=quiz.answers[question.question_id]||"";
+  const sessionName=quiz.sessionId?shortTitle(sessionById(quiz.sessionId)||{title:quiz.questions[0].session_title}):"Semua sesi";
+  const progress=Math.round((quiz.index+1)/quiz.questions.length*100);
+  return `<div class="breadcrumb"><a href="#/quiz">Quiz</a> / ${esc(sessionName)}</div>
+    <div class="quiz-heading"><div><div class="eyebrow">Uji pemahaman</div><h1>${esc(sessionName)}</h1></div><span class="chip">${quiz.index+1} / ${quiz.questions.length} soal</span></div>
+    <div class="progress quiz-progress" role="progressbar" aria-label="Progres quiz" aria-valuenow="${progress}" aria-valuemin="0" aria-valuemax="100"><i style="width:${progress}%"></i></div>
+    <section class="quiz-question card" aria-labelledby="quizQuestionTitle">
+      <div class="quiz-question-meta">${esc(question.session_title)} · Soal ${quiz.index+1}</div>
+      <h2 id="quizQuestionTitle">${esc(question.question)}</h2>
+      <fieldset class="quiz-options"><legend class="sr-only">Pilih satu jawaban</legend>
+        ${question.options.map((option,i)=>`<label class="quiz-option ${answer===option?"selected":""}"><input type="radio" name="quiz-answer" value="${esc(option)}" data-act="quiz-answer" data-qid="${esc(question.question_id)}" ${answer===option?"checked":""}><span class="quiz-option-letter">${String.fromCharCode(65+i)}</span><span>${esc(option)}</span></label>`).join("")}
+      </fieldset>
+    </section>
+    <div class="quiz-actions">${back}<span class="quiz-spacer"></span><button class="btn" data-act="quiz-prev" ${quiz.index===0?"disabled":""}>← Sebelumnya</button>${quiz.index<quiz.questions.length-1?`<button class="btn primary" data-act="quiz-next" ${answer?"":"disabled"}>Berikutnya →</button>`:`<button class="btn primary" data-act="quiz-submit" ${quiz.submitting||!answer?"disabled":""}>${quiz.submitting?"Memeriksa…":"Kirim jawaban"}</button>`}</div>`;
+}
+async function loadQuizQuestions(sessionId,token){
+  const quiz=state.quiz;
+  try{
+    const r=await fetch(sbBase()+"/rest/v1/rpc/get_quiz_questions",{method:"POST",headers:sbHeaders(false),body:JSON.stringify({p_session_id:sessionId||null})});
+    if(!r.ok)throw new Error(await r.text());
+    const rows=await r.json();
+    if(!Array.isArray(rows))throw new Error("Respons database quiz tidak valid.");
+    if(!rows.length)throw new Error("Belum ada soal aktif untuk pilihan ini. Periksa isi database quiz di Supabase.");
+    for(const row of rows){
+      if(!row.question_id||!row.session_id||!row.session_title||!row.question||!Array.isArray(row.options)||row.options.length!==4||row.options.some(option=>typeof option!=="string"))throw new Error("Format soal dari database tidak valid.");
+    }
+    if(state.quiz!==quiz||quiz.token!==token)return;
+    quiz.questions=rows;quiz.loading=false;
+  }catch(error){
+    if(state.quiz!==quiz||quiz.token!==token)return;
+    quiz.loading=false;quiz.error=error.message||"Gagal memuat soal quiz.";
+  }
+  const current=parseRoute();
+  if(current.parts[0]==="quiz"&&current.parts[1]==="run"&&(current.q.get("session")||"")===sessionId)route();
+}
+function viewQuizResults(quiz){
+  const resultById=new Map(quiz.results.map(result=>[result.question_id,result]));
+  const correct=quiz.questions.filter(question=>resultById.get(question.question_id)?.is_correct).length;
+  return `<div class="breadcrumb"><a href="#/quiz">Quiz</a> / Hasil</div>
+    <section class="quiz-result-hero">
+      <div class="eyebrow">Quiz selesai</div><h1>${correct} dari ${quiz.questions.length} benar</h1>
+      <p>${Math.round(correct/quiz.questions.length*100)}% · ${esc(quiz.sessionId?shortTitle(sessionById(quiz.sessionId)||{title:quiz.questions[0].session_title}):"Semua sesi")}</p>
+      <div class="hero-actions"><button class="btn primary" data-act="quiz-retry">Coba lagi</button><button class="btn ghost" data-act="quiz-back">Pilih sesi lain</button></div>
+    </section>
+    <h2 class="quiz-review-title">Pembahasan</h2>
+    <div class="quiz-review">${quiz.questions.map((question,index)=>{
+      const result=resultById.get(question.question_id);
+      if(!result)throw new Error("Hasil penilaian tidak lengkap untuk soal "+question.question_id);
+      return `<article class="quiz-review-card card ${result.is_correct?"is-correct":"is-incorrect"}">
+        <div class="quiz-question-meta">${esc(question.session_title)} · Soal ${index+1} <span class="chip ${result.is_correct?"ok":"warn"}">${result.is_correct?"Benar":"Perlu diulas"}</span></div>
+        <h3>${esc(question.question)}</h3>
+        <p><b>Jawaban Anda:</b> ${esc(quiz.answers[question.question_id]||"—")}</p>
+        ${!result.is_correct?`<p><b>Jawaban benar:</b> ${esc(result.correct_answer)}</p>`:""}
+        <p class="muted">${esc(result.explanation)}</p><div class="small muted">Sumber: ${esc(question.source_ref||"Materi sesi")}</div>
+      </article>`;
+    }).join("")}</div>`;
+}
+async function submitQuiz(){
+  const quiz=state.quiz;
+  if(!quiz||quiz.loading||quiz.submitting||quiz.results)return;
+  if(quiz.questions.some(question=>!quiz.answers[question.question_id])){toast("Jawab semua soal sebelum mengirim");return}
+  quiz.submitting=true;route();
+  try{
+    const answers=quiz.questions.map(question=>({question_id:question.question_id,selected_answer:quiz.answers[question.question_id]}));
+    const r=await fetch(sbBase()+"/rest/v1/rpc/check_quiz_answers",{method:"POST",headers:sbHeaders(false),body:JSON.stringify({p_answers:answers})});
+    if(!r.ok)throw new Error(await r.text());
+    const results=await r.json();
+    const expectedIds=new Set(quiz.questions.map(question=>question.question_id));
+    if(!Array.isArray(results)||results.length!==quiz.questions.length||new Set(results.map(result=>result.question_id)).size!==quiz.questions.length||results.some(result=>!expectedIds.has(result.question_id)||typeof result.is_correct!=="boolean"||typeof result.correct_answer!=="string"||typeof result.explanation!=="string"))throw new Error("Respons penilaian quiz tidak lengkap atau tidak valid.");
+    if(state.quiz!==quiz)return;
+    quiz.results=results;quiz.submitting=false;route();
+  }catch(error){
+    if(state.quiz!==quiz)return;
+    quiz.submitting=false;quiz.error="Gagal memeriksa jawaban: "+(error.message||"kesalahan tidak diketahui");route();
+  }
 }
 
 /* ---------- dashboard ---------- */
@@ -878,6 +992,31 @@ function handleAction(el){
   if(a==="sb-push"){sbPush(false);return}
   if(a==="sb-logout"){sbLogout();return}
   if(a==="analytics-refresh"){loadAnalytics();return}
+  if(a==="quiz-start"){
+    const sessionId=el.dataset.sid||$("#quizSessionSelect")?.value||"";
+    state.quiz=null;
+    const href="#/quiz/run"+(sessionId?"?session="+encodeURIComponent(sessionId):"");
+    if(location.hash===href)route();else go(href);
+    return;
+  }
+  if(a==="quiz-back"){state.quiz=null;go("#/quiz");return}
+  if(a==="quiz-retry"){
+    const sessionId=state.quiz?state.quiz.sessionId:"";
+    state.quiz=null;
+    const href="#/quiz/run"+(sessionId?"?session="+encodeURIComponent(sessionId):"");
+    if(location.hash===href)route();else go(href);
+    return;
+  }
+  if(a==="quiz-answer"){
+    if(state.quiz)state.quiz.answers[el.dataset.qid]=el.value;
+    route();return;
+  }
+  if(a==="quiz-prev"||a==="quiz-next"){
+    if(!state.quiz)return;
+    state.quiz.index=Math.max(0,Math.min(state.quiz.questions.length-1,state.quiz.index+(a==="quiz-next"?1:-1)));
+    route();return;
+  }
+  if(a==="quiz-submit"){submitQuiz();return}
   if(a==="print"){window.print();return}
   if(a==="reset"){resetData();return}
   if(a==="map-zoom"){zoomMap(state.map.zoom*(Number(el.dataset.dir)>0?1.15:0.87),$("#mapCanvas").clientWidth/2,$("#mapCanvas").clientHeight/2);return}
