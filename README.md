@@ -73,13 +73,14 @@ GitHub Pages alone is static. Supabase is used for real email auth, remembered d
 
 ### Quiz
 
-The **Quiz** page loads questions from Supabase without exposing answer keys to the browser. The overall quiz selects one random question per learning session (25 questions); a session quiz selects 10 random questions. Answers are checked by the `check_quiz_answers` database function, which returns the correct answer and explanation after submission.
+The **Quiz** page loads questions from Supabase without exposing answer keys during the quiz. The overall quiz selects one random question per learning session (25 questions); a session quiz selects 10 random questions. Every attempt is saved, including the score and answer review. Users register a JET number with a separate 10–72 character password on their first attempt, then use both values to view all attempts for that number. The database stores a bcrypt hash of the password, not the password itself. Forgotten passwords cannot currently be reset.
 
-1. Run `supabase_quiz.sql` in the Supabase **SQL Editor** to create and seed the question bank and quiz RPC functions.
+1. Run (or rerun when upgrading) `supabase_quiz.sql` in the Supabase **SQL Editor** to create/seed the question bank and install quiz, result-history, and editor RPC functions.
 2. Configure `SUPABASE_URL` and `SUPABASE_ANON_KEY` as for the shared knowledge base. The local app reads the same saved Supabase connection from **Data & pengaturan**.
-3. Open **Quiz**, choose all sessions or one session, and start. If the SQL has not been applied or the connection is unavailable, the page displays the database error and setup hint.
+3. Open **Quiz**, enter a JET number and password, choose all sessions or one session, and start. Use **Riwayat** to view all saved attempts after re-entering those credentials.
+4. **Edit Quiz** is intentionally public, as requested: any visitor can add, edit, deactivate, or delete questions, and can view the answer keys in the editor. Edits affect the shared bank immediately. RPC validation prevents reducing a session below 10 active questions or 4 distinct correct answers, but it does not prevent vandalism or preserve quiz secrecy. If public editing is no longer desired, restrict the editor RPCs to authenticated users before deployment.
 
-The browser only sends and receives quiz data through the RPC functions; direct table access is revoked and RLS remains enabled. Never use a `service_role` or secret key in this static app.
+The browser only sends and receives quiz data through scoped RPC functions; direct table access is revoked and RLS remains enabled. A JET number is not independently verified, so the first successful quiz submission claims that number and sets its password. Use only a JET number you are authorized to use. Never use a `service_role` or secret key in this static app.
 
 ### Security rules
 

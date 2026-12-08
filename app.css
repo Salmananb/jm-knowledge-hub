@@ -387,6 +387,36 @@ body:not(.locked) .lock-screen{display:none}
 .quiz-review-card p{margin:6px 0}
 .quiz-review-card.is-correct{border-left:4px solid var(--ok)}
 .quiz-review-card.is-incorrect{border-left:4px solid var(--warn)}
+.quiz-credentials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.quiz-credentials>div{display:grid;gap:5px}
+.quiz-credentials label,.quiz-editor-filter label{font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:600}
+.quiz-credentials input,.quiz-editor-filter select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font:inherit}
+.quiz-record-list,.quiz-editor-list{display:grid;gap:12px}
+.quiz-record-card{padding:0;overflow:hidden}
+.quiz-record-card summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 18px;cursor:pointer;list-style:none}
+.quiz-record-card summary::-webkit-details-marker{display:none}
+.quiz-record-card summary>div{display:grid;gap:4px}
+.quiz-record-card summary>div span{font-size:12px;color:var(--muted)}
+.quiz-record-details{display:grid;gap:10px;padding:0 16px 16px}
+.quiz-record-question{border-left:4px solid var(--line);padding:10px 12px;background:var(--panel-2);border-radius:7px}
+.quiz-record-question.is-correct{border-color:var(--ok)}
+.quiz-record-question.is-incorrect{border-color:var(--warn)}
+.quiz-record-question h3,.quiz-record-question p{margin:5px 0}
+.quiz-editor-filter{display:flex;align-items:center;gap:10px;margin:14px 0}
+.quiz-editor-filter select{max-width:620px}
+.quiz-editor-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.quiz-editor-row h3{margin:8px 0}
+.quiz-editor-row p{margin:6px 0}
+.quiz-editor-actions{display:flex;gap:7px;flex-shrink:0}
+.quiz-active-toggle{display:flex;align-items:center;gap:8px;font-size:13px}
+#quizQuestionText,#quizQuestionExplanation{grid-column:1/-1}
+@media (max-width:600px){
+  .quiz-credentials{grid-template-columns:1fr}
+  .quiz-editor-filter,.quiz-editor-row{align-items:stretch;flex-direction:column}
+  .quiz-editor-filter select{max-width:none}
+  .quiz-editor-actions{justify-content:flex-end}
+  .quiz-record-card summary{align-items:flex-start;flex-direction:column}
+}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media print{
   .sidebar,.topbar,.toc,.toc-inline,.resume,.finish,.hero-actions,.session-head .actions,.edit-only,.searchbox{display:none!important}
