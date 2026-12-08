@@ -313,7 +313,7 @@ function viewSessions(q){
   const shown=sessions().filter(s=>!filter||statusOf(s.id)===filter);
   const days=[...new Set(shown.map(s=>s.day))].sort((a,b)=>a-b);
   const tab=(k,label,n)=>`<a class="chip ${filter===k?"cat":""}" ${filter===k?'aria-current="true"':""} href="#/sessions${k?"?status="+k:""}">${label} <b>${n}</b></a>`;
-  return `<div class="breadcrumb">Knowledge Hub / Semua sesi</div><h1>Semua sesi</h1>
+  return `<div class="breadcrumb">Knowledge Hub / Semua sesi</div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h1 style="margin:0">Semua sesi</h1><button class="btn primary" data-act="new-session">+ Sesi baru</button></div>
   <p class="muted">${sessions().length} sesi dari Day 1 sampai Day 5 plus Pelatihan Microsoft Office. Klik untuk membuka materi lengkap.</p>
   <nav class="chips filters" aria-label="Filter status">${tab("","Semua",sessions().length)}${Object.entries(STATUS).map(([k,l])=>tab(k,l,count(k))).join("")}</nav>
   ${shown.length?"":`<div class="empty"><b>Tidak ada sesi berstatus ${STATUS[filter]}</b><div><a href="#/sessions">Tampilkan semua sesi</a></div></div>`}
@@ -550,7 +550,7 @@ function viewCheatsheets(){
   });
   return `<div class="breadcrumb">Knowledge Hub / Cheat sheet</div><h1>Cheat sheet</h1>
   <p class="muted">Ringkasan belajar untuk semua sesi. Versi Microsoft Office dibuat khusus dan lebih detail: fungsi, contoh, langkah, tips, dan kesalahan umum.</p>
-  <div class="searchbox"><input id="cheatFilter" type="text" placeholder="Cari cheat sheet…" autocomplete="off"><button class="btn" data-act="print">Cetak</button></div>
+  <div class="searchbox"><input id="cheatFilter" type="text" placeholder="Cari cheat sheet…" autocomplete="off"><button class="btn" data-act="print">Cetak</button><button class="btn primary" data-act="new-cheat">+ Cheat sheet baru</button></div>
   <div id="cheatList" class="path-grid">
   ${list.map(c=>{const s=sessionById(c.sessionId);const detail=c.sessionId==="d6-1";return `<a class="path-card" href="#/cheatsheet/${c.id}" data-cheat="${esc((c.title+" "+(c.subtitle||"")).toLowerCase())}"><div class="icon">${detail?"XL":"CS"}</div><h3>${esc(c.title.replace(/^Sesi \d+ Day \d+ - /,""))}</h3><div class="small muted">${esc(c.subtitle||"")}</div><div class="chips">${s?`<span class="chip">${esc(dayLabel(s))}</span><span class="chip cat">${esc(s.category)}</span>`:""}${detail?`<span class="chip ok">Detail</span>`:""}</div><div class="steps">${c.sections.length} bagian</div></a>`}).join("")}
   </div>`;
@@ -769,6 +769,8 @@ function handleAction(el){
   if(a==="auth-logout"){logoutAuth();closeModal();return}
   if(a==="auth-setpass"){setPassword();return}
   if(a==="edit-cheat"){openCheatEditor(el.dataset.id);return}
+  if(a==="new-cheat"){openCheatEditor(null);return}
+  if(a==="delete-cheat"){deleteCheat(el.dataset.id);return}
   if(a==="save-cheat"){saveCheatEditor();return}
   if(a==="toggle-done"){state.progress[sid]=!state.progress[sid];setStore(PROG_KEY,state.progress);route();return}
   if(a==="finish"){state.progress[sid]=true;setStore(PROG_KEY,state.progress);go(el.dataset.href);return}

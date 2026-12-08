@@ -3,7 +3,7 @@
   "title": "Jasa Marga Knowledge Hub",
   "subtitle": "Corporate Learning Knowledge Platform",
   "version": "1.0.0",
-  "builtAt": "2026-12-08T20:09:14.629930",
+  "builtAt": "2026-12-08T20:14:14.028420",
   "description": "Knowledge hub dari 23 catatan sesi Kejasamargaan Day 1–Day 5.",
   "sourceCount": 23,
   "supabase": {
@@ -1912,16 +1912,22 @@
        "text": "Ada tiga entitas utama dalam ekosistem pengelolaan jalan tol Jasa Marga:"
       },
       {
-       "type": "p",
-       "text": "1. Asset Owner - Jasa Marga (JM) - Bertindak sebagai pemilik aset jalan tol. - Memiliki tanggung jawab terhadap pengelolaan dan optimalisasi aset."
+       "type": "ol",
+       "items": [
+        "Asset Owner - Jasa Marga (JM) — Bertindak sebagai pemilik aset jalan tol. — Memiliki tanggung jawab terhadap pengelolaan dan optimalisasi aset."
+       ]
       },
       {
-       "type": "p",
-       "text": "2. Asset Manager - Terdiri dari regional, BUJT, dan anak perusahaan terkait. - Bertanggung jawab atas pengelolaan aset dan kegiatan operasional sesuai lingkup kewenangannya."
+       "type": "ol",
+       "items": [
+        "Asset Manager — Terdiri dari regional, BUJT, dan anak perusahaan terkait. — Bertanggung jawab atas pengelolaan aset dan kegiatan operasional sesuai lingkup kewenangannya."
+       ]
       },
       {
-       "type": "p",
-       "text": "3. Service Provider - Terdiri dari PT JMTO dan PT JMTM. - Menyediakan layanan pendukung supaya operasional dan pemeliharaan jalan tol berjalan dengan baik."
+       "type": "ol",
+       "items": [
+        "Service Provider — Terdiri dari PT JMTO dan PT JMTM. — Menyediakan layanan pendukung supaya operasional dan pemeliharaan jalan tol berjalan dengan baik."
+       ]
       }
      ],
      "children": []
@@ -7980,29 +7986,34 @@
        "text": "Lima peran utama:"
       },
       {
-       "type": "p",
-       "text": "1. Perencanaan dan Kebijakan Pengadaan\n- Susun rencana pengadaan berdasarkan kebutuhan perusahaan\n- Tetapkan kebijakan dan prosedur biar proses efektif, transparan, dan sesuai regulasi\n- Pastikan pengadaan selaras dengan anggaran dan prioritas",
-       "pre": true
+       "type": "ol",
+       "items": [
+        "Perencanaan dan Kebijakan Pengadaan — Susun rencana pengadaan berdasarkan kebutuhan perusahaan — Tetapkan kebijakan dan prosedur biar proses efektif, transparan, dan sesuai regulasi — Pastikan pengadaan selaras dengan anggaran dan prioritas"
+       ]
       },
       {
-       "type": "p",
-       "text": "2. Pelaksana Pemilihan Penyedia\n- Jalankan proses pemilihan vendor\n- Pastikan dipilih berdasarkan kualifikasi, kompetensi, harga, dan persyaratan\n- Jaga proses tetap kompetitif, objektif, akuntabel",
-       "pre": true
+       "type": "ol",
+       "items": [
+        "Pelaksana Pemilihan Penyedia — Jalankan proses pemilihan vendor — Pastikan dipilih berdasarkan kualifikasi, kompetensi, harga, dan persyaratan — Jaga proses tetap kompetitif, objektif, akuntabel"
+       ]
       },
       {
-       "type": "p",
-       "text": "3. Monitoring, Evaluasi, dan Pengelolaan Data Penyedia\n- Pantau proses dan evaluasi kinerja penyedia\n- Kelola database penyedia JM\n- Pastikan info penyedia selalu mutakhir, termasuk status administrasi dan kualifikasi",
-       "pre": true
+       "type": "ol",
+       "items": [
+        "Monitoring, Evaluasi, dan Pengelolaan Data Penyedia — Pantau proses dan evaluasi kinerja penyedia — Kelola database penyedia JM — Pastikan info penyedia selalu mutakhir, termasuk status administrasi dan kualifikasi"
+       ]
       },
       {
-       "type": "p",
-       "text": "4. Pengelolaan dan Pengamanan Aset\n- Kelola aset supaya dimanfaatkan optimal\n- Pastikan aset tercatat, terinventarisasi, dan terdokumentasi jelas\n- Amankan aset dari kehilangan, penyalahgunaan, atau kerusakan",
-       "pre": true
+       "type": "ol",
+       "items": [
+        "Pengelolaan dan Pengamanan Aset — Kelola aset supaya dimanfaatkan optimal — Pastikan aset tercatat, terinventarisasi, dan terdokumentasi jelas — Amankan aset dari kehilangan, penyalahgunaan, atau kerusakan"
+       ]
       },
       {
-       "type": "p",
-       "text": "5. Pengelolaan Sarana Prasarana, Logistik, Inventaris, dan Arsip\n- Kelola fasilitas dan sarana prasarana kantor\n- Atur distribusi serta ketersediaan logistik\n- Kelola inventaris dan administrasi arsip biar tertata",
-       "pre": true
+       "type": "ol",
+       "items": [
+        "Pengelolaan Sarana Prasarana, Logistik, Inventaris, dan Arsip — Kelola fasilitas dan sarana prasarana kantor — Atur distribusi serta ketersediaan logistik — Kelola inventaris dan administrasi arsip biar tertata"
+       ]
       }
      ],
      "children": []
@@ -9303,8 +9314,21 @@
          "text": "Langkah kerja yang disarankan:"
         },
         {
-         "type": "p",
-         "text": "1. Simpan file asli sebagai backup. Jangan pernah membersihkan data langsung di file sumber. 2. Ubah range menjadi tabel: pilih data, tekan Ctrl+T, centang My table has headers. 3. Periksa tipe data tiap kolom: angka, teks, tanggal, atau persentase. Angka yang rata kiri biasanya masih teks. 4. Bersihkan spasi dan karakter tak terlihat dengan kolom bantu:    - =TRIM(A2) menghapus spasi di awal/akhir dan spasi ganda.    - =CLEAN(A2) menghapus karakter non-printable hasil impor.    - =TRIM(CLEAN(A2)) menggabungkan keduanya. 5. Seragamkan kapitalisasi:    - =PROPER(A2) untuk nama orang atau nama kota.    - =UPPER(A2) untuk kode atau singkatan.    - =LOWER(A2) untuk email. 6. Ganti simbol yang tidak konsisten:    - =SUBSTITUTE(A2,\".\",\"\") menghapus titik.    - =SUBSTITUTE(A2,\"-\",\"/\") mengganti pemisah tanggal. 7. Pisahkan kolom gabungan dengan Data > Text to Columns. Pilih Delimited jika ada pemisah seperti koma, titik koma, atau spasi; pilih Fixed width jika posisi karakter tetap. 8. Hapus duplikat dengan Data > Remove Duplicates. Pilih hanya kolom kunci, bukan semua kolom, agar tidak menghapus baris yang sebenarnya berbeda. 9. Standarkan tanggal: pastikan format tanggal konsisten, gunakan Date > Text to Columns atau =DATEVALUE jika perlu. 10. Batasi input baru dengan Data > Data Validation: Whole number, Decimal, List, Date, atau Custom. 11. Cek data kosong dengan =COUNTBLANK(range) dan bandingkan jumlah baris dengan =COUNTA(kolom kunci). 12. Simpan hasil di sheet baru bernama Clean_Data, bukan menimpa sheet mentah."
+         "type": "ol",
+         "items": [
+          "Simpan file asli sebagai backup. Jangan pernah membersihkan data langsung di file sumber.",
+          "Ubah range menjadi tabel: pilih data, tekan Ctrl+T, centang My table has headers.",
+          "Periksa tipe data tiap kolom: angka, teks, tanggal, atau persentase. Angka yang rata kiri biasanya masih teks.",
+          "Bersihkan spasi dan karakter tak terlihat dengan kolom bantu: — =TRIM(A2) menghapus spasi di awal/akhir dan spasi ganda. — =CLEAN(A2) menghapus karakter non-printable hasil impor. — =TRIM(CLEAN(A2)) menggabungkan keduanya.",
+          "Seragamkan kapitalisasi: — =PROPER(A2) untuk nama orang atau nama kota. — =UPPER(A2) untuk kode atau singkatan. — =LOWER(A2) untuk email.",
+          "Ganti simbol yang tidak konsisten: — =SUBSTITUTE(A2,\".\",\"\") menghapus titik. — =SUBSTITUTE(A2,\"-\",\"/\") mengganti pemisah tanggal.",
+          "Pisahkan kolom gabungan dengan Data > Text to Columns. Pilih Delimited jika ada pemisah seperti koma, titik koma, atau spasi; pilih Fixed width jika posisi karakter tetap.",
+          "Hapus duplikat dengan Data > Remove Duplicates. Pilih hanya kolom kunci, bukan semua kolom, agar tidak menghapus baris yang sebenarnya berbeda.",
+          "Standarkan tanggal: pastikan format tanggal konsisten, gunakan Date > Text to Columns atau =DATEVALUE jika perlu.",
+          "Batasi input baru dengan Data > Data Validation: Whole number, Decimal, List, Date, atau Custom.",
+          "Cek data kosong dengan =COUNTBLANK(range) dan bandingkan jumlah baris dengan =COUNTA(kolom kunci).",
+          "Simpan hasil di sheet baru bernama Clean_Data, bukan menimpa sheet mentah."
+         ]
         },
         {
          "type": "p",

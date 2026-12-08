@@ -415,6 +415,23 @@ def classify(text):
         if all(re.match(r"^\d+\.\s+", l.strip()) for l in lines):
             out.append({"type":"ol","items":[re.sub(r"^\d+\.\s+","",l.strip()).strip() for l in lines]})
             continue
+        # Numbered steps with indented sub-bullets: keep them as ordered items
+        # instead of collapsing the whole block into one paragraph.
+        if any(re.match(r"^\d+\.\s+", l.strip()) for l in lines) and all(
+            re.match(r"^\d+\.\s+", l.strip()) or l.strip().startswith("- ") for l in lines
+        ):
+            items=[];cur=None
+            for l in lines:
+                s=l.strip()
+                if re.match(r"^\d+\.\s+",s):
+                    if cur:items.append(cur)
+                    cur=re.sub(r"^\d+\.\s+","",s).strip()
+                elif s.startswith("- "):
+                    if cur:cur+=" — "+s[2:].strip()
+                    else:items.append(s[2:].strip())
+            if cur:items.append(cur)
+            out.append({"type":"ol","items":items})
+            continue
         if any("->" in l for l in lines):
             steps=[x.strip() for x in re.split(r"->", " ".join(lines)) if x.strip()]
             if len(steps)>=2:
