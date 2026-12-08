@@ -89,9 +89,42 @@ GitHub Pages alone is static. Supabase is used for real email auth, remembered d
 
 Raw visit/presence tables are not readable with the publishable key. The browser only reads aggregate and masked views. IP addresses and user agents are stored for internal usage analytics; inform users if that matters for your policy.
 
+## Repository structure
+
+```
+KnowledgeHub/
+├── index.html                  generated standalone app (deployed)
+├── knowledge.json              built knowledge base (source of truth for content)
+├── data.js                     generated browser data
+├── template.html               HTML shell
+├── app.css / app.js            UI and application logic
+├── build.py                    build: sources -> knowledge.json -> index.html
+├── sources/*.txt               original/cleaned session notes
+├── assets/logo.png             embedded Jasa Marga logo
+├── migration/
+│   ├── 1_schema.sql            hub_state
+│   ├── 2_analytics.sql         visits, presence, stats views
+│   ├── 3_auth_devices.sql      profiles, devices, auth-trigger, write lock
+│   └── 4_seed_owner.sql        owner profile seed
+├── scripts/apply_migrations.py applies pending SQL once
+├── .github/workflows/
+│   ├── pages.yml               build + deploy GitHub Pages
+│   └── migrate.yml             apply new migrations automatically
+└── README.md
+```
+
+**Where data is saved**
+- Content source: `sources/*.txt` and `knowledge.json` in the repo.
+- Browser edits: `localStorage` (`jmhub.data.v1`), autosaved before sync.
+- Shared content: Supabase `public.hub_state` row `id='main'`.
+- Login session: browser `localStorage` (`jmhub.auth`), 24-hour lifetime.
+- Devices: Supabase `public.devices` (UUID + IP + user-agent).
+- Visits: `public.hub_visits`, `public.hub_presence`; readable only via masked/aggregate views.
+- Applied migrations: `public.jm_migrations`.
+
 ## Deploy to GitHub Pages
 
-The included workflow `.github/workflows/pages.yml` builds and deploys on every push to `main`.
+The workflow `.github/workflows/pages.yml` builds and deploys on every push to `main` and on manual dispatch.
 
 ```bash
 git init
@@ -101,16 +134,61 @@ gh repo create jm-knowledge-hub --public --source . --push
 gh api -X POST repos/<owner>/jm-knowledge-hub/pages -f build_type=workflow
 ```
 
-Then push again (or run the workflow) and open:
+Open `https://<owner>.github.io/jm-knowledge-hub/`.
 
-`https://<owner>.github.io/jm-knowledge-hub/`
+**Repository variables** (Settings → Secrets and variables → Actions → Variables):
 
-Optional repository variables (Settings → Secrets and variables → Actions → Variables):
+- `SUPABASE_URL` — public project URL.
+- `SUPABASE_ANON_KEY` — publishable/anon key. Safe to expose; it is embedded in the app.
 
-- `SUPABASE_URL`
-- `SUPABASE_ANON_KEY`
+**Repository secret** (Settings → Secrets and variables → Actions → Secrets):
 
-The build embeds these public values into `index.html`. Do **not** add the secret key as a public variable.
+- `SUPABASE_DB_URL` — Postgres pooler URL used only by the migration workflow. Never commit it.
+
+The pages build embeds only `SUPABASE_URL` and `SUPABASE_ANON_KEY`. Never put the `service_role`/secret key in a public variable or in any file.
+
+## Contributing
+
+1. **Fork/branch.** Create a branch such as `feat/add-session` or `fix/dashboard`.
+2. **Edit content, not the generated file.** Change `sources/*.txt`, `build.py`, `app.js`, `app.css`, or `template.html`. Do not hand-edit `index.html`, `knowledge.json`, or `data.js`; they are generated.
+3. **Rebuild and test locally:**
+   ```bash
+   python build.py
+   python -m http.server 8000
+   ```
+   Open `http://localhost:8000/`, unlock, login, and test search, mind map, editing, and print.
+4. **Add a session:** add the cleaned `.txt` to `sources/`, add its metadata to `META` in `build.py` (id, day, number, title, speaker, category, objectives, takeaways, related), then rebuild. The generic cheat sheet is generated automatically.
+5. **Improve the Office cheat sheet:** edit `office_sections` in `build.py`. It is intentionally detailed and stops before programming automation.
+6. **Add a database change:** add a new file `migration/<next-number>_description.sql`. Never edit an already-applied migration. Use `if not exists` / `drop ... if exists` so reruns are safe.
+7. **Do not commit secrets.** Use `.env` locally (ignored) and GitHub Secrets for CI. Never put the database password or service key in `index.html`, `knowledge.json`, `sources/`, or a workflow.
+8. **Commit and open a PR.** The Pages workflow builds the site; the migration workflow applies new SQL. Check the Actions tab before merging.
+
+### Adding a migration
+
+- Files are applied in numeric order: `5_add_x.sql`, `6_add_y.sql`, etc.
+- The runner records each filename in `public.jm_migrations`. Applied files are skipped; new files are applied.
+- The workflow triggers on any change under `migration/`, `scripts/apply_migrations.py`, or the workflow file.
+- Manual run:
+  ```bash
+  SUPABASE_DB_URL="postgresql://..." python scripts/apply_migrations.py
+  ```
+- The connection string must use the **pooler** host (port `6543`), the `postgres.<project-ref>` user, and a URL-encoded password.
+- If the migration workflow fails, the database transaction for that file is rolled back. Fix the SQL in a new migration; do not rewrite history.
+
+### Changing app code
+
+- `app.js` handles views, search, editor, mind map, auth, analytics, and Supabase sync.
+- `app.css` handles layout, themes, print, and mobile.
+- `template.html` is the shell; placeholders are filled by `build.py`.
+- Run `node --check app.js` before committing.
+- `build.py` requires Python 3 and no external packages for the static build.
+
+### Content rules
+
+- Preserve names, numbers, acronyms, and source references.
+- Do not invent missing facts; mark uncertain items as needing confirmation.
+- Keep the tone consistent with the existing notes.
+- Rebuild after every content change; the Pages workflow deploys the generated `index.html`.
 
 ## Rebuild locally
 
@@ -122,7 +200,7 @@ python build.py
 
 ## Source inventory
 
-22 text files from `C:\Users\Yan\Downloads\M`, copied into `sources/`:
+23 text files in `sources/` (22 Kejasamargaan + 1 Microsoft Office syllabus):
 
 - Day 1: 1 file, split into 4 sessions (STO, Dirut, CCO, CPP).
 - Day 2: 6 sessions (Concession, JTT, TPD, JMRB, NCB, IT).
