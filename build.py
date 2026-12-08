@@ -872,7 +872,7 @@ def build():
     for s in ordered:
       if s["id"]=="d6-1":
         cheatsheets.append({"id":"cs-"+s["id"],"sessionId":s["id"],"title":s["title"],
-          "subtitle":"Cheat sheet detail Excel & Word Intermediate (tanpa VBA)",
+          "subtitle":"Cheat sheet detail Excel & Word Intermediate",
           "sections":office_sections})
         continue
       txt=json.dumps(s,ensure_ascii=False).lower()
