@@ -1015,6 +1015,7 @@ async function authInit(){
     const at=p.get("access_token"),rt=p.get("refresh_token");
     if(at){authSave({access_token:at,refresh_token:rt,expires_in:Number(p.get("expires_in")||3600)},p.get("email")||"",p.get("user_id")||"",true);history.replaceState(null,"",location.pathname+location.search)}
   }
+  if(state.auth&&!state.auth.started_at){state.auth.started_at=Date.now();setStore("jmhub.auth",state.auth)}
   if(state.auth&&sessionExpired()){state.auth=null;state.remote.token="";try{localStorage.removeItem("jmhub.auth")}catch(e){}}
   await authRefreshIfNeeded();
   if(state.auth){state.remote.token=state.auth.access_token;await loadProfile();await registerDevice()}

@@ -62,7 +62,7 @@ GitHub Pages alone is static. Supabase is used for real email auth, remembered d
 1. Create a Supabase project.
 2. Run the SQL migrations in order: `migration/1_schema.sql`, `migration/2_analytics.sql`, `migration/3_auth_devices.sql`, then `migration/4_seed_owner.sql`.
 3. Set the public config at build time with repository variables `SUPABASE_URL` and `SUPABASE_ANON_KEY`. The site embeds only the publishable key.
-4. Owner account: `pepsimanps4@gmail.com`. Login supports **magic link** and **password**. Sessions and a device ID are remembered in the browser; IP/user-agent are stored in `devices`.
+4. Owner account: `pepsimanps4@gmail.com`. Login supports **magic link** and **password**. A session lasts **24 hours**; the access token refreshes automatically each hour, so the user only needs a magic link once per 24 hours. Device ID is remembered; IP/user-agent are stored in `devices`. Set the Supabase **Site URL** and redirect allowlist to `https://mobs3288.github.io/jm-knowledge-hub/` or magic links fall back to `localhost:3000`.
 5. Only authenticated users can edit and push to the shared row. Visitors can read.
 6. The app pulls the remote row on load, polls every 8 seconds, and pushes after local saves. Conflicts are last-write-wins.
 
