@@ -577,7 +577,7 @@ function viewSessions(q){
   const days=[...new Set(shown.map(s=>s.day))].sort((a,b)=>a-b);
   const tab=(k,label,n)=>`<a class="chip ${filter===k?"cat":""}" ${filter===k?'aria-current="true"':""} href="#/sessions${k?"?status="+k:""}">${label} <b>${n}</b></a>`;
   return `<div class="breadcrumb">Knowledge Hub / Semua sesi</div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h1 style="margin:0">Semua sesi</h1><button class="btn primary" data-act="new-session">+ Sesi baru</button></div>
-  <p class="muted">${sessions().length} sesi dari Day 1 sampai Day 5 plus Pelatihan Microsoft Office. Klik untuk membuka materi lengkap.</p>
+  <p class="muted">${sessions().length} sesi dari Day 1 sampai Day 5 plus Pelatihan Microsoft Office, diperkaya pendalaman Modul JET Roadster 2026. Klik untuk membuka materi lengkap.</p>
   <nav class="chips filters" aria-label="Filter status">${tab("","Semua",sessions().length)}${Object.entries(STATUS).map(([k,l])=>tab(k,l,count(k))).join("")}</nav>
   ${shown.length?"":`<div class="empty"><b>Tidak ada sesi berstatus ${STATUS[filter]}</b><div><a href="#/sessions">Tampilkan semua sesi</a></div></div>`}
   ${days.map(d=>{

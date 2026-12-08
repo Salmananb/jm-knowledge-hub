@@ -261,6 +261,47 @@ META = {
   related=["d3-1","d2-6"]),
 }
 
+# JET Roadster visual module: only B-G deepening sections are attached to the
+# matching sessions, so the original session notes are not duplicated.
+MODUL_FILE = "Modul Kejasamargaan JET Roadster 2026.txt"
+MODUL_SECTION_LABELS = {
+  "B": "Penjelasan tambahan per topik",
+  "C": "Studi kasus pembelajaran (ilustrasi)",
+  "D": "Latihan pemahaman dan jawaban",
+  "E": "Visualisasi dan langkah kerja",
+  "F": "Panduan praktik dan latihan tambahan",
+  "G": "Laboratorium visual",
+}
+# Chapter -> (existing session, extra topic title). Only the deepening sections
+# B-G are added so the original session notes are not duplicated.
+MODUL_MAP = {
+  "01": ("d1-4", "Pendalaman Modul JET 2026 — gambaran umum & arah bisnis"),
+  "02": ("d1-3", "Pendalaman Modul JET 2026 — Corporate Communication, ESG & TJSL"),
+  "03": ("d1-1", "Pendalaman Modul JET 2026 — STO"),
+  "04": ("d2-1", "Pendalaman Modul JET 2026 — bisnis konsesi"),
+  "05": ("d2-2", "Pendalaman Modul JET 2026 — JTT"),
+  "06": ("d2-3", "Pendalaman Modul JET 2026 — TPD"),
+  "07": ("d2-4", "Pendalaman Modul JET 2026 — JMRB"),
+  "08": ("d2-5", "Pendalaman Modul JET 2026 — NCB"),
+  "09": ("d2-6", "Pendalaman Modul JET 2026 — IT"),
+  "10": ("d3-1", "Pendalaman Modul JET 2026 — JMLI"),
+  "11": ("d3-2", "Pendalaman Modul JET 2026 — Direktorat Operasi"),
+  "12": ("d3-3", "Pendalaman Modul JET 2026 — ATA"),
+  "13": ("d3-4", "Pendalaman Modul JET 2026 — OMM"),
+  "14": ("d3-5", "Pendalaman Modul JET 2026 — JMTO"),
+  "15": ("d3-6", "Pendalaman Modul JET 2026 — JMTM"),
+  "16": ("d4-1", "Pendalaman Modul JET 2026 — karier & kepemimpinan"),
+  "17": ("d4-2", "Pendalaman Modul JET 2026 — RQHSE"),
+  "18": ("d4-3", "Pendalaman Modul JET 2026 — Human Capital & budaya kerja"),
+  "19": ("d4-4", "Pendalaman Modul JET 2026 — Customer Experience"),
+  "20": ("d4-5", "Pendalaman Modul JET 2026 — Corporate Finance"),
+  "21": ("d5-1", "Pendalaman Modul JET 2026 — Human Capital System"),
+  "22": ("d5-2", "Pendalaman Modul JET 2026 — Human Capital Services"),
+  "23": ("d5-3", "Pendalaman Modul JET 2026 — PFA"),
+  "24": ("d5-4", "Pendalaman Modul JET 2026 — Legal & Compliance"),
+  "25": ("d3-1", "Beasiswa & Learning Development — pendalaman Modul JET 2026"),
+}
+
 # Day 1 is one raw file with several speakers; split it into sessions.
 DAY1 = [
  dict(meta=dict(
@@ -406,11 +447,13 @@ def join_blocks(bs):
 
 def classify(text):
     out=[]
+    def is_bullet(s):
+        return s.startswith("- ") or s.startswith("• ")
     for b in blocks_of(text):
         lines=[l.rstrip() for l in b.split("\n") if l.strip()]
         if not lines: continue
-        if all(l.strip().startswith("- ") for l in lines):
-            out.append({"type":"ul","items":[l.strip()[2:].strip() for l in lines]})
+        if all(is_bullet(l.strip()) for l in lines):
+            out.append({"type":"ul","items":[re.sub(r"^[-•]\s+","",l.strip()).strip() for l in lines]})
             continue
         if all(re.match(r"^\d+\.\s+", l.strip()) for l in lines):
             out.append({"type":"ol","items":[re.sub(r"^\d+\.\s+","",l.strip()).strip() for l in lines]})
@@ -418,7 +461,7 @@ def classify(text):
         # Numbered steps with indented sub-bullets: keep them as ordered items
         # instead of collapsing the whole block into one paragraph.
         if any(re.match(r"^\d+\.\s+", l.strip()) for l in lines) and all(
-            re.match(r"^\d+\.\s+", l.strip()) or l.strip().startswith("- ") for l in lines
+            re.match(r"^\d+\.\s+", l.strip()) or is_bullet(l.strip()) for l in lines
         ):
             items=[];cur=None
             for l in lines:
@@ -426,14 +469,14 @@ def classify(text):
                 if re.match(r"^\d+\.\s+",s):
                     if cur:items.append(cur)
                     cur=re.sub(r"^\d+\.\s+","",s).strip()
-                elif s.startswith("- "):
-                    if cur:cur+=" — "+s[2:].strip()
-                    else:items.append(s[2:].strip())
+                elif is_bullet(s):
+                    if cur:cur+=" — "+re.sub(r"^[-•]\s+","",s).strip()
+                    else:items.append(re.sub(r"^[-•]\s+","",s).strip())
             if cur:items.append(cur)
             out.append({"type":"ol","items":items})
             continue
-        if any("->" in l for l in lines):
-            steps=[x.strip() for x in re.split(r"->", " ".join(lines)) if x.strip()]
+        if any("->" in l or "→" in l for l in lines):
+            steps=[x.strip() for x in re.split(r"->|→", " ".join(lines)) if x.strip()]
             if len(steps)>=2:
                 out.append({"type":"flow","steps":steps}); continue
         if len(lines)>=2 and sum(1 for l in lines if re.search(r"\S\s{2,}\S", l))>=max(2,len(lines)-1):
@@ -449,6 +492,61 @@ def classify(text):
             out.append({"type":"p","text":"\n".join(lines),"pre":True}); continue
         out.append({"type":"p","text":" ".join(lines)})
     return out
+
+def modul_chapters(text):
+    """Split the JET Roadster visual module into BAB chapters and A-G sections."""
+    matches = list(re.finditer(r"(?m)^(\d+)\. BAB (\d+) - (.+)$", text))
+    chapters = {}
+    for i, m in enumerate(matches):
+        end = matches[i+1].start() if i+1 < len(matches) else len(text)
+        body = text[m.end():end]
+        parts = re.split(r"(?m)^([A-G])\. .*$", body)
+        sections = {}
+        for j in range(1, len(parts), 2):
+            letter = parts[j]
+            content = parts[j+1].strip()
+            if content:
+                sections[letter] = content
+        chapters[m.group(2)] = {"title": m.group(3).strip(), "sections": sections}
+    return chapters
+
+def enrich_with_modul(sessions, path):
+    """Attach the module's deepening sections (B-G) to the matching session."""
+    text = open(path, encoding="utf-8").read()
+    chapters = modul_chapters(text)
+    by_id = {s["id"]: s for s in sessions}
+    added = 0
+    for num, (sid, topic_title) in MODUL_MAP.items():
+        ch = chapters.get(num)
+        s = by_id.get(sid)
+        if not ch or not s:
+            continue
+        children = []
+        for letter in "BCDEFG":
+            ctext = ch["sections"].get(letter)
+            if not ctext:
+                continue
+            children.append({
+                "id": f"{sid}-modul{num}-{letter.lower()}",
+                "title": MODUL_SECTION_LABELS[letter],
+                "content": ctext,
+                "blocks": classify(ctext),
+                "children": [],
+            })
+        if not children:
+            continue
+        intro = ("Materi pendalaman dari Modul Kejasamargaan JET Roadster 2026 "
+                 "(bagian B–G). Bagian inti sesi tetap di atas; bagian ini menambahkan "
+                 "penjelasan, studi kasus, latihan, panduan praktik, dan laboratorium visual.")
+        s["topics"].append({
+            "id": f"{sid}-modul{num}",
+            "title": topic_title,
+            "content": intro,
+            "blocks": [{"type": "p", "text": intro}],
+            "children": children,
+        })
+        added += 1
+    return chapters, added
 
 ORG = {
  ("d1-1","Penjelasan oleh STO Group"): {"label":"Struktur STO","nodes":[
@@ -666,6 +764,7 @@ def build():
     sessions=[]; sources=[]
     for fn in sorted(os.listdir(SRC)):
         if not fn.lower().endswith(".txt"): continue
+        if fn == MODUL_FILE: continue
         path=os.path.join(SRC,fn)
         text=open(path,encoding="utf-8").read()
         blocks=blocks_of(text)
@@ -699,6 +798,14 @@ def build():
     for d in byday: byday[d].sort(key=lambda x:(x["number"] or 0))
     ordered=[]
     for d in sorted(byday): ordered.extend(byday[d])
+
+    modul_path=os.path.join(SRC,MODUL_FILE)
+    if os.path.isfile(modul_path):
+        chapters, modul_added = enrich_with_modul(ordered, modul_path)
+        sources.append({"file":MODUL_FILE,"sessionId":"multiple",
+                        "bytes":os.path.getsize(modul_path),
+                        "modified":datetime.fromtimestamp(os.path.getmtime(modul_path)).strftime("%Y-%m-%d %H:%M")})
+        print(f"modul: {len(chapters)} bab, {modul_added} sesi diperkaya")
 
     glossary=[
       ("RJPP","Rencana Jangka Panjang Perusahaan; dasar penyusunan RSTI dan RKAP."),
@@ -766,6 +873,27 @@ def build():
       ("I2RI","Indonesia Infrastructure Research and Innovation Institute."),
       ("KIK-EBA","Kontrak Investasi Kolektif Efek Beragun Aset."),
       ("MTN","Medium Term Notes; surat utang jangka menengah."),
+      ("PPJT","Perjanjian Pengusahaan Jalan Tol; dasar hak dan kewajiban pengusahaan jalan tol."),
+      ("CAPEX","Capital Expenditure; belanja modal untuk aset jangka panjang."),
+      ("OPEX","Operational Expenditure; biaya operasional rutin."),
+      ("IRR","Internal Rate of Return; tingkat pengembalian internal suatu investasi."),
+      ("DSCR","Debt Service Coverage Ratio; kemampuan arus kas menutup pembayaran utang."),
+      ("SROI","Social Return on Investment; nilai manfaat sosial dibandingkan investasi."),
+      ("PoC","Proof of Concept; pembuktian awal bahwa suatu solusi layak diuji."),
+      ("RASCI","Responsible, Accountable, Support, Consulted, Informed; matriks peran dalam proses."),
+      ("RCM","Risk Control Matrix; matriks yang menghubungkan risiko dengan kontrol."),
+      ("SIT","System Integration Testing; pengujian integrasi antar sistem."),
+      ("UAT","User Acceptance Testing; pengujian penerimaan oleh pengguna."),
+      ("RTO","Recovery Time Objective; sasaran waktu pemulihan layanan."),
+      ("RPO","Recovery Point Objective; batas data yang boleh hilang saat pemulihan."),
+      ("OBU","On Board Unit; perangkat di kendaraan untuk transaksi tol elektronik."),
+      ("IRI","International Roughness Index; indikator kerataan permukaan jalan."),
+      ("PCI","Pavement Condition Index; indeks kondisi perkerasan jalan."),
+      ("FWD","Falling Weight Deflectometer; alat pengukur lendutan struktur perkerasan."),
+      ("SFC","Side Force Coefficient; koefisien gesekan permukaan jalan."),
+      ("HCD","Human Capital Development; pengembangan kapabilitas dan talenta."),
+      ("HCS","Human Capital Services; layanan administrasi dan kesejahteraan karyawan."),
+      ("SoD","Segregation of Duties; pemisahan tugas untuk mengurangi risiko penyalahgunaan."),
     ]
     glossary=[{"term":t,"definition":d} for t,d in glossary]
 
@@ -917,9 +1045,14 @@ def build():
       terms=[g for g in glossary if g["term"].lower() in txt][:10]
       overview=(s.get("overview") or (s["topics"][0].get("content","") if s.get("topics") else "")).strip()
       rows=[]
-      for t in s.get("topics",[])[:10]:
+      for t in s.get("topics",[]):
+        if len(rows)>=24: break
         snippet=(t.get("content") or " ".join(b.get("text","") for b in t.get("blocks",[]))).strip().replace("\n"," ")
         rows.append([t["title"], (snippet[:220]+"…") if len(snippet)>220 else snippet])
+        for c in t.get("children",[]):
+          if len(rows)>=24: break
+          csnippet=(c.get("content") or " ".join(b.get("text","") for b in c.get("blocks",[]))).strip().replace("\n"," ")
+          rows.append(["↳ "+c["title"], (csnippet[:220]+"…") if len(csnippet)>220 else csnippet])
       flows=[]
       for t in s.get("topics",[]):
         for b in t.get("blocks",[]):

@@ -126,6 +126,7 @@ KnowledgeHub/
 │   ├── 8_open_edit.sql         temporary open editing
 │   └── 9_quiz.sql              quiz bank, attempts, editor RPC
 ├── scripts/apply_migrations.py applies pending SQL once
+├── scripts/publish_state.py    push knowledge.json into Supabase hub_state
 ├── .github/workflows/
 │   ├── pages.yml               build + deploy GitHub Pages
 │   └── migrate.yml             apply new migrations automatically
@@ -219,9 +220,17 @@ python build.py
 
 `build.py` reads `sources/*.txt`, regenerates `knowledge.json`, `data.js`, and the standalone `index.html` using `template.html`, `app.css`, and `app.js`. The logo lives in `assets/logo.png`.
 
+If the app is connected to Supabase, the deployed HTML is only the shell. Publish the rebuilt content to the live `hub_state` row as well:
+
+```bash
+SUPABASE_DB_URL="postgresql://..." python scripts/publish_state.py
+```
+
+Otherwise the browser keeps showing the previous shared content even though `knowledge.json` changed.
+
 ## Source inventory
 
-23 text files in `sources/` (22 Kejasamargaan + 1 Microsoft Office syllabus):
+24 text files in `sources/` (22 Kejasamargaan + 1 Microsoft Office + 1 Modul JET Roadster 2026):
 
 - Day 1: 1 file, split into 4 sessions (STO, Dirut, CCO, CPP).
 - Day 2: 6 sessions (Concession, JTT, TPD, JMRB, NCB, IT).
@@ -229,6 +238,7 @@ python build.py
 - Day 4: 5 sessions (Keuangan/Risiko, RQHSE, HC & 7 Habits, CX, CFI).
 - Day 5: 4 sessions (HCD, HCS, PFA, Legal & Compliance).
 - Program tambahan: Microsoft Office Intermediate (Excel & Word, tanpa VBA).
+- Pengayaan: Modul Kejasamargaan JET Roadster 2026 (116 halaman, 25 bab + sintesis). Bagian B–G (penjelasan tambahan, studi kasus, latihan, visualisasi, panduan praktik, laboratorium visual) ditempelkan sebagai topik **Pendalaman Modul JET 2026** di sesi yang sesuai; tidak membuat sesi/modul terpisah dan tidak menggandakan materi inti.
 
 ## Known limitations
 
@@ -236,4 +246,4 @@ python build.py
 - Some source details are marked as needing confirmation (e.g. 0,33 mm pavement friction, the fourth ICOFR step, Riksa Prakoso's attribution, AJP/JRB names).
 - Dates exist only where the source stated them.
 - Local edits are per browser. Shared editing requires Supabase or a future backend.
-- The app has no server-side search index; search runs in the browser over ~18k words.
+- The app has no server-side search index; search runs in the browser over ~42k words.
