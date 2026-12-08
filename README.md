@@ -64,8 +64,8 @@ If browser storage is blocked (private mode / policy), the app still runs but ch
 GitHub Pages alone is static. Supabase is used for real email auth, remembered devices, and the shared knowledge row (`public.hub_state.id = 'main'`).
 
 1. Create a Supabase project.
-2. Run the SQL migrations in order: `migration/1_schema.sql` through `migration/9_quiz.sql` (or use the migration workflow).
-3. Migration `9_quiz.sql` creates and seeds the quiz question bank and RPC functions. No SQL file should live outside `migration/`.
+2. Run the SQL migrations in order: `migration/1_schema.sql` through `migration/10_quiz_upgrade.sql` (or use the migration workflow).
+3. `9_quiz.sql` and `10_quiz_upgrade.sql` create and seed the quiz question bank and RPC functions. No SQL file should live outside `migration/`.
 4. Set the public config at build time with repository variables `SUPABASE_URL` and `SUPABASE_ANON_KEY`. The site embeds only the publishable key.
 5. Owner account: `pepsimanps4@gmail.com`. Login supports **magic link** and **password**. A session lasts **24 hours**; the access token refreshes automatically each hour, so the user only needs a magic link once per 24 hours. Device ID is remembered; IP/user-agent are stored in `devices`. Set the Supabase **Site URL** and redirect allowlist to `https://mobs3288.github.io/jm-knowledge-hub/` or magic links fall back to `localhost:3000`.
 6. **Temporary mode:** passphrase grants full edit; `hub_state` insert/update currently allow the publishable key (migration 8). Email login is optional. To re-enable authenticated-only editing, apply a new migration that restores `to authenticated` policies and revoke anon writes.
@@ -73,12 +73,27 @@ GitHub Pages alone is static. Supabase is used for real email auth, remembered d
 
 ### Quiz
 
-The **Quiz** page loads questions from Supabase without exposing answer keys during the quiz. The overall quiz selects one random question per learning session (25 questions); a session quiz selects 10 random questions. Every attempt is saved, including the score and answer review. Users register a JET number with a separate 10–72 character password on their first attempt, then use both values to view all attempts for that number. The database stores a bcrypt hash of the password, not the password itself. Forgotten passwords cannot currently be reset.
+The **Quiz** page loads questions from Supabase. The bank holds 490 questions in 26 sessions. The overall quiz picks one random question from each Day 1–5 session (25 questions); a session quiz picks 10, including the Microsoft Office session. Each session page ends with a `Latihan quiz sesi ini` button.
 
-1. Run (or rerun when upgrading) `migration/9_quiz.sql` in the Supabase **SQL Editor** to create/seed the question bank and install quiz, result-history, and editor RPC functions.
-2. Configure `SUPABASE_URL` and `SUPABASE_ANON_KEY` as for the shared knowledge base. The local app reads the same saved Supabase connection from **Data & pengaturan**.
-3. Open **Quiz**, enter a JET number and password, choose all sessions or one session, and start. Use **Riwayat** to view all saved attempts after re-entering those credentials.
-4. **Edit Quiz** is intentionally public, as requested: any visitor can add, edit, deactivate, or delete questions, and can view the answer keys in the editor. Edits affect the shared bank immediately. RPC validation prevents reducing a session below 10 active questions or 4 distinct correct answers, but it does not prevent vandalism or preserve quiz secrecy. If public editing is no longer desired, restrict the editor RPCs to authenticated users before deployment.
+There are two modes:
+
+- **Latihan** (practice): no JET number. Each answer is checked on its own and shows the correct answer, an explanation, the source, and a `Pelajari lagi` link to the material. Nothing is stored.
+- **Ujian** (exam): answer keys are not sent until you submit. Blank answers are allowed after a confirmation and count as wrong. Every attempt is saved with its score and review. Users register a JET number with a separate 10–72 character password on their first attempt, then use both values to view all attempts for that number. The database stores a bcrypt hash of the password, not the password itself. Forgotten passwords cannot currently be reset.
+
+In both modes: question numbers show what is answered, keys `1`–`4` pick an option, `Enter` continues, and the result page lists the score per session.
+
+Database:
+
+- `migration/9_quiz.sql` creates the tables, the first 375 questions, and the quiz, history, and editor RPC functions.
+- `migration/10_quiz_upgrade.sql` adds curated wrong answers (`quiz_questions.distractors`), scenario and Office questions, `check_quiz_answer` for practice mode, distractor support in the editor, and corrects the BX and MX answer keys. It adds to the schema without removing anything and can be run again.
+- **Merging to `main` applies new migration files to the production database automatically** (`.github/workflows/migrate.yml`). The Pages deploy runs in parallel, so until the migration finishes, practice mode reports that it is not available and the Office quiz is refused.
+- After `10_quiz_upgrade.sql` has been applied, put further changes in a new file. Rerunning it brings back seed questions deleted in the editor and refills distractors that were emptied. Rerunning `9_quiz.sql` restores the older `get_quiz_questions`; run `10` again afterwards.
+
+Using it:
+
+1. Configure `SUPABASE_URL` and `SUPABASE_ANON_KEY` as for the shared knowledge base. The local app reads the same saved Supabase connection from **Data & pengaturan**.
+2. Open **Quiz**, choose a mode and a scope, and start. Use **Riwayat** to view saved exam attempts after re-entering the JET number and password.
+3. **Edit Quiz** is intentionally public, as requested: any visitor can add, edit, deactivate, or delete questions, and can view the answer keys in the editor. Wrong answers can be edited (3–6, one per line, or empty to reuse other answers of the session); changing the correct answer without new ones clears them. Edits affect the shared bank immediately. RPC validation prevents reducing a session below 10 active questions or 4 distinct correct answers, but it does not prevent vandalism or preserve quiz secrecy. If public editing is no longer desired, restrict the editor RPCs to authenticated users before deployment.
 
 The browser only sends and receives quiz data through scoped RPC functions; direct table access is revoked and RLS remains enabled. A JET number is not independently verified, so the first successful quiz submission claims that number and sets its password. Use only a JET number you are authorized to use. Never use a `service_role` or secret key in this static app.
 
@@ -124,9 +139,11 @@ KnowledgeHub/
 │   ├── 6_editor_role.sql       every non-owner is an editor
 │   ├── 7_public_read.sql       passphrase-only read access
 │   ├── 8_open_edit.sql         temporary open editing
-│   └── 9_quiz.sql              quiz bank, attempts, editor RPC
+│   ├── 9_quiz.sql              quiz bank, attempts, editor RPC
+│   └── 10_quiz_upgrade.sql     distractors, practice check, more questions
 ├── scripts/apply_migrations.py applies pending SQL once
 ├── scripts/publish_state.py    push knowledge.json into Supabase hub_state
+├── tests/                      dependency-free checks (XSS, editor round trip)
 ├── .github/workflows/
 │   ├── pages.yml               build + deploy GitHub Pages
 │   └── migrate.yml             apply new migrations automatically
@@ -196,6 +213,14 @@ The pages build embeds only `SUPABASE_URL` and `SUPABASE_ANON_KEY`. Never put th
   ```
 - The connection string must use the **pooler** host (port `6543`), the `postgres.<project-ref>` user, and a URL-encoded password.
 - If the migration workflow fails, the database transaction for that file is rolled back. Fix the SQL in a new migration; do not rewrite history.
+
+### Testing without the production database
+
+The committed `index.html`, `knowledge.json`, and `data.js` carry the production Supabase config. **Do not open the committed `index.html` to try changes**, and do not run `scripts/apply_migrations.py` or `scripts/publish_state.py` against production.
+
+- Checks that need no database: `node --check app.js`, `node tests/xss-check.js`, `node tests/editor-check.js`.
+- UI without Supabase: build in a **copy** of the repository with `SUPABASE_URL` and `SUPABASE_ANON_KEY` unset (`python build.py`), then serve it (`python -m http.server 8000`). The content is embedded and nothing is sent to production. Use a private window, because a connection saved earlier in **Data & pengaturan** is reused. Do not commit the files this build rewrites.
+- Quiz and migrations: use a separate Supabase test project (or any disposable Postgres for the SQL). Apply `migration/1` through `10` there, apply them a second time to check reruns, then enter the test URL and publishable key in **Data & pengaturan** of the copy above.
 
 ### Changing app code
 
