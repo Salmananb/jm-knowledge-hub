@@ -3,7 +3,7 @@
   "title": "Jasa Marga Knowledge Hub",
   "subtitle": "Corporate Learning Knowledge Platform",
   "version": "1.0.0",
-  "builtAt": "2026-12-08T19:00:37.034945",
+  "builtAt": "2026-12-08T19:02:16.431080",
   "description": "Knowledge hub dari 23 catatan sesi Kejasamargaan Day 1–Day 5.",
   "sourceCount": 23,
   "supabase": {
@@ -12769,7 +12769,7 @@
      "heading": "Batas materi ini",
      "type": "ul",
      "items": [
-      "Sesi ini berhenti sebelum VBA/Macro.",
+      "Sesi ini berhenti sebelum bagian otomatisasi pemrograman.",
       "Fokus Excel: data cleaning, logika, lookup, Pivot, forecasting, dashboard.",
       "Fokus Word: formatting, dokumen profesional, daftar/tabel, Mail Merge, kolaborasi."
      ]

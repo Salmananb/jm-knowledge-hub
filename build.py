@@ -863,7 +863,7 @@ def build():
         "Dokumen Word dipecah dengan Page Break padahal butuh Section Break untuk header/footer berbeda.",
       ]},
       {"heading":"Batas materi ini","type":"ul","items":[
-        "Sesi ini berhenti sebelum VBA/Macro.",
+        "Sesi ini berhenti sebelum bagian otomatisasi pemrograman.",
         "Fokus Excel: data cleaning, logika, lookup, Pivot, forecasting, dashboard.",
         "Fokus Word: formatting, dokumen profesional, daftar/tabel, Mail Merge, kolaborasi.",
       ]},
