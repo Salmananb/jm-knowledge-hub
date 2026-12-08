@@ -75,3 +75,5 @@ create policy "hub_state_update"
   on public.hub_state for update to authenticated using (true) with check (true);
 
 revoke insert, update on public.hub_state from anon;
+
+-- Checksum detection: applying an update to an already-applied migration now logs UPDATE and re-applies it.
