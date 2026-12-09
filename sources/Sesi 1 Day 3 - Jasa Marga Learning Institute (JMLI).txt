@@ -4,25 +4,25 @@ Narasumber: Bu Safitri dan Bu Vika (Learning Experience Department Head)
 
 1. Tugas utama JMLI Group
 
-JMLI itu urusan pengembangan SDM JM. Mulai dari naikin kompetensi, jalur karier, sampai pemenuhan kebutuhan SDM perusahaan.
+JMLI menangani pengembangan SDM JM, mulai dari peningkatan kompetensi, jalur karier, sampai pemenuhan kebutuhan SDM perusahaan.
 
 Ruang lingkupnya:
 
-- Learning: jalanin program pembelajaran dan pengembangan kompetensi karyawan sesuai kebutuhan perusahaan
-- Beasiswa: kelola program pendidikan lanjutan buat karyawan, mendukung peningkatan kompetensi dan keahlian
+- Learning: menjalankan program pembelajaran dan pengembangan kompetensi karyawan sesuai kebutuhan perusahaan
+- Beasiswa: mengelola program pendidikan lanjutan untuk karyawan, mendukung peningkatan kompetensi dan keahlian
 - Asesmen: penilaian kompetensi, bagian dari evaluasi dan pengembangan karyawan
-- Rekrutmen: bantu pemenuhan kebutuhan SDM lewat proses rekrutmen
-- Learning Journey Jet Roadster: perjalanan belajar karyawan yang terstruktur lewat program pengembangan
-- JM Click Enhancement: kembangkan dan tingkatkan platform JM Click buat kebutuhan learning dan pengembangan SDM
-- Magang: kelola program magang, sekalian bentuk pengembangan talenta dan pengenalan lingkungan kerja JM
+- Rekrutmen: membantu pemenuhan kebutuhan SDM melalui proses rekrutmen
+- Learning Journey Jet Roadster: perjalanan belajar karyawan yang terstruktur melalui program pengembangan
+- JM Click Enhancement: mengembangkan dan meningkatkan platform JM Click untuk kebutuhan learning dan pengembangan SDM
+- Magang: mengelola program magang, sekaligus bentuk pengembangan talenta dan pengenalan lingkungan kerja JM
 
 2. Learning & Development Program
 
 Tiga kategori utama:
 
-- Primary Program: pembelajaran utama, buat kompetensi dasar dan kompetensi yang dipakai di kerjaan
-- Booster Program: program tambahan buat memperkuat dan naikin kompetensi yang sudah dimiliki karyawan
-- Improvement Program: fokus naikin kemampuan dan perbaikan kompetensi, supaya karyawan bisa mengikuti kebutuhan dan perkembangan perusahaan
+- Primary Program: pembelajaran utama, untuk kompetensi dasar dan kompetensi yang digunakan di pekerjaan
+- Booster Program: program tambahan untuk memperkuat dan meningkatkan kompetensi yang sudah dimiliki karyawan
+- Improvement Program: fokus meningkatkan kemampuan dan perbaikan kompetensi, agar karyawan dapat mengikuti kebutuhan dan perkembangan perusahaan
 
 Ketiganya jalan berkelanjutan.
 
@@ -30,11 +30,11 @@ Ketiganya jalan berkelanjutan.
 
 "Mendorong peningkatan manfaat yang berkelanjutan bagi masyarakat."
 
-Visi ini jadi salah satu arah perusahaan dalam bisnis dan pengembangan organisasi. Pengembangan kompetensi SDM masuk juga di situ, biar kapabilitasnya sesuai buat capai visi itu.
+Visi ini menjadi salah satu arah perusahaan dalam bisnis dan pengembangan organisasi. Pengembangan kompetensi SDM juga termasuk di dalamnya, agar kapabilitas SDM sesuai untuk mencapai visi tersebut.
 
 4. Learning Need Analysis (LNA)
 
-Intinya cari kesenjangan antara kompetensi yang dimiliki sekarang sama kompetensi yang dibutuhkan.
+Intinya mencari kesenjangan antara kompetensi yang dimiliki saat ini dan kompetensi yang dibutuhkan.
 
 Tiga tingkatan:
 
@@ -42,19 +42,19 @@ Tiga tingkatan:
 - Unit: kesenjangan di tiap unit kerja, dilihat dari fungsi, tanggung jawab, dan kebutuhan operasional unit itu
 - Individual: kesenjangan di tiap karyawan, dilihat dari posisi, tanggung jawab pekerjaan, dan kemampuan yang dimiliki
 
-Hasil LNA jadi dasar pilih program pembelajaran. Jadi tidak cuma umum, tapi juga lihat kebutuhan spesifik perusahaan, unit kerja, dan individu.
+Hasil LNA menjadi dasar pemilihan program pembelajaran. Dengan demikian, program tidak hanya bersifat umum, tetapi juga mempertimbangkan kebutuhan spesifik perusahaan, unit kerja, dan individu.
 
 5. Learning Academy
 
 Dikelompokkan berdasarkan bidang kompetensi dan kebutuhan perusahaan. Limanya:
 
 - Project Development: pengelolaan, perencanaan, dan pelaksanaan proyek
-- Leadership Development: kepemimpinan, kelola tim, ambil keputusan, manajemen organisasi
+- Leadership Development: kepemimpinan, mengelola tim, mengambil keputusan, manajemen organisasi
 - Business Support: kompetensi yang mendukung kegiatan bisnis dan fungsi pendukung perusahaan
-- Technological Innovation: teknologi dan inovasi buat transformasi dan naikin kapabilitas perusahaan
+- Technological Innovation: teknologi dan inovasi untuk transformasi dan meningkatkan kapabilitas perusahaan
 - Operational Services: kegiatan operasional dan pelayanan perusahaan
 
-Pembagian ini bikin program bisa disesuaikan dengan bidang pekerjaan dan kompetensi tiap fungsi organisasi.
+Pembagian ini membuat program dapat disesuaikan dengan bidang pekerjaan dan kompetensi tiap fungsi organisasi.
 
 6. Competency-Based Curriculum
 
@@ -64,7 +64,7 @@ Prinsipnya:
 
 "Learn today, grow competency, advance your career tomorrow."
 
-Belajar tidak cuma nambah pengetahuan, tapi naikin kompetensi yang bisa dipakai di kerjaan dan bantu jalur karier karyawan.
+Belajar tidak hanya menambah pengetahuan, tetapi meningkatkan kompetensi yang dapat digunakan di pekerjaan dan membantu jalur karier karyawan.
 
 Kaitannya dengan kebutuhan pekerjaan, jenjang jabatan, dan kebutuhan pengembangan SDM perusahaan.
 
@@ -80,19 +80,19 @@ BOD-3        Manager / Specialist
 BOD-2        Department Head / Senior Specialist
 BOD-1        SGH, GH, Executive Specialist
 
-Jadi acuan pengelolaan SDM: pengembangan kompetensi, learning, dan perjalanan karier karyawan.
+Dengan demikian, acuan pengelolaan SDM: pengembangan kompetensi, learning, dan perjalanan karier karyawan.
 
-Tiap jenjang butuh kompetensi beda, jadi program pengembangan SDMnya juga disesuaikan dengan tanggung jawab dan level jabatan masing-masing.
+Tiap jenjang memerlukan kompetensi berbeda, sehingga program pengembangan SDM-nya juga disesuaikan dengan tanggung jawab dan level jabatan masing-masing.
 
 8. Program Beasiswa
 
-Salah satu dukungan perusahaan buat naikin pendidikan dan kompetensi karyawan.
+Salah satu dukungan perusahaan untuk meningkatkan pendidikan dan kompetensi karyawan.
 
 Bidangnya:
 
 - Civil / Transportation Engineering: teknik sipil dan transportasi, relevan dengan bisnis utama JM, khususnya infrastruktur dan pengelolaan jalan tol
-- Computer / IT: komputer dan teknologi informasi, buat teknologi, digitalisasi, dan transformasi perusahaan
-- Business: bisnis dan manajemen, buat kapabilitas pengelolaan dan strategi bisnis
+- Computer / IT: komputer dan teknologi informasi, untuk teknologi, digitalisasi, dan transformasi perusahaan
+- Business: bisnis dan manajemen, untuk kapabilitas pengelolaan dan strategi bisnis
 - Corporate Finance: keuangan perusahaan, investasi, dan kebutuhan finansial organisasi
 - Bidang Lainnya: disesuaikan dengan kebutuhan dan prioritas pengembangan perusahaan
 
@@ -112,7 +112,7 @@ C. Berdasarkan waktu perkuliahan
 
 - Full-time: penuh waktu, fokus utamanya perkuliahan
 - Paruh Waktu: waktu perkuliahan lebih fleksibel
-- Di Luar Jam Kerja: di luar waktu kerja, karyawan tetap jalanin tanggung jawab pekerjaannya
+- Di Luar Jam Kerja: di luar waktu kerja, karyawan tetap menjalani tanggung jawab pekerjaannya
 
 8.2 Fokus beasiswa 2026-2027
 
@@ -121,4 +121,4 @@ Dua bidang:
 - Civil / Transportation Engineering
 - Computer Science / Computer-related Fields
 
-Sipil dan transportasi buat kompetensi infrastruktur. Computer Science buat kebutuhan TI, digitalisasi, dan inovasi. Keduanya nyambung dengan kebutuhan bisnis dan perkembangan perusahaan.
+Sipil dan transportasi untuk kompetensi infrastruktur. Computer Science untuk kebutuhan TI, digitalisasi, dan inovasi. Keduanya terhubung dengan kebutuhan bisnis dan perkembangan perusahaan.

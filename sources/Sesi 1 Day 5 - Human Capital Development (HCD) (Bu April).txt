@@ -6,7 +6,7 @@ Narasumber: Bu April.
 
 A. HC Strategic Direction & Priorities
 
-Strategic objectives Jasa Marga yang jadi arah pengembangan Human Capital:
+Strategic objectives Jasa Marga yang menjadi arah pengembangan Human Capital:
 
 1. Layanan dan infrastruktur jalan tol yang aman serta berstandar global
 2. Keunggulan operasional dan komersial
@@ -18,7 +18,7 @@ Stakeholder aspirations
 Aspirasi dan ekspektasi tiap pemangku kepentingan:
 
 - Danantara: pengembangan layanan dan infrastruktur jalan tol yang aman serta berstandar global. Didukung keunggulan operasional dan komersial serta disiplin finansial
-- Regulator (PU): pemenuhan SPM, jamin keamanan dan keadilan, serta jalankan tata kelola perusahaan yang baik dan sesuai ketentuan
+- Regulator (PU): pemenuhan SPM, menjamin keamanan dan keadilan, serta menjalankan tata kelola perusahaan yang baik dan sesuai ketentuan
 - Customer: layanan pengoperasian dan preservasi jalan tol yang aman, nyaman, andal, mudah, dan berorientasi ke pelanggan
 - Pemegang Saham: kinerja portofolio optimal, pertumbuhan bisnis berkelanjutan, penciptaan nilai jangka panjang
 
@@ -26,17 +26,17 @@ Aspirasi dan ekspektasi tiap pemangku kepentingan:
 
 Dua fungsi utama:
 
-1. Pengoperasian Jalan Tol: kelola kegiatan operasional supaya layanan jalan aman, nyaman, dan optimal
-2. Investasi Jalan Tol: kelola investasi dan pengembangan bisnis jalan tol buat dukung pertumbuhan perusahaan
+1. Pengoperasian Jalan Tol: mengelola kegiatan operasional agar layanan jalan aman, nyaman, dan optimal
+2. Investasi Jalan Tol: mengelola investasi dan pengembangan bisnis jalan tol untuk mendukung pertumbuhan perusahaan
 
 3. HC Challenges
 
-Tantangan Human Capital dalam dukung pencapaian strategi perusahaan:
+Tantangan Human Capital dalam mendukung pencapaian strategi perusahaan:
 
-1. Organization Agility & Alignment: bangun organisasi adaptif, fleksibel, dan selaras dengan arah strategis
-2. Strategic & Future-Ready Capabilities: kembangkan kompetensi SDM yang relevan dengan kebutuhan bisnis sekarang maupun ke depan
-3. Talent Readiness & Availability: pastikan talenta kompeten tersedia dan siap isi posisi strategis
-4. Performance & Work Culture Transformation: naikin kinerja individu dan organisasi, bangun budaya kerja yang dukung produktivitas dan pencapaian target
+1. Organization Agility & Alignment: membangun organisasi adaptif, fleksibel, dan selaras dengan arah strategis
+2. Strategic & Future-Ready Capabilities: mengembangkan kompetensi SDM yang relevan dengan kebutuhan bisnis sekarang maupun ke depan
+3. Talent Readiness & Availability: memastikan talenta kompeten tersedia dan siap mengisi posisi strategis
+4. Performance & Work Culture Transformation: meningkatkan kinerja individu dan organisasi, membangun budaya kerja yang mendukung produktivitas dan pencapaian target
 
 4. JM Strategic Roles
 
@@ -44,8 +44,8 @@ Tiga peran strategis dalam pengelolaan bisnis jalan tol:
 
 A. Asset Owner
 
-- Tentukan visi, misi, dan arah strategis perusahaan
-- Kasih strategic leadership dalam pengelolaan aset jalan tol
+- Menentukan visi, misi, dan arah strategis perusahaan
+- Memberikan strategic leadership dalam pengelolaan aset jalan tol
 
 B. Asset Manager
 
@@ -59,28 +59,28 @@ Bertanggung jawab atas pengelolaan aset secara menyeluruh:
 
 C. Service Provider
 
-Sediakan layanan dan pastikan aset jalan tol beroperasi optimal. Tiga fungsinya:
+Menyediakan layanan dan memastikan aset jalan tol beroperasi optimal. Tiga fungsinya:
 
-- Asset Operator: kelola lalu lintas dan transaksi jalan tol
+- Asset Operator: mengelola lalu lintas dan transaksi jalan tol
 - Asset Maintainer: laksanakan pemeliharaan dan preservasi aset
-- Asset Optimizer: optimalkan pemanfaatan aset dan kembangkan Total Cost of Ownership (TCO)
+- Asset Optimizer: mengoptimalkan pemanfaatan aset dan mengembangkan Total Cost of Ownership (TCO)
 
 5. Segmen ruas jalan tol
 
 Segmen Ruas / Representative Office (RO)
 
-Segmen ruas itu pengelompokan atau pengelolaan ruas tol yang dulu dimiliki atau dikelola JM, tapi kemudian dilepas atau berubah pengelolaannya karena ketentuan atau regulasi tertentu.
+Segmen ruas adalah pengelompokan atau pengelolaan ruas tol yang dulu dimiliki atau dikelola JM, tetapi kemudian dilepas atau berubah pengelolaannya karena ketentuan atau regulasi tertentu.
 
-Pengelolaannya pakai pendekatan Representative Office (RO).
+Pengelolaannya menggunakan pendekatan Representative Office (RO).
 
 6. JM Human Capital Management System
 
 Sistem pengelolaan Human Capital Jasa Marga:
 
-1. Create HC Architecture & Employee Value Proposition: bangun arsitektur Human Capital dan rumuskan nilai yang ditawarkan ke karyawan
-2. Develop Talent Management System: kembangkan sistem pengelolaan talenta, dari identifikasi, pengembangan, sampai penempatan
-3. Performance Management System: bangun sistem pengelolaan dan evaluasi kinerja yang selaras dengan target perusahaan
-4. Improve Total Reward System: naikin sistem penghargaan dan kompensasi, termasuk benefit dan insentif
-5. Working Environment: ciptakan lingkungan kerja kondusif, produktif, dan dukung kolaborasi
-6. Improve Talent Learning & Development: naikin program pembelajaran dan pengembangan kompetensi
-7. HC Information System: kembangkan sistem informasi Human Capital buat dukung pengelolaan data dan proses SDM secara terintegrasi
+1. Create HC Architecture & Employee Value Proposition: membangun arsitektur Human Capital dan merumuskan nilai yang ditawarkan kepada karyawan
+2. Develop Talent Management System: mengembangkan sistem pengelolaan talenta, dari identifikasi, pengembangan, sampai penempatan
+3. Performance Management System: membangun sistem pengelolaan dan evaluasi kinerja yang selaras dengan target perusahaan
+4. Improve Total Reward System: meningkatkan sistem penghargaan dan kompensasi, termasuk benefit dan insentif
+5. Working Environment: menciptakan lingkungan kerja kondusif, produktif, dan mendukung kolaborasi
+6. Improve Talent Learning & Development: meningkatkan program pembelajaran dan pengembangan kompetensi
+7. HC Information System: mengembangkan sistem informasi Human Capital untuk mendukung pengelolaan data dan proses SDM secara terintegrasi

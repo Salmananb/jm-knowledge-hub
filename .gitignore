@@ -20,3 +20,6 @@ node_modules/
 # generated
 logo.txt
 dist/
+
+# cadangan hub_state dari scripts/publish_materi.py
+backup-hub-state/

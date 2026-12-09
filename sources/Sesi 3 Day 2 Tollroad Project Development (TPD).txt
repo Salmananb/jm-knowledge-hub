@@ -4,7 +4,7 @@ Fokus dan lingkup bisnis
 
 - TPD berfokus pada pengembangan jalan tol baru (Greenfield).
 - Memiliki market share terbesar dalam kegiatan pengembangan proyek jalan tol.
-- Pengembangan bisnis tidak hanya mencakup pembangunan jalan tol, tapi juga potensi bisnis yang ada di dalam maupun di sekitar jalan tol.
+- Pengembangan bisnis tidak hanya mencakup pembangunan jalan tol, tetapi juga potensi bisnis yang ada di dalam maupun di sekitar jalan tol.
 - Pengembangan proyek mempertimbangkan aspek teknis, ekonomi, komersial, hukum, lingkungan, dan investasi.
 
 Skema kerja sama dan investasi
@@ -36,7 +36,7 @@ Tahapan pelaksanaannya:
 
 Studi kelayakan (Feasibility Study)
 
-Studi kelayakan adalah kajian lebih mendalam untuk memastikan proyek bisa dilaksanakan dari berbagai aspek.
+Studi kelayakan adalah kajian lebih mendalam untuk memastikan proyek dapat dilaksanakan dari berbagai aspek.
 
 Tahapannya:
 
@@ -67,7 +67,7 @@ ROW (Right of Way) adalah ruang atau bidang tanah yang diperlukan untuk pembangu
 
 Pengelolaan dampak lingkungan
 
-Pengelolaan lingkungan jadi aspek penting dalam pengembangan jalan tol, mulai dari perencanaan, pembangunan, sampai operasional.
+Pengelolaan lingkungan menjadi aspek penting dalam pengembangan jalan tol, mulai dari perencanaan, pembangunan, sampai operasional.
 
 1. Tahap perencanaan
 
@@ -75,7 +75,7 @@ Pada tahap ini disusun AMDAL (Analisis Mengenai Dampak Lingkungan Hidup), yaitu 
 
 Proses penyusunan dokumen AMDAL:
 
-- KA-ANDAL (Kerangka Acuan ANDAL): menentukan ruang lingkup kajian AMDAL, termasuk dampak yang perlu dianalisis, batas wilayah studi, dan metode yang dipakai.
+- KA-ANDAL (Kerangka Acuan ANDAL): menentukan ruang lingkup kajian AMDAL, termasuk dampak yang perlu dianalisis, batas wilayah studi, dan metode yang digunakan.
 - ANDAL (Analisis Dampak Lingkungan Hidup): menganalisis secara mendalam dampak penting yang mungkin timbul akibat pembangunan jalan tol.
 - RKL (Rencana Pengelolaan Lingkungan Hidup): menentukan langkah untuk mencegah, mengurangi, atau menangani dampak lingkungan.
 - RPL (Rencana Pemantauan Lingkungan Hidup): menentukan bagaimana dampak lingkungan dipantau, termasuk parameter, lokasi, metode, dan periode pemantauan.
@@ -99,14 +99,14 @@ Pelaporan RKL-RPL:
 
 - Pelaksanaan pengelolaan dan pemantauan lingkungan wajib didokumentasikan.
 - Laporan pelaksanaan RKL-RPL disampaikan setiap enam bulan sesuai ketentuan yang berlaku.
-- Laporan dipakai untuk mengevaluasi pelaksanaan pengelolaan lingkungan dan mengidentifikasi dampak yang butuh penanganan lebih lanjut.
+- Laporan digunakan untuk mengevaluasi pelaksanaan pengelolaan lingkungan dan mengidentifikasi dampak yang memerlukan penanganan lebih lanjut.
 
 Pengadaan dan pembebasan lahan
 
 - Salah satu tahapan penting dalam pembangunan jalan tol adalah pengadaan tanah untuk kebutuhan pembangunan.
 - Penlok (Penetapan Lokasi) adalah penetapan lokasi pembangunan untuk kepentingan umum, termasuk pembangunan jalan tol.
 - Penetapan lokasi dilakukan oleh Gubernur sesuai kewenangan dan ketentuan pengadaan tanah.
-- Penlok jadi dasar untuk melanjutkan proses pengadaan tanah dan pembebasan lahan.
+- Penlok menjadi dasar untuk melanjutkan proses pengadaan tanah dan pembebasan lahan.
 - Proses pengadaan tanah melibatkan pemerintah serta instansi yang memerlukan tanah.
 - Setelah Penlok ditetapkan, proses dilanjutkan dengan inventarisasi dan identifikasi tanah, penilaian ganti kerugian, musyawarah, sampai pelepasan hak atas tanah.
 

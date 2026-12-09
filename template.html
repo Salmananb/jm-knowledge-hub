@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jasa Marga Knowledge Hub</title>
-<meta name="description" content="Knowledge hub interaktif dari catatan sesi Kejasamargaan Day 1–Day 5.">
+<meta name="description" content="Materi Kejasamargaan JET Roadster: 26 sesi, mind map, latihan, dan ujian.">
 <link rel="icon" href="__LOGO__">
 <style>__CSS__</style>
 </head>
@@ -17,23 +17,23 @@
     </div>
     <div class="nav-label">Navigasi</div>
     <nav class="nav" id="nav">
-      <button data-nav="dashboard" data-href="#/dashboard"><span class="ico">⌂</span> Dashboard</button>
+      <button data-nav="dashboard" data-href="#/dashboard"><span class="ico">⌂</span> Beranda</button>
       <button data-nav="sessions" data-href="#/sessions"><span class="ico">▤</span> Semua sesi <span class="count">22</span></button>
       <button data-nav="map" data-href="#/map"><span class="ico">⌘</span> Mind map</button>
       <button data-nav="visuals" data-href="#/visuals"><span class="ico">▥</span> Grafik &amp; diagram</button>
       <button data-nav="topics" data-href="#/topics"><span class="ico">◈</span> Topik & kategori</button>
       <button data-nav="search" data-href="#/search"><span class="ico">⌕</span> Pencarian</button>
-      <button data-nav="paths" data-href="#/paths"><span class="ico">↗</span> Learning path</button>
+      <button data-nav="paths" data-href="#/paths"><span class="ico">↗</span> Jalur belajar</button>
       <button data-nav="cheatsheet" data-href="#/cheatsheet"><span class="ico">▦</span> Cheat sheet</button>
       <button data-nav="quiz" data-href="#/quiz"><span class="ico">✓</span> Quiz</button>
       <button data-nav="certificates" data-href="#/certificates"><span class="ico">▧</span> Sertifikat</button>
-      <button data-nav="quiz-editor" data-href="#/quiz/editor"><span class="ico">✎</span> Edit Quiz</button>
+      <button data-nav="quiz-editor" data-href="#/quiz/editor"><span class="ico">✎</span> Edit bank soal</button>
       <button data-nav="resources" data-href="#/resources"><span class="ico">▣</span> Sumber & istilah</button>
       <button data-nav="contributors" data-href="#/contributors"><span class="ico">◉</span> Kontributor</button>
       <button data-nav="data" data-href="#/data"><span class="ico">⚙</span> Data & pengaturan</button>
     </nav>
     <div class="sidebar-foot">
-      <div><span class="local-dot"></span> <span id="footSync">Data tersimpan lokal di browser</span></div>
+      <div><span class="local-dot"></span> <span id="footSync">Data tersimpan di browser ini</span></div>
       <div class="small">Day 1–5 + Pelatihan · <span id="sideCount">22</span> sesi</div>
       <div class="small">v1.0 · <span id="sideDate"></span></div>
     </div>
@@ -43,12 +43,12 @@
       <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-controls="sidebar" aria-expanded="false">☰</button>
       <div class="topsearch">
         <span class="sico">⌕</span>
-        <input id="globalSearch" type="text" placeholder="Cari topik, istilah, proses…" autocomplete="off" aria-label="Pencarian global">
+        <input id="globalSearch" type="text" placeholder="Cari topik atau istilah…" autocomplete="off" aria-label="Pencarian global">
         <kbd>/</kbd>
       </div>
       <div class="top-actions">
         <button class="btn sm" id="authBtn" type="button">Masuk</button>
-        <span class="sync-pill" id="syncPill" title="Status Supabase"><span class="dot"></span> Lokal</span>
+        <span class="sync-pill" id="syncPill" title="Status sinkronisasi"><span class="dot"></span> Lokal</span>
         <span class="save-pill" id="savePill"><span class="dot"></span> Tersimpan</span>
         <button class="icon-btn" id="searchTopBtn" title="Cari" aria-label="Cari">⌕</button>
         <button class="icon-btn" id="themeBtn" title="Ganti tema" aria-label="Ganti tema">🌙</button>
@@ -83,25 +83,25 @@
   <form class="lock-card" id="lockForm" autocomplete="off" hidden>
     <button class="lock-back" type="button" id="lockBack">← Pilih aplikasi lain</button>
     <img src="__LOGO__" alt="Jasa Marga">
-    <div class="eyebrow">RESTRICTED LEARNING PORTAL</div>
+    <div class="eyebrow">PORTAL BELAJAR TERBATAS</div>
     <h1>Jasa Marga Knowledge Hub</h1>
-    <p>Masukkan kata kunci untuk membuka knowledge base.</p>
+    <p>Masukkan kata kunci untuk membuka materi.</p>
     <label for="lockInput">Kata kunci</label>
     <input id="lockInput" type="password" autocomplete="current-password" placeholder="••••••••••">
-    <button class="btn primary" type="submit">Lanjut</button>
+    <button class="btn primary" type="submit">Buka materi</button>
     <div id="lockError" class="lock-error"></div>
     <div id="lockAuth" style="text-align:left;margin-top:6px">
-      <label for="lockEmail">Email login</label>
+      <label for="lockEmail">Email akun (opsional)</label>
       <input id="lockEmail" type="email" autocomplete="username" placeholder="nama@email.com">
-      <label for="lockPass" style="margin-top:8px">Password</label>
+      <label for="lockPass" style="margin-top:8px">Kata sandi</label>
       <input id="lockPass" type="password" autocomplete="current-password" placeholder="••••••••">
       <div style="display:flex;gap:8px;margin-top:10px">
-        <button class="btn" type="button" id="lockMagic" style="flex:1">Kirim magic link</button>
-        <button class="btn" type="button" id="lockLogin" style="flex:1">Login password</button>
+        <button class="btn" type="button" id="lockMagic" style="flex:1">Kirim tautan masuk</button>
+        <button class="btn" type="button" id="lockLogin" style="flex:1">Masuk</button>
       </div>
       <div id="lockAuthMsg" class="lock-error"></div>
     </div>
-    <div class="lock-note">Pertama kali: gunakan magic link. Setelah login, atur password di menu Akun. Login berikutnya bisa langsung memakai password tanpa magic link. Magic link tetap harus diarahkan ke URL publik ini (Site URL Supabase).</div>
+    <div class="lock-note">Pertama kali, pakai tautan masuk yang dikirim ke email. Setelah masuk, buat kata sandi di menu Akun supaya berikutnya bisa langsung masuk.</div>
   </form>
 </div>
 <div id="toast" class="toast"></div>

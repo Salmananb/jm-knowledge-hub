@@ -35,9 +35,10 @@ Proses pendukung: Shared Service, manajemen informasi dan pengetahuan (JDIH), pe
 
 3. Sejarah regulasi jalan tol
 
-- Periode I (1978–1987): UU No. 13 Tahun 1980 tentang Jalan. Peran JM: operator tunggal jalan tol
-- Periode II (1987–2004): UU No. 13/1980, PP No. 8/1990, PP No. 40/2001. JM jadi operator dan otorisator jalan tol; pemerintah kasih kesempatan ke swasta mengusahakan jalan tol dengan JM
-- Periode III (2004–sekarang): UU No. 38/2004 (diubah UU No. 2/2022), PP No. 23/2024. JM pengembang dan operator; fungsi otorisator kembali ke pemerintah, JM jadi operator murni
+Periode                      Dasar hukum                                              Peran JM
+Periode I (1978–1987)        UU No. 13 Tahun 1980 tentang Jalan                       Operator tunggal jalan tol
+Periode II (1987–2004)       UU No. 13/1980, PP No. 8/1990, PP No. 40/2001            Operator dan otorisator jalan tol; pemerintah memberikan kesempatan kepada swasta untuk mengusahakan jalan tol dengan JM
+Periode III (2004–sekarang)  UU No. 38/2004 (diubah UU No. 2/2022), PP No. 23/2024    Pengembang dan operator; fungsi otorisator kembali ke pemerintah, JM menjadi operator murni
 
 4. Regulasi core business
 
@@ -51,13 +52,13 @@ Pasar modal/OJK: POJK No. 21/POJK.04/2015, 31/POJK.04/2015, 15/POJK.04/2020, 17/
 
 Tujuh lingkup tugas:
 
-1. Kembangkan dan susun standarisasi pelayanan bantuan hukum serta dokumentasi litigasi
-2. Kelola, evaluasi, dan tangani layanan bantuan hukum internal/eksternal perusahaan
-3. Kaji dan rekomendasikan alternatif solusi permasalahan hukum
+1. Mengembangkan dan menyusun standarisasi pelayanan bantuan hukum serta dokumentasi litigasi
+2. Mengelola, mengevaluasi, dan menangani layanan bantuan hukum internal/eksternal perusahaan
+3. Mengkaji dan merekomendasikan alternatif solusi permasalahan hukum
 4. Wakili perusahaan dalam penyelesaian perkara di dalam maupun luar pengadilan
-5. Kelola database perkara
-6. Kelola hubungan kerja sama dengan konsultan hukum serta stakeholder terkait litigasi/non-litigasi
-7. Kasih pelayanan dan bantuan hukum di lingkungan perusahaan
+5. Mengelola database perkara
+6. Mengelola hubungan kerja sama dengan konsultan hukum serta stakeholder terkait litigasi/non-litigasi
+7. Memberikan pelayanan dan bantuan hukum di lingkungan perusahaan
 
 Alurnya: sengketa atau panggilan sidang masuk ke unit kerja -> koordinasi ke LCO -> tim Litigation mendampingi atau mewakili perusahaan, di dalam maupun di luar pengadilan. Contoh: unit kerja terima panggilan dari Komisi Informasi, lalu Litigation mendampingi.
 
@@ -67,12 +68,12 @@ Hasil kerja: prosedur pelayanan hukum, sistem dokumentasi litigasi, bantuan huku
 
 Empat lingkup tugas:
 
-1. Susun dan evaluasi prosedur atau standar draf perjanjian serta dokumen hukum perusahaan (BA, Surat Kuasa, Surat Pernyataan, dll.)
+1. Menyusun dan mengevaluasi prosedur atau standar draf perjanjian serta dokumen hukum perusahaan (BA, Surat Kuasa, Surat Pernyataan, dan lain-lain)
 2. Review aspek hukum draf perjanjian/kontrak dan dokumen perusahaan
-3. Susun kajian legal/LDO atas aspek hukum dan kegiatan bisnis, dukung pelaksanaan sesuai ketentuan PPU
-4. Susun dan siapkan salinan dokumen hukum serta perjanjian aksi korporasi
+3. Menyusun kajian legal/LDO atas aspek hukum dan kegiatan bisnis, mendukung pelaksanaan sesuai ketentuan PPU
+4. Menyusun dan menyiapkan salinan dokumen hukum serta perjanjian aksi korporasi
 
-Layanan hukum saat ini terpusat: kantor pusat, unit pembina, dan anak perusahaan berkonsultasi lewat LCO. Ke depan ada kemungkinan personel Legal ditempatkan di unit bisnis tertentu.
+Layanan hukum saat ini terpusat: kantor pusat, unit pembina, dan anak perusahaan berkonsultasi melalui LCO. Ke depan ada kemungkinan personel Legal ditempatkan di unit bisnis tertentu.
 
 Hasil kerja: standar penyusunan kontrak/perjanjian dan dokumen hukum, draf final kontrak/perjanjian dan dokumen hukum, serta kajian legal.
 
@@ -80,12 +81,12 @@ Hasil kerja: standar penyusunan kontrak/perjanjian dan dokumen hukum, draf final
 
 Enam lingkup tugas:
 
-1. Kendalikan pengembangan, penyusunan, dan evaluasi standarisasi kebijakan pelayanan perancangan peraturan internal
-2. Kendalikan, evaluasi, dan kelola kajian hukum dampak peraturan eksternal
-3. Lakukan pemutakhiran dan harmonisasi peraturan internal
-4. Kendalikan inventarisasi dan kodifikasi database perundang-undangan
-5. Kendalikan pelaksanaan sosialisasi peraturan eksternal dan arahkan sosialisasi peraturan internal
-6. Kasih pelayanan hukum terkait regulasi
+1. Mengendalikan pengembangan, penyusunan, dan evaluasi standarisasi kebijakan pelayanan perancangan peraturan internal
+2. Mengendalikan, mengevaluasi, dan mengelola kajian hukum dampak peraturan eksternal
+3. Melakukan pemutakhiran dan harmonisasi peraturan internal
+4. Mengendalikan inventarisasi dan kodifikasi database perundang-undangan
+5. Mengendalikan pelaksanaan sosialisasi peraturan eksternal dan mengarahkan sosialisasi peraturan internal
+6. Memberikan pelayanan hukum terkait regulasi
 
 Alurnya: ada aturan eksternal baru -> kaji dampaknya ke perusahaan -> sesuaikan aturan internal -> dokumentasikan di JDIH dan sosialisasikan.
 
@@ -97,28 +98,28 @@ Tiga bidang:
 
 Governance
 
-- Pastikan proses bisnis jalan sesuai prinsip GCG
+- Memastikan proses bisnis jalan sesuai prinsip GCG
 - Mutakhirkan kebijakan GCG terhadap peraturan eksternal yang berlaku di Indonesia
-- Tangani Whistleblowing System (WBS)
-- Dokumentasikan risalah Rapat Direksi dan Rapat Gabungan Direksi serta Dewan Komisaris
-- Tangani gratifikasi
+- Menangani Whistleblowing System (WBS)
+- Mendokumentasikan risalah Rapat Direksi dan Rapat Gabungan Direksi serta Dewan Komisaris
+- Menangani gratifikasi
 
 Compliance
 
-- Penuhi kepatuhan terhadap peraturan perundang-undangan, tidak hanya di bidang pasar modal dan GCG tapi juga unsur kepatuhan lain di perusahaan
-- Susun dan pantau Daftar Kewajiban Kepatuhan Induk Perusahaan
-- Pantau self assessment pemenuhan daftar kewajiban kepatuhan anak perusahaan
+- Memenuhi kepatuhan terhadap peraturan perundang-undangan, tidak hanya di bidang pasar modal dan GCG tetapi juga unsur kepatuhan lain di perusahaan
+- Menyusun dan memantau Daftar Kewajiban Kepatuhan Induk Perusahaan
+- Memantau self assessment pemenuhan daftar kewajiban kepatuhan anak perusahaan
 - Urus RUPS Tahunan / RUPS Luar Biasa
 - Keterbukaan informasi atau fakta material
 - Laksanakan pengukuran GCG
 
 Sistem Manajemen Anti Penyuapan (SMAP)
 
-- Jalankan SMAP berdasarkan ISO 37001
+- Menjalankan SMAP berdasarkan ISO 37001
 - Penilaian risiko fraud (Fraud Risk Assessment)
 - Tinjauan manajemen puncak dan Dewan Pengarah
-- Pantau tindakan korektif SMAP
-- Tingkatkan kompetensi lewat pelatihan awareness SMAP
+- Memantau tindakan korektif SMAP
+- Meningkatkan kompetensi melalui pelatihan awareness SMAP
 - Peringati Hari Anti Korupsi Sedunia
 
 Tujuh hasil kerja: laporan pengendalian gratifikasi, laporan WBS, laporan keterbukaan informasi/fakta material, laporan tugas dan fungsi penganggung jawab anti fraud, laporan tata kelola terintegrasi, laporan hasil pengukuran GCG.
@@ -162,13 +163,13 @@ Uji mandiri sebelum bertindak:
 - Uji Transparansi: apakah saya menyembunyikan sesuatu dari audit?
 - Motif Pemberian: apakah bertujuan melancarkan urusan bisnis?
 
-Kalau terpaksa menerima hadiah:
+Jika terpaksa menerima hadiah:
 
 - Amankan dan foto barang, dokumentasikan wujud serta identitas pengirim
-- Laporkan lewat formulir gratifikasi online maksimal 30 hari kerja
+- Laporkan melalui formulir gratifikasi online maksimal 30 hari kerja
 - Negative list: hadiah rekan kerja maksimal Rp500 ribu per kejadian dan Rp1,5 juta per tahun
 
-Dugaan pelanggaran dilaporkan lewat WBS.
+Dugaan pelanggaran dilaporkan melalui WBS.
 
 Kanal WBS:
 

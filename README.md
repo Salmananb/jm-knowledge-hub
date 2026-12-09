@@ -37,8 +37,8 @@ The public HTML is a shell; learning content is fetched from Supabase after the 
 
 ## Learning flow
 
-- **Dashboard:** one button (`Mulai belajar` / `Lanjutkan`) opens the session you are reading, or the next unfinished one.
-- **Learning path:** sessions opened from a path keep that context (`?path=<id>`): step n/N, previous/next in path order, and the next step highlighted on the path page. Without a path, order is day then session number.
+- **Beranda:** one button (`Mulai belajar` / `Lanjutkan`) opens the session you are reading, or the next unfinished one.
+- **Jalur belajar:** sessions opened from a path keep that context (`?path=<id>`): step n/N, previous/next in path order, and the next step highlighted on the path page. Without a path, order is day then session number.
 - **Reading:** a progress bar in the top bar, and `Lanjut dari: <topic>` when you reopen an unfinished session. The page never scrolls there by itself.
 - **Closing a session:** `Cek pemahaman` asks you to recall before opening the key takeaways, then `Tandai selesai & lanjut ke: …`.
 - **Status:** `Belum` / `Dibaca` / `Selesai`, filterable on `Semua sesi`.
@@ -180,7 +180,8 @@ KnowledgeHub/
 │   └── 12_certificate_candidates.sql eligible exams without certificates
 ├── scripts/apply_migrations.py applies pending SQL once
 ├── scripts/publish_state.py    push knowledge.json into Supabase hub_state
-├── tests/                      dependency-free checks (XSS, editor round trip, mind map)
+├── scripts/publish_materi.py   owner-run, dry-run by default: merge rebuilt material into hub_state without overwriting edits
+├── tests/                      dependency-free checks (XSS, editor round trip, mind map, material fidelity, publish script)
 ├── .github/workflows/
 │   ├── pages.yml               build + deploy GitHub Pages
 │   └── migrate.yml             apply new migrations automatically
@@ -255,7 +256,7 @@ The pages build embeds only `SUPABASE_URL` and `SUPABASE_ANON_KEY`. Never put th
 
 The committed `index.html`, `knowledge.json`, and `data.js` carry the production Supabase config. **Do not open the committed `index.html` to try changes**, and do not run `scripts/apply_migrations.py` or `scripts/publish_state.py` against production.
 
-- Checks that need no database: `node --check app.js`, `node tests/xss-check.js`, `node tests/editor-check.js`, `node tests/mindmap-check.js`.
+- Checks that need no database: `node --check app.js`, `node tests/xss-check.js`, `node tests/editor-check.js`, `node tests/mindmap-check.js`, `python tests/materi-check.py` (compares `knowledge.json` with the previous release: ids, numbers, acronyms, glossary terms, and confirmation markers must survive), `python tests/publish-materi-check.py`.
 - UI without Supabase: build in a **copy** of the repository with `SUPABASE_URL` and `SUPABASE_ANON_KEY` unset (`python build.py`), then serve it (`python -m http.server 8000`). The content is embedded and nothing is sent to production. Use a private window, because a connection saved earlier in **Data & pengaturan** is reused. Do not commit the files this build rewrites.
 - Quiz and migrations: use a separate Supabase test project (or any disposable Postgres for the SQL). Apply `migration/1` through `10` there, apply them a second time to check reruns, then enter the test URL and publishable key in **Data & pengaturan** of the copy above.
 
@@ -264,7 +265,7 @@ The committed `index.html`, `knowledge.json`, and `data.js` carry the production
 - `app.js` handles views, search, editor, mind map, auth, analytics, and Supabase sync.
 - `app.css` handles layout, themes, print, and mobile.
 - `template.html` is the shell; placeholders are filled by `build.py`.
-- Run `node --check app.js`, `node tests/xss-check.js`, `node tests/editor-check.js`, and `node tests/mindmap-check.js` before committing.
+- Run `node --check app.js`, `node tests/xss-check.js`, `node tests/editor-check.js`, `node tests/mindmap-check.js`, `python tests/materi-check.py`, and `python tests/publish-materi-check.py` before committing.
 - `build.py` requires Python 3 and no external packages for the static build.
 
 ### Content rules
@@ -289,6 +290,23 @@ SUPABASE_DB_URL="postgresql://..." python scripts/publish_state.py
 ```
 
 Otherwise the browser keeps showing the previous shared content even though `knowledge.json` changed.
+
+### Publishing rewritten material (owner only)
+
+`scripts/publish_state.py` replaces the whole row, so anything edited in the app since the last publish is lost. For a material rewrite use `scripts/publish_materi.py` instead. It lives in `scripts/`, not `migration/`, so merging does not run it. Only the Supabase owner runs it, with a key that may update `hub_state`. Neither the key nor the project URL is stored in the repository.
+
+```bash
+export SUPABASE_URL="https://<project>.supabase.co"
+export SUPABASE_KEY="<key allowed to update hub_state>"
+python scripts/publish_materi.py            # 1) dry-run: only prints a report
+python scripts/publish_materi.py --write    # 2) after reading the report
+```
+
+- Each unit (session summary, topic, cheat sheet, learning path, glossary term, source entry) is compared with the fingerprints of the previous material in `scripts/materi-baseline.json`. A unit that still equals the old material is replaced. A unit someone already edited is skipped and listed in the report. Nothing is deleted.
+- `--write` first saves the row it read to `backup-hub-state/` (git-ignored), then writes only if `updated_at` has not changed since the read. If it changed, the script stops without writing; run the dry-run again.
+- `meta`, including the Supabase config in the row, is never touched.
+- `python scripts/publish_materi.py --make-baseline old-knowledge.json` rebuilds the baseline file from an earlier `knowledge.json`.
+- `tests/publish-materi-check.py` exercises all of this against local JSON files and a fake server on `127.0.0.1`. It never contacts Supabase.
 
 ## Source inventory
 
