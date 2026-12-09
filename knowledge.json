@@ -3,7 +3,7 @@
   "title": "Jasa Marga Knowledge Hub",
   "subtitle": "Corporate Learning Knowledge Platform",
   "version": "1.0.0",
-  "builtAt": "2026-12-09T08:18:09.973808",
+  "builtAt": "2026-12-09T08:19:19.166727",
   "description": "Knowledge hub dari 24 catatan sesi Kejasamargaan Day 1–Day 5.",
   "sourceCount": 24,
   "supabase": {
@@ -17421,6 +17421,7 @@
      "heading": "Istilah kunci",
      "type": "ul",
      "items": [
+      "ROW: Right of Way: ruang/bidang tanah yang diperlukan untuk jalan tol.",
       "ATIS: Advanced Traveler Information System.",
       "ATA: Accounting & Tax Group.",
       "RUP: Rencana Umum Pengadaan.",
@@ -17646,6 +17647,7 @@
      "heading": "Istilah kunci",
      "type": "ul",
      "items": [
+      "ROW: Right of Way: ruang/bidang tanah yang diperlukan untuk jalan tol.",
       "ODOL: Over Dimension Over Loading; kendaraan melebihi dimensi/muatan.",
       "ATIS: Advanced Traveler Information System.",
       "ATA: Accounting & Tax Group.",
@@ -18011,6 +18013,7 @@
      "type": "ul",
      "items": [
       "BUJT: Badan Usaha Jalan Tol yang memegang hak pengusahaan jalan tol.",
+      "ROW: Right of Way: ruang/bidang tanah yang diperlukan untuk jalan tol.",
       "EBITDA: Earnings Before Interest, Taxes, Depreciation, and Amortization.",
       "SLA: Service Level Agreement; standar layanan dan target kinerja.",
       "ATIS: Advanced Traveler Information System.",
@@ -18018,8 +18021,7 @@
       "RUP: Rencana Umum Pengadaan.",
       "RAB: Rencana Anggaran Biaya.",
       "MT: Management Trainee.",
-      "PPJT: Perjanjian Pengusahaan Jalan Tol; dasar hak dan kewajiban pengusahaan jalan tol.",
-      "CAPEX: Capital Expenditure; belanja modal untuk aset jangka panjang."
+      "PPJT: Perjanjian Pengusahaan Jalan Tol; dasar hak dan kewajiban pengusahaan jalan tol."
      ]
     },
     {
@@ -18266,6 +18268,7 @@
      "heading": "Istilah kunci",
      "type": "ul",
      "items": [
+      "ROW: Right of Way: ruang/bidang tanah yang diperlukan untuk jalan tol.",
       "ATIS: Advanced Traveler Information System.",
       "ATA: Accounting & Tax Group.",
       "RUP: Rencana Umum Pengadaan.",
@@ -18376,6 +18379,7 @@
      "type": "ul",
      "items": [
       "BUJT: Badan Usaha Jalan Tol yang memegang hak pengusahaan jalan tol.",
+      "ROW: Right of Way: ruang/bidang tanah yang diperlukan untuk jalan tol.",
       "ANDAL: Analisis Dampak Lingkungan Hidup.",
       "SLA: Service Level Agreement; standar layanan dan target kinerja.",
       "RFID: Radio Frequency Identification untuk identifikasi kendaraan.",
@@ -18383,8 +18387,7 @@
       "ATA: Accounting & Tax Group.",
       "RUP: Rencana Umum Pengadaan.",
       "MT: Management Trainee.",
-      "SIT: System Integration Testing; pengujian integrasi antar sistem.",
-      "UAT: User Acceptance Testing; pengujian penerimaan oleh pengguna."
+      "SIT: System Integration Testing; pengujian integrasi antar sistem."
      ]
     },
     {
@@ -18505,13 +18508,13 @@
       "RJPP: Rencana Jangka Panjang Perusahaan; dasar penyusunan RSTI dan RKAP.",
       "RSTI: Rencana Strategis Teknologi Informasi, diturunkan dari RJPP.",
       "RKAP TI: Rencana Kerja dan Anggaran Perusahaan bidang Teknologi Informasi.",
+      "ROW: Right of Way: ruang/bidang tanah yang diperlukan untuk jalan tol.",
       "SLA: Service Level Agreement; standar layanan dan target kinerja.",
       "ATA: Accounting & Tax Group.",
       "RUP: Rencana Umum Pengadaan.",
       "SIT: System Integration Testing; pengujian integrasi antar sistem.",
       "UAT: User Acceptance Testing; pengujian penerimaan oleh pengguna.",
-      "RTO: Recovery Time Objective; sasaran waktu pemulihan layanan.",
-      "RPO: Recovery Point Objective; batas data yang boleh hilang saat pemulihan."
+      "RTO: Recovery Time Objective; sasaran waktu pemulihan layanan."
      ]
     },
     {
@@ -18872,14 +18875,14 @@
      "items": [
       "SPM: Standar Pelayanan Minimal yang wajib dipenuhi dalam penyelenggaraan jalan tol.",
       "BPJT: Badan Pengatur Jalan Tol di bawah Kementerian Pekerjaan Umum.",
+      "ROW: Right of Way: ruang/bidang tanah yang diperlukan untuk jalan tol.",
       "ANDAL: Analisis Dampak Lingkungan Hidup.",
       "SLFF: Single Lane Free Flow: transaksi tanpa berhenti penuh di satu lajur.",
       "MLFF: Multi Lane Free Flow: transaksi tanpa berhenti di beberapa lajur.",
       "RFID: Radio Frequency Identification untuk identifikasi kendaraan.",
       "AVC: Automated Vehicle Classification; klasifikasi kendaraan otomatis.",
       "WIM: Weigh In Motion; pengukuran berat kendaraan saat bergerak.",
-      "ODOL: Over Dimension Over Loading; kendaraan melebihi dimensi/muatan.",
-      "iRAP: International Road Assessment Programme; penilaian keselamatan jalan dengan Star Rating."
+      "ODOL: Over Dimension Over Loading; kendaraan melebihi dimensi/muatan."
      ]
     },
     {
@@ -19222,6 +19225,7 @@
      "type": "ul",
      "items": [
       "SPM: Standar Pelayanan Minimal yang wajib dipenuhi dalam penyelenggaraan jalan tol.",
+      "ROW: Right of Way: ruang/bidang tanah yang diperlukan untuk jalan tol.",
       "SISPULTOL: Sistem Pengumpulan Tol.",
       "ODOL: Over Dimension Over Loading; kendaraan melebihi dimensi/muatan.",
       "EWS: Early Warning System untuk peringatan dini kondisi operasional.",
@@ -19229,8 +19233,7 @@
       "JIMMS: Jasa Marga Integrated Maintenance Management System.",
       "ATIS: Advanced Traveler Information System.",
       "ATA: Accounting & Tax Group.",
-      "RUP: Rencana Umum Pengadaan.",
-      "MT: Management Trainee."
+      "RUP: Rencana Umum Pengadaan."
      ]
     },
     {
@@ -19348,6 +19351,7 @@
      "heading": "Istilah kunci",
      "type": "ul",
      "items": [
+      "ROW: Right of Way: ruang/bidang tanah yang diperlukan untuk jalan tol.",
       "SLA: Service Level Agreement; standar layanan dan target kinerja.",
       "JMTC: Jasa Marga Tollroad Command Center; pusat kendali operasional.",
       "ATIS: Advanced Traveler Information System.",
@@ -19356,8 +19360,7 @@
       "RUP: Rencana Umum Pengadaan.",
       "RAB: Rencana Anggaran Biaya.",
       "MT: Management Trainee.",
-      "TCO: Total Cost of Ownership.",
-      "SIT: System Integration Testing; pengujian integrasi antar sistem."
+      "TCO: Total Cost of Ownership."
      ]
     },
     {
@@ -19509,6 +19512,7 @@
      "type": "ul",
      "items": [
       "SPM: Standar Pelayanan Minimal yang wajib dipenuhi dalam penyelenggaraan jalan tol.",
+      "ROW: Right of Way: ruang/bidang tanah yang diperlukan untuk jalan tol.",
       "ODOL: Over Dimension Over Loading; kendaraan melebihi dimensi/muatan.",
       "iRAP: International Road Assessment Programme; penilaian keselamatan jalan dengan Star Rating.",
       "EWS: Early Warning System untuk peringatan dini kondisi operasional.",
@@ -19516,8 +19520,7 @@
       "ATA: Accounting & Tax Group.",
       "RUP: Rencana Umum Pengadaan.",
       "MT: Management Trainee.",
-      "UAT: User Acceptance Testing; pengujian penerimaan oleh pengguna.",
-      "RPO: Recovery Point Objective; batas data yang boleh hilang saat pemulihan."
+      "UAT: User Acceptance Testing; pengujian penerimaan oleh pengguna."
      ]
     },
     {
@@ -19620,6 +19623,7 @@
      "heading": "Istilah kunci",
      "type": "ul",
      "items": [
+      "ROW: Right of Way: ruang/bidang tanah yang diperlukan untuk jalan tol.",
       "ATA: Accounting & Tax Group.",
       "MT: Management Trainee.",
       "TCO: Total Cost of Ownership.",
@@ -20120,6 +20124,7 @@
      "heading": "Istilah kunci",
      "type": "ul",
      "items": [
+      "ROW: Right of Way: ruang/bidang tanah yang diperlukan untuk jalan tol.",
       "ATIS: Advanced Traveler Information System.",
       "ATA: Accounting & Tax Group.",
       "RUP: Rencana Umum Pengadaan.",
@@ -20128,8 +20133,7 @@
       "TKMPN: Temu Karya Mutu dan Produktivitas Nasional.",
       "I2RI: Indonesia Infrastructure Research and Innovation Institute.",
       "PoC: Proof of Concept; pembuktian awal bahwa suatu solusi layak diuji.",
-      "SIT: System Integration Testing; pengujian integrasi antar sistem.",
-      "UAT: User Acceptance Testing; pengujian penerimaan oleh pengguna."
+      "SIT: System Integration Testing; pengujian integrasi antar sistem."
      ]
     },
     {
@@ -20520,6 +20524,7 @@
      "heading": "Istilah kunci",
      "type": "ul",
      "items": [
+      "ROW: Right of Way: ruang/bidang tanah yang diperlukan untuk jalan tol.",
       "ATIS: Advanced Traveler Information System.",
       "ITS: Intelligent Transportation System.",
       "ATA: Accounting & Tax Group.",
@@ -20528,8 +20533,7 @@
       "Kartap: Karyawan Tetap.",
       "THR: Tunjangan Hari Raya.",
       "SIT: System Integration Testing; pengujian integrasi antar sistem.",
-      "UAT: User Acceptance Testing; pengujian penerimaan oleh pengguna.",
-      "IRI: International Roughness Index; indikator kerataan permukaan jalan."
+      "UAT: User Acceptance Testing; pengujian penerimaan oleh pengguna."
      ]
     },
     {
@@ -20741,6 +20745,7 @@
      "heading": "Istilah kunci",
      "type": "ul",
      "items": [
+      "ROW: Right of Way: ruang/bidang tanah yang diperlukan untuk jalan tol.",
       "ANDAL: Analisis Dampak Lingkungan Hidup.",
       "SLA: Service Level Agreement; standar layanan dan target kinerja.",
       "ATIS: Advanced Traveler Information System.",
@@ -20749,8 +20754,7 @@
       "RUP: Rencana Umum Pengadaan.",
       "RAB: Rencana Anggaran Biaya.",
       "VfM: Value for Money: nilai optimal atas biaya, kualitas, manfaat, dan risiko.",
-      "THR: Tunjangan Hari Raya.",
-      "PPJT: Perjanjian Pengusahaan Jalan Tol; dasar hak dan kewajiban pengusahaan jalan tol."
+      "THR: Tunjangan Hari Raya."
      ]
     },
     {
@@ -20890,6 +20894,7 @@
      "type": "ul",
      "items": [
       "BPJT: Badan Pengatur Jalan Tol di bawah Kementerian Pekerjaan Umum.",
+      "ROW: Right of Way: ruang/bidang tanah yang diperlukan untuk jalan tol.",
       "ATIS: Advanced Traveler Information System.",
       "ATA: Accounting & Tax Group.",
       "SMAP: Sistem Manajemen Anti Penyuapan berbasis ISO 37001.",
@@ -20897,8 +20902,7 @@
       "GCG: Good Corporate Governance.",
       "RUP: Rencana Umum Pengadaan.",
       "PPJT: Perjanjian Pengusahaan Jalan Tol; dasar hak dan kewajiban pengusahaan jalan tol.",
-      "SIT: System Integration Testing; pengujian integrasi antar sistem.",
-      "UAT: User Acceptance Testing; pengujian penerimaan oleh pengguna."
+      "SIT: System Integration Testing; pengujian integrasi antar sistem."
      ]
     },
     {
@@ -21479,8 +21483,8 @@
   {
    "file": "Modul Kejasamargaan JET Roadster 2026.txt",
    "sessionId": "multiple",
-   "bytes": 232290,
-   "modified": "2026-12-08 21:48"
+   "bytes": 228885,
+   "modified": "2026-12-09 08:18"
   }
  ]
 }
