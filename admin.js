@@ -353,7 +353,7 @@
           ${roleList.map((r) => `<label style="display:flex;align-items:center;gap:7px"><input type="checkbox" data-app-role data-role="${r}" ${selected.includes(r) || (app.key === "admin_app" && r === "owner") ? "checked" : ""} ${app.key === "admin_app" && r === "owner" ? "disabled" : ""}> ${roleLabel(r)}</label>`).join("")}
         </div>
         <div class="actions"><button class="btn primary" data-act="save-app" data-key="${app.key}">Simpan ${esc(app.name)}</button></div>
-        <p class="small muted" style="margin-top:10px">Jika WIP aktif, role tetap bisa dibatasi. Minimal satu role harus dipilih. Admin tidak bisa dimatikan.</p>
+        <p class="small muted" style="margin-top:10px">Role yang dicentang adalah daftar yang boleh masuk. WIP hanya label status. Minimal satu role harus dipilih. Admin tidak bisa dimatikan.</p>
       </div>`;
     }).join("");
   }
