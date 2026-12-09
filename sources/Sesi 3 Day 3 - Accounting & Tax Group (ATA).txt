@@ -4,22 +4,22 @@ Materi: ruang lingkup pekerjaan ATA, proses transaksi keuangan, pengelolaan kas,
 
 1. Lingkup tugas Accounting & Tax Group
 
-ATA ngelola dan ngawasin aktivitas keuangan perusahaan. Ruang lingkupnya:
+ATA mengelola dan mengawasi aktivitas keuangan perusahaan. Ruang lingkupnya:
 
-- Transaksi Keuangan: kelola transaksi keuangan JM, mulai dari terima dokumen, verifikasi, pencatatan, sampai penyelesaian pembayaran
-- Cash Flow Management: kelola arus kas supaya dana tersedia buat kebutuhan operasional maupun kewajiban perusahaan
+- Transaksi Keuangan: mengelola transaksi keuangan JM, mulai dari penerimaan dokumen, verifikasi, pencatatan, sampai penyelesaian pembayaran
+- Cash Flow Management: mengelola arus kas agar dana tersedia untuk kebutuhan operasional maupun kewajiban perusahaan
 - Accounting: catat, klasifikasi, olah, dan laporin transaksi keuangan sebagai dasar laporan keuangan perusahaan
-- Tax: kelola kewajiban pajak perusahaan, termasuk hitung, potong, pungut, bayar, dan lapor sesuai ketentuan
+- Tax: mengelola kewajiban pajak perusahaan, termasuk menghitung, memotong, memungut, membayar, dan melaporkan sesuai ketentuan
 
-Keempatnya saling nyambung, biar aktivitas keuangan jalan terstruktur, akuntabel, dan sesuai regulasi.
+Keempatnya saling terhubung, agar aktivitas keuangan berjalan terstruktur, akuntabel, dan sesuai regulasi.
 
 2. Jenis transaksi pembayaran ATA
 
 Tiga jenis yang dikelola:
 
 - Pembayaran: bayar langsung ke vendor atau pihak terkait atas barang maupun jasa yang sudah diberikan ke perusahaan
-- Uang Muka: kasih sejumlah dana di awal ke pihak yang butuh, buat dukung pelaksanaan kegiatan atau pekerjaan tertentu. Pertanggungjawabannya menyusul setelah dana dipakai
-- Penggantian (Reimbursement): ganti dana ke karyawan atau pihak yang sebelumnya pakai dana pribadi buat keperluan perusahaan, dengan dokumen pertanggungjawaban
+- Uang Muka: memberikan sejumlah dana di awal ke pihak yang memerlukan, untuk mendukung pelaksanaan kegiatan atau pekerjaan tertentu. Pertanggungjawabannya menyusul setelah dana digunakan
+- Penggantian (Reimbursement): mengganti dana kepada karyawan atau pihak yang sebelumnya menggunakan dana pribadi untuk keperluan perusahaan, dengan dokumen pertanggungjawaban
 
 Semua ada mekanisme administrasi dan verifikasi yang harus dipenuhi sebelum pembayaran jalan.
 
@@ -42,17 +42,17 @@ Verifikasi administrasi, akuntansi, dan perpajakan, lalu proses pembayaran
 -> Vendor
 Terima pembayaran
 
-Penyelesaian transaksi tidak cuma di bagian keuangan. Ada koordinasi antara unit kerja yang ngajuin, fungsi pengadaan atau aset, dan ATA.
+Penyelesaian transaksi tidak hanya di bagian keuangan. Ada koordinasi antara unit kerja yang mengajukan, fungsi pengadaan atau aset, dan ATA.
 
 4. Alur verifikasi dokumen
 
-Sebelum transaksi diproses lanjut, dokumen lewat verifikasi dulu:
+Sebelum transaksi diproses lebih lanjut, dokumen diverifikasi lebih dahulu:
 
 1. Unit Kerja Jasa Marga: siapin dan ajukan dokumen transaksi beserta kelengkapan pendukung
-2. Payable Department: periksa dokumen dan kelengkapan administrasi terkait kewajiban pembayaran
-3. Tax Department: periksa aspek perpajakan yang berkaitan dengan transaksi
+2. Payable Department: memeriksa dokumen dan kelengkapan administrasi terkait kewajiban pembayaran
+3. Tax Department: memeriksa aspek perpajakan yang berkaitan dengan transaksi
 
-Tujuannya: mastiin dokumen pendukung sesuai, kewajiban pembayaran bisa dipertanggungjawabkan, dan aspek pajak sudah dihitung sebelum transaksi diselesaikan.
+Tujuannya: memastikan dokumen pendukung sesuai, kewajiban pembayaran dapat dipertanggungjawabkan, dan aspek pajak sudah dihitung sebelum transaksi diselesaikan.
 
 5. Jenis pajak
 
@@ -67,7 +67,7 @@ PBB            Pajak Bumi dan Bangunan atas objek pajak berupa bumi dan/atau ban
 PPh 25         Angsuran pajak penghasilan yang dibayar berkala
 PPh 29         Kekurangan pembayaran pajak penghasilan dari hasil perhitungan pajak tahunan
 
-Pengelolaan pajak penting di tiap transaksi, karena jenis transaksi beda bisa punya perlakuan perpajakan yang beda juga.
+Pengelolaan pajak penting di tiap transaksi, karena jenis transaksi berbeda dapat memiliki perlakuan perpajakan yang berbeda juga.
 
 6. Perencanaan dan pengendalian transaksi
 
@@ -75,69 +75,69 @@ Ada fungsi Revenue Control Department yang berkaitan dengan pengendalian penerim
 
 6.1 Revenue Control Department
 
-Salah satu ruang lingkup utamanya: kelola penerimaan pendapatan jalan tol.
+Salah satu ruang lingkup utamanya: mengelola penerimaan pendapatan jalan tol.
 
 Prosesnya:
 
 1. Penerimaan Dana: terima dana hasil pendapatan transaksi jalan tol
-2. Pemeriksaan Rekening Koran: cek mutasi rekening bank buat tahu dana yang masuk
-3. Pemeriksaan SAP dan BK: mastiin data penerimaan sesuai dengan pencatatan di SAP dan BK
-4. Rekonsiliasi Bank Bulanan: cocokin catatan keuangan perusahaan dengan mutasi rekening bank tiap bulan
+2. Pemeriksaan Rekening Koran: memeriksa mutasi rekening bank untuk mengetahui dana yang masuk
+3. Pemeriksaan SAP dan BK: memastikan data penerimaan sesuai dengan pencatatan di SAP dan BK
+4. Rekonsiliasi Bank Bulanan: mencocokkan catatan keuangan perusahaan dengan mutasi rekening bank tiap bulan
 
-Tujuannya: mastiin seluruh penerimaan pendapatan tol tercatat benar dan sesuai dana yang benar-benar diterima. Rekonsiliasi juga bantu ketemu perbedaan antara catatan internal dan data transaksi perbankan.
+Tujuannya: memastikan seluruh penerimaan pendapatan tol tercatat benar dan sesuai dana yang benar-benar diterima. Rekonsiliasi juga membantu menemukan perbedaan antara catatan internal dan data transaksi perbankan.
 
 7. Pengelolaan kas (Cash Management)
 
-Aktivitas buat mastiin ketersediaan dan penggunaan dana sesuai kebutuhan.
+Aktivitas untuk memastikan ketersediaan dan penggunaan dana sesuai kebutuhan.
 
 Beberapa aktivitas utama:
 
 - Perencanaan Dana: perkirakan kebutuhan dana dari rencana kegiatan, kewajiban pembayaran, dan proyeksi arus kas
-- Pengeluaran Dana: kelola penggunaan dan penyaluran dana buat penuhi kebutuhan perusahaan
-- Rekonsiliasi Dana: cocokin catatan penggunaan dan penerimaan dana dengan data aktual, biar pencatatan sesuai
+- Pengeluaran Dana: mengelola penggunaan dan penyaluran dana untuk memenuhi kebutuhan perusahaan
+- Rekonsiliasi Dana: mencocokkan catatan penggunaan dan penerimaan dana dengan data aktual, agar pencatatan sesuai
 
-Pengelolaan kas yang baik jaga likuiditas, mastiin kebutuhan operasional terpenuhi, dan hindari ketidaksesuaian antara ketersediaan dan kebutuhan dana.
+Pengelolaan kas yang baik menjaga likuiditas, memastikan kebutuhan operasional terpenuhi, dan menghindari ketidaksesuaian antara ketersediaan dan kebutuhan dana.
 
 8. Pengertian dan fungsi akuntansi
 
-Akuntansi itu sistem buat kelola informasi keuangan perusahaan lewat proses yang terstruktur.
+Akuntansi adalah sistem untuk mengelola informasi keuangan perusahaan melalui proses yang terstruktur.
 
 Lima tahapannya:
 
-1. Mengidentifikasi: kenali transaksi atau kejadian ekonomi yang berdampak ke kondisi keuangan perusahaan
+1. Mengidentifikasi: mengenali transaksi atau kejadian ekonomi yang berdampak ke kondisi keuangan perusahaan
 2. Mencatat: rekam transaksi keuangan berdasarkan bukti dan dokumen pendukung
 3. Klasifikasi: kelompokin transaksi berdasarkan jenis dan kategori akun yang sesuai
-4. Mengolah: proses data transaksi jadi informasi keuangan yang bisa dipakai buat analisis
-5. Melaporkan: sajikan informasi keuangan dalam bentuk laporan yang gambarin kondisi dan kinerja keuangan perusahaan
+4. Mengolah: memproses data transaksi menjadi informasi keuangan yang dapat digunakan untuk analisis
+5. Melaporkan: menyajikan informasi keuangan dalam bentuk laporan yang menggambarkan kondisi dan kinerja keuangan perusahaan
 
-Dari proses itu, manajemen dapet informasi buat dasar evaluasi, pengawasan, dan keputusan bisnis.
+Dari proses itu, manajemen mendapat informasi untuk dasar evaluasi, pengawasan, dan keputusan bisnis.
 
 9. Akuntansi dalam fase konsesi jalan tol
 
-Pemerintah kasih hak konsesi ke badan usaha jalan tol buat bangun dan/atau kelola jalan tol dalam jangka waktu tertentu, sesuai perjanjian konsesi.
+Pemerintah memberikan hak konsesi kepada badan usaha jalan tol untuk membangun dan/atau mengelola jalan tol dalam jangka waktu tertentu, sesuai perjanjian konsesi.
 
 Dua fase utama:
 
 9.1 Fase Konstruksi
 
-Badan usaha jalan tol jalanin pembangunan infrastruktur sesuai ketentuan dan perjanjian konsesi.
+Badan usaha jalan tol menjalani pembangunan infrastruktur sesuai ketentuan dan perjanjian konsesi.
 
 Di materi disebut ada pendapatan konstruksi yang berkaitan dengan aktivitas pembangunan itu.
 
-Fase ini nyambung dengan aktivitas investasi, pembangunan infrastruktur, dan pencatatan transaksi yang muncul selama konstruksi.
+Fase ini terhubung dengan aktivitas investasi, pembangunan infrastruktur, dan pencatatan transaksi yang muncul selama konstruksi.
 
 9.2 Fase Operasi
 
 Setelah jalan tol siap dioperasikan sesuai ketentuan, kegiatan lanjut ke fase operasi.
 
-Di sini perusahaan dapet pendapatan dari tarif tol yang dibayar pengguna jalan. Pendapatan tol jadi salah satu sumber pendapatan utama dalam pengusahaan jalan tol.
+Di sini perusahaan mendapat pendapatan dari tarif tol yang dibayar pengguna jalan. Pendapatan tol menjadi salah satu sumber pendapatan utama dalam pengusahaan jalan tol.
 
-Pengelolaannya nyambung dengan pencatatan transaksi, penerimaan dana, rekonsiliasi, dan pelaporan keuangan.
+Pengelolaannya terhubung dengan pencatatan transaksi, penerimaan dana, rekonsiliasi, dan pelaporan keuangan.
 
 Siklus Konsesi Jalan Tol
 
 Pemerintah
--> Kasih hak konsesi ke badan usaha
+-> Memberikan hak konsesi kepada badan usaha
 
 Fase Konstruksi
 -> Pembangunan infrastruktur jalan tol
@@ -147,4 +147,4 @@ Fase Operasi
 -> Pengoperasian dan pelayanan jalan tol
 -> Pendapatan tol dari pengguna
 
-Kedua fase punya karakteristik transaksi dan pencatatan akuntansi yang beda. Jadi pengelolaan akuntansi perlu lihat aktivitas bisnis yang sedang jalan dalam siklus konsesi.
+Kedua fase memiliki karakteristik transaksi dan pencatatan akuntansi yang berbeda. Dengan demikian, pengelolaan akuntansi perlu mempertimbangkan aktivitas bisnis yang sedang berjalan dalam siklus konsesi.

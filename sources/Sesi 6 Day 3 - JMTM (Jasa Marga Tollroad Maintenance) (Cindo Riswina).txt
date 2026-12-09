@@ -4,15 +4,15 @@ Narasumber: Cindo Riswina
 
 1. Peran JMTM dalam Jasa Marga Group
 
-JMTM bagian dari Jasa Marga Group yang fokus kelola preservasi dan pemeliharaan jalan tol.
+JMTM adalah bagian dari Jasa Marga Group yang fokus mengelola preservasi dan pemeliharaan jalan tol.
 
-Tugasnya mastiin aset infrastruktur tol tetap laik fungsi, aman, nyaman, dan memenuhi SPM.
+Tugasnya memastikan aset infrastruktur tol tetap laik fungsi, aman, nyaman, dan memenuhi SPM.
 
-Di ekosistem JM, JMTM dukung keberlangsungan operasional lewat inspeksi, perencanaan pemeliharaan, preservasi, sampai eksekusi pekerjaan perbaikan. Jadi JMTM jaga kualitas aset tol supaya terus bisa layani pengguna.
+Di ekosistem JM, JMTM mendukung keberlangsungan operasional melalui inspeksi, perencanaan pemeliharaan, preservasi, sampai eksekusi pekerjaan perbaikan. Dengan demikian, JMTM menjaga kualitas aset tol agar terus dapat melayani pengguna.
 
 2. Cakupan pengelolaan JMTM
 
-JMTM kelola preservasi sekitar 1.285 km jalan tol, atau kurang lebih 42% dari total jalan tol JM, sesuai materi yang disampaikan.
+JMTM mengelola preservasi sekitar 1.285 km jalan tol, atau kurang lebih 42% dari total jalan tol JM, sesuai materi yang disampaikan.
 
 Wilayahnya:
 
@@ -22,52 +22,52 @@ Wilayahnya:
 - Jawa
 - Bali
 
-Cakupan ini nunjukin pekerjaan JMTM tidak cuma di satu ruas atau wilayah, tapi nyambung dengan berbagai karakteristik jalan tol dan kondisi lingkungan yang beda.
+Cakupan ini menunjukkan pekerjaan JMTM tidak hanya di satu ruas atau wilayah, tetapi terhubung dengan berbagai karakteristik jalan tol dan kondisi lingkungan yang berbeda.
 
 3. Layanan JMTM
 
 Beberapa layanan utama:
 
-- Preservasi jalan tol: jaga kondisi jalan dan aset infrastruktur supaya tetap memenuhi standar pelayanan
-- Survei jalan: periksa dan kumpulkan data kondisi jalan buat dasar evaluasi serta perencanaan pekerjaan
-- Inspeksi aset: pantau kondisi aset tol, termasuk jalan, jembatan, dan fasilitas pendukung
-- Pemeliharaan infrastruktur: kerjain perawatan dan perbaikan berdasarkan kondisi serta kebutuhan aset
+- Preservasi jalan tol: menjaga kondisi jalan dan aset infrastruktur agar tetap memenuhi standar pelayanan
+- Survei jalan: memeriksa dan mengumpulkan data kondisi jalan untuk dasar evaluasi serta perencanaan pekerjaan
+- Inspeksi aset: memantau kondisi aset tol, termasuk jalan, jembatan, dan fasilitas pendukung
+- Pemeliharaan infrastruktur: mengerjakan perawatan dan perbaikan berdasarkan kondisi serta kebutuhan aset
 - Pekerjaan konstruksi: jalankan pekerjaan preservasi maupun proyek infrastruktur sesuai kontrak dan kebutuhan perusahaan
 
 4. Standar Pelayanan Minimal (SPM) jalan tol
 
-SPM jadi acuan biar jalan tol kasih pelayanan sesuai standar. Beberapa aspeknya:
+SPM menjadi acuan agar jalan tol memberikan pelayanan sesuai standar. Beberapa aspeknya:
 
 1. Kondisi jalan tol
 
-- Mastain kondisi permukaan jalan tetap baik
-- Perhatiin parameter kekesatan jalan. Angka yang disampaikan di materi: lebih dari 0,33 mm, tapi perlu dicocokkan lagi dengan satuan atau parameter pengukurannya
-- Jaga kondisi zero pothole, tidak ada lubang di permukaan jalan
+- Memastikan kondisi permukaan jalan tetap baik
+- Memperhatikan parameter kekesatan jalan. Angka yang disampaikan di materi: lebih dari 0,33 mm, tetapi perlu dicocokkan lagi dengan satuan atau parameter pengukurannya
+- Menjaga kondisi zero pothole, tidak ada lubang di permukaan jalan
 
 2. Kelancaran jalan tol
 
-- Jaga kelancaran lalu lintas
-- Dukung mobilitas pengguna supaya perjalanan jalan baik
+- Menjaga kelancaran lalu lintas
+- Mendukung mobilitas pengguna agar perjalanan berlangsung baik
 
 3. Kenyamanan
 
-- Mastain fasilitas jalan tol bisa dipakai dengan baik
-- Jaga kebersihan dan kondisi lingkungan di sekitar jalan tol
+- Memastikan fasilitas jalan tol dapat digunakan dengan baik
+- Menjaga kebersihan dan kondisi lingkungan di sekitar jalan tol
 
 4. Keselamatan dan bantuan
 
-- Jaga keselamatan pengguna jalan
-- Mastain tersedia layanan bantuan darurat di jalan tol
+- Menjaga keselamatan pengguna jalan
+- Memastikan tersedia layanan bantuan darurat di jalan tol
 
 5. Tantangan dalam pengelolaan preservasi
 
 Beberapa tantangan yang dihadapi JMTM:
 
-- Kendaraan ODOL (Over Dimension Over Loading): dimensi atau muatan berlebih bisa percepat kerusakan jalan dan naikin beban infrastruktur
-- Perubahan lingkungan dan iklim: cuaca, curah hujan, dan kondisi lingkungan bisa pengaruhi ketahanan jalan serta aset pendukung
-- Window time pekerjaan: pekerjaan pemeliharaan harus lihat waktu yang tersedia, supaya tidak terlalu ganggu arus lalu lintas
-- Usia dan kondisi aset: makin tua aset, makin besar kebutuhan inspeksi, perawatan, dan perbaikan
-- Keterbatasan sumber daya: tenaga kerja, peralatan, atau sumber daya lain bisa pengaruhi pelaksanaan pekerjaan
+- Kendaraan ODOL (Over Dimension Over Loading): dimensi atau muatan berlebih dapat mempercepat kerusakan jalan dan meningkatkan beban infrastruktur
+- Perubahan lingkungan dan iklim: cuaca, curah hujan, dan kondisi lingkungan dapat memengaruhi ketahanan jalan serta aset pendukung
+- Window time pekerjaan: pekerjaan pemeliharaan harus memperhatikan waktu yang tersedia, agar tidak terlalu mengganggu arus lalu lintas
+- Usia dan kondisi aset: semakin tua aset, semakin besar kebutuhan inspeksi, perawatan, dan perbaikan
+- Keterbatasan sumber daya: tenaga kerja, peralatan, atau sumber daya lain dapat memengaruhi pelaksanaan pekerjaan
 
 6. Proses bisnis Asset Management
 
@@ -89,20 +89,20 @@ Inventarisasi Aset
 Penjelasannya:
 
 - Inventarisasi: data aset yang dimiliki atau dikelola, termasuk identitas dan karakteristiknya
-- Inspeksi aset: periksa kondisi aset buat tahu kebutuhan pemeliharaan
-- Perencanaan program: tentukan pekerjaan yang dibutuhkan dari hasil inspeksi dan prioritas
-- Persetujuan: mastain rencana pekerjaan dapat persetujuan sesuai prosedur
+- Inspeksi aset: memeriksa kondisi aset untuk mengetahui kebutuhan pemeliharaan
+- Perencanaan program: menentukan pekerjaan yang dibutuhkan dari hasil inspeksi dan prioritas
+- Persetujuan: Memastikan rencana pekerjaan dapat persetujuan sesuai prosedur
 - Persiapan pekerjaan: siapkan kebutuhan teknis, administrasi, sumber daya, dan pelaksanaan
 - Kontrak: tetep kesepakatan pekerjaan dengan pihak pelaksana
 - Eksekusi: jalankan pekerjaan preservasi atau pemeliharaan
-- Serah terima: mastain hasil pekerjaan diserahkan sesuai ketentuan
+- Serah terima: Memastikan hasil pekerjaan diserahkan sesuai ketentuan
 - Pembayaran: selesaikan pembayaran berdasarkan pekerjaan dan dokumen yang sudah diverifikasi
 
-Prosesnya berulang. Habis pekerjaan selesai, kondisi aset tetap perlu dipantau dan diinspeksi lagi buat tentukan kebutuhan berikutnya.
+Prosesnya berulang. Setelah pekerjaan selesai, kondisi aset tetap perlu dipantau dan diinspeksi lagi untuk menentukan kebutuhan berikutnya.
 
 7. Proses bisnis JMTM sebagai General Contractor
 
-Selain kelola aset, JMTM juga bisa jadi General Contractor atau kontraktor umum dalam pelaksanaan proyek.
+Selain mengelola aset, JMTM juga dapat menjadi General Contractor atau kontraktor umum dalam pelaksanaan proyek.
 
 Alurnya:
 
@@ -119,18 +119,18 @@ Penjelasannya:
 
 - Pra-kontrak: persiapan sebelum pekerjaan mulai, termasuk pemenuhan persyaratan dan kesepakatan kontrak
 - Pelaksanaan proyek: jalankan pekerjaan sesuai ruang lingkup, spesifikasi, jadwal, dan ketentuan kontrak
-- Adendum: perubahan atau penyesuaian kontrak kalau ada kebutuhan tertentu selama proyek jalan
+- Adendum: perubahan atau penyesuaian kontrak jika ada kebutuhan tertentu selama proyek berjalan
 - Provisional Hand Over (PHO): serah terima sementara setelah pekerjaan dinyatakan selesai sesuai persyaratan
-- Masa pemeliharaan: periode kontraktor masih bertanggung jawab atas perbaikan kekurangan atau kerusakan yang jadi tanggung jawabnya
+- Masa pemeliharaan: periode kontraktor masih bertanggung jawab atas perbaikan kekurangan atau kerusakan yang menjadi tanggung jawabnya
 - Final Hand Over (FHO): serah terima akhir setelah masa pemeliharaan dan kewajiban kontraktor selesai
 
 8. Teknologi dan inovasi pendukung preservasi
 
-JMTM pakai teknologi buat naikin akurasi inspeksi, percepat pekerjaan pemeliharaan, dan bantu keputusan berdasarkan kondisi aktual aset.
+JMTM menggunakan teknologi untuk meningkatkan akurasi inspeksi, mempercepat pekerjaan pemeliharaan, dan membantu keputusan berdasarkan kondisi aktual aset.
 
 a. iRAP (International Road Assessment Programme)
 
-Program penilaian keselamatan jalan dengan standar internasional. Penilaiannya pakai sistem Star Rating, skala bintang buat gambarin tingkat keselamatan infrastruktur jalan.
+Program penilaian keselamatan jalan dengan standar internasional. Penilaiannya menggunakan sistem Star Rating, skala bintang untuk menggambarkan tingkat keselamatan infrastruktur jalan.
 
 Aspek yang dinilai:
 
@@ -140,68 +140,68 @@ Aspek yang dinilai:
 - Pengaturan kecepatan
 - Fasilitas keselamatan bagi pengguna jalan
 
-Hasilnya: Star Rating serta Safer Road Investment Plan, yaitu rekomendasi investasi atau perbaikan infrastruktur buat naikin keselamatan.
+Hasilnya: Star Rating serta Safer Road Investment Plan, yaitu rekomendasi investasi atau perbaikan infrastruktur untuk meningkatkan keselamatan.
 
-Jadi iRAP tidak cuma buat tahu kondisi jalan, tapi juga bantu tentukan bagian mana yang perlu ditingkatkan dari sisi keselamatan.
+Dengan demikian, iRAP tidak hanya untuk mengetahui kondisi jalan, tetapi juga membantu menentukan bagian mana yang perlu ditingkatkan dari sisi keselamatan.
 
 b. EWS (Early Warning System)
 
-Sistem peringatan dini buat deteksi kondisi yang bisa ganggu operasional jalan tol.
+Sistem peringatan dini untuk mendeteksi kondisi yang dapat mengganggu operasional jalan tol.
 
-Dalam preservasi, salah satu penerapannya: pantau genangan air. Sistem ini bantu deteksi kenaikan atau kondisi air yang bisa bikin genangan, supaya petugas bisa ambil tindakan lebih awal.
+Dalam preservasi, salah satu penerapannya: memantau genangan air. Sistem ini membantu mendeteksi kenaikan atau kondisi air yang dapat membuat genangan, agar petugas dapat mengambil tindakan lebih awal.
 
 Tujuannya:
 
 - Kurangi risiko gangguan lalu lintas karena genangan
-- Percepat respons petugas
-- Dukung keselamatan pengguna jalan
+- Mempercepat respons petugas
+- Mendukung keselamatan pengguna jalan
 - Kurangi potensi kerusakan infrastruktur karena kondisi lingkungan
 
 c. Smart PJU (Penerangan Jalan Umum)
 
-Sistem penerangan jalan tol berbasis IoT (Internet of Things). Perangkat penerangan diintegrasikan dengan jaringan komunikasi, jadi kondisi lampu bisa dipantau secara digital.
+Sistem penerangan jalan tol berbasis IoT (Internet of Things). Perangkat penerangan diintegrasikan dengan jaringan komunikasi, sehingga kondisi lampu dapat dipantau secara digital.
 
 Manfaatnya:
 
-- Pantau kondisi lampu penerangan
-- Bantu deteksi gangguan atau kerusakan
+- Memantau kondisi lampu penerangan
+- Membantu mendeteksi gangguan atau kerusakan
 - Permudah proses pemeliharaan
-- Naikin efisiensi energi dan operasional
+- Meningkatkan efisiensi energi dan operasional
 
 d. Travoy Patch
 
-Material tambal jalan siap pakai yang dikembangkan JMTM buat percepat penanganan kerusakan permukaan jalan, khususnya lubang atau pothole.
+Material tambal jalan siap pakai yang dikembangkan JMTM untuk mempercepat penanganan kerusakan permukaan jalan, khususnya lubang atau pothole.
 
-Bedanya dengan tambal pakai campuran aspal panas: Travoy Patch bisa diaplikasikan tanpa proses pemanasan di lokasi pekerjaan.
+Perbedaannya dengan tambal menggunakan campuran aspal panas: Travoy Patch dapat diaplikasikan tanpa proses pemanasan di lokasi pekerjaan.
 
 Keunggulannya:
 
 - Praktis dan mudah diaplikasikan
 - Waktu pengerjaan relatif cepat
-- Bisa dipakai saat hujan atau lubang yang berair
-- Butuh tenaga kerja relatif sedikit, sekitar dua orang buat aplikasi
+- Dapat digunakan saat hujan atau lubang yang berair
+- Memerlukan tenaga kerja relatif sedikit, sekitar dua orang untuk aplikasi
 
-Produk ini bantu percepat penanganan kerusakan jalan, jadi potensi gangguan lalu lintas bisa dikurangi.
+Produk ini membantu mempercepat penanganan kerusakan jalan, sehingga potensi gangguan lalu lintas dapat dikurangi.
 
 e. ICARO (Sistem Manajemen Aset)
 
-Aplikasi sistem manajemen aset berbasis web buat dukung pengelolaan dan perencanaan pemeliharaan aset jalan tol.
+Aplikasi sistem manajemen aset berbasis web untuk mendukung pengelolaan dan perencanaan pemeliharaan aset jalan tol.
 
-Sistem ini bantu kelola informasi aset dan rencanakan pekerjaan preservasi. Data kondisi aset jadi dasar buat tentukan kebutuhan, prioritas, dan program pemeliharaan.
+Sistem ini membantu mengelola informasi aset dan merencanakan pekerjaan preservasi. Data kondisi aset menjadi dasar untuk menentukan kebutuhan, prioritas, dan program pemeliharaan.
 
-Dengan sistem digital seperti ini, pengelolaan aset tidak cuma bergantung ke pencatatan manual, tapi bisa lebih terstruktur dan terintegrasi.
+Dengan sistem digital seperti ini, pengelolaan aset tidak hanya bergantung pada pencatatan manual, tetapi dapat lebih terstruktur dan terintegrasi.
 
 f. Bridge Inspection Truck
 
-Kendaraan khusus buat inspeksi bagian struktur jembatan yang sulit dijangkau, terutama bagian bawah jembatan.
+Kendaraan khusus untuk inspeksi bagian struktur jembatan yang sulit dijangkau, terutama bagian bawah jembatan.
 
-Dilengkapi mekanisme boom atau lengan hidrolik yang bisa gerak vertikal dan horizontal buat jangkau area inspeksi.
+Dilengkapi mekanisme boom atau lengan hidrolik yang dapat bergerak vertikal dan horizontal untuk menjangkau area inspeksi.
 
 Manfaatnya:
 
 - Mudahkan pemeriksaan bagian bawah jembatan
-- Bantu deteksi kerusakan struktur sejak dini
-- Naikin keselamatan petugas inspeksi
-- Bikin pemeriksaan lebih efektif dan efisien
+- Membantu mendeteksi kerusakan struktur sejak dini
+- Meningkatkan keselamatan petugas inspeksi
+- Membuat pemeriksaan lebih efektif dan efisien
 
-Pemeriksaan bisa mencakup gelagar, lantai jembatan, sambungan, perletakan, pilar, dan bagian bawah struktur.
+Pemeriksaan dapat mencakup gelagar, lantai jembatan, sambungan, perletakan, pilar, dan bagian bawah struktur.
