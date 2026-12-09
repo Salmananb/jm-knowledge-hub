@@ -67,10 +67,12 @@ or email confirmation to reduce spam.
 ### Password reset
 
 The login screen has **Lupa password?**. It calls Supabase's recovery endpoint
-and the reset link returns to the site; the app detects `type=recovery` and opens
-the change-password dialog. Add the GitHub Pages URL to Supabase
-Authentication → URL Configuration → Redirect URLs (and Site URL) or the link
-falls back to localhost.
+and the reset link returns to the current origin; the app detects
+`type=recovery` and opens the change-password dialog. Add both
+`https://jetro.site/` and `https://mobs3288.github.io/jm-knowledge-hub/` to
+Supabase Authentication → URL Configuration → Redirect URLs (and set the Site URL
+to the domain you actually use) or the link falls back to localhost. Signup
+confirmation emails use the same Site URL.
 
 ## Setup
 
