@@ -822,6 +822,7 @@ function certificateSheet(c){
   const no=esc(c.certificate_no||"-");
   const issued=fmtDate(c.issued_at);
   return `<div class="certificate-sheet ${c.status==="revoked"?"is-revoked":""}" id="certificateSheet">
+    <img class="cert-watermark" src="assets/emblem-jm.png" alt="">
     ${c.status==="revoked"?`<div class="cert-revoked">DICABUT</div>`:""}
     <div class="cert-top">
       <div class="cert-brand"><img src="assets/logo.png" alt="Jasa Marga"><div><b>JASA MARGA</b><span>KNOWLEDGE HUB · CORPORATE LEARNING</span></div></div>
