@@ -3,7 +3,9 @@
 // bloknya harus tetap sama persis.
 const fs=require("fs"),path=require("path"),vm=require("vm");
 const root=path.join(__dirname,"..");
-const data=JSON.parse(fs.readFileSync(path.join(root,"knowledge.json"),"utf8"));
+const dataPath=path.join(root,"knowledge.json");
+if(!fs.existsSync(dataPath)){console.log("SKIP editor-check: knowledge.json is server-only (no local fixture).");process.exit(0)}
+const data=JSON.parse(fs.readFileSync(dataPath,"utf8"));
 
 const decode=s=>s.replace(/&(amp|lt|gt|quot|#39);/g,(_,n)=>({amp:"&",lt:"<",gt:">",quot:'"',"#39":"'"}[n]));
 // Kontrol di dalam #blockList beserta `value`-nya seperti di browser.

@@ -16,6 +16,7 @@
   --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.62;-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-decoration:none}
@@ -348,6 +349,10 @@ body:not(.locked) .lock-screen{display:none}
 .lock-card .btn{width:100%;margin-top:10px;justify-content:center;padding:11px}
 .lock-error{min-height:18px;color:#b42318;font-size:12.5px;margin-top:8px}
 .lock-note{font-size:10.5px;color:#8a94a6;margin-top:10px;line-height:1.5}
+.lock-links{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+.btn.link{background:none;border:0;color:#1d4ed8;padding:4px 0;font-size:11.5px;font-weight:600;cursor:pointer;width:auto;margin:0;box-shadow:none}
+.btn.link:hover{text-decoration:underline}
+#lockScreen[hidden]{display:none!important}
 .lock-card[hidden]{display:none!important}
 .lock-card{position:relative}
 .lock-back{border:0;background:none;color:#5c6779;font-size:12px;font-weight:600;padding:0 0 14px;cursor:pointer;display:inline-flex;gap:5px;align-items:center}

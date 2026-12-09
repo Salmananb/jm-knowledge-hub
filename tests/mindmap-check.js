@@ -3,7 +3,9 @@
 // dan transform memakai piksel canvas sehingga node tetap berada di dalam pandangan.
 const fs=require("fs"),path=require("path"),vm=require("vm");
 const root=path.join(__dirname,"..");
-const data=JSON.parse(fs.readFileSync(path.join(root,"knowledge.json"),"utf8"));
+const dataPath=path.join(root,"knowledge.json");
+if(!fs.existsSync(dataPath)){console.log("SKIP mindmap-check: knowledge.json is server-only (no local fixture).");process.exit(0)}
+const data=JSON.parse(fs.readFileSync(dataPath,"utf8"));
 
 const on={},els={};
 const el=()=>({innerHTML:"",textContent:"",value:"",dataset:{},style:{},attrs:{},firstElementChild:{style:{}},

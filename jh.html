@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
 <title>Jetro Hub — Pengenalan Angkatan</title>
 <meta name="description" content="Jetro Hub — scaffold pengenalan angkatan: profil angkatan, peserta, pengurus, struktur organisasi, dan agenda.">
 <link rel="icon" href="assets/logo.png">
@@ -245,9 +247,53 @@ button{font-family:inherit}
   .top-actions .icon-btn{display:none}
   .page-foot{flex-direction:column}
 }
+
+/* Supabase Auth gate */
+.jh-gate{position:fixed;inset:0;z-index:900;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 20% 10%,#123a78,#071c3f 55%,#050d1d);overflow-y:auto}
+body.jh-ready .jh-gate{display:none}
+body.jh-locked{overflow:hidden}
+body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
+.jh-gate-card{width:min(420px,100%);background:#fff;color:var(--text);border-radius:18px;padding:26px;box-shadow:0 30px 90px rgba(0,0,0,.45);text-align:center}
+.jh-gate-card img{width:150px;max-width:80%;margin:0 auto 12px;display:block}
+.jh-gate-card .eyebrow{font-size:10px;letter-spacing:1.6px;color:var(--teal);font-weight:800}
+.jh-gate-card h1{font-size:22px;margin:6px 0 4px;color:var(--navy)}
+.jh-gate-card p{font-size:12.5px;color:var(--muted);margin:0 0 14px}
+.jh-gate-card label{display:block;text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:700;margin:8px 0 5px}
+.jh-gate-card input{width:100%;padding:10px 12px;border:1px solid var(--line-2);border-radius:9px;font-size:14px;outline:none;background:#f7f8fb;color:var(--text)}
+.jh-gate-card input:focus{border-color:var(--navy);box-shadow:0 0 0 3px #e8efff}
+.jh-gate-card button{width:100%;margin-top:12px;padding:11px;border:0;border-radius:9px;background:var(--navy);color:#fff;font-weight:700;font-size:13.5px;cursor:pointer}
+.jh-gate-card button:hover{background:var(--navy-2)}
+.jh-gate-card a{display:inline-block;margin-top:12px;font-size:11.5px;color:var(--muted);text-decoration:none}
+.jh-gate-card a:hover{color:var(--navy);text-decoration:underline}
+.jh-gate-msg{min-height:18px;color:#b42318;font-size:12px;margin-top:8px;line-height:1.4}
 </style>
 </head>
-<body>
+<body class="jh-locked">
+<div class="jh-gate" id="jhGate">
+  <section class="jh-gate-card" id="jhLoginCard">
+    <img src="assets/logo.png" alt="Jasa Marga">
+    <div class="eyebrow">JETRO HUB</div>
+    <h1>Masuk</h1>
+    <p>Gunakan akun Knowledge Hub yang sudah disetujui admin.</p>
+    <form id="jhLoginForm">
+      <label for="jhEmail">Email</label>
+      <input id="jhEmail" type="email" autocomplete="username" placeholder="nama@email.com">
+      <label for="jhPass">Password</label>
+      <input id="jhPass" type="password" autocomplete="current-password" placeholder="••••••••">
+      <button type="submit" id="jhSubmit">Masuk</button>
+      <div class="jh-gate-msg" id="jhError" role="alert"></div>
+    </form>
+    <a href="index.html?apps=1">← Pilih aplikasi</a>
+  </section>
+  <section class="jh-gate-card" id="jhPendingCard" hidden>
+    <img src="assets/logo.png" alt="Jasa Marga">
+    <div class="eyebrow">AKSES DIBATASI</div>
+    <h1 id="jhPendingTitle">Menunggu persetujuan</h1>
+    <p id="jhPendingText">Akunmu sudah terdaftar. Admin perlu menyetujui sebelum data bisa dibuka.</p>
+    <button type="button" id="jhLogout">Keluar</button>
+    <a href="index.html?apps=1">← Pilih aplikasi</a>
+  </section>
+</div>
 <div class="app">
   <aside class="sidebar" id="sidebar">
     <div class="brand">
@@ -277,7 +323,7 @@ button{font-family:inherit}
     </div>
     <div class="side-foot">
       <a class="switch-link" href="index.html?apps=1">← Pilih aplikasi</a>
-      <div>Jetro Hub v0.1 · tanpa password</div>
+      <div>Jetro Hub v0.1 · login Supabase</div>
       <div>Scaffold pengenalan angkatan · 2026</div>
     </div>
   </aside>
@@ -289,9 +335,10 @@ button{font-family:inherit}
       <div class="top-actions">
         <span class="env" id="envBatch">Scaffold · Batch 2</span>
         <button class="icon-btn" type="button" data-soon="Notifikasi" aria-label="Notifikasi">🔔</button>
+        <button class="icon-btn" type="button" id="jhLogoutTop" title="Keluar" aria-label="Keluar">⎋</button>
         <div class="user">
-          <span class="avatar">JH</span>
-          <span class="user-copy"><b>Jetro Admin</b><small>Scaffold user</small></span>
+          <span class="avatar" id="jhAvatar">JH</span>
+          <span class="user-copy"><b id="jhUserName">Jetro User</b><small id="jhUserRole">Akses terbatas</small></span>
         </div>
       </div>
     </header>
@@ -476,7 +523,7 @@ button{font-family:inherit}
             <div class="check"><span class="tick">✓</span><div>Data angkatan contoh<small>3 angkatan: 2025, 2026, 2027</small></div></div>
             <div class="check pending"><span class="tick">!</span><div>Peserta belum terhubung<small>Menunggu sumber data angkatan</small></div></div>
             <div class="check pending"><span class="tick">!</span><div>Struktur masih placeholder<small>Nama pengurus belum diisi</small></div></div>
-            <div class="check pending"><span class="tick">!</span><div>Auth belum aktif<small>JH sengaja tanpa password untuk sekarang</small></div></div>
+            <div class="check"><span class="tick">✓</span><div>Auth Supabase aktif<small>Hanya akun yang disetujui admin</small></div></div>
           </div>
           <div class="quick-grid" style="margin-top:14px">
             <button type="button" data-soon="Tambah angkatan"><span>▤</span><b>Tambah angkatan</b><small>Segera</small></button>
@@ -489,7 +536,7 @@ button{font-family:inherit}
       </section>
 
       <footer class="page-foot">
-        <span>Jetro Hub · pengenalan angkatan · scaffold tanpa password</span>
+        <span>Jetro Hub · pengenalan angkatan · akses login Supabase</span>
         <a href="index.html?apps=1">Kembali ke pemilih aplikasi</a>
       </footer>
     </main>
@@ -499,6 +546,113 @@ button{font-family:inherit}
 <script>
 (function(){
   const $=(s,r=document)=>r.querySelector(s);
+  const SB_URL="https://dqeldbwpvbujrpqnecws.supabase.co";
+  const SB_KEY="sb_publishable_J6aSq9sZY0QHA70VVY9IgA_ZKMmENgi";
+  const AUTH_KEY="jmhub.auth";
+  const roleLabel=r=>r==="owner"?"Owner":r==="admin"?"Admin":r==="maintainer"?"Maintainer":r==="viewer"?"Viewer":"Akses terbatas";
+  function api(path,opts={},token){
+    const headers={apikey:SB_KEY,"Content-Type":"application/json",...(opts.headers||{})};
+    if(token)headers.Authorization="Bearer "+token;
+    return fetch(SB_URL+path,{...opts,headers});
+  }
+  function readAuth(){try{return JSON.parse(localStorage.getItem(AUTH_KEY)||"null")}catch(e){return null}}
+  function saveAuth(a){try{localStorage.setItem(AUTH_KEY,JSON.stringify(a))}catch(e){}}
+  function setAppLocked(locked){
+    const app=document.querySelector(".app");
+    if(app){app.inert=locked;if(locked)app.setAttribute("aria-hidden","true");else app.removeAttribute("aria-hidden")}
+    document.body.classList.toggle("jh-locked",locked);
+    document.body.classList.toggle("jh-ready",!locked);
+  }
+  function showLogin(message){
+    $("#jhLoginCard").hidden=false;$("#jhPendingCard").hidden=true;
+    const err=$("#jhError");if(err)err.textContent=message||"";
+    setAppLocked(true);
+  }
+  function showPending(status){
+    $("#jhLoginCard").hidden=true;$("#jhPendingCard").hidden=false;
+    const title=$("#jhPendingTitle"),text=$("#jhPendingText");
+    if(status==="rejected"){
+      if(title)title.textContent="Pendaftaran ditolak";
+      if(text)text.textContent="Akun ini tidak disetujui admin. Hubungi admin bila menurutmu ini keliru.";
+    }else if(status==="disabled"){
+      if(title)title.textContent="Akun dinonaktifkan";
+      if(text)text.textContent="Akses akun ini sedang dinonaktifkan. Hubungi admin.";
+    }else{
+      if(title)title.textContent="Menunggu persetujuan";
+      if(text)text.textContent="Akunmu sudah terdaftar. Admin perlu menyetujui sebelum data bisa dibuka.";
+    }
+    setAppLocked(true);
+  }
+  async function refreshAuth(sess){
+    if(!sess||!sess.refresh_token)return false;
+    const r=await api("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:JSON.stringify({refresh_token:sess.refresh_token})});
+    if(!r.ok)return false;
+    const j=await r.json();
+    sess.access_token=j.access_token;sess.refresh_token=j.refresh_token||sess.refresh_token;
+    sess.expires_at=Date.now()+(Number(j.expires_in)||3600)*1000;
+    saveAuth(sess);return true;
+  }
+  async function loadProfile(sess){
+    const r=await api("/rest/v1/profiles?id=eq."+encodeURIComponent(sess.uid)+"&select=email,role,status,active,display_name",{},sess.access_token);
+    if(!r.ok)return null;
+    const rows=await r.json();return Array.isArray(rows)?rows[0]:null;
+  }
+  async function unlockWithSession(sess){
+    if(!sess||!sess.access_token)return false;
+    let r=await api("/auth/v1/user",{},sess.access_token);
+    if(r.status===401&&sess.refresh_token){
+      if(!await refreshAuth(sess))return false;
+      r=await api("/auth/v1/user",{},sess.access_token);
+    }
+    if(!r.ok)return false;
+    const user=await r.json();
+    sess.uid=user.id||sess.uid;sess.email=user.email||sess.email;
+    const profile=await loadProfile(sess);
+    if(!profile){showPending("pending");return false}
+    sess.role=profile.role;sess.status=profile.status;sess.active=profile.active!==false;sess.name=profile.display_name||"";
+    saveAuth(sess);
+    if(profile.status!=="approved"||profile.active===false){
+      showPending(profile.status==="rejected"?"rejected":(profile.active===false?"disabled":"pending"));
+      return false;
+    }
+    setAppLocked(false);
+    const name=sess.name||String(sess.email||"").split("@")[0]||"Jetro User";
+    const un=$("#jhUserName"),ur=$("#jhUserRole"),av=$("#jhAvatar");
+    if(un)un.textContent=name;
+    if(ur)ur.textContent=roleLabel(profile.role);
+    if(av)av.textContent=name.slice(0,2).toUpperCase();
+    setBatch(2);
+    return true;
+  }
+  async function login(email,password){
+    const r=await api("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email,password})});
+    const j=await r.json();
+    if(!r.ok)throw new Error(j.error_description||j.msg||"Email atau password salah.");
+    const sess={access_token:j.access_token,refresh_token:j.refresh_token||"",expires_at:Date.now()+(Number(j.expires_in)||3600)*1000,started_at:Date.now(),email,uid:j.user?.id||""};
+    saveAuth(sess);
+    if(!await unlockWithSession(sess)&&$("#jhPendingCard").hidden)throw new Error("Tidak dapat memuat profil akun.");
+  }
+  function logout(){
+    try{localStorage.removeItem(AUTH_KEY)}catch(e){}
+    location.href="index.html?apps=1";
+  }
+  $("#jhLoginForm")?.addEventListener("submit",async e=>{
+    e.preventDefault();
+    const email=$("#jhEmail")?.value.trim(),pass=$("#jhPass")?.value||"",err=$("#jhError"),btn=$("#jhSubmit");
+    if(!email||!pass){if(err)err.textContent="Isi email dan password.";return}
+    if(err)err.textContent="";
+    if(btn){btn.disabled=true;btn.textContent="Masuk…"}
+    try{await login(email,pass)}
+    catch(x){if(err)err.textContent=x.message||"Login gagal."}
+    finally{if(btn){btn.disabled=false;btn.textContent="Masuk"}}
+  });
+  $("#jhLogout")?.addEventListener("click",logout);
+  $("#jhLogoutTop")?.addEventListener("click",logout);
+  async function bootAuth(){
+    const sess=readAuth();
+    if(sess){try{if(await unlockWithSession(sess))return}catch(e){}}
+    showLogin("");
+  }
   const batches={
     1:{name:"Batch 1",year:"2025",status:"Alumni",peserta:74,bidang:6,pengurus:10,progress:100,
        agenda:[
@@ -587,7 +741,7 @@ button{font-family:inherit}
     }
   });
 
-  setBatch(2);
+  bootAuth();
 })();
 </script>
 </body>

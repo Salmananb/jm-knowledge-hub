@@ -9,7 +9,7 @@ function boot(data,appPath=path.join(__dirname,"..","app.js")){
     get innerHTML(){return h},set innerHTML(v){h=String(v);html.push(h)},
     textContent:"",value:"",dataset:{},style:{},firstElementChild:{style:{}},viewBox:{baseVal:{width:1,height:1}},
     classList:{add(){},remove(){},toggle(){},contains:()=>false},
-    setAttribute(){},addEventListener(){},appendChild(){},remove(){},focus(){},querySelector:()=>null,getBoundingClientRect:()=>({bottom:0})}};
+    setAttribute(){},removeAttribute(){},addEventListener(){},appendChild(){},remove(){},focus(){},querySelector:()=>null,getBoundingClientRect:()=>({bottom:0})}};
   const store=()=>{const m={};return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}}};
   const listen=(type,fn)=>(on[type]=on[type]||[]).push(fn);
   const ctx={
@@ -25,7 +25,7 @@ function boot(data,appPath=path.join(__dirname,"..","app.js")){
   emit("DOMContentLoaded");
   return{
     html,hub:ctx.JMHub,
-    unlock(){ctx.localStorage.setItem("jmhub.unlocked","1");ctx.localStorage.setItem("jmhub.unlocked_at",String(Date.now()))},
+    unlock(){this.hub.state.auth={access_token:"test",refresh_token:"",expires_at:Date.now()+3600000,started_at:Date.now(),email:"test@example.com",uid:"00000000-0000-0000-0000-000000000000",role:"owner",status:"approved",active:true}},
     visit(hash){ctx.location.hash=hash;emit("hashchange")},
     act(dataset){const t={dataset};emit("click",{target:{closest:s=>s==="[data-act]"?t:null},preventDefault(){}})}
   };
@@ -77,7 +77,7 @@ data.cheatsheets=[
   {id:"cs-rusak",sessionId:"s2",title:"zzz rusak",sections:{length:bad("seclen")}}
 ];
 const app=boot(data);
-// Mode edit butuh kata kunci; flag-nya disetel langsung supaya form editor ikut dirender.
+// Editor UI needs an approved account; inject a fake owner session for the render test.
 app.unlock();
 tour(app,{sid,tid,cid,pid});
 ["#/cheatsheet","#/cheatsheet/"+csid,"#/search?q=zzz"].forEach(app.visit);

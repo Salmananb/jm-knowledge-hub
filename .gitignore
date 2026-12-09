@@ -21,5 +21,8 @@ node_modules/
 logo.txt
 dist/
 
-# cadangan hub_state dari scripts/publish_materi.py
-backup-hub-state/
+# content must live in Supabase only, never in the public repo
+knowledge.json
+data.js
+index.html
+sources/

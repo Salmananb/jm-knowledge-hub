@@ -36,6 +36,7 @@ jobs:
           mkdir -p dist
           cp index.html dist/
           cp jh.html dist/
+          cp robots.txt dist/
           cp -r assets dist/
       - uses: actions/upload-pages-artifact@v3
         with:
