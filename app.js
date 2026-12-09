@@ -450,9 +450,9 @@ function render(view,parts,q){
     const data=state.certLookup||(state.certVerify&&state.certVerify.data)||(state.quiz&&state.quiz.certificate)||null;
     if(data||$(".cert-id b"))setCertificateDocumentTitle(data||{});
   }else if(view==="verify"){
-    document.title="Verifikasi Sertifikat - Jasa Marga Knowledge Hub";
-  }else if(document.title!=="Jasa Marga Knowledge Hub"){
-    document.title="Jasa Marga Knowledge Hub";
+    document.title="Verifikasi Sertifikat - Jetro Knowledge Hub";
+  }else if(document.title!=="Jetro Knowledge Hub"){
+    document.title="Jetro Knowledge Hub";
   }
   window.scrollTo({top:y});
   if(s){
@@ -803,7 +803,7 @@ function printCertificate(){
   setCertificateDocumentTitle(data||{});
   window.print();
 }
-window.addEventListener("afterprint",()=>{document.title="Jasa Marga Knowledge Hub"});
+window.addEventListener("afterprint",()=>{document.title="Jetro Knowledge Hub"});
 function certVerifyUrl(code){return location.origin+location.pathname+"#/verify/"+encodeURIComponent(certCode(code))}
 function drawCertificateQr(){
   const el=$("#certQr");if(!el||el.dataset.done)return;
@@ -827,10 +827,10 @@ function certificateSheet(c){
   const no=esc(c.certificate_no||"-");
   const issued=fmtDate(c.issued_at);
   return `<div class="certificate-sheet ${c.status==="revoked"?"is-revoked":""}" id="certificateSheet">
-    <img class="cert-watermark" src="assets/emblem-jm.png" alt="">
+    <img class="cert-watermark" src="assets/logo.png" alt="">
     ${c.status==="revoked"?`<div class="cert-revoked">DICABUT</div>`:""}
     <div class="cert-top">
-      <div class="cert-brand"><img src="assets/logo.png" alt="Jasa Marga"><div><b>JASA MARGA</b><span>KNOWLEDGE HUB · CORPORATE LEARNING</span></div></div>
+      <div class="cert-brand"><img src="assets/logo.png" alt="Jetro"><div><b>JETRO</b><span>KNOWLEDGE HUB / LEARNING PLATFORM</span></div></div>
       <div class="cert-id"><div>SERTIFIKAT NOMOR</div><b>${no}</b><div>Diterbitkan ${esc(issued)}</div></div>
     </div>
     <div class="cert-hero"><h1>SERTIFIKAT</h1><h2>Kelulusan Ujian</h2><div class="cert-rule"></div><div class="cert-to">Diberikan dengan bangga kepada</div></div>
@@ -847,7 +847,7 @@ function certificateSheet(c){
       <div class="cert-meta"><span>Nilai akhir</span><strong>${score}</strong><span>/ 100</span></div>
     </div>
     <div class="cert-bottom">
-      <div class="cert-seal" aria-label="Official Jasa Marga Knowledge Hub seal">
+      <div class="cert-seal" aria-label="Official Jetro Knowledge Hub seal">
         <svg viewBox="0 0 160 160" role="img" aria-hidden="true">
           <defs>
             <path id="sealTopArc" d="M 18 80 A 62 62 0 0 1 142 80"/>
@@ -856,7 +856,7 @@ function certificateSheet(c){
           </defs>
           <circle cx="80" cy="80" r="76" fill="#fff9e7" stroke="#c8a24a" stroke-width="2"/>
           <circle cx="80" cy="80" r="68" fill="none" stroke="#d9c48b" stroke-width="1"/>
-          <text fill="#0b2a5b" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1"><textPath href="#sealTopArc" startOffset="50%" text-anchor="middle">JASA MARGA</textPath></text>
+          <text fill="#0b2a5b" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1"><textPath href="#sealTopArc" startOffset="50%" text-anchor="middle">JETRO</textPath></text>
           <text fill="#0b2a5b" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" letter-spacing="1"><textPath href="#sealBottomArc" startOffset="50%" text-anchor="middle">KNOWLEDGE HUB</textPath></text>
           <text fill="#0b2a5b" font-family="Arial,sans-serif" font-size="8.5" font-weight="700" letter-spacing=".8"><textPath href="#sealInnerArc" startOffset="50%" text-anchor="middle">OFFICIAL CERTIFICATE</textPath></text>
           <text x="80" y="89" text-anchor="middle" font-size="26" fill="#0b2a5b">★</text>
@@ -864,7 +864,7 @@ function certificateSheet(c){
       </div>
       <div class="cert-qr"><div id="certQr" data-code="${esc(code)}"></div><div>Pindai untuk verifikasi</div><b>${esc(certVerifyUrl(code))}</b></div>
     </div>
-    <div class="cert-footer">Diterbitkan secara elektronik oleh Jasa Marga Knowledge Hub — kontribusi dari IT JMK Jetro 2026 Batch 2. Keaslian dapat diverifikasi melalui nomor sertifikat dan QR code. Sertifikat ini merupakan bukti kelulusan ujian internal, bukan pengganti dokumen resmi perusahaan.</div>
+    <div class="cert-footer">Diterbitkan secara elektronik oleh Jetro Knowledge Hub - Jetro 2026 Batch 2. Keaslian dapat diverifikasi melalui nomor sertifikat dan QR code. Sertifikat ini merupakan bukti kelulusan ujian internal, bukan pengganti dokumen resmi perusahaan.</div>
   </div>`;
 }
 function certificatePage(c,opts){
@@ -910,7 +910,7 @@ function viewVerify(code){
   if(state.certVerify.error)return `<div class="breadcrumb">Knowledge Hub / Verifikasi</div><div class="banner"><span>⚠️</span><span>${esc(state.certVerify.error)}</span></div>`;
   const d=state.certVerify.data;
   if(!d||!d.valid)return `<div class="breadcrumb">Knowledge Hub / Verifikasi</div><div class="verify-wrap"><div class="verify-card invalid"><div class="verify-icon">✕</div><h1>${d&&d.status==="revoked"?"Sertifikat dicabut":"Tidak valid"}</h1><p>Kode <code>${esc(c)}</code> tidak ditemukan atau sudah tidak berlaku.</p><a class="btn" href="#/verify">Coba kode lain</a></div></div>`;
-  return `<div class="breadcrumb">Knowledge Hub / Verifikasi</div><div class="verify-wrap"><div class="verify-card valid"><div class="verify-icon">✓</div><div class="eyebrow">Sertifikat terverifikasi</div><h1>Valid</h1><p>Sertifikat ini tercatat di Jasa Marga Knowledge Hub.</p><div class="verify-details"><div><span>Nama</span><b>${esc(d.participant_name)}</b></div><div><span>NK</span><b>${esc(d.employee_number_masked||"****")}</b></div><div><span>Bidang</span><b>${esc(d.bidang||"-")}</b></div><div><span>Ujian</span><b>${esc(d.exam_name)}</b></div><div><span>Nilai</span><b>${esc(d.score_percent)} / 100 · ${esc(d.predicate)}</b></div><div><span>Terbit</span><b>${esc(fmtDate(d.issued_at))}</b></div><div class="wide"><span>Nomor</span><b>${esc(d.certificate_no)}</b></div></div><a class="btn primary" href="#/certificate/${encodeURIComponent(c)}">Lihat sertifikat</a></div></div>`;
+  return `<div class="breadcrumb">Knowledge Hub / Verifikasi</div><div class="verify-wrap"><div class="verify-card valid"><div class="verify-icon">✓</div><div class="eyebrow">Sertifikat terverifikasi</div><h1>Valid</h1><p>Sertifikat ini tercatat di Jetro Knowledge Hub.</p><div class="verify-details"><div><span>Nama</span><b>${esc(d.participant_name)}</b></div><div><span>NK</span><b>${esc(d.employee_number_masked||"****")}</b></div><div><span>Bidang</span><b>${esc(d.bidang||"-")}</b></div><div><span>Ujian</span><b>${esc(d.exam_name)}</b></div><div><span>Nilai</span><b>${esc(d.score_percent)} / 100 · ${esc(d.predicate)}</b></div><div><span>Terbit</span><b>${esc(fmtDate(d.issued_at))}</b></div><div class="wide"><span>Nomor</span><b>${esc(d.certificate_no)}</b></div></div><a class="btn primary" href="#/certificate/${encodeURIComponent(c)}">Lihat sertifikat</a></div></div>`;
 }
 function certBest(rows){
   const map=new Map();
@@ -1103,7 +1103,7 @@ function viewDashboard(){
   </div>`;
   return `
   <section class="hero">
-    <div class="eyebrow">Jasa Marga Knowledge Hub</div>
+    <div class="eyebrow">Jetro Knowledge Hub</div>
     <h1>${ts?(started?"Lanjutkan belajar":"Mulai belajar"):"Semua sesi selesai"}</h1>
     <p>${ts?`${esc(dayLabel(ts))}${target.path?" · "+esc(target.path.title):""}<br><b>${esc(shortTitle(ts))}</b>`:`Anda sudah menandai ${ss.length} sesi selesai. Pilih sesi mana pun untuk mengulas.`}</p>
     <div class="hero-progress"><div class="progress" role="progressbar" aria-label="Progres belajar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div><span>${done}/${ss.length} sesi selesai · ${pct}%</span></div>
@@ -1760,7 +1760,7 @@ function mapTree(){
     if(ex[node.id])node.children=t.children.map(c=>({id:"c-"+c.id,type:"subtopic",label:c.title,sub:"Subtopik",sid,tid:c.id,hasKids:false,children:[]}));
     return node;
   };
-  const root={id:"root",type:"root",label:"Jasa Marga Knowledge Hub",sub:`${sessions().length} sesi · ${sessions().reduce((n,s)=>n+allTopics(s),0)} topik`,hasKids:true,children:[]};
+  const root={id:"root",type:"root",label:"Jetro Knowledge Hub",sub:`${sessions().length} sesi · ${sessions().reduce((n,s)=>n+allTopics(s),0)} topik`,hasKids:true,children:[]};
   root.children=ex.root===false?[]:days.map(d=>{
     const node={id:"day-"+d,type:"day",label:dayLabel(d),sub:`${sessions().filter(s=>s.day===d).length} sesi`,hasKids:true,children:[]};
     if(ex[node.id]===true)node.children=sessions().filter(s=>s.day===d).sort((a,b)=>(a.number||0)-(b.number||0)).map(sessNode);
@@ -2657,7 +2657,7 @@ function download(name,obj){
   const blob=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
 }
 function exportData(backup){
-  const d=clone(state.data);d.exportedAt=new Date().toISOString();d.exportedBy="JM Knowledge Hub";d.progress=state.progress;
+  const d=clone(state.data);d.exportedAt=new Date().toISOString();d.exportedBy="Jetro Knowledge Hub";d.progress=state.progress;
   const stamp=new Date().toISOString().slice(0,10);
   download(`jm-knowledge-${backup?"backup-":""}${stamp}.json`,d);toast(backup?"Backup diunduh":"JSON diekspor");
 }

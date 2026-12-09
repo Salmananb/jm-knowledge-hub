@@ -30,8 +30,8 @@ def build():
         )
 
     meta = {
-        "title": "Jasa Marga Knowledge Hub",
-        "subtitle": "Corporate Learning Knowledge Platform",
+        "title": "Jetro Knowledge Hub",
+        "subtitle": "Jetro Learning Knowledge Platform",
         "version": "2.0.0",
         "builtAt": datetime.datetime.now().isoformat(),
         "description": "Knowledge hub internal. Konten dimuat dari Supabase setelah login.",

@@ -1,4 +1,4 @@
-# Jasa Marga Knowledge Hub
+# Jetro Knowledge Hub
 
 Internal learning platform built from the Kejasamargaan training notes. The
 repository contains only the public application shell. **Learning content lives
