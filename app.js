@@ -1924,6 +1924,8 @@ function handleAction(el){
   if(a==="user-reject"){updateUser(el.dataset.uid,{p_status:"rejected"});return}
   if(a==="user-toggle-active"){updateUser(el.dataset.uid,{p_active:el.dataset.active!=="1"});return}
   if(a==="user-reset"){sendUserReset(el.dataset.email);return}
+  if(a==="user-new"){openNewUserModal();return}
+  if(a==="user-create"){createAccount();return}
   if(a==="contrib-sort"){state.contribSort=el.dataset.by==="commits"?"commits":"lines";setStore("jmhub.contribSort",state.contribSort);route();return}
   if(a==="contrib-refresh"){state.contributors=null;loadContributors(true);route();return}
   if(a==="auth-login"){loginPassword();return}
@@ -1954,7 +1956,7 @@ function handleAction(el){
   if(a==="edit-topic"){openTopicForm(sid,el.dataset.tid,null);return}
   if(a==="add-subtopic"){openTopicForm(sid,null,el.dataset.tid);return}
   if(a==="edit-subtopic"){openTopicForm(sid,el.dataset.tid,el.dataset.parent);return}
-  if(a==="del-subtopic"){if(confirm("Hapus subtopik ini?")){const s=sessionById(sid);s.topics.forEach(t=>t.children=t.children.filter(c=>c.id!==el.dataset.tid));s.updatedAt=new Date().toISOString();commit();route()}return}
+  if(a==="del-subtopic"){if(confirm("Hapus subtopik ini?")){const s=sessionById(sid);s.topics.forEach(t=>t.children=t.children.filter(c=>c.id!==el.dataset.tid));s.updatedAt=new Date().toISOString();s.updatedBy=authDisplay();commit();route()}return}
   if(a==="move-topic"){moveTopic(sid,el.dataset.tid,Number(el.dataset.dir));return}
   if(a==="export"){exportData();return}
   if(a==="backup"){exportData(true);return}
@@ -2054,7 +2056,7 @@ function handleAction(el){
 }
 function moveTopic(sid,tid,dir){
   const s=sessionById(sid);const i=s.topics.findIndex(t=>t.id===tid);const j=i+dir;if(j<0||j>=s.topics.length)return;
-  [s.topics[i],s.topics[j]]=[s.topics[j],s.topics[i]];s.updatedAt=new Date().toISOString();commit();route();
+  [s.topics[i],s.topics[j]]=[s.topics[j],s.topics[i]];s.updatedAt=new Date().toISOString();s.updatedBy=authDisplay();commit();route();
 }
 
 /* ---------- modal ---------- */
@@ -2112,9 +2114,9 @@ function saveSessionForm(sid){
   const rel=val("fRelated").split(",").map(x=>x.trim()).filter(Boolean);
   if(!s){
     const id=uid("d"+day+"-"+(num||"x")).replace(/[^a-z0-9-]/gi,"");
-    state.data.sessions.push({id,day,number:num,title:val("fTitle"),speaker:val("fSpeaker"),role:val("fRole"),date:val("fDate")||null,category:val("fCat")||"Lainnya",sourceFile:val("fSource")||"input manual",sourceLabel:val("fSource")||"input manual",overview:val("fOverview"),metaLines:[],objectives:obj,keyTakeaways:take,related:rel,topics:[],updatedAt:new Date().toISOString()});
+    state.data.sessions.push({id,day,number:num,title:val("fTitle"),speaker:val("fSpeaker"),role:val("fRole"),date:val("fDate")||null,category:val("fCat")||"Lainnya",sourceFile:val("fSource")||"input manual",sourceLabel:val("fSource")||"input manual",overview:val("fOverview"),metaLines:[],objectives:obj,keyTakeaways:take,related:rel,topics:[],updatedAt:new Date().toISOString(),updatedBy:authDisplay()});
   }else{
-    Object.assign(s,{day,number:num,title:val("fTitle"),speaker:val("fSpeaker"),role:val("fRole"),date:val("fDate")||null,category:val("fCat")||"Lainnya",sourceFile:val("fSource")||s.sourceFile,overview:val("fOverview"),objectives:obj,keyTakeaways:take,related:rel,updatedAt:new Date().toISOString()});
+    Object.assign(s,{day,number:num,title:val("fTitle"),speaker:val("fSpeaker"),role:val("fRole"),date:val("fDate")||null,category:val("fCat")||"Lainnya",sourceFile:val("fSource")||s.sourceFile,overview:val("fOverview"),objectives:obj,keyTakeaways:take,related:rel,updatedAt:new Date().toISOString(),updatedBy:authDisplay()});
     delete s.takeaways;
   }
   state.data.categories=[...new Set(sessions().map(x=>x.category))].sort();
@@ -2248,7 +2250,7 @@ function saveTopicForm(){
     if(state.draft.tid){const idx=s.topics.findIndex(t=>t.id===state.draft.tid);s.topics[idx]=d}
     else s.topics.push(d);
   }
-  s.updatedAt=new Date().toISOString();commit();closeModal();route();toast("Topik disimpan");
+  s.updatedAt=new Date().toISOString();s.updatedBy=authDisplay();commit();closeModal();route();toast("Topik disimpan");
 }
 function deleteTopic(sid,tid,parent){
   if(!canEdit()){toast("Akun ini hanya bisa membaca");return}
@@ -2256,7 +2258,7 @@ function deleteTopic(sid,tid,parent){
   const s=sessionById(sid);
   if(parent){const p=s.topics.find(t=>t.id===parent);p.children=p.children.filter(c=>c.id!==tid)}
   else s.topics=s.topics.filter(t=>t.id!==tid);
-  s.updatedAt=new Date().toISOString();commit();closeModal();route();toast("Topik dihapus");
+  s.updatedAt=new Date().toISOString();s.updatedBy=authDisplay();commit();closeModal();route();toast("Topik dihapus");
 }
 
 /* ---------- Supabase Auth + remembered device ---------- */
@@ -2564,7 +2566,8 @@ function viewUsers(){
   const projectRef=String(state.remote.cfg.url||"").replace(/^https?:\/\//,"").split(".")[0];
   const authDash=projectRef?`https://supabase.com/dashboard/project/${projectRef}/auth/users`:"https://supabase.com/dashboard";
   return `<div class="breadcrumb">Knowledge Hub / Pengguna</div><h1>Kelola pengguna ${pending?`<span class="chip warn">${pending} menunggu</span>`:""}</h1>
-  <div class="banner info"><span>👥</span><span>Setujui atau tolak pendaftar, lalu atur role. <b>Viewer</b> hanya bisa membaca dan quiz; <b>Maintainer</b> bisa mengedit konten dan quiz; <b>Admin</b> bisa menyetujui pengguna dan melihat analitik; <b>Owner</b> bisa mengangkat admin. <a href="${esc(authDash)}" target="_blank" rel="noopener">Tambah akun baru di Supabase Auth</a> — pembuatan akun tetap server-side; service role key tidak pernah masuk browser.</span></div>
+  <div class="banner info"><span>👥</span><span>Setujui atau tolak pendaftar, lalu atur role. <b>Viewer</b> hanya bisa membaca dan quiz; <b>Maintainer</b> bisa mengedit konten dan quiz; <b>Admin</b> bisa menyetujui pengguna dan melihat analitik; <b>Owner</b> bisa mengangkat admin.</span></div>
+  <div style="margin:10px 0 14px"><button class="btn primary" data-act="user-new">+ Tambah akun</button></div>
   ${state.userLoading?'<p class="muted">Memuat pengguna…</p>':rows.length?`<div class="table-wrap"><table><thead><tr><th>Nama / email</th><th>Role</th><th>Status</th><th>Aktif</th><th>Aksi</th></tr></thead><tbody>
   ${rows.map(u=>{
     const self=state.auth&&state.auth.uid===u.id;
@@ -2581,10 +2584,50 @@ function viewUsers(){
         ${u.status==="approved"?`<button class="btn sm" data-act="user-toggle-active" data-uid="${esc(u.id)}" data-active="${u.active?"1":"0"}" ${locked?"disabled":""}>${u.active?"Nonaktifkan":"Aktifkan"}</button>`:""}
         ${u.email?`<button class="btn sm" data-act="user-reset" data-email="${esc(u.email)}">Reset password</button>`:""}
       </div></td></tr>`}).join("")}</tbody></table></div>`:'<p class="muted">Belum ada pengguna.</p>'}
+  ${(()=>{
+    const changed=[...sessions()].filter(s=>s.updatedAt).sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt))).slice(0,12);
+    return `<h2 style="margin:24px 0 8px;font-size:18px">Modul terbaru diubah</h2>
+    <div class="table-wrap"><table><thead><tr><th>Modul</th><th>Diubah</th><th>Oleh</th><th>Topik</th></tr></thead><tbody>
+    ${changed.length?changed.map(s=>`<tr><td><b>${esc(s.title)}</b><div class="small muted">Day ${esc(s.day)}${s.category?" · "+esc(s.category):""}</div></td><td>${new Date(s.updatedAt).toLocaleString("id-ID")}</td><td>${esc(s.updatedBy||"-")}</td><td>${allTopics(s)}</td></tr>`).join(""):`<tr><td colspan="4" class="muted">Belum ada modul yang diubah.</td></tr>`}
+    </tbody></table></div>`;
+  })()}
   <p class="small muted" style="margin-top:12px">Akun owner tidak dapat diubah oleh admin. Hanya owner yang dapat memberikan role admin/owner. Reset password mengirim email dari Supabase; bila kena rate limit, set password lewat dashboard Auth.</p>`;
 }
-async function loadUsers(){
-  if(!isAdmin()||state.userLoading)return;
+function openNewUserModal(){
+  if(!isAdmin())return;
+  const owner=isOwner();
+  const opts=["viewer","maintainer","admin","owner"].map(r=>`<option value="${r}" ${(!owner&&(r==="admin"||r==="owner"))?"disabled":""}>${userRoleLabel(r)}</option>`).join("");
+  openModal(`<div class="field"><label>Nama lengkap</label><input id="newUserName" type="text" maxlength="120" placeholder="Nama pengguna" autocomplete="off"></div>
+  <div class="field"><label>Email</label><input id="newUserEmail" type="email" placeholder="nama@email.com" autocomplete="off"></div>
+  <div class="field"><label>Password sementara</label><input id="newUserPass" type="password" minlength="8" placeholder="minimal 8 karakter" autocomplete="new-password"></div>
+  <div class="field"><label>Role</label><select id="newUserRole">${opts}</select></div>
+  <div id="newUserMsg" class="small muted" style="min-height:18px"></div>
+  <div class="hint">Akun langsung disetujui. Jika <b>Confirm email</b> masih aktif di Supabase, pengguna harus mengonfirmasi email sebelum bisa login. Matikan Confirm email agar signup langsung masuk.</div>`,
+  {title:"Tambah akun",small:true,foot:`<button class="btn" data-close>Tutup</button><button class="btn primary" data-act="user-create">Buat akun</button>`});
+}
+async function createAccount(){
+  const name=$("#newUserName")?.value.trim()||"",email=$("#newUserEmail")?.value.trim()||"",pass=$("#newUserPass")?.value||"",role=$("#newUserRole")?.value||"viewer",msg=$("#newUserMsg");
+  if(!name||!email){if(msg)msg.textContent="Nama dan email wajib diisi.";return}
+  if(pass.length<8){if(msg)msg.textContent="Password minimal 8 karakter.";return}
+  if((role==="admin"||role==="owner")&&!isOwner()){if(msg)msg.textContent="Hanya owner yang dapat membuat admin/owner.";return}
+  try{
+    if(msg)msg.textContent="Membuat akun…";
+    const cfg=state.remote.cfg||{};
+    const r=await fetch(cfg.url.replace(/\/+$/,"")+"/auth/v1/signup",{method:"POST",headers:{apikey:cfg.key,"Content-Type":"application/json"},body:JSON.stringify({email,password:pass,data:{full_name:name}})});
+    const j=await r.json();if(!r.ok)throw new Error(j.msg||j.error_description||"Gagal membuat akun.");
+    const uid=j.user?.id||j.id;
+    if(!uid)throw new Error("Supabase tidak mengembalikan user id. Email mungkin sudah terdaftar.");
+    let lastErr=null;
+    for(let i=0;i<4;i++){
+      try{await hubRpc("admin_update_user",{p_user_id:uid,p_status:"approved",p_role:role,p_active:true});lastErr=null;break}
+      catch(e){lastErr=e;await new Promise(res=>setTimeout(res,350))}
+    }
+    if(lastErr)throw lastErr;
+    closeModal();toast("Akun dibuat: "+email);state.users=null;loadUsers();
+    if(!j.access_token)setTimeout(()=>toast("Jika Confirm email aktif, pengguna harus konfirmasi email dulu."),2600);
+  }catch(e){if(msg)msg.textContent=e.message;toast("Gagal: "+e.message)}
+}
+async function loadUsers(){  if(!isAdmin()||state.userLoading)return;
   state.userLoading=true;
   try{const rows=await hubRpc("admin_list_users",{});state.users=Array.isArray(rows)?rows:[]}
   catch(e){state.users=[];toast("Gagal memuat pengguna: "+e.message)}
