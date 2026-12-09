@@ -3,7 +3,7 @@
 const EMBEDDED = window.KNOWLEDGE_DATA;
 const LOCK_HASH="e89b49685f3364ec27cd51c1771dd671b7b066256b4d3d9dbaa2c3bb95f6aed7";
 const DATA_KEY="jmhub.data.v1", PROG_KEY="jmhub.progress.v1", RECENT_KEY="jmhub.recent.v1", THEME_KEY="jmhub.theme", SAVED_KEY="jmhub.savedAt", POS_KEY="jmhub.pos.v1", EDIT_KEY="jmhub.editMode";
-const CONTRIB_REPO="mobs3288/jm-knowledge-hub", CONTRIB_CACHE="jmhub.contributors.v1";
+const CONTRIB_REPO="mobs3288/jm-knowledge-hub", CONTRIB_CACHE="jmhub.contributors.v2";
 const AI_LOGIN_RE=/(^|[-_])(claude|claude-ai|gemini|opencode|open-code|openai|chatgpt|copilot|github-copilot|codex|cursor|windsurf|devin|aider|continue|sourcery|dependabot|renovate|github-actions|gitlab-bot)([-_]|$)/i;
 const CONTRIB_FALLBACK={
   source:"snapshot", updatedAt:"2026-12-09T00:00:00Z",
@@ -1341,6 +1341,19 @@ function isAiContributor(login,type){
 function contribLines(x){return (Number(x.additions)||0)+(Number(x.deletions)||0)}
 function contribMetric(x){return state.contribSort==="commits"?(Number(x.contributions)||0):contribLines(x)}
 const numFmt=n=>Number(n||0).toLocaleString("id-ID");
+async function fetchContribStats(headers){
+  const url=`https://api.github.com/repos/${CONTRIB_REPO}/stats/contributors`;
+  for(let i=0;i<3;i++){
+    const r=await fetch(url,{headers});
+    if(r.status===200){
+      try{const j=await r.json();if(Array.isArray(j)&&j.length)return j}catch(e){}
+      return [];
+    }
+    if(r.status!==202)return [];
+    await new Promise(res=>setTimeout(res,1400));
+  }
+  return [];
+}
 async function loadContributors(force){
   const cached=getStore(CONTRIB_CACHE,null);
   if(!force&&cached&&cached.data&&Date.now()-cached.ts<15*60*1000){
@@ -1352,39 +1365,44 @@ async function loadContributors(force){
   state.contribLoading=true;
   try{
     const headers={Accept:"application/vnd.github+json"};
-    const [cr,sr]=await Promise.all([
-      fetch(`https://api.github.com/repos/${CONTRIB_REPO}/contributors?per_page=100`,{headers}),
-      fetch(`https://api.github.com/repos/${CONTRIB_REPO}/stats/contributors`,{headers}),
-    ]);
+    const cr=await fetch(`https://api.github.com/repos/${CONTRIB_REPO}/contributors?per_page=100`,{headers});
     if(!cr.ok)throw new Error("GitHub contributors API "+cr.status);
     const cdata=await cr.json();
-    let sdata=[];
-    if(sr.ok){try{const j=await sr.json();if(Array.isArray(j))sdata=j}catch(e){}}
+    const sdata=await fetchContribStats(headers);
     const stats={};
     sdata.forEach(x=>{if(x&&x.author&&x.author.login)stats[x.author.login.toLowerCase()]=x});
+    const fb={};
+    CONTRIB_FALLBACK.contributors.forEach(x=>{fb[x.login.toLowerCase()]=x});
+    const lineData=(login,st)=>{
+      const fallback=fb[login.toLowerCase()]||{};
+      const weeks=(st&&st.weeks)||[];
+      const add=weeks.reduce((n,w)=>n+(w.a||0),0);
+      const del=weeks.reduce((n,w)=>n+(w.d||0),0);
+      if(!weeks.length||(add===0&&del===0)){
+        return {additions:fallback.additions||0,deletions:fallback.deletions||0,commits:(st&&st.total)||fallback.commits||0,weeks:[]};
+      }
+      return {additions:add,deletions:del,commits:(st&&st.total)||0,weeks:weeks.slice(-16)};
+    };
     const map={};
     (Array.isArray(cdata)?cdata:[]).forEach(c=>{
       if(!c.login||isAiContributor(c.login,c.type))return;
-      const st=stats[c.login.toLowerCase()]||{};
+      const lc=lineData(c.login,stats[c.login.toLowerCase()]);
       map[c.login.toLowerCase()]={
         login:c.login,avatar_url:c.avatar_url,html_url:c.html_url,
-        contributions:c.contributions||0,commits:st.total||0,
-        additions:(st.weeks||[]).reduce((n,w)=>n+(w.a||0),0),
-        deletions:(st.weeks||[]).reduce((n,w)=>n+(w.d||0),0),
-        weeks:(st.weeks||[]).slice(-16),
+        contributions:c.contributions||0,commits:lc.commits,
+        additions:lc.additions,deletions:lc.deletions,weeks:lc.weeks,
       };
     });
     Object.values(stats).forEach(st=>{
       const a=st.author||{};
       if(!a.login||isAiContributor(a.login,a.type))return;
       const k=a.login.toLowerCase();if(map[k])return;
+      const lc=lineData(a.login,st);
       map[k]={
         login:a.login,avatar_url:a.avatar_url||`https://github.com/${a.login}.png?size=80`,
         html_url:a.html_url||`https://github.com/${a.login}`,
-        contributions:st.total||0,commits:st.total||0,
-        additions:(st.weeks||[]).reduce((n,w)=>n+(w.a||0),0),
-        deletions:(st.weeks||[]).reduce((n,w)=>n+(w.d||0),0),
-        weeks:(st.weeks||[]).slice(-16),
+        contributions:st.total||0,commits:lc.commits,
+        additions:lc.additions,deletions:lc.deletions,weeks:lc.weeks,
       };
     });
     const list=Object.values(map).sort((a,b)=>b.contributions-a.contributions);
