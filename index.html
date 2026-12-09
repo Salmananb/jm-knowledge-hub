@@ -269,7 +269,7 @@ mark{background:var(--yellow-soft);color:inherit;padding:0 2px;border-radius:3px
 .map-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--panel-2)}
 .map-toolbar .spacer{flex:1}
 .map-canvas{height:calc(100vh - 250px);min-height:520px;position:relative;background:
-  radial-gradient(circle at 1px 1px,var(--line) 1px,transparent 0) 0 0/22px 22px;cursor:grab;overflow:hidden}
+  radial-gradient(circle at 1px 1px,var(--line) 1px,transparent 0) 0 0/22px 22px;cursor:grab;overflow:hidden;touch-action:none;user-select:none}
 .map-canvas.grabbing{cursor:grabbing}
 .map-canvas svg{width:100%;height:100%;display:block}
 .map-node{cursor:pointer}
@@ -285,7 +285,11 @@ mark{background:var(--yellow-soft);color:inherit;padding:0 2px;border-radius:3px
 .map-node.type-topic rect{fill:var(--panel-2);stroke:var(--line-2)}
 .map-node:hover rect{stroke:var(--accent)}
 .map-node .caret{fill:var(--panel);stroke:var(--line-2)}
-.map-node .caret-t{fill:var(--muted);font-size:12px;font-weight:700}
+.map-node text.caret-t{fill:var(--muted);font-size:12px;font-weight:700}
+.map-node .caret-hit{fill:transparent}
+.map-node .map-body,.map-node .caret-wrap{outline:none}
+.map-node .map-body:focus-visible rect:first-child{stroke:var(--accent);stroke-width:3}
+.map-node .caret-wrap:hover .caret,.map-node .caret-wrap:focus-visible .caret{stroke:var(--accent);stroke-width:2}
 .map-link{fill:none;stroke:var(--line-2);stroke-width:1.2}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);padding:10px 16px;border-top:1px solid var(--line)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
@@ -2458,7 +2462,7 @@ function mapTree(){
     return node;
   };
   const root={id:"root",type:"root",label:"Jasa Marga Knowledge Hub",sub:`${sessions().length} sesi · ${sessions().reduce((n,s)=>n+allTopics(s),0)} topik`,hasKids:true,children:[]};
-  root.children=days.map(d=>{
+  root.children=ex.root===false?[]:days.map(d=>{
     const node={id:"day-"+d,type:"day",label:dayLabel(d),sub:`${sessions().filter(s=>s.day===d).length} sesi`,hasKids:true,children:[]};
     if(ex[node.id]===true)node.children=sessions().filter(s=>s.day===d).sort((a,b)=>(a.number||0)-(b.number||0)).map(sessNode);
     return node;
@@ -2466,15 +2470,19 @@ function mapTree(){
   return root;
 }
 function viewMap(){
-  return `<div class="breadcrumb">Knowledge Hub / Mind map</div><div style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px"><div><h1 style="margin:0">Mind map</h1><p class="muted" style="margin:4px 0 0">Klik node untuk membuka materi. Gunakan tombol +/− untuk membuka cabang, scroll untuk zoom, drag untuk menggeser.</p></div></div>
+  return `<div class="breadcrumb">Knowledge Hub / Mind map</div><div style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px"><div><h1 style="margin:0">Mind map</h1><p class="muted" style="margin:4px 0 0">Klik sesi atau topik untuk membuka materi; Day atau +/− untuk membuka cabang. Seret untuk menggeser, scroll untuk zoom.</p></div></div>
   <div class="map-shell"><div class="map-toolbar"><button class="btn sm" data-act="map-expand">Buka semua sesi</button><button class="btn sm" data-act="map-collapse">Ringkas</button><span class="spacer"></span><button class="btn sm" data-act="map-zoom" data-dir="-1">−</button><button class="btn sm" data-act="map-zoom" data-dir="1">+</button><button class="btn sm" data-act="map-fit">Fit</button></div>
   <div class="map-canvas" id="mapCanvas"><svg id="mapSvg"><g id="mapViewport"></g></svg></div>
   <div class="legend"><span><i style="background:var(--navy)"></i>Hari</span><span><i style="background:var(--panel);border:1px solid var(--line-2)"></i>Sesi</span><span><i style="background:var(--panel-2);border:1px solid var(--line-2)"></i>Topik</span><span><i style="background:var(--yellow)"></i>Aksen</span></div></div>`;
 }
-let MAP_NODES={},MAP_LAST=null;
+// Satuan transform = piksel canvas; SVG sengaja tanpa viewBox agar tidak diskalakan dua kali.
+// READ = zoom terkecil yang teksnya masih terbaca.
+const MAP={PAD:16,HALF:23,MIN:.2,MAX:2.2,READ:.85};
+let MAP_NODES={},MAP_BOX=null;
+const mapWidth=n=>n.type==="root"?200:190;
 function afterMap(refit){
-  const root=mapTree();MAP_NODES={};MAP_LAST=root;
-  const ROW=64,COL=238,NH=46;
+  const root=mapTree();MAP_NODES={};
+  const ROW=64,COL=238,NH=MAP.HALF*2;
   let cursor=0;
   (function layout(n,depth){
     n.x=30+depth*COL;
@@ -2483,27 +2491,29 @@ function afterMap(refit){
     else{n.y=cursor*ROW+ROW/2;cursor++}
     return n.y;
   })(root,0);
-  const svg=$("#mapSvg"),vp=$("#mapViewport");
+  const vp=$("#mapViewport");
   const links=[];const nodes=[];
   (function walk(n){
     MAP_NODES[n.id]=n;nodes.push(n);
     n.children.forEach(c=>{links.push([n,c]);walk(c)});
   })(root);
-  const maxX=Math.max(...nodes.map(n=>n.x))+220, maxY=Math.max(...nodes.map(n=>n.y))+60;
-  svg.setAttribute("viewBox",`0 0 ${maxX} ${maxY}`);
+  MAP_BOX={x0:root.x,x1:Math.max(...nodes.map(n=>n.x+mapWidth(n))),y0:Math.min(...nodes.map(n=>n.y))-MAP.HALF,y1:Math.max(...nodes.map(n=>n.y))+MAP.HALF};
   vp.innerHTML=links.map(([a,b])=>`<path class="map-link" d="M ${a.x+208} ${a.y} C ${a.x+250} ${a.y}, ${b.x-40} ${b.y}, ${b.x} ${b.y}"/>`).join("")+
    nodes.map(n=>{
-     const w=n.type==="root"?200:190,h=NH;
+     const w=mapWidth(n),h=NH,id=esc(n.id),open=n.children.length>0;
+     const page=n.type==="session"||n.type==="topic"||n.type==="subtopic";
      const trunc=(s,l)=>String(s||"").length>l?String(s).slice(0,l-1)+"…":String(s||"");
-     return `<g class="map-node type-${n.type}" data-node="${esc(n.id)}" transform="translate(${n.x},${n.y-h/2})">
-       <rect width="${w}" height="${h}" rx="9"></rect><rect class="bar" width="4" height="${h}" rx="2"></rect>
-       <text x="13" y="19">${esc(trunc(n.label,n.type==="day"?16:27))}</text>
-       <text class="sub" x="13" y="34">${esc(trunc(n.sub,32))}</text>
-       ${n.hasKids?`<g class="caret-wrap" data-toggle="${esc(n.id)}" transform="translate(${w-16},${h/2})"><circle class="caret" r="9"></circle><text class="caret-t" x="0" y="4" text-anchor="middle">${n.children&&n.children.length?"−":"+"}</text></g>`:""}
+     return `<g class="map-node type-${n.type}" data-node="${id}" transform="translate(${n.x},${n.y-h/2})">
+       <g class="map-body" data-key="open:${id}" tabindex="0" role="${page?"link":"button"}" aria-label="${page?"Buka materi: ":""}${esc(n.label)}"${page?"":` aria-expanded="${open}"`}>
+         <rect width="${w}" height="${h}" rx="9"></rect><rect class="bar" width="4" height="${h}" rx="2"></rect>
+         <text x="13" y="19">${esc(trunc(n.label,n.type==="day"?16:n.hasKids?25:27))}</text>
+         <text class="sub" x="13" y="34">${esc(trunc(n.sub,n.hasKids?28:32))}</text>
+       </g>
+       ${n.hasKids?`<g class="caret-wrap" data-toggle="${id}" data-key="toggle:${id}" transform="translate(${w-16},${h/2})" ${page?`tabindex="0" role="button" aria-label="${open?"Tutup":"Buka"} cabang ${esc(n.label)}" aria-expanded="${open}"`:`aria-hidden="true"`}><circle class="caret-hit" r="15"></circle><circle class="caret" r="9"></circle><text class="caret-t" x="0" y="4" text-anchor="middle">${open?"−":"+"}</text></g>`:""}
      </g>`
    }).join("");
   const canvas=$("#mapCanvas");
-  canvas.onwheel=e=>{e.preventDefault();const r=canvas.getBoundingClientRect();const z=state.map.zoom*(e.deltaY>0?0.9:1.1);zoomMap(Math.max(.3,Math.min(2.2,z)),e.clientX-r.left,e.clientY-r.top)};
+  canvas.onwheel=e=>{e.preventDefault();const r=canvas.getBoundingClientRect();zoomMap(state.map.zoom*(e.deltaY>0?0.9:1.1),e.clientX-r.left,e.clientY-r.top)};
   // Pointer capture starts only after the pointer moves. Capturing on pointerdown would retarget
   // the click to the canvas, so node clicks inside the viewport would never reach their handler.
   let drag=null,moved=false;
@@ -2516,34 +2526,67 @@ function afterMap(refit){
   };
   const endDrag=()=>{drag=null;canvas.classList.remove("grabbing")};
   canvas.onpointerup=endDrag;canvas.onpointercancel=endDrag;
-  canvas.onclick=e=>{
-    if(moved)return;
-    const tog=e.target.closest("[data-toggle]");
-    if(tog){const id=tog.dataset.toggle;state.map.expanded[id]=!state.map.expanded[id];afterMap(false);return}
-    const g=e.target.closest("[data-node]");if(!g)return;const n=MAP_NODES[g.dataset.node];if(!n)return;
-    if(n.type==="session")go("#/session/"+n.sid);
-    else if(n.type==="topic"){
-      if(n.hasKids&&!state.map.expanded[n.id]){
-        state.map.expanded[n.id]=true;
-        const s=sessionById(n.sid);const t=s&&s.topics.find(x=>x.id===n.tid);
-        if(t)t.children.forEach(c=>state.map.expanded["c-"+c.id]=true);
-        afterMap(false);
-      }else go("#/session/"+n.sid+"/"+n.tid);
-    }
-    else if(n.type==="subtopic")go("#/session/"+n.sid+"/"+n.tid);
-    else if(n.type==="day"){state.map.expanded[n.id]=!state.map.expanded[n.id];afterMap(false)}
-    else if(n.type==="root"){state.map.expanded={};afterMap(true)}
+  canvas.onclick=e=>{if(!moved)activateMap(e.target)};
+  canvas.onkeydown=e=>{
+    if((e.key!=="Enter"&&e.key!==" ")||!e.target.closest("[data-node]"))return;
+    e.preventDefault();if(!e.repeat)activateMap(e.target);
   };
-  if(refit||!state.map.fitted){
-    state.map.fitted=true;state.map.zoom=1;state.map.px=0;state.map.py=0;applyMapTransform();
-    requestAnimationFrame(()=>requestAnimationFrame(()=>fitMap(false)));
-  }else{applyMapTransform()}
+  // Node yang difokus lewat Tab digeser ke dalam pandangan.
+  canvas.onfocusin=e=>{
+    const g=e.target.closest("[data-node]"),n=g&&MAP_NODES[g.dataset.node];
+    if(n&&e.target.matches(":focus-visible"))revealMap({...n,children:[]});
+  };
+  if(refit||!state.map.fitted){state.map.fitted=true;fitMap(MAP.READ)}
+  applyMapTransform();
+}
+// Badan sesi/topik/subtopik menuju materi; caret, Day, dan root membuka atau menutup cabang.
+function activateMap(target){
+  const tog=target.closest("[data-toggle]");
+  if(tog){const n=MAP_NODES[tog.dataset.toggle];if(n)toggleMapNode(n);return}
+  const g=target.closest("[data-node]"),n=g&&MAP_NODES[g.dataset.node];if(!n)return;
+  if(n.type==="session")go("#/session/"+n.sid);
+  else if(n.type==="topic"||n.type==="subtopic")go("#/session/"+n.sid+"/"+n.tid);
+  else toggleMapNode(n);
+}
+function toggleMapNode(old){
+  const vp=$("#mapViewport"),active=document.activeElement;
+  const key=active&&vp.contains(active)?active.dataset.key:null;
+  state.map.expanded[old.id]=!old.children.length;
+  afterMap(false);
+  // Node yang diklik tetap di tempatnya walau tata letak berubah.
+  const n=MAP_NODES[old.id];
+  state.map.px+=(old.x-n.x)*state.map.zoom;state.map.py+=(old.y-n.y)*state.map.zoom;
+  revealMap(n);
+  if(key){const el=[...vp.querySelectorAll("[data-key]")].find(x=>x.dataset.key===key);if(el)el.focus({preventScroll:true})}
+}
+// Geser (dan bila perlu perkecil sampai batas terbaca) agar node beserta anaknya terlihat.
+function revealMap(n){
+  const c=$("#mapCanvas"),m=state.map,P=MAP.PAD,w=c.clientWidth,h=c.clientHeight;
+  const list=[n,...n.children];
+  const x0=n.x,x1=Math.max(...list.map(k=>k.x+mapWidth(k)));
+  const y0=Math.min(...list.map(k=>k.y))-MAP.HALF,y1=Math.max(...list.map(k=>k.y))+MAP.HALF;
+  const z=Math.min(m.zoom,Math.max(MAP.READ,Math.min((w-2*P)/(x1-x0),(h-2*P)/(y1-y0))));
+  m.px+=n.x*(m.zoom-z);m.py+=n.y*(m.zoom-z);m.zoom=z;
+  const pan=(pos,lo,hi,view,end)=>{
+    const a=pos+lo*z,b=pos+hi*z;
+    if(b-a>view-2*P)return pos+(end?view-P-b:P-a);
+    return pos+(a<P?P-a:b>view-P?view-P-b:0);
+  };
+  m.px=pan(m.px,x0,x1,w,true);m.py=pan(m.py,y0,y1,h,false);
+  applyMapTransform();
 }
 function applyMapTransform(){$("#mapViewport").setAttribute("transform",`translate(${state.map.px},${state.map.py}) scale(${state.map.zoom})`)}
-function zoomMap(z,cx,cy){const m=state.map;const ox=(cx-m.px)/m.zoom,oy=(cy-m.py)/m.zoom;m.zoom=z;m.px=cx-ox*z;m.py=cy-oy*z;applyMapTransform()}
-function fitMap(animate){
-  const svg=$("#mapSvg");if(!svg)return;const box=svg.viewBox.baseVal;const c=$("#mapCanvas");const w=c.clientWidth,h=c.clientHeight;
-  const z=Math.max(.35,Math.min((w-30)/box.width,(h-30)/box.height,1.25));state.map.zoom=z;state.map.px=(w-box.width*z)/2;state.map.py=(h-box.height*z)/2;applyMapTransform();
+function zoomMap(z,cx,cy){const m=state.map;z=Math.max(MAP.MIN,Math.min(MAP.MAX,z));const ox=(cx-m.px)/m.zoom,oy=(cy-m.py)/m.zoom;m.zoom=z;m.px=cx-ox*z;m.py=cy-oy*z;applyMapTransform()}
+// Semua node terlihat; bila perlu zoom di bawah `min`, mulai dari root dengan zoom `min`.
+function fitMap(min=MAP.MIN){
+  const c=$("#mapCanvas");if(!c||!MAP_BOX)return;
+  const w=c.clientWidth,h=c.clientHeight,b=MAP_BOX,P=MAP.PAD;
+  const z=Math.max(min,Math.min((w-2*P)/(b.x1-b.x0),(h-2*P)/(b.y1-b.y0),1.25));
+  const place=(view,lo,hi,start)=>(hi-lo)*z<=view-2*P?(view-(hi+lo)*z)/2:Math.min(P-lo*z,Math.max(view-P-hi*z,start));
+  state.map.zoom=z;
+  state.map.px=place(w,b.x0,b.x1,P-b.x0*z);
+  state.map.py=place(h,b.y0,b.y1,h/2-MAP_NODES.root.y*z);
+  applyMapTransform();
 }
 
 /* ---------- actions ---------- */
@@ -2701,7 +2744,7 @@ function handleAction(el){
   if(a==="reset"){resetData();return}
   if(a==="map-zoom"){zoomMap(state.map.zoom*(Number(el.dataset.dir)>0?1.15:0.87),$("#mapCanvas").clientWidth/2,$("#mapCanvas").clientHeight/2);return}
   if(a==="map-fit"){fitMap();return}
-  if(a==="map-expand"){sessions().forEach(s=>{state.map.expanded["s-"+s.id]=true;state.map.expanded["day-"+s.day]=true});afterMap(true);return}
+  if(a==="map-expand"){state.map.expanded.root=true;sessions().forEach(s=>{state.map.expanded["s-"+s.id]=true;state.map.expanded["day-"+s.day]=true});afterMap(true);return}
   if(a==="map-collapse"){state.map.expanded={};afterMap(true);return}
 }
 function moveTopic(sid,tid,dir){
