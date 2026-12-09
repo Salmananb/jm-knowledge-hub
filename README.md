@@ -37,8 +37,8 @@ The public HTML is a shell; learning content is fetched from Supabase after the 
 
 ## Learning flow
 
-- **Dashboard:** one button (`Mulai belajar` / `Lanjutkan`) opens the session you are reading, or the next unfinished one.
-- **Learning path:** sessions opened from a path keep that context (`?path=<id>`): step n/N, previous/next in path order, and the next step highlighted on the path page. Without a path, order is day then session number.
+- **Beranda:** one button (`Mulai belajar` / `Lanjutkan`) opens the session you are reading, or the next unfinished one.
+- **Jalur belajar:** sessions opened from a path keep that context (`?path=<id>`): step n/N, previous/next in path order, and the next step highlighted on the path page. Without a path, order is day then session number.
 - **Reading:** a progress bar in the top bar, and `Lanjut dari: <topic>` when you reopen an unfinished session. The page never scrolls there by itself.
 - **Closing a session:** `Cek pemahaman` asks you to recall before opening the key takeaways, then `Tandai selesai & lanjut ke: …`.
 - **Status:** `Belum` / `Dibaca` / `Selesai`, filterable on `Semua sesi`.
