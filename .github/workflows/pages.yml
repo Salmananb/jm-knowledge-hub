@@ -27,6 +27,8 @@ jobs:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
         run: python build.py
+      - name: Check Angkatan data
+        run: node tests/angkatan-check.js
       - name: Verify build output
         run: |
           test -f index.html
@@ -34,6 +36,11 @@ jobs:
           grep -q "Jetro Knowledge Hub" index.html
           grep -q "Jetro Hub" jh.html
           grep -q "Admin Module" admin.html
+          test -f assets/angkatan-data.js
+          test -f assets/angkatan.js
+          test -f assets/angkatan-editor.js
+          test -f assets/angkatan.css
+          test -f assets/angkatan-editor.css
           mkdir -p dist
           cp index.html dist/
           cp jh.html dist/

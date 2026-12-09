@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://dqeldbwpvbujrpqnecws.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
-<title>Jetro Hub — Pengenalan Angkatan</title>
-<meta name="description" content="Jetro Hub — scaffold pengenalan angkatan: profil angkatan, peserta, pengurus, struktur organisasi, dan agenda.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://dqeldbwpvbujrpqnecws.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Jetro Hub — Arsip Angkatan</title>
+<meta name="description" content="Jetro Hub — arsip angkatan Jetroadster: peta organisasi 3D/2D, divisi, profil anggota, dan pengelolaan data angkatan.">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -270,6 +271,8 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
 .jh-gate-card a:hover{color:var(--navy);text-decoration:underline}
 .jh-gate-msg{min-height:18px;color:#b42318;font-size:12px;margin-top:8px;line-height:1.4}
 </style>
+<link rel="stylesheet" href="assets/angkatan.css">
+<link rel="stylesheet" href="assets/angkatan-editor.css">
 </head>
 <body class="jh-locked">
 <div class="jh-gate" id="jhGate">
@@ -306,38 +309,37 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
     </div>
     <div class="nav-label">Workspace</div>
     <nav class="nav" id="nav" aria-label="Navigasi Jetro Hub">
-      <button class="nav-item active" type="button" data-page="dashboard"><span class="ico">⌂</span><span>Dashboard</span></button>
-      <button class="nav-item" type="button" data-soon="Angkatan"><span class="ico">▤</span><span>Angkatan</span><span class="soon">Soon</span></button>
-      <button class="nav-item" type="button" data-soon="Struktur organisasi"><span class="ico">⌘</span><span>Struktur Organisasi</span><span class="soon">Soon</span></button>
+      <button class="nav-item active" type="button" data-goto="angkatanTop"><span class="ico">▤</span><span>Angkatan</span></button>
+      <button class="nav-item" type="button" data-goto="mapSection"><span class="ico">⌘</span><span>Struktur Organisasi</span></button>
+      <button class="nav-item" type="button" data-goto="membersSection"><span class="ico">◉</span><span>Peserta</span></button>
       <button class="nav-item" type="button" data-goto="gamesSection"><span class="ico">✦</span><span>Games</span><span class="soon">Preview</span></button>
-      <button class="nav-item" type="button" data-soon="Peserta"><span class="ico">◉</span><span>Peserta</span><span class="soon">Soon</span></button>
       <button class="nav-item" type="button" data-soon="Agenda"><span class="ico">▦</span><span>Agenda</span><span class="soon">Soon</span></button>
       <button class="nav-item" type="button" data-soon="Arsip"><span class="ico">▣</span><span>Arsip</span><span class="soon">Soon</span></button>
       <button class="nav-item" type="button" data-soon="Pengaturan"><span class="ico">⚙</span><span>Pengaturan</span><span class="soon">Soon</span></button>
     </nav>
     <div class="side-card">
-      <div class="side-card-title">Scaffold phase</div>
-      <p>Dashboard dulu. Halaman per angkatan dan struktur penuh menyusul.</p>
+      <div class="side-card-title">Angkatan 2026</div>
+      <p>Batch 2 · 2026–2027. Peta organisasi, sembilan divisi, dan 87 profil anggota. Hanya angkatan terverifikasi yang ditampilkan.</p>
       <div class="phase"><span class="dot done"></span> Foundation</div>
-      <div class="phase"><span class="dot done"></span> App switcher</div>
-      <div class="phase"><span class="dot current"></span> Dashboard angkatan</div>
-      <div class="phase"><span class="dot"></span> Halaman per angkatan</div>
-      <div class="phase"><span class="dot"></span> Struktur organisasi</div>
+      <div class="phase"><span class="dot done"></span> Data Batch 2</div>
+      <div class="phase"><span class="dot done"></span> Peta 3D &amp; 2D</div>
+      <div class="phase"><span class="dot done"></span> Profil anggota</div>
+      <div class="phase"><span class="dot current"></span> Kelola angkatan</div>
     </div>
     <div class="side-foot">
       <a class="switch-link" href="index.html?apps=1">⇄ Pilih aplikasi</a>
-      <div>Jetro Hub v0.1 · login Supabase</div>
-      <div>Scaffold pengenalan angkatan · 2026</div>
+      <div>Jetro Hub v0.2 · login Supabase</div>
+      <div>Arsip angkatan · 2026</div>
     </div>
   </aside>
 
   <div class="main">
     <header class="topbar">
       <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-controls="sidebar" aria-expanded="false">☰</button>
-      <div class="crumb"><span>Jetro Hub</span><i>/</i><b>Dashboard</b></div>
+      <div class="crumb"><span>Jetro Hub</span><i>/</i><b>Angkatan</b></div>
       <div class="top-actions">
         <a class="icon-btn" href="index.html?apps=1" title="Pilih aplikasi" aria-label="Pilih aplikasi">▦</a>
-        <span class="env" id="envBatch">Scaffold · Batch 2</span>
+        <span class="env" id="envBatch">Batch 2 · 2026</span>
         <button class="icon-btn" type="button" data-soon="Notifikasi" aria-label="Notifikasi">🔔</button>
         <button class="icon-btn" type="button" id="jhLogoutTop" title="Keluar" aria-label="Keluar">⎋</button>
         <div class="user">
@@ -348,205 +350,256 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
     </header>
 
     <main class="content">
-      <section class="hero">
-        <div>
-          <div class="eyebrow">Jetro Hub · Pengenalan Angkatan</div>
-          <h1>Pengenalan Angkatan</h1>
-          <p>Profil tiap angkatan Jetroadster: peserta, pengurus, struktur organisasi lengkap, agenda pengenalan, dan rencana games lintas angkatan. Pilih angkatan untuk melihat konteksnya.</p>
-          <div class="hero-meta">Batch aktif: <b id="heroBatch">Batch 2 · 2026</b> <span id="heroStatus">· Aktif</span></div>
+      <section class="hero angk-hero" id="angkatanTop">
+        <div class="hero-copy">
+          <div class="eyebrow">Jetro Hub · Angkatan 2026</div>
+          <h1>Angkatan 2026</h1>
+          <p>Batch 2 · 2026–2027. Jelajahi peta organisasi, sembilan divisi, dan 87 profil anggota Jetroadster — dari ketua hingga setiap anggota.</p>
+          <div class="hero-meta">Angkatan: <b id="heroBatchLabel">2026 — Batch 2</b> <span id="heroBatchStatus">· 87 anggota · 9 divisi</span></div>
+          <div class="hero-actions">
+            <button class="hero-btn primary" type="button" data-goto="mapSection">Jelajahi peta <span>↗</span></button>
+            <button class="hero-btn" type="button" data-goto="membersSection">Lihat semua anggota</button>
+            <button class="hero-btn hero-btn-edit" type="button" id="manageAngkatanBtn" hidden>Kelola angkatan <span>✎</span></button>
+          </div>
         </div>
-        <div class="hero-chip"><span>Scaffold</span><b>v0.1</b></div>
+        <div class="hero-mosaic" id="heroMosaic" aria-hidden="true"></div>
+        <div class="hero-chip"><span>Batch</span><b id="heroYear">02</b></div>
       </section>
 
-      <section class="batch-section" aria-labelledby="batchTitle">
+      <section class="batch-section" aria-labelledby="cohortTitle">
         <div class="section-head">
-          <div><div class="eyebrow">Pilih angkatan</div><h2 id="batchTitle">Angkatan Jetroadster</h2></div>
-          <div class="small">Klik kartu untuk mengganti konteks dashboard.</div>
+          <div><div class="eyebrow">Angkatan terverifikasi</div><h2 id="cohortTitle">Angkatan 2026 — Batch 2</h2></div>
+          <div class="small">Hanya angkatan yang sudah terverifikasi yang ditampilkan di arsip ini.</div>
         </div>
-        <div class="batch-grid">
-          <button class="batch-card" type="button" data-batch="1">
-            <span class="year">2025</span><h3>Batch 1</h3><p>Angkatan sebelumnya</p>
-            <span class="batch-meta"><span class="count">74 peserta</span> · 6 bidang <span class="status">Alumni</span></span>
-          </button>
-          <button class="batch-card active" type="button" data-batch="2">
-            <span class="year">2026</span><h3>Batch 2</h3><p>Angkatan berjalan</p>
-            <span class="batch-meta"><span class="count">87 peserta</span> · 6 bidang <span class="status">Aktif</span></span>
-          </button>
-          <button class="batch-card" type="button" data-batch="3">
-            <span class="year">2027</span><h3>Batch 3</h3><p>Angkatan persiapan</p>
-            <span class="batch-meta"><span class="count">45 calon</span> · 6 bidang <span class="status">Persiapan</span></span>
-          </button>
-        </div>
+        <div class="cohort-grid" id="cohortGrid"></div>
       </section>
 
-      <section class="stats" aria-label="Ringkasan angkatan">
+      <section class="stats angk-stats" aria-label="Ringkasan angkatan">
         <article class="stat">
-          <div class="stat-top"><span>Peserta</span><span class="stat-icon">◉</span></div>
-          <b id="statPeserta">87</b><small id="statPesertaNote">Batch 2 · data contoh</small><i class="trend" id="statPesertaTrend">Angkatan aktif</i>
+          <div class="stat-top"><span>Anggota</span><span class="stat-icon">◉</span></div>
+          <b id="statMembers">87</b><small id="statMembersNote">Batch 2 · 2026</small><i class="trend" id="statMembersTrend">Profil &amp; foto</i>
         </article>
         <article class="stat">
-          <div class="stat-top"><span>Bidang</span><span class="stat-icon">▦</span></div>
-          <b id="statBidang">6</b><small>Bidang angkatan</small><i class="trend">Struktur lengkap</i>
+          <div class="stat-top"><span>Divisi</span><span class="stat-icon">▦</span></div>
+          <b id="statDivisions">9</b><small id="statDivisionsNote">Divisi dalam angkatan</small><i class="trend">Struktur fleksibel</i>
         </article>
         <article class="stat">
-          <div class="stat-top"><span>Pengurus inti</span><span class="stat-icon">⌘</span></div>
-          <b id="statPengurus">10</b><small>Ketua sampai koordinator</small><i class="trend">Struktur contoh</i>
+          <div class="stat-top"><span>Pimpinan inti</span><span class="stat-icon">⌘</span></div>
+          <b id="statLeaders">3</b><small id="statLeadersNote">Ketua, wakil, koordinator</small><i class="trend">Data dari sumber</i>
         </article>
         <article class="stat">
-          <div class="stat-top"><span>Progress</span><span class="stat-icon">↗</span></div>
-          <b id="statProgress">62%</b><small id="statProgressNote">Pengenalan angkatan</small>
-          <div class="progress" style="margin-top:8px"><i id="progressBar" style="width:62%"></i></div>
+          <div class="stat-top"><span>Divisi terbesar</span><span class="stat-icon">↗</span></div>
+          <b id="statLargest" class="stat-text">Engineering</b><small id="statLargestNote">14 anggota · divisi terbesar</small><i class="trend">Dinamis per angkatan</i>
         </article>
       </section>
 
-      <section class="grid-2">
-        <article class="card org-card">
-          <div class="card-head">
-            <div><div class="eyebrow">Struktur organisasi</div><h2>Struktur Organisasi <span id="orgBatch">Batch 2</span></h2></div>
-            <span class="pill">Contoh struktur lengkap</span>
+      <section class="angk-map" id="mapSection" aria-labelledby="mapTitle">
+        <div class="section-head map-head">
+          <div>
+            <div class="eyebrow">Peta organisasi</div>
+            <h2 id="mapTitle">Struktur Batch 2</h2>
+            <p class="map-sub" id="mapSubtitle">Ketua, wakil, dan 9 divisi dalam satu peta yang bisa dijelajahi.</p>
           </div>
-          <p class="card-note">Susunan pengurus inti dan koordinator bidang. Nama pengurus masih placeholder sampai data angkatan diisi.</p>
-          <div class="org-chart">
-            <div class="org-group">
-              <div class="org-group-label">Pimpinan</div>
-              <div class="org-row">
-                <div class="org-node lead"><span class="org-avatar">KA</span><div><b>Ketua Angkatan</b><small>Nama menyusul</small></div></div>
-              </div>
+          <div class="view-switch" id="viewSwitch" role="group" aria-label="Mode tampilan peta">
+            <button type="button" data-view="3d" aria-pressed="true"><span>3D</span> Eksplorasi</button>
+            <button type="button" data-view="2d" aria-pressed="false"><span>2D</span> Bagan</button>
+          </div>
+        </div>
+        <div class="map-shell">
+          <div class="map-stage is-3d" id="mapStage">
+            <div class="stage-topbar">
+              <div class="stage-label" id="stageLabel"><span class="live-dot"></span> Peta 3D · Batch 2</div>
+              <div class="stage-hint" id="stageHint">Seret untuk memutar · scroll untuk zoom · klik node</div>
             </div>
-            <div class="org-connector"></div>
-            <div class="org-group">
-              <div class="org-group-label">Wakil</div>
-              <div class="org-row">
-                <div class="org-node core"><span class="org-avatar">WK</span><div><b>Wakil Ketua</b><small>Nama menyusul</small></div></div>
+            <div class="map-viewport" id="mapViewport">
+              <div class="view-pane view-3d" id="view3d">
+                <canvas id="orgCanvas" tabindex="0" role="application" aria-label="Peta organisasi 3D. Seret untuk memutar, scroll untuk memperbesar, klik divisi atau anggota."></canvas>
+                <div class="stage-tools" id="stageTools" role="toolbar" aria-label="Kontrol peta 3D">
+                  <button type="button" data-cam="in" title="Perbesar" aria-label="Perbesar">+</button>
+                  <button type="button" data-cam="out" title="Perkecil" aria-label="Perkecil">−</button>
+                  <button type="button" data-cam="left" title="Putar kiri" aria-label="Putar kiri">↺</button>
+                  <button type="button" data-cam="right" title="Putar kanan" aria-label="Putar kanan">↻</button>
+                  <button type="button" data-cam="reset" title="Reset tampilan" aria-label="Reset tampilan">⌖</button>
+                  <button type="button" data-cam="rotate" title="Putar otomatis" aria-label="Putar otomatis" aria-pressed="false">▷</button>
+                </div>
+                <div class="stage-legend" aria-hidden="true">
+                  <span><i style="--dot:#f5c400"></i>Ketua</span>
+                  <span><i style="--dot:#6fe3b0"></i>Wakil</span>
+                  <span><i style="--dot:#8fa9d6"></i>Divisi</span>
+                  <span><i style="--dot:#fff"></i>Anggota</span>
+                </div>
+                <div class="stage-tooltip" id="canvasTooltip" role="status"></div>
               </div>
-            </div>
-            <div class="org-connector"></div>
-            <div class="org-group">
-              <div class="org-group-label">Sekretariat &amp; keuangan</div>
-              <div class="org-row">
-                <div class="org-node core"><span class="org-avatar">SK</span><div><b>Sekretaris</b><small>Nama menyusul</small></div></div>
-                <div class="org-node core"><span class="org-avatar">BD</span><div><b>Bendahara</b><small>Nama menyusul</small></div></div>
+              <div class="view-pane view-2d" id="view2d" hidden>
+                <div class="org2d" id="org2d"></div>
               </div>
-            </div>
-            <div class="org-connector"></div>
-            <div class="org-group">
-              <div class="org-group-label">Koordinator bidang</div>
-              <div class="org-row coords">
-                <div class="org-node coord"><span class="org-avatar">AM</span><div><b>Akademik &amp; Materi</b><small>Koordinator · nama menyusul</small></div></div>
-                <div class="org-node coord"><span class="org-avatar">EK</span><div><b>Event &amp; Kegiatan</b><small>Koordinator · nama menyusul</small></div></div>
-                <div class="org-node coord"><span class="org-avatar">MK</span><div><b>Media &amp; Komunikasi</b><small>Koordinator · nama menyusul</small></div></div>
-                <div class="org-node coord"><span class="org-avatar">SR</span><div><b>Sosial &amp; Relasi</b><small>Koordinator · nama menyusul</small></div></div>
-                <div class="org-node coord"><span class="org-avatar">LO</span><div><b>Logistik &amp; Operasional</b><small>Koordinator · nama menyusul</small></div></div>
-                <div class="org-node coord"><span class="org-avatar">DA</span><div><b>Dokumentasi &amp; Arsip</b><small>Koordinator · nama menyusul</small></div></div>
-              </div>
+              <div class="stage-empty" id="stageEmpty" hidden></div>
             </div>
           </div>
-          <div class="org-note">10 pengurus inti · 6 bidang · struktur dapat berubah per angkatan</div>
-        </article>
+          <aside class="division-panel" id="divisionPanel" aria-label="Detail divisi" aria-live="polite"></aside>
+        </div>
+      </section>
+
+      <section class="division-explorer" id="divisionsSection" aria-labelledby="divisionsTitle">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Divisi</div>
+            <h2 id="divisionsTitle">Jelajahi per divisi</h2>
+            <p class="map-sub">Setiap divisi punya komposisi anggotanya sendiri. Buka kartu untuk melihat detail di inspector.</p>
+          </div>
+          <div class="small" id="divisionSummary">9 divisi · 87 anggota</div>
+        </div>
+        <div class="division-grid" id="divisionGrid"></div>
+      </section>
+
+      <section class="directory" id="membersSection" aria-labelledby="membersTitle">
+        <div class="section-head directory-head">
+          <div>
+            <div class="eyebrow">Direktori</div>
+            <h2 id="membersTitle">Semua anggota</h2>
+            <p>Klik kartu untuk membuka profil lengkap, hobi, fun fact, dan sumber data.</p>
+          </div>
+          <div class="directory-tools">
+            <label class="search-box"><span aria-hidden="true">⌕</span><input id="memberSearch" type="search" placeholder="Cari nama, divisi, hobi..." autocomplete="off" aria-label="Cari anggota"></label>
+            <span class="result-count" id="memberResultCount" aria-live="polite">87 anggota</span>
+          </div>
+        </div>
+        <div class="roadster-bar">
+          <div class="roadster-intro"><span class="eyebrow">Cari cepat</span><b>Nomor Roadster</b><small>Contoh: JET00280 atau 280</small></div>
+          <form class="roadster-lookup" id="roadsterLookup" novalidate>
+            <label class="sr-only" for="roadsterInput">Nomor Roadster</label>
+            <input id="roadsterInput" name="roadster" type="text" inputmode="numeric" autocomplete="off" placeholder="JET00280" aria-describedby="roadsterStatus">
+            <button type="submit">Cari anggota</button>
+          </form>
+          <span class="roadster-status" id="roadsterStatus" role="status" aria-live="polite"></span>
+        </div>
+        <div class="filter-chips" id="memberFilterChips" role="group" aria-label="Filter divisi"></div>
+        <div class="member-grid" id="memberGrid"></div>
+        <div class="empty-state" id="memberEmpty" hidden></div>
       </section>
 
       <section class="grid-2 games-anchor" id="gamesSection">
         <article class="card">
           <div class="card-head">
-            <div><div class="eyebrow">Games</div><h2>Games perkenalan</h2></div>
-            <span class="pill">Scaffold · belum aktif</span>
+            <div><div class="eyebrow">Games</div><h2>Games Angkatan 2026 — Batch 2</h2></div>
+            <span class="pill" id="gamesScope">Scope: 2026-b2</span>
           </div>
-          <p class="card-note">Rencana game untuk saling mengenal lintas angkatan dan organisasi. Belum ada gameplay — hanya kartu rencana.</p>
+          <p class="card-note">Ruang game angkatan akan datang dari modul terpisah. Semua activity, peserta, dan leaderboard wajib memakai scope Angkatan 2026 — Batch 2; tidak ada data angkatan lain yang dimuat di halaman ini.</p>
           <div class="game-grid">
-            <div class="game-card"><span class="game-icon">▦</span><b>Bingo Perkenalan</b><small>Cari orang dengan kriteria unik di kartu.</small><em>Segera</em></div>
-            <div class="game-card"><span class="game-icon">◈</span><b>Tebak Angkatan</b><small>Tebak asal angkatan dari petunjuk singkat.</small><em>Segera</em></div>
-            <div class="game-card"><span class="game-icon">⌘</span><b>Siapa Pengurusnya?</b><small>Cocokkan pengurus dengan bidangnya.</small><em>Segera</em></div>
-            <div class="game-card"><span class="game-icon">↗</span><b>Cross-Batch Trivia</b><small>Kuis ringan lintas angkatan dan organisasi.</small><em>Segera</em></div>
+            <div class="game-card"><span class="game-icon">▦</span><b>Bingo Perkenalan</b><small>Cari rekan Batch 2 dengan kriteria unik di kartu.</small><em>Batch 2</em></div>
+            <div class="game-card"><span class="game-icon">⌘</span><b>Siapa Pengurusnya?</b><small>Cocokkan pengurus dengan divisinya di Batch 2.</small><em>Batch 2</em></div>
+            <div class="game-card"><span class="game-icon">◈</span><b>Roadster Hunt</b><small>Temukan anggota dari nomor Roadster yang diberikan.</small><em>Batch 2</em></div>
+            <div class="game-card"><span class="game-icon">↗</span><b>Jejak Divisi</b><small>Tebak divisi seorang anggota dari petunjuk singkat.</small><em>Batch 2</em></div>
           </div>
         </article>
         <article class="card">
           <div class="card-head">
-            <div><div class="eyebrow">Preview</div><h2>Ice-breaker</h2></div>
+            <div><div class="eyebrow">Preview</div><h2>Ice-breaker Batch 2</h2></div>
             <span class="pill">Belum bisa dimainkan</span>
           </div>
           <div class="ice-prompt">
-            <span class="ice-cat">Cross-angkatan</span>
-            <p>Cari satu orang dari angkatan lain dan tanyakan hal yang paling dia banggakan dari angkatannya.</p>
+            <span class="ice-cat">Satu angkatan</span>
+            <p>Cari satu orang dari Batch 2 yang belum kamu kenal dan tanyakan hal yang paling dia banggakan dari divisinya.</p>
           </div>
           <div class="ice-actions">
             <button class="ice-btn" type="button" disabled style="opacity:.55;cursor:not-allowed">Putar pertanyaan</button>
             <span class="ice-count">Preview · scaffold UI</span>
           </div>
-          <p class="card-note" style="margin:10px 0 0">Nanti game ini bisa dipakai untuk sesi perkenalan antar angkatan dan lintas bidang.</p>
+          <p class="card-note" style="margin:10px 0 0">Gameplay, quiz, dan leaderboard akan memakai `angkatanId` yang sama dengan arsip ini. Tidak ada cross-batch data di UI Batch 2.</p>
         </article>
       </section>
 
-      <section class="grid-2">
+      <section class="grid-2 angk-info" id="aboutSection">
         <article class="card">
           <div class="card-head">
-            <div><div class="eyebrow">Bidang</div><h2>Bidang &amp; anggota</h2></div>
-            <span class="pill">Contoh data</span>
+            <div><div class="eyebrow">Sumber</div><h2>Tentang data angkatan</h2></div>
+            <span class="pill" id="sourcePill">Buku Angkatan</span>
           </div>
-          <div class="bidang-list">
-            <div class="bidang-row"><span class="bdot"></span><div><b>Akademik &amp; Materi</b><small>Koordinator menyusul</small></div><span class="num">14 <span>anggota</span></span></div>
-            <div class="bidang-row"><span class="bdot"></span><div><b>Event &amp; Kegiatan</b><small>Koordinator menyusul</small></div><span class="num">15 <span>anggota</span></span></div>
-            <div class="bidang-row"><span class="bdot"></span><div><b>Media &amp; Komunikasi</b><small>Koordinator menyusul</small></div><span class="num">12 <span>anggota</span></span></div>
-            <div class="bidang-row"><span class="bdot"></span><div><b>Sosial &amp; Relasi</b><small>Koordinator menyusul</small></div><span class="num">10 <span>anggota</span></span></div>
-            <div class="bidang-row"><span class="bdot"></span><div><b>Logistik &amp; Operasional</b><small>Koordinator menyusul</small></div><span class="num">17 <span>anggota</span></span></div>
-            <div class="bidang-row"><span class="bdot"></span><div><b>Dokumentasi &amp; Arsip</b><small>Koordinator menyusul</small></div><span class="num">9 <span>anggota</span></span></div>
-          </div>
-          <div class="org-note">77 anggota bidang + 10 pengurus inti = 87 peserta</div>
+          <p class="card-note" id="sourceNote"></p>
+          <div class="source-list" id="sourceList"></div>
+          <div class="note">Tidak ada posisi, divisi, atau koordinator yang dikarang. Field yang kosong di sumber dibiarkan kosong.</div>
         </article>
 
         <article class="card">
           <div class="card-head">
-            <div><div class="eyebrow">Agenda</div><h2>Agenda pengenalan</h2></div>
-            <span class="pill" id="agendaPill">Batch 2</span>
+            <div><div class="eyebrow">Arsitektur</div><h2>Satu angkatan, satu struktur</h2></div>
+            <span class="pill">Data-driven</span>
           </div>
-          <div class="agenda-list" id="agendaList"></div>
-        </article>
-      </section>
-
-      <section class="grid-2">
-        <article class="card">
-          <div class="card-head">
-            <div><div class="eyebrow">Build plan</div><h2>Roadmap scaffold</h2></div>
-            <span class="pill current">3 / 6</span>
+          <p class="card-note">Peta 3D dan bagan 2D membaca data yang sama. Menambah angkatan baru berarti menambah satu object cohort, bukan halaman baru.</p>
+          <div class="arch-flow" aria-hidden="true">
+            <span>Data angkatan</span><i>→</i><span>Struktur &amp; peran</span><i>→</i><span>3D / 2D</span><i>→</i><span>Profil</span>
           </div>
-          <ol class="roadmap">
-            <li class="done"><span class="step">1</span><div><b>Foundation</b><small>Shell, brand, navigasi, responsive</small></div><em>Selesai</em></li>
-            <li class="done"><span class="step">2</span><div><b>App switcher</b><small>Pemilih JM Knowledge Hub / Jetro Hub</small></div><em>Selesai</em></li>
-            <li class="current"><span class="step">3</span><div><b>Dashboard angkatan</b><small>Batch picker, ringkasan, struktur preview</small></div><em>Sekarang</em></li>
-            <li><span class="step">4</span><div><b>Halaman per angkatan</b><small>Profil, peserta, pengurus, agenda</small></div><em>Next</em></li>
-            <li><span class="step">5</span><div><b>Struktur organisasi full</b><small>Editor bagan dan data pengurus</small></div><em>Next</em></li>
-            <li><span class="step">6</span><div><b>Data nyata &amp; launch</b><small>Auth, database, dan hardening</small></div><em>Next</em></li>
-          </ol>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <div><div class="eyebrow">Scaffold status</div><h2>Status data</h2></div>
-            <span class="pill">Placeholder</span>
+          <div class="arch-list">
+            <div><b>Divisi fleksibel</b><small>Jumlah divisi, anggota, dan kedalaman struktur mengikuti data.</small></div>
+            <div><b>Peran berlapis</b><small>Ketua, wakil, koordinator, dan posisi tambahan didukung tanpa mengubah renderer.</small></div>
+            <div><b>Foto di Supabase Storage</b><small>Blob WebP tidak masuk GitHub. Halaman memakai signed URL setelah login.</small></div>
+            <div><b>Semua field bisa diedit</b><small>Owner, admin, dan maintainer dapat menambah angkatan, divisi, anggota, serta upload foto massal.</small></div>
           </div>
-          <div class="checklist">
-            <div class="check"><span class="tick">✓</span><div>Data angkatan contoh<small>3 angkatan: 2025, 2026, 2027</small></div></div>
-            <div class="check pending"><span class="tick">!</span><div>Peserta belum terhubung<small>Menunggu sumber data angkatan</small></div></div>
-            <div class="check pending"><span class="tick">!</span><div>Struktur masih placeholder<small>Nama pengurus belum diisi</small></div></div>
-            <div class="check"><span class="tick">✓</span><div>Auth Supabase aktif<small>Hanya akun yang disetujui admin</small></div></div>
-          </div>
-          <div class="quick-grid" style="margin-top:14px">
-            <button type="button" data-soon="Tambah angkatan"><span>▤</span><b>Tambah angkatan</b><small>Segera</small></button>
-            <button type="button" data-soon="Atur struktur"><span>⌘</span><b>Atur struktur</b><small>Segera</small></button>
-            <button type="button" data-soon="Tambah peserta"><span>◉</span><b>Tambah peserta</b><small>Segera</small></button>
-            <button type="button" data-soon="Buat agenda"><span>▦</span><b>Buat agenda</b><small>Segera</small></button>
-          </div>
-          <div class="note">Scaffold ini fokus pada dashboard dan pemilih angkatan. Halaman detail angkatan, editor struktur, dan data peserta dibuat pada tahap berikutnya.</div>
         </article>
       </section>
 
       <footer class="page-foot">
-        <span>Jetro Hub · pengenalan angkatan · akses login Supabase</span>
+        <span>Jetro Hub · Angkatan 2026 — Batch 2 · 2026/2027</span>
         <a href="index.html?apps=1">Kembali ke pemilih aplikasi</a>
       </footer>
     </main>
   </div>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<dialog class="member-dialog" id="memberDialog" aria-labelledby="modalName">
+  <div class="member-dialog-inner">
+    <button class="dialog-close" type="button" data-modal-close aria-label="Tutup profil">×</button>
+    <div class="member-portrait-panel">
+      <div class="member-portrait-frame">
+        <img id="modalPhoto" src="" alt="" width="420" height="525" decoding="async">
+        <span class="modal-photo-fallback" id="modalPhotoFallback" aria-hidden="true"></span>
+      </div>
+      <div class="portrait-overlay">
+        <span class="portrait-caption" id="modalPortraitCaption"></span>
+        <span class="portrait-batch">2026 · Batch 2</span>
+      </div>
+    </div>
+    <div class="member-detail">
+      <div class="member-detail-head">
+        <div class="eyebrow" id="modalEyebrow">Angkatan 2026 · Batch 2</div>
+        <span class="member-detail-mark">JETRO</span>
+      </div>
+      <h2 id="modalName">Nama</h2>
+      <div class="roadster-block">
+        <span class="roadster-label">JETRO Roadster</span>
+        <strong class="roadster-number" id="modalId">JET00000</strong>
+      </div>
+      <p class="member-role" id="modalRole">Anggota</p>
+      <div class="member-meta" id="modalMeta"></div>
+      <dl class="member-facts">
+        <div><dt>Divisi</dt><dd id="modalDivision"></dd></div>
+        <div><dt>Angkatan</dt><dd id="modalAngkatan">2026 — Batch 2</dd></div>
+        <div class="is-wide"><dt>Hobi</dt><dd id="modalHobby"></dd></div>
+        <div class="is-wide"><dt>Fun fact</dt><dd id="modalFun"></dd></div>
+        <div><dt>Instagram</dt><dd id="modalInstagram"></dd></div>
+      </dl>
+      <div class="member-actions">
+        <button type="button" class="btn-soft" id="modalDivisionBtn">Lihat divisi</button>
+        <button type="button" class="btn-soft" id="modalEditBtn" hidden>Edit profil</button>
+        <button type="button" class="btn-soft" id="modalPhotoBtn" hidden>Ganti foto</button>
+        <a class="btn-soft ghost" id="modalInstagramLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Instagram ↗</a>
+        <input id="modalPhotoInput" type="file" accept="image/*" hidden>
+      </div>
+      <p class="member-upload-status" id="modalUploadStatus" role="status"></p>
+      <p class="member-source" id="modalSource"></p>
+    </div>
+  </div>
+  <div class="member-dialog-nav">
+    <button type="button" data-modal-nav="prev">← Sebelumnya</button>
+    <span id="modalIndex"></span>
+    <button type="button" data-modal-nav="next">Berikutnya →</button>
+  </div>
+</dialog>
+
+<script src="assets/angkatan-data.js" defer></script>
+<script src="assets/angkatan.js" defer></script>
+<script src="assets/angkatan-editor.js" defer></script>
 <script>
 (function(){
   const $=(s,r=document)=>r.querySelector(s);
@@ -561,6 +614,7 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
   }
   function readAuth(){try{return JSON.parse(localStorage.getItem(AUTH_KEY)||"null")}catch(e){return null}}
   function saveAuth(a){try{localStorage.setItem(AUTH_KEY,JSON.stringify(a))}catch(e){}}
+  window.JH_SUPABASE={url:SB_URL,key:SB_KEY,getSession:readAuth};
   function setAppLocked(locked){
     const app=document.querySelector(".app");
     if(app){app.inert=locked;if(locked)app.setAttribute("aria-hidden","true");else app.removeAttribute("aria-hidden")}
@@ -649,7 +703,7 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
     if(un)un.textContent=name;
     if(ur)ur.textContent=roleLabel(profile.role);
     if(av)av.textContent=name.slice(0,2).toUpperCase();
-    setBatch(2);
+    document.dispatchEvent(new CustomEvent("jh:unlocked"));
     return true;
   }
   async function login(email,password){
@@ -681,67 +735,6 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
     if(sess){try{if(await unlockWithSession(sess))return}catch(e){}}
     showLogin("");
   }
-  const batches={
-    1:{name:"Batch 1",year:"2025",status:"Alumni",peserta:74,bidang:6,pengurus:10,progress:100,
-       agenda:[
-         {d:"12",m:"Jan",title:"Kick-off angkatan",meta:"Perkenalan & pembagian bidang",tag:"Selesai"},
-         {d:"26",m:"Jan",title:"Company visit",meta:"Kunjungan unit bisnis",tag:"Selesai"},
-         {d:"06",m:"Feb",title:"Closing & refleksi",meta:"Evaluasi dan arsip angkatan",tag:"Selesai"}
-       ]},
-    2:{name:"Batch 2",year:"2026",status:"Aktif",peserta:87,bidang:6,pengurus:10,progress:62,
-       agenda:[
-         {d:"12",m:"Jan",title:"Kick-off & perkenalan",meta:"Pembukaan angkatan dan struktur",tag:"Selesai"},
-         {d:"26",m:"Jan",title:"Company visit",meta:"Kunjungan unit bisnis",tag:"Mendatang"},
-         {d:"06",m:"Feb",title:"Closing & refleksi",meta:"Evaluasi dan arsip angkatan",tag:"Mendatang"}
-       ]},
-    3:{name:"Batch 3",year:"2027",status:"Persiapan",peserta:45,bidang:6,pengurus:8,progress:12,
-       agenda:[
-         {d:"18",m:"Nov",title:"Rekrutmen peserta",meta:"Seleksi calon anggota",tag:"Persiapan"},
-         {d:"09",m:"Des",title:"Pembentukan pengurus",meta:"Penyusunan struktur angkatan",tag:"Persiapan"},
-         {d:"20",m:"Jan",title:"Kick-off angkatan",meta:"Target pembukaan angkatan",tag:"Rencana"}
-       ]}
-  };
-
-  function renderAgenda(batch){
-    const wrap=$("#agendaList");
-    if(!wrap)return;
-    wrap.innerHTML=batch.agenda.map(item=>`<div class="agenda-item"><div class="agenda-date"><b>${item.d}</b><small>${item.m}</small></div><div class="agenda-title"><b>${item.title}</b><small>${item.meta}</small></div><span class="tag">${item.tag}</span></div>`).join("");
-  }
-
-  function setBatch(id){
-    const b=batches[id];
-    if(!b)return;
-    document.querySelectorAll(".batch-card").forEach(card=>{
-      const on=Number(card.dataset.batch)===id;
-      card.classList.toggle("active",on);
-      card.setAttribute("aria-pressed",String(on));
-    });
-    const set=(sel,val)=>{const el=$(sel);if(el)el.textContent=val};
-    set("#heroBatch",`${b.name} · ${b.year}`);
-    set("#heroStatus","· "+b.status);
-    set("#envBatch",`Scaffold · ${b.name}`);
-    set("#statPeserta",String(b.peserta));
-    set("#statPesertaNote",`${b.name} · data contoh`);
-    set("#statPesertaTrend",b.status==="Aktif"?"Angkatan aktif":b.status);
-    set("#statBidang",String(b.bidang));
-    set("#statPengurus",String(b.pengurus));
-    set("#statProgress",b.progress+"%");
-    set("#statProgressNote",`${b.name} · pengenalan angkatan`);
-    set("#orgBatch",b.name);
-    set("#agendaPill",b.name);
-    const bar=$("#progressBar");if(bar)bar.style.width=b.progress+"%";
-    renderAgenda(b);
-  }
-
-  document.querySelectorAll(".batch-card").forEach(card=>{
-    card.addEventListener("click",()=>{
-      const id=Number(card.dataset.batch);
-      setBatch(id);
-      const b=batches[id];
-      toast(`${b.name} · ${b.year} dipilih.`);
-      if(id!==2)toast(`${b.name} masih data contoh; Batch 2 adalah angkatan aktif.`);
-    });
-  });
 
   const sidebar=$("#sidebar"),menu=$("#menuBtn");
   let toastTimer=null;
@@ -750,6 +743,7 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
     t.textContent=msg;t.classList.add("show");
     clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600);
   }
+  window.JHToast = toast;
   menu?.addEventListener("click",()=>{
     const open=!sidebar.classList.contains("open");
     sidebar.classList.toggle("open",open);
@@ -758,12 +752,13 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
   document.addEventListener("click",e=>{
     const go=e.target.closest("[data-goto]");
     if(go){
-      document.getElementById(go.dataset.goto)?.scrollIntoView({behavior:"smooth",block:"start"});
+      const behavior=matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
+      document.getElementById(go.dataset.goto)?.scrollIntoView({behavior,block:"start"});
       sidebar.classList.remove("open");menu?.setAttribute("aria-expanded","false");
       return;
     }
     const soon=e.target.closest("[data-soon]");
-    if(soon){toast(soon.dataset.soon+" akan dibangun setelah dashboard ini.");return}
+    if(soon){toast(soon.dataset.soon+" akan dibangun setelah arsip angkatan ini.");return}
     if(!e.target.closest("#sidebar")&&!e.target.closest("#menuBtn")){
       sidebar.classList.remove("open");menu?.setAttribute("aria-expanded","false");
     }

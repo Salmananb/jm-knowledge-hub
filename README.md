@@ -8,15 +8,65 @@ in Supabase and is protected by Supabase Auth + Row Level Security (RLS).**
 
 - `index.html` is built from `template.html`, `app.css`, and `app.js`. It contains
   the login screen and the app shell, but **no learning content**.
-- `jh.html` is the Jetro Hub scaffold. It uses the same Supabase Auth session as
-  the Knowledge Hub.
+- `jh.html` is the Jetro Hub Angkatan experience. It uses the same Supabase Auth
+  session as the Knowledge Hub.
 - Supabase stores the shared knowledge row in `public.hub_state` and the quiz
   bank in the quiz tables. Direct table access is revoked; data is reached
   through RLS-protected tables and scoped RPCs.
 - The browser only uses the **publishable/anon key**. The `service_role` key is
   never shipped to the browser.
-- GitHub Pages serves only `index.html`, `jh.html`, `robots.txt`, and `assets/`.
-  The HTML is public by nature; the data is not.
+- GitHub Pages serves only `index.html`, `jh.html`, `admin.html`, `robots.txt`,
+  and `assets/`. The HTML is public by nature; the data is not.
+
+### Jetro Hub Angkatan
+
+`jh.html` is a data-driven archive. The only visible cohort is **Angkatan 2026 —
+Batch 2 (2026–2027)**; unsupported cohorts are not rendered.
+
+- `assets/angkatan-data.js` — seed/fallback data, one object per cohort.
+- `assets/angkatan.js` — 3D canvas map, 2D hierarchy, division inspector,
+  directory, Roadster lookup, and profile modal.
+- `assets/angkatan.css` / `assets/angkatan-editor.css` — presentation.
+- `assets/angkatan-editor.js` — owner/admin/maintainer editor: add/edit cohort,
+  divisions, members, leadership, positions, searchable selects, and photo
+  upload (single or bulk by filename).
+- `migration/20_angkatan_storage.sql` — private Storage bucket
+  `jetro-angkatan` plus RLS policies.
+- `migration/21_angkatan_state.sql` — editable `public.angkatan_state` JSON row
+  with editor-only writes.
+
+Member photographs are **Supabase Storage objects**, not files in Git. The
+bucket is private; the page requests short-lived signed URLs after login. The
+`assets/angkatan/` working folder is gitignored and must never be committed.
+
+#### Editing
+
+1. Sign in as `owner`, `admin`, or `maintainer`.
+2. Open **Kelola angkatan**.
+3. Edit any cohort field, add divisions/members, set the Ketua/Wakil, assign a
+   division coordinator, or upload photos.
+4. Bulk upload matches each filename to a member by normalized full name or
+   member id (for example `Rafi Kamil Arief.webp` or `rafi-kamil-arief.jpg`).
+   Unmatched files can be assigned manually.
+
+All editor dropdowns are searchable. Changes are saved to
+`public.angkatan_state`; photos are uploaded to the private bucket. The
+Knowledge Hub quiz system is intentionally untouched — the new Jetro Hub games
+module is a separate future integration.
+
+#### Roadster lookup
+
+Every member has a verified `JETRO Roadster` number from the source deck.
+The directory exposes a quick lookup that accepts `JET00280` or `280`. Invalid
+numbers show a not-found state; numbers are never reassigned automatically.
+
+#### Future games isolation
+
+`window.JetroAngkatan.activityScope()` returns the active `angkatanId`, member
+ids, full names, and Roadster numbers. The games developer must persist the same
+`angkatanId` on activities, attempts, and leaderboards, and enforce it in
+Supabase RLS/RPCs — not only in the browser. The current UI exposes only
+`2026-b2` and labels the games section with that scope.
 
 ## Access model
 
