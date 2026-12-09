@@ -49,6 +49,9 @@ jobs:
           cp admin.js dist/
           cp robots.txt dist/
           cp -r assets dist/
+          test ! -e dist/assets/games/participants
+          test ! -e dist/assets/games/participants.json
+          test ! -e dist/assets/games/participants.local.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

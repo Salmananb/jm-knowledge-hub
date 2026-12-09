@@ -26,7 +26,3 @@ knowledge.json
 data.js
 index.html
 sources/
-
-# Angkatan member photographs are Supabase Storage objects, never Git blobs.
-# The data file and renderer are tracked; this local working folder is not.
-assets/angkatan/

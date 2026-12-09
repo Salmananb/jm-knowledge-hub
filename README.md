@@ -172,8 +172,7 @@ confirmation emails use the same Site URL.
 ## Setup
 
 1. Create a Supabase project.
-2. Run the SQL migrations in order: `migration/1_schema.sql` through
-   `migration/13_roles_signup.sql`. The included
+2. Run the SQL migrations in order. The included
    `.github/workflows/migrate.yml` applies new/changed files on `main` when the
    `SUPABASE_DB_URL` secret is configured.
 3. Set the GitHub repository variables `SUPABASE_URL` and
@@ -197,6 +196,17 @@ backups outside Git.
 - Local data is kept in memory only. Reloading the page requires a valid session
   and fetches fresh data. Use **Export JSON** for backups.
 - The Data page (`#/data`) is admin-only and shows masked analytics.
+
+## Jetro Hub Bingo photos
+
+- Bingo uses the current Angkatan roster and photos from the private
+  `jetro-angkatan` bucket created by `migration/20_angkatan_storage.sql`.
+  The existing Angkatan media loader requests short-lived signed URLs for
+  approved users; no second bucket, photo upload, or roster table is needed.
+- The game uses each member's Roadster ID and first two name tokens for answer
+  choices, for example `Jet00251_Grace Mutiara`.
+- Source photos under `assets/games/participants/` are local-only and ignored
+  by Git; Bingo does not read or deploy that folder.
 
 ## Security rules
 

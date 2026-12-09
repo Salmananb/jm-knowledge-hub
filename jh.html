@@ -193,6 +193,32 @@ button{font-family:inherit}
 .game-card b{font-size:11.5px;line-height:1.3}
 .game-card small{font-size:10px;color:var(--muted);line-height:1.45}
 .game-card em{font-style:normal;font-size:8.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--warn);background:var(--warn-soft);border-radius:999px;padding:2px 6px;margin-top:4px}
+.bingo-panel{margin-top:14px;padding:13px;border:1px solid var(--line);border-radius:12px;background:#f8fafc}
+.bingo-panel[hidden]{display:none}
+.bingo-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.bingo-top b{font-size:12px;color:var(--navy)}
+.bingo-top small{font-size:10px;color:var(--muted)}
+.bingo-content{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(190px,.85fr);gap:12px;align-items:start}
+.bingo-board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.bingo-square{position:relative;display:grid;place-items:center;aspect-ratio:1;border:1px solid var(--line-2);border-radius:8px;padding:3px;background:#fff;cursor:pointer;overflow:hidden}
+.bingo-square:hover:not(:disabled){border-color:var(--teal);box-shadow:0 0 0 2px var(--teal-soft)}
+.bingo-square img{width:100%;height:100%;object-fit:cover;border-radius:5px}
+.bingo-square.is-active{border-color:var(--navy);box-shadow:0 0 0 2px #dce7fb}
+.bingo-square.is-correct{border:2px solid var(--ok);background:var(--ok-soft)}
+.bingo-square.is-correct:after{content:"✓";position:absolute;right:3px;top:3px;width:19px;height:19px;display:grid;place-items:center;border-radius:50%;background:var(--ok);color:#fff;font-size:12px;font-weight:800}
+.bingo-square:disabled{cursor:default}
+.bingo-question{min-height:220px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.bingo-question p{margin:0 0 8px;color:var(--navy);font-size:11.5px;font-weight:700}
+.bingo-question .bingo-hint{margin:8px 0 0;color:var(--muted);font-size:10px;font-weight:400}
+.bingo-question img{display:block;width:100%;height:125px;object-fit:cover;border-radius:7px;background:var(--panel-2)}
+.bingo-choices{display:grid;gap:6px;margin-top:9px}
+.bingo-choice{width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--text);text-align:left;font-size:10.5px;cursor:pointer}
+.bingo-choice:hover:not(:disabled){border-color:var(--navy);background:#f4f7fc}
+.bingo-choice:disabled{color:var(--muted);cursor:default}
+.bingo-feedback{min-height:16px;margin-top:7px;color:var(--muted);font-size:10px}
+.bingo-feedback.correct{color:var(--ok);font-weight:700}
+.bingo-feedback.wrong{color:#b42318}
+.bingo-start{margin-top:7px}
 .ice-prompt{min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:16px;border:1px solid #d8e7e4;border-radius:12px;background:linear-gradient(135deg,#effaf7,#f8fbfa)}
 .ice-cat{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--teal)}
 .ice-prompt p{margin:0;font-size:16px;line-height:1.5;color:var(--navy);font-weight:600}
@@ -248,6 +274,9 @@ button{font-family:inherit}
   .org-row.coords{grid-template-columns:1fr}
   .quick-grid{grid-template-columns:1fr}
   .game-grid{grid-template-columns:1fr}
+  .bingo-content{grid-template-columns:1fr}
+  .bingo-board{gap:4px}
+  .bingo-question{min-height:0}
   .top-actions .icon-btn{display:none}
   .page-foot{flex-direction:column}
 }
@@ -312,7 +341,7 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
       <button class="nav-item active" type="button" data-goto="angkatanTop"><span class="ico">▤</span><span>Angkatan</span></button>
       <button class="nav-item" type="button" data-goto="mapSection"><span class="ico">⌘</span><span>Struktur Organisasi</span></button>
       <button class="nav-item" type="button" data-goto="membersSection"><span class="ico">◉</span><span>Peserta</span></button>
-      <button class="nav-item" type="button" data-goto="gamesSection"><span class="ico">✦</span><span>Games</span><span class="soon">Preview</span></button>
+      <button class="nav-item" type="button" data-goto="gamesSection"><span class="ico">✦</span><span>Games</span><span class="soon">Play</span></button>
       <button class="nav-item" type="button" data-soon="Agenda"><span class="ico">▦</span><span>Agenda</span><span class="soon">Soon</span></button>
       <button class="nav-item" type="button" data-soon="Arsip"><span class="ico">▣</span><span>Arsip</span><span class="soon">Soon</span></button>
       <button class="nav-item" type="button" data-soon="Pengaturan"><span class="ico">⚙</span><span>Pengaturan</span><span class="soon">Soon</span></button>
@@ -481,15 +510,24 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
       <section class="grid-2 games-anchor" id="gamesSection">
         <article class="card">
           <div class="card-head">
-            <div><div class="eyebrow">Games</div><h2>Games Angkatan 2026 — Batch 2</h2></div>
-            <span class="pill" id="gamesScope">Scope: 2026-b2</span>
+            <div><div class="eyebrow">Games</div><h2>Games perkenalan</h2></div>
+            <span class="pill">Bingo · playable</span>
           </div>
-          <p class="card-note">Ruang game angkatan akan datang dari modul terpisah. Semua activity, peserta, dan leaderboard wajib memakai scope Angkatan 2026 — Batch 2; tidak ada data angkatan lain yang dimuat di halaman ini.</p>
+          <p class="card-note">Tebak nama peserta dari fotonya. Jawaban benar mengisi kotak; dapatkan satu garis penuh untuk Bingo.</p>
           <div class="game-grid">
-            <div class="game-card"><span class="game-icon">▦</span><b>Bingo Perkenalan</b><small>Cari rekan Batch 2 dengan kriteria unik di kartu.</small><em>Batch 2</em></div>
-            <div class="game-card"><span class="game-icon">⌘</span><b>Siapa Pengurusnya?</b><small>Cocokkan pengurus dengan divisinya di Batch 2.</small><em>Batch 2</em></div>
-            <div class="game-card"><span class="game-icon">◈</span><b>Roadster Hunt</b><small>Temukan anggota dari nomor Roadster yang diberikan.</small><em>Batch 2</em></div>
-            <div class="game-card"><span class="game-icon">↗</span><b>Jejak Divisi</b><small>Tebak divisi seorang anggota dari petunjuk singkat.</small><em>Batch 2</em></div>
+            <div class="game-card"><span class="game-icon">▦</span><b>Bingo Perkenalan</b><small>Kenali peserta dari foto dan pilihan nama.</small><button class="ice-btn bingo-start" type="button" id="bingoStart">Mulai Bingo</button><small id="bingoStatus" role="status">Data foto memakai Angkatan aktif.</small></div>
+            <div class="game-card"><span class="game-icon">◈</span><b>Tebak Angkatan</b><small>Tebak asal angkatan dari petunjuk singkat.</small><em>Segera</em></div>
+            <div class="game-card"><span class="game-icon">⌘</span><b>Siapa Pengurusnya?</b><small>Cocokkan pengurus dengan bidangnya.</small><em>Segera</em></div>
+            <div class="game-card"><span class="game-icon">↗</span><b>Cross-Batch Trivia</b><small>Kuis ringan lintas angkatan dan organisasi.</small><em>Segera</em></div>
+          </div>
+          <div class="bingo-panel" id="bingoPanel" hidden>
+            <div class="bingo-top"><b>Papan Bingo · 5 × 5</b><small id="bingoScore">0 kotak benar</small></div>
+            <div class="bingo-content">
+              <div class="bingo-board" id="bingoBoard" aria-label="Papan Bingo Perkenalan"></div>
+              <section class="bingo-question" id="bingoQuestion" aria-live="polite">
+                <p>Pilih foto pada papan untuk mulai menebak namanya.</p>
+              </section>
+            </div>
           </div>
         </article>
         <article class="card">
@@ -650,6 +688,19 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
     sess.expires_at=Date.now()+(Number(j.expires_in)||3600)*1000;
     saveAuth(sess);return true;
   }
+  async function memberApi(path,opts={}){
+    const sess=readAuth();
+    if(!sess||!sess.access_token)throw new Error("Sign in to play Bingo.");
+    if(Number(sess.expires_at||0)<=Date.now()+30000&&!await refreshAuth(sess)){
+      throw new Error("Your session expired. Sign in again to play Bingo.");
+    }
+    let response=await api(path,opts,sess.access_token);
+    if(response.status===401){
+      if(!sess.refresh_token||!await refreshAuth(sess))throw new Error("Your session expired. Sign in again to play Bingo.");
+      response=await api(path,opts,sess.access_token);
+    }
+    return response;
+  }
   async function loadProfile(sess){
     const r=await api("/rest/v1/profiles?id=eq."+encodeURIComponent(sess.uid)+"&select=email,role,status,active,display_name",{},sess.access_token);
     if(!r.ok)return null;
@@ -735,6 +786,226 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
     if(sess){try{if(await unlockWithSession(sess))return}catch(e){}}
     showLogin("");
   }
+  const batches={
+    1:{name:"Batch 1",year:"2025",status:"Alumni",peserta:74,bidang:6,pengurus:10,progress:100,
+       agenda:[
+         {d:"12",m:"Jan",title:"Kick-off angkatan",meta:"Perkenalan & pembagian bidang",tag:"Selesai"},
+         {d:"26",m:"Jan",title:"Company visit",meta:"Kunjungan unit bisnis",tag:"Selesai"},
+         {d:"06",m:"Feb",title:"Closing & refleksi",meta:"Evaluasi dan arsip angkatan",tag:"Selesai"}
+       ]},
+    2:{name:"Batch 2",year:"2026",status:"Aktif",peserta:87,bidang:6,pengurus:10,progress:62,
+       agenda:[
+         {d:"12",m:"Jan",title:"Kick-off & perkenalan",meta:"Pembukaan angkatan dan struktur",tag:"Selesai"},
+         {d:"26",m:"Jan",title:"Company visit",meta:"Kunjungan unit bisnis",tag:"Mendatang"},
+         {d:"06",m:"Feb",title:"Closing & refleksi",meta:"Evaluasi dan arsip angkatan",tag:"Mendatang"}
+       ]},
+    3:{name:"Batch 3",year:"2027",status:"Persiapan",peserta:45,bidang:6,pengurus:8,progress:12,
+       agenda:[
+         {d:"18",m:"Nov",title:"Rekrutmen peserta",meta:"Seleksi calon anggota",tag:"Persiapan"},
+         {d:"09",m:"Des",title:"Pembentukan pengurus",meta:"Penyusunan struktur angkatan",tag:"Persiapan"},
+         {d:"20",m:"Jan",title:"Kick-off angkatan",meta:"Target pembukaan angkatan",tag:"Rencana"}
+       ]}
+  };
+
+  function renderAgenda(batch){
+    const wrap=$("#agendaList");
+    if(!wrap)return;
+    wrap.innerHTML=batch.agenda.map(item=>`<div class="agenda-item"><div class="agenda-date"><b>${item.d}</b><small>${item.m}</small></div><div class="agenda-title"><b>${item.title}</b><small>${item.meta}</small></div><span class="tag">${item.tag}</span></div>`).join("");
+  }
+
+  function setBatch(id){
+    const b=batches[id];
+    if(!b)return;
+    document.querySelectorAll(".batch-card").forEach(card=>{
+      const on=Number(card.dataset.batch)===id;
+      card.classList.toggle("active",on);
+      card.setAttribute("aria-pressed",String(on));
+    });
+    const set=(sel,val)=>{const el=$(sel);if(el)el.textContent=val};
+    set("#heroBatch",`${b.name} · ${b.year}`);
+    set("#heroStatus","· "+b.status);
+    set("#envBatch",`Scaffold · ${b.name}`);
+    set("#statPeserta",String(b.peserta));
+    set("#statPesertaNote",`${b.name} · data contoh`);
+    set("#statPesertaTrend",b.status==="Aktif"?"Angkatan aktif":b.status);
+    set("#statBidang",String(b.bidang));
+    set("#statPengurus",String(b.pengurus));
+    set("#statProgress",b.progress+"%");
+    set("#statProgressNote",`${b.name} · pengenalan angkatan`);
+    set("#orgBatch",b.name);
+    set("#agendaPill",b.name);
+    const bar=$("#progressBar");if(bar)bar.style.width=b.progress+"%";
+    renderAgenda(b);
+  }
+
+  const bingo={participants:[],board:[],correct:new Set(),selected:-1,won:false};
+  const bingoPanel=$("#bingoPanel"),bingoBoard=$("#bingoBoard"),bingoQuestion=$("#bingoQuestion");
+  function shuffle(items){
+    const result=items.slice();
+    for(let i=result.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [result[i],result[j]]=[result[j],result[i]];
+    }
+    return result;
+  }
+  function hasBingo(marks){
+    for(let i=0;i<5;i++){
+      if(Array.from({length:5},(_,j)=>i*5+j).every(index=>marks.has(index)))return true;
+      if(Array.from({length:5},(_,j)=>j*5+i).every(index=>marks.has(index)))return true;
+    }
+    return [0,6,12,18,24].every(index=>marks.has(index))||
+      [4,8,12,16,20].every(index=>marks.has(index));
+  }
+  function updateBingoScore(){
+    const score=$("#bingoScore");
+    if(score)score.textContent=`${bingo.correct.size} / 25 kotak benar`;
+    const start=$("#bingoStart");
+    if(start)start.textContent=bingo.participants.length?"Acak & mulai lagi":"Mulai Bingo";
+  }
+  async function loadBingoParticipants(){
+    const angkatan=window.JetroAngkatan;
+    if(!angkatan)throw new Error("Data Angkatan belum siap. Muat ulang halaman lalu coba lagi.");
+    await angkatan.ensureReady();
+    await angkatan.activate();
+    await angkatan.hydrateMedia();
+    const cohort=angkatan.cohort;
+    const scope=cohort&&angkatan.activityScope(cohort);
+    if(!scope||!cohort.available)throw new Error("Data anggota Angkatan aktif tidak tersedia.");
+    const byRoadster=new Map(cohort.members.map(member=>[
+      String(member.idJetro||"").toUpperCase(),member
+    ]));
+    const participants=scope.members.map(scoped=>{
+      const roadster=String(scoped.roadsterNumber||"").toUpperCase();
+      const member=byRoadster.get(roadster);
+      if(!member||!member.photoUrl)return null;
+      const name=String(scoped.fullName||member.name||"").trim().replace(/\s+/g," ");
+      const jetId=roadster.replace(/^JET/,"Jet");
+      if(!/^Jet\d{5}$/.test(jetId)||!name)return null;
+      return {
+        id:jetId,
+        name,
+        answer:`${jetId}_${name.split(" ").slice(0,2).join(" ")}`,
+        image:member.photoUrl
+      };
+    }).filter(Boolean);
+    if(participants.length<25)throw new Error(`Hanya ${participants.length} foto anggota tersedia; Bingo perlu minimal 25.`);
+    return participants;
+  }
+  function renderBingoQuestion(index){
+    const person=bingo.board[index];
+    bingoQuestion.replaceChildren();
+    const prompt=document.createElement("p");
+    prompt.textContent="Siapa nama orang di foto ini?";
+    const image=document.createElement("img");
+    image.src=person.image;
+    image.alt="Foto peserta yang sedang ditebak";
+    const choices=document.createElement("div");
+    choices.className="bingo-choices";
+    const distractors=shuffle(bingo.participants.filter(candidate=>candidate.id!==person.id)).slice(0,3);
+    shuffle([person,...distractors]).forEach(option=>{
+      const choice=document.createElement("button");
+      choice.type="button";
+      choice.className="bingo-choice";
+      choice.dataset.answerId=option.id;
+      choice.textContent=option.answer;
+      choices.append(choice);
+    });
+    const feedback=document.createElement("div");
+    feedback.className="bingo-feedback";
+    feedback.id="bingoFeedback";
+    bingoQuestion.append(prompt,image,choices,feedback);
+  }
+  function renderBingoBoard(){
+    bingoBoard.replaceChildren();
+    bingo.board.forEach((person,index)=>{
+      const square=document.createElement("button");
+      square.type="button";
+      square.className="bingo-square";
+      square.dataset.squareIndex=String(index);
+      square.setAttribute("aria-label",`Foto peserta, kotak ${index+1}`);
+      const image=document.createElement("img");
+      image.src=person.image;
+      image.alt="";
+      square.append(image);
+      bingoBoard.append(square);
+    });
+  }
+  $("#bingoStart")?.addEventListener("click",async()=>{
+    const button=$("#bingoStart"),status=$("#bingoStatus");
+    button.disabled=true;
+    status.textContent="Memuat foto peserta dari Supabase…";
+    try{
+      bingo.participants=await loadBingoParticipants();
+      bingo.board=shuffle(bingo.participants).slice(0,25);
+      bingo.correct=new Set();
+      bingo.selected=-1;
+      bingo.won=false;
+      bingoPanel.hidden=false;
+      renderBingoBoard();
+      bingoQuestion.replaceChildren();
+      const prompt=document.createElement("p");
+      prompt.textContent="Pilih foto pada papan untuk mulai menebak namanya.";
+      bingoQuestion.append(prompt);
+      updateBingoScore();
+      status.textContent=`Papan siap · ${bingo.participants.length} foto dari Angkatan aktif.`;
+    }catch(error){
+      console.error("Bingo Perkenalan gagal dimulai:",error);
+      status.textContent=error.message||"Foto gagal dimuat dari Supabase. Coba lagi.";
+    }finally{
+      button.disabled=false;
+    }
+  });
+  bingoBoard?.addEventListener("click",event=>{
+    const square=event.target.closest("[data-square-index]");
+    if(!square||bingo.won)return;
+    const index=Number(square.dataset.squareIndex);
+    if(bingo.correct.has(index))return;
+    bingo.selected=index;
+    bingoBoard.querySelectorAll(".bingo-square").forEach(item=>{
+      item.classList.toggle("is-active",item===square);
+      item.setAttribute("aria-pressed",String(item===square));
+    });
+    renderBingoQuestion(index);
+  });
+  bingoQuestion?.addEventListener("click",event=>{
+    const choice=event.target.closest("[data-answer-id]");
+    if(!choice||choice.disabled||bingo.selected<0||bingo.won)return;
+    const person=bingo.board[bingo.selected];
+    const feedback=$("#bingoFeedback");
+    if(choice.dataset.answerId!==person.id){
+      choice.disabled=true;
+      feedback.textContent="Belum tepat — coba pilihan lain.";
+      feedback.classList.add("wrong");
+      return;
+    }
+    bingo.correct.add(bingo.selected);
+    const square=bingoBoard.querySelector(`[data-square-index="${bingo.selected}"]`);
+    square.classList.add("is-correct");
+    square.classList.remove("is-active");
+    square.disabled=true;
+    square.setAttribute("aria-label",`Tebakan benar, kotak ${bingo.selected+1}`);
+    bingoQuestion.querySelectorAll(".bingo-choice").forEach(option=>{option.disabled=true});
+    feedback.textContent=`Benar! ${person.answer}`;
+    feedback.classList.remove("wrong");
+    feedback.classList.add("correct");
+    updateBingoScore();
+    if(hasBingo(bingo.correct)){
+      bingo.won=true;
+      feedback.textContent=`BINGO! Benar: ${person.answer}`;
+      $("#bingoStatus").textContent="Bingo! Klik “Acak & mulai lagi” untuk bermain lagi.";
+      bingoBoard.querySelectorAll(".bingo-square").forEach(item=>{item.disabled=true});
+    }
+  });
+
+  document.querySelectorAll(".batch-card").forEach(card=>{
+    card.addEventListener("click",()=>{
+      const id=Number(card.dataset.batch);
+      setBatch(id);
+      const b=batches[id];
+      toast(`${b.name} · ${b.year} dipilih.`);
+      if(id!==2)toast(`${b.name} masih data contoh; Batch 2 adalah angkatan aktif.`);
+    });
+  });
 
   const sidebar=$("#sidebar"),menu=$("#menuBtn");
   let toastTimer=null;
