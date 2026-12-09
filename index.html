@@ -661,7 +661,7 @@ body:not(.locked) .lock-screen{display:none}
   </form>
 </div>
 <div id="toast" class="toast"></div>
-<script>window.KNOWLEDGE_DATA={"meta": {"title": "Jasa Marga Knowledge Hub", "subtitle": "Corporate Learning Knowledge Platform", "version": "1.0.0", "builtAt": "2026-12-09T08:43:29.710572", "description": "Knowledge hub dari 24 catatan sesi Kejasamargaan Day 1–Day 5.", "sourceCount": 24, "supabase": {"url": "https://dqeldbwpvbujrpqnecws.supabase.co", "key": "sb_publishable_J6aSq9sZY0QHA70VVY9IgA_ZKMmENgi"}, "orgImages": [{"sid": "d1-4", "tkey": "Sharing Session Ricky Ricardo", "block": {"type": "image", "src": "assets/org/org_cpp.png", "label": "Struktur Organisasi — Corporate Planning & Portfolio Management Group (CPP)", "caption": "Sumber: Paparan Kejasamargaan MT Jetroadster 2026 (CPP)"}}, {"sid": "d2-1", "tkey": "Fungsi dan lingkup tugas", "block": {"type": "image", "src": "assets/org/org_cbp.png", "label": "Struktur Organisasi — Concession Business Planning Group (CBP)", "caption": "Sumber: Paparan Kejasamargaan MT Jetroadster 2026 (CBP)"}}, {"sid": "d2-3", "tkey": "Fokus dan lingkup bisnis", "block": {"type": "image", "src": "assets/org/org_tpd.png", "label": "Struktur Organisasi — Toll Project Development Group (TPD)", "caption": "Sumber: Paparan Kejasamargaan MT Jetroadster 2026 (TPD)"}}]}, "categories": [], "sessions": [], "paths": [], "glossary": [], "cheatsheets": [], "sources": []};</script>
+<script>window.KNOWLEDGE_DATA={"meta": {"title": "Jasa Marga Knowledge Hub", "subtitle": "Corporate Learning Knowledge Platform", "version": "1.0.0", "builtAt": "2026-12-09T08:58:58.196710", "description": "Knowledge hub dari 24 catatan sesi Kejasamargaan Day 1–Day 5.", "sourceCount": 24, "supabase": {"url": "https://dqeldbwpvbujrpqnecws.supabase.co", "key": "sb_publishable_J6aSq9sZY0QHA70VVY9IgA_ZKMmENgi"}, "orgImages": [{"sid": "d1-4", "tkey": "Sharing Session Ricky Ricardo", "block": {"type": "image", "src": "assets/org/org_cpp.png", "label": "Struktur Organisasi — Corporate Planning & Portfolio Management Group (CPP)", "caption": "Sumber: Paparan Kejasamargaan MT Jetroadster 2026 (CPP)"}}, {"sid": "d2-1", "tkey": "Fungsi dan lingkup tugas", "block": {"type": "image", "src": "assets/org/org_cbp.png", "label": "Struktur Organisasi — Concession Business Planning Group (CBP)", "caption": "Sumber: Paparan Kejasamargaan MT Jetroadster 2026 (CBP)"}}, {"sid": "d2-3", "tkey": "Fokus dan lingkup bisnis", "block": {"type": "image", "src": "assets/org/org_tpd.png", "label": "Struktur Organisasi — Toll Project Development Group (TPD)", "caption": "Sumber: Paparan Kejasamargaan MT Jetroadster 2026 (TPD)"}}]}, "categories": [], "sessions": [], "paths": [], "glossary": [], "cheatsheets": [], "sources": []};</script>
 <script src="assets/qrcode.js"></script>
 <script>(function(){
 "use strict";
@@ -1533,28 +1533,63 @@ function viewVerify(code){
   return `<div class="breadcrumb">Knowledge Hub / Verifikasi</div><div class="verify-wrap"><div class="verify-card valid"><div class="verify-icon">✓</div><div class="eyebrow">Sertifikat terverifikasi</div><h1>Valid</h1><p>Sertifikat ini tercatat di Jasa Marga Knowledge Hub.</p><div class="verify-details"><div><span>Nama</span><b>${esc(d.participant_name)}</b></div><div><span>NK</span><b>${esc(d.employee_number_masked||"****")}</b></div><div><span>Bidang</span><b>${esc(d.bidang||"-")}</b></div><div><span>Ujian</span><b>${esc(d.exam_name)}</b></div><div><span>Nilai</span><b>${esc(d.score_percent)} / 100 · ${esc(d.predicate)}</b></div><div><span>Terbit</span><b>${esc(fmtDate(d.issued_at))}</b></div><div class="wide"><span>Nomor</span><b>${esc(d.certificate_no)}</b></div></div><a class="btn primary" href="#/certificate/${encodeURIComponent(c)}">Lihat sertifikat</a></div></div>`;
 }
 function viewCertificates(){
-  const st=state.certList,rows=st&&st.rows;
+  const st=state.certList,rows=st&&st.rows,cands=st&&st.candidates;
+  const ident=(st&&st.identity)||getStore("jmhub.cert.identity",{});
   return `<div class="breadcrumb">Knowledge Hub / Sertifikat</div><h1>Sertifikat</h1>
-  <section class="card quiz-start cert-lookup"><p>Masukkan nomor JET dan password riwayat untuk membuka sertifikat yang sudah terbit.</p>
+  <section class="card quiz-start cert-lookup"><p>Masukkan nomor JET dan password riwayat. Sertifikat hanya diterbitkan untuk <b>mode Ujian</b> dengan nilai minimal <b>75</b>.</p>
     <div class="quiz-credentials"><div><label for="certJet">Nomor JET</label><input id="certJet" type="text" maxlength="32" value="${esc(st?st.jetNumber:"")}" placeholder="Contoh: JET-12345" autocomplete="off"></div><div><label for="certPassword">Password riwayat</label><input id="certPassword" type="password" maxlength="72" placeholder="Password saat ujian" autocomplete="current-password"></div></div>
+    <div class="quiz-cert-identity">
+      <div><label for="certName">Nama lengkap</label><input id="certName" type="text" maxlength="120" value="${esc(ident.fullName||"")}" placeholder="Nama sesuai sertifikat"></div>
+      <div><label for="certNK">NK (Nomor Karyawan)</label><input id="certNK" type="text" maxlength="32" value="${esc(ident.employeeNumber||"")}" placeholder="Contoh: NK-2026-001"></div>
+      <div><label for="certBidang">Bidang</label><input id="certBidang" type="text" maxlength="100" value="${esc(ident.bidang||"")}" placeholder="Contoh: Bidang Operasi"></div>
+    </div>
     ${st&&st.error?`<div class="banner"><span>⚠️</span><span>${esc(st.error)}</span></div>`:""}
     <div class="quiz-actions"><button class="btn primary" data-act="cert-load">Tampilkan sertifikat</button><a class="btn" href="#/quiz/records">Riwayat ujian</a></div>
   </section>
   ${st&&st.loading?`<div class="quiz-loading">Memuat sertifikat…</div>`:""}
-  ${Array.isArray(rows)?rows.length?`<h2 class="quiz-review-title">${rows.length} sertifikat</h2><div class="cert-list">${rows.map(r=>`<article class="card cert-list-item"><div><b>${esc(r.exam_name)}</b><div class="small muted">${esc(r.certificate_no)} · ${esc(fmtDate(r.issued_at))}</div></div><div class="cert-list-actions"><span class="chip ${r.status==="valid"?"ok":"warn"}">${esc(r.score_percent)}% · ${esc(r.predicate)}</span><button class="btn sm primary" data-act="open-cert" data-code="${esc(r.verify_code)}">Buka / cetak</button></div></article>`).join("")}</div>`:`<div class="banner info"><span>ℹ️</span><span>Belum ada sertifikat untuk nomor JET ini. Sertifikat terbit otomatis setelah ujian lulus KKM 75.</span></div>`:""}`;
+  ${Array.isArray(rows)&&rows.length?`<h2 class="quiz-review-title">${rows.length} sertifikat</h2><div class="cert-list">${rows.map(r=>`<article class="card cert-list-item"><div><b>${esc(r.exam_name)}</b><div class="small muted">${esc(r.certificate_no)} · ${esc(fmtDate(r.issued_at))}</div></div><div class="cert-list-actions"><span class="chip ${r.status==="valid"?"ok":"warn"}">${esc(r.score_percent)}% · ${esc(r.predicate)}</span><button class="btn sm primary" data-act="open-cert" data-code="${esc(r.verify_code)}">Buka / cetak</button></div></article>`).join("")}</div>`:""}
+  ${Array.isArray(cands)&&cands.length?`<h2 class="quiz-review-title">Ujian siap diterbitkan</h2><p class="muted">Ujian berikut sudah lulus KKM 75 tetapi belum memiliki sertifikat. Lengkapi nama, NK, dan bidang di atas, lalu terbitkan.</p><div class="cert-list">${cands.map(c=>`<article class="card cert-list-item"><div><b>${esc(c.exam_name)}</b><div class="small muted">Nilai ${esc(c.score_percent)}% · ${esc(c.predicate)}</div></div><button class="btn sm primary" data-act="cert-issue" data-sid="${esc(c.session_id||"")}">Terbitkan sertifikat</button></article>`).join("")}</div>`:""}
+  ${Array.isArray(rows)&&Array.isArray(cands)&&!rows.length&&!cands.length?`<div class="banner info"><span>ℹ️</span><span>Belum ada sertifikat. Sertifikat hanya terbit setelah <b>ujian</b> lulus KKM 75.</span></div>`:""}`;
 }
-async function loadCertificates(jetNumber,password){
+async function loadCertificates(jetNumber,password,identity){
   const token=uid("cert");
-  state.certList={jetNumber,rows:null,loading:true,error:"",token};
+  state.certList={jetNumber,password,identity:identity||null,rows:null,candidates:null,loading:true,error:"",token};
   try{
-    const rows=await quizRpc("get_quiz_certificates",{p_jet_number:jetNumber,p_password:password});
+    const [rows,cands]=await Promise.all([
+      quizRpc("get_quiz_certificates",{p_jet_number:jetNumber,p_password:password}),
+      quizRpc("get_quiz_certificate_candidates",{p_jet_number:jetNumber,p_password:password}),
+    ]);
     if(!state.certList||state.certList.token!==token)return;
     state.certList.rows=Array.isArray(rows)?rows:[];
+    state.certList.candidates=Array.isArray(cands)?cands:[];
   }catch(e){
     if(state.certList&&state.certList.token===token)state.certList.error=e.message||"Gagal memuat sertifikat";
   }finally{
     if(state.certList&&state.certList.token===token)state.certList.loading=false;
     route();
+  }
+}
+async function issueCertificateFromList(sessionId){
+  const st=state.certList;if(!st||!st.jetNumber||!st.password){toast("Muat sertifikat terlebih dahulu");return}
+  const fullName=$("#certName")?.value.trim()||"",employeeNumber=$("#certNK")?.value.trim()||"",bidang=$("#certBidang")?.value.trim()||"";
+  if(fullName.length<2){toast("Isi nama lengkap");return}
+  if(employeeNumber.length<2){toast("Isi NK (Nomor Karyawan)");return}
+  if(bidang.length<2){toast("Isi Bidang");return}
+  setStore("jmhub.cert.identity",{fullName,employeeNumber,bidang});
+  st.error="";st.loading=true;route();
+  try{
+    const cert=await quizRpc("issue_quiz_certificate",{
+      p_jet_number:st.jetNumber,p_password:st.password,p_session_id:sessionId||null,
+      p_full_name:fullName,p_employee_number:employeeNumber,p_bidang:bidang,p_exam_name:null,
+    });
+    if(!cert||typeof cert.verify_code!=="string"||typeof cert.certificate_no!=="string")throw new Error("Respons sertifikat tidak lengkap.");
+    state.certLookup=cert;
+    st.rows=[cert,...(st.rows||[])];
+    st.candidates=(st.candidates||[]).filter(c=>(c.session_id||null)!==(sessionId||null));
+    st.loading=false;st.identity={fullName,employeeNumber,bidang};
+    go("#/certificate/"+encodeURIComponent(cert.verify_code));
+  }catch(e){
+    st.loading=false;st.error=e.message||"Sertifikat gagal diterbitkan";route();toast("Gagal menerbitkan sertifikat");
   }
 }
 function quizSessionOptions(selected){
@@ -2488,8 +2523,11 @@ function handleAction(el){
     const jet=$("#certJet")?.value.trim().toUpperCase()||"",password=$("#certPassword")?.value||"";
     if(!/^[a-z0-9-]{3,32}$/i.test(jet)){toast("Masukkan nomor JET yang valid");return}
     if(password.length<10||password.length>72){toast("Password riwayat harus 10–72 karakter");return}
-    loadCertificates(jet,password);return;
+    const identity={fullName:$("#certName")?.value.trim()||"",employeeNumber:$("#certNK")?.value.trim()||"",bidang:$("#certBidang")?.value.trim()||""};
+    setStore("jmhub.cert.identity",identity);
+    loadCertificates(jet,password,identity);return;
   }
+  if(a==="cert-issue"){issueCertificateFromList(el.dataset.sid||null);return}
   if(a==="open-cert"){
     const code=certCode(el.dataset.code),row=state.certList&&state.certList.rows&&state.certList.rows.find(r=>r.verify_code===code);
     if(row)state.certLookup=row;

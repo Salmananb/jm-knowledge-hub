@@ -68,8 +68,8 @@ The **Kontributor** page (`#/contributors`) reads the GitHub contributors and st
 GitHub Pages alone is static. Supabase is used for real email auth, remembered devices, and the shared knowledge row (`public.hub_state.id = 'main'`).
 
 1. Create a Supabase project.
-2. Run the SQL migrations in order: `migration/1_schema.sql` through `migration/11_certificates.sql` (or use the migration workflow).
-3. `9_quiz.sql`, `10_quiz_upgrade.sql`, and `11_certificates.sql` create the quiz bank, exam upgrades, and certificate/verification RPCs. No SQL file should live outside `migration/`.
+2. Run the SQL migrations in order: `migration/1_schema.sql` through `migration/12_certificate_candidates.sql` (or use the migration workflow).
+3. `9_quiz.sql`, `10_quiz_upgrade.sql`, `11_certificates.sql`, and `12_certificate_candidates.sql` create the quiz bank, exam upgrades, certificate/verification RPCs, and the eligible-exam list. No SQL file should live outside `migration/`.
 4. Set the public config at build time with repository variables `SUPABASE_URL` and `SUPABASE_ANON_KEY`. The site embeds only the publishable key.
 5. Owner account: `pepsimanps4@gmail.com`. Login supports **magic link** and **password**. A session lasts **24 hours**; the access token refreshes automatically each hour, so the user only needs a magic link once per 24 hours. Device ID is remembered; IP/user-agent are stored in `devices`. Set the Supabase **Site URL** and redirect allowlist to `https://mobs3288.github.io/jm-knowledge-hub/` or magic links fall back to `localhost:3000`.
 6. **Temporary mode:** passphrase grants full edit; `hub_state` insert/update currently allow the publishable key (migration 8). Email login is optional. To re-enable authenticated-only editing, apply a new migration that restores `to authenticated` policies and revoke anon writes.
@@ -88,7 +88,7 @@ In both modes: question numbers show what is answered, keys `1`–`4` pick an op
 
 ### Sertifikat
 
-The **Sertifikat** page (`#/certificates`) opens certificates with a JET number and password. A certificate is issued automatically after an **Ujian** attempt reaches the KKM of **75**, once per exam per JET number. It contains the participant name, **NK (Nomor Karyawan)**, **Bidang**, exam name, score, predicate (`Cukup` / `Baik` / `Sangat Baik`), certificate number, issue date, and a QR code. A better retake updates the score; a lower retake never lowers a certificate score.
+The **Sertifikat** page (`#/certificates`) opens certificates with a JET number and password. A certificate is issued automatically after an **Ujian** attempt reaches the KKM of **75**, once per exam per JET number. If an exam passed before the certificate form existed, or automatic issuance failed, the page lists it under **Ujian siap diterbitkan** and lets the participant complete the identity fields and issue it manually. It contains the participant name, **NK (Nomor Karyawan)**, **Bidang**, exam name, score, predicate (`Cukup` / `Baik` / `Sangat Baik`), certificate number, issue date, and a QR code. A better retake updates the score; a lower retake never lowers a certificate score.
 
 Each certificate has a random verification code. The QR opens `#/verify/<code>` on the same domain, which calls `verify_quiz_certificate` and shows only safe fields; NK is masked on the public verification page. The full certificate is available from the Sertifikat page after entering the JET credentials and can be printed to PDF from the browser.
 
@@ -97,6 +97,7 @@ If the score is below 75, **no certificate is created**; the result page shows a
 Database:
 
 - `migration/11_certificates.sql` adds participant identity fields, `quiz_sessions.exam_name`, `quiz_certificates`, and the issue/list/verify RPCs.
+- `migration/12_certificate_candidates.sql` lists exams that passed KKM 75 but do not have a certificate yet, so an older attempt can still be issued.
 - A failed exam (<75) cannot create a certificate because `issue_quiz_certificate` checks the best score for that exam.
 
 Database:
@@ -158,7 +159,8 @@ KnowledgeHub/
 │   ├── 8_open_edit.sql         temporary open editing
 │   ├── 9_quiz.sql              quiz bank, attempts, editor RPC
 │   ├── 10_quiz_upgrade.sql     distractors, practice check, more questions
-│   └── 11_certificates.sql     identity, certificates, QR verification
+│   ├── 11_certificates.sql     identity, certificates, QR verification
+│   └── 12_certificate_candidates.sql eligible exams without certificates
 ├── scripts/apply_migrations.py applies pending SQL once
 ├── scripts/publish_state.py    push knowledge.json into Supabase hub_state
 ├── tests/                      dependency-free checks (XSS, editor round trip)
