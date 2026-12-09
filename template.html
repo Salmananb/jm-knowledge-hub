@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://dqeldbwpvbujrpqnecws.supabase.co https://api.github.com https://api.ipify.org; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Jasa Marga Knowledge Hub</title>
 <meta name="description" content="Knowledge hub interaktif dari catatan sesi Kejasamargaan Day 1–Day 5.">
 <link rel="icon" href="__LOGO__">
@@ -56,6 +57,7 @@
         <button class="icon-btn" id="searchTopBtn" title="Cari" aria-label="Cari">⌕</button>
         <button class="icon-btn" id="themeBtn" title="Ganti tema" aria-label="Ganti tema">🌙</button>
         <button class="icon-btn" id="lockBtn" title="Kunci aplikasi" aria-label="Kunci aplikasi">🔒</button>
+        <button class="icon-btn" id="logoutBtn" title="Keluar" aria-label="Keluar" hidden>⎋</button>
       </div>
       <div class="read-bar" id="readBar" aria-hidden="true" hidden><i></i></div>
     </header>
@@ -69,6 +71,7 @@
     <div class="eyebrow">JM DIGITAL WORKSPACE</div>
     <h1 id="appPickerTitle">Pilih aplikasi</h1>
     <p>Pilih workspace yang ingin kamu buka.</p>
+    <div id="pickerUser" class="app-picker-user"></div>
     <div class="app-choice-grid">
       <button class="app-choice" type="button" id="chooseKnowledge">
         <span class="app-choice-icon">KH</span>
@@ -100,6 +103,7 @@
         <button class="btn link" type="button" id="forgotPass">Lupa password?</button>
         <button class="btn link" type="button" id="showSignup">Daftar akun</button>
       </div>
+      <div class="lock-links" style="justify-content:center"><button class="btn link" type="button" id="lockLogout" hidden>Keluar dari akun</button></div>
     </form>
     <form id="signupForm" hidden autocomplete="on">
       <label for="signupName">Nama lengkap</label>

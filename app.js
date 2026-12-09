@@ -62,6 +62,7 @@ const state={
   users:null,
   userLoading:false,
   appChosen:false,
+  relock:false,
   recovery:false,
   remote:{cfg:getStore("jmhub.remote",{url:"",key:""}),token:"",email:"",status:"off",rev:null,timer:null},
   auth:getStore("jmhub.auth",null),
@@ -1922,12 +1923,15 @@ function handleAction(el){
   if(a==="user-approve"){updateUser(el.dataset.uid,{p_status:"approved"});return}
   if(a==="user-reject"){updateUser(el.dataset.uid,{p_status:"rejected"});return}
   if(a==="user-toggle-active"){updateUser(el.dataset.uid,{p_active:el.dataset.active!=="1"});return}
+  if(a==="user-reset"){sendUserReset(el.dataset.email);return}
   if(a==="contrib-sort"){state.contribSort=el.dataset.by==="commits"?"commits":"lines";setStore("jmhub.contribSort",state.contribSort);route();return}
   if(a==="contrib-refresh"){state.contributors=null;loadContributors(true);route();return}
   if(a==="auth-login"){loginPassword();return}
   if(a==="auth-reset"){resetFromModal();return}
   if(a==="auth-logout"){logoutAuth();closeModal();return}
   if(a==="auth-setpass"){setPassword();return}
+  if(a==="profile-save"){saveProfile();return}
+  if(a==="auth-reset-self"){resetOwnPassword();return}
   if(a==="edit-cheat"){openCheatEditor(el.dataset.id);return}
   if(a==="new-cheat"){openCheatEditor(null);return}
   if(a==="new-path"){openPathEditor(null);return}
@@ -2258,6 +2262,8 @@ function deleteTopic(sid,tid,parent){
 /* ---------- Supabase Auth + remembered device ---------- */
 function authEmail(){return state.auth?.email||""}
 function authRole(){return state.auth?.role||""}
+function authName(){return state.auth?.name||state.auth?.nickname||authEmail().split("@")[0]||"Akun"}
+function authDisplay(){const n=authName(),k=state.auth?.nickname||"";return k&&k!==n?`${n} (${k})`:n}
 const AUTH_TTL=30*24*60*60*1000;
 function authSave(j,email,uid,fresh){
   const prev=state.auth||{};
@@ -2281,8 +2287,8 @@ async function loadProfile(){
   if(!state.auth)return;
   const cfg=state.remote.cfg||{};
   try{
-    const r=await fetch(cfg.url.replace(/\/+$/,"")+"/rest/v1/profiles?id=eq."+encodeURIComponent(state.auth.uid)+"&select=email,role,display_name,status,active",{headers:{apikey:cfg.key,Authorization:"Bearer "+state.auth.access_token}});
-    if(r.ok){const rows=await r.json();if(rows[0]){state.auth.role=rows[0].role;state.auth.email=rows[0].email||state.auth.email;state.auth.name=rows[0].display_name||"";state.auth.status=rows[0].status||"";state.auth.active=rows[0].active!==false;setStore("jmhub.auth",state.auth);updateRoleUI()}}
+    const r=await fetch(cfg.url.replace(/\/+$/,"")+"/rest/v1/profiles?id=eq."+encodeURIComponent(state.auth.uid)+"&select=email,role,display_name,nickname,bidang,status,active",{headers:{apikey:cfg.key,Authorization:"Bearer "+state.auth.access_token}});
+    if(r.ok){const rows=await r.json();if(rows[0]){state.auth.role=rows[0].role;state.auth.email=rows[0].email||state.auth.email;state.auth.name=rows[0].display_name||"";state.auth.nickname=rows[0].nickname||"";state.auth.bidang=rows[0].bidang||"";state.auth.status=rows[0].status||"";state.auth.active=rows[0].active!==false;setStore("jmhub.auth",state.auth);updateRoleUI()}}
   }catch(e){}
 }
 async function registerDevice(){
@@ -2297,7 +2303,8 @@ async function registerDevice(){
   }catch(e){}
 }
 function updateAuthUI(){
-  const btn=$("#authBtn");if(btn){btn.textContent=state.auth?(authEmail().split("@")[0]||"Akun"):"Masuk";btn.title=state.auth?`${authEmail()} · ${authRole()||"user"}`:"Masuk dengan email"}
+  const btn=$("#authBtn");if(btn){btn.textContent=state.auth?authName():"Masuk";btn.title=state.auth?`${authDisplay()} · ${authEmail()} · ${authRole()||"user"}`:"Masuk dengan email"}
+  const out=$("#logoutBtn");if(out)out.hidden=!state.auth;
   updateSyncPill();
 }
 function updateRoleUI(){
@@ -2305,7 +2312,8 @@ function updateRoleUI(){
   const qe=$('#nav button[data-nav="quiz-editor"]');if(qe)qe.hidden=!editor;
   const users=$('#nav button[data-nav="users"]');if(users)users.hidden=!admin;
   const dataBtn=$('#nav button[data-nav="data"]');if(dataBtn)dataBtn.hidden=!admin;
-  const lockBtn=$("#lockBtn");if(lockBtn){lockBtn.title=state.auth?"Keluar":"Terkunci";lockBtn.setAttribute("aria-label",state.auth?"Keluar":"Terkunci")}
+  const lockBtn=$("#lockBtn");if(lockBtn){lockBtn.title="Kunci aplikasi";lockBtn.setAttribute("aria-label","Kunci aplikasi")}
+  const out=$("#logoutBtn");if(out)out.hidden=!state.auth;
   applyEditMode();
 }
 function openAuthModal(){
@@ -2316,14 +2324,38 @@ function openAuthModal(){
   {title:"Masuk ke Knowledge Hub",small:true,foot:`<button class="btn" data-act="auth-reset">Kirim reset password</button><button class="btn primary" data-act="auth-login">Login</button>`});
 }
 function openAccountModal(){
-  openModal(`<div class="list small"><div>Email: <b>${esc(authEmail())}</b></div><div>Peran: <b>${esc(authRole()||"editor")}</b></div><div>Perangkat: <b>${esc(deviceLabel(navigator.userAgent))}</b></div><div class="muted">Perangkat dan sesi ini diingat di browser. IP dan user-agent dicatat untuk keamanan.</div></div>
-  <div class="field" style="margin-top:14px"><label>Atur / ganti password</label><input id="newPass" type="password" placeholder="minimal 6 karakter" autocomplete="new-password"></div>
+  openModal(`<div class="field"><label>Nama lengkap</label><input id="profName" type="text" maxlength="120" value="${esc(state.auth?.name||"")}" placeholder="Nama sesuai sertifikat" autocomplete="name"></div>
+  <div class="field"><label>Nama panggilan</label><input id="profNick" type="text" maxlength="60" value="${esc(state.auth?.nickname||"")}" placeholder="Nama yang tampil di aplikasi" autocomplete="nickname"></div>
+  <div class="field"><label>Bidang</label><input id="profBidang" type="text" maxlength="100" value="${esc(state.auth?.bidang||"")}" placeholder="Contoh: Bidang Operasi" autocomplete="organization-title"></div>
+  <div class="list small" style="margin-top:10px"><div>Email: <b>${esc(authEmail())}</b></div><div>Peran: <b>${esc(userRoleLabel(authRole()))}</b></div><div>Perangkat: <b>${esc(deviceLabel(navigator.userAgent))}</b></div><div class="muted">Nama lengkap dan panggilan dipakai di sertifikat dan daftar pengguna.</div></div>
+  <div class="field" style="margin-top:14px"><label>Ganti password</label><input id="newPass" type="password" placeholder="minimal 8 karakter" autocomplete="new-password"></div>
   <div id="newPassMsg" class="small muted"></div>`,
-  {title:"Akun & perangkat",small:true,foot:`<button class="btn" data-act="auth-setpass">Simpan password</button><button class="btn danger" data-act="auth-logout">Logout</button>`});
+  {title:"Akun & profil",small:true,foot:`<button class="btn primary" data-act="profile-save">Simpan profil</button><button class="btn" data-act="auth-setpass">Simpan password</button><button class="btn" data-act="auth-reset-self">Reset via email</button><button class="btn danger" data-act="auth-logout">Keluar</button>`});
+}
+async function saveProfile(){
+  const name=$("#profName")?.value.trim(),nick=$("#profNick")?.value.trim()||"",bidang=$("#profBidang")?.value.trim()||"";
+  if(!name){toast("Nama lengkap wajib diisi");return}
+  try{
+    const r=await fetch(sbBase()+"/rest/v1/profiles?id=eq."+encodeURIComponent(state.auth.uid),{method:"PATCH",headers:{...sbHeaders(true),Prefer:"return=representation"},body:JSON.stringify({display_name:name,nickname:nick||null,bidang:bidang||null})});
+    if(!r.ok)throw new Error((await r.text())||"Gagal menyimpan profil");
+    const row=(await r.json())[0]||{};
+    state.auth.name=row.display_name||name;state.auth.nickname=row.nickname||"";state.auth.bidang=row.bidang||"";
+    setStore("jmhub.auth",state.auth);updateAuthUI();closeModal();toast("Profil disimpan");
+  }catch(e){toast("Gagal menyimpan profil: "+e.message)}
+}
+async function resetOwnPassword(){
+  const msg=$("#newPassMsg"),cfg=state.remote.cfg||{};
+  try{
+    if(msg)msg.textContent="Mengirim email reset…";
+    const r=await fetch(cfg.url.replace(/\/+$/,"")+"/auth/v1/recover",{method:"POST",headers:{apikey:cfg.key,"Content-Type":"application/json"},body:JSON.stringify({email:authEmail(),options:{redirect_to:location.origin+location.pathname}})});
+    if(!r.ok){const j=await r.json();throw new Error(j.msg||j.error_description||"Gagal mengirim.")}
+    if(msg)msg.textContent="Email reset dikirim. Cek inbox.";
+    toast("Email reset dikirim");
+  }catch(e){if(msg)msg.textContent=e.message}
 }
 async function setPassword(){
   const pass=$("#newPass")?.value||"",msg=$("#newPassMsg");
-  if(pass.length<6){if(msg)msg.textContent="Password minimal 6 karakter.";return}
+  if(pass.length<8){if(msg)msg.textContent="Password minimal 8 karakter.";return}
   const cfg=state.remote.cfg||{};
   try{
     if(msg)msg.textContent="Menyimpan…";
@@ -2383,10 +2415,10 @@ async function authInit(){
   if(state.auth&&!state.auth.started_at){state.auth.started_at=Date.now();setStore("jmhub.auth",state.auth)}
   if(state.auth&&sessionExpired()){state.auth=null;state.remote.token="";try{localStorage.removeItem("jmhub.auth")}catch(e){}}
   await authRefreshIfNeeded();
-  if(state.auth){state.remote.token=state.auth.access_token;await loadProfile();await registerDevice();if(hubOK())await sbPull(false)}
+  if(state.auth){state.remote.token=state.auth.access_token;await loadProfile();await registerDevice();if(hubOK()&&!lockedSession())await sbPull(false)}
   updateAuthUI();updateRoleUI();
 }
-function logoutAuth(){state.auth=null;state.remote.token="";state.data=clone(EMBEDDED);state.appChosen=false;try{localStorage.removeItem("jmhub.auth");localStorage.removeItem(DATA_KEY);sessionStorage.removeItem("jmhub.app")}catch(e){}showLockForm("");updateAuthUI();updateRoleUI();try{route()}catch(e){}toast("Sudah keluar")}
+function logoutAuth(){state.auth=null;state.remote.token="";state.data=clone(EMBEDDED);state.appChosen=false;state.relock=false;try{localStorage.removeItem("jmhub.auth");localStorage.removeItem(DATA_KEY);sessionStorage.removeItem("jmhub.app");sessionStorage.removeItem("jmhub.locked")}catch(e){}showLockForm("");updateAuthUI();updateRoleUI();try{route()}catch(e){}toast("Sudah keluar")}
 function requireAuth(){if(state.auth)return true;openAuthModal();toast("Login dulu untuk mengedit");return false}
 
 /* ---------- Supabase shared sync (publishable key + authenticated editor) ---------- */
@@ -2487,8 +2519,13 @@ async function loadAnalytics(){
   if(!cfg.url||!cfg.key){box.innerHTML=`<p class="small muted">Aktifkan Supabase untuk melihat statistik akses.</p>`;return}
   box.innerHTML=`<p class="small muted">Memuat statistik…</p>`;
   try{
-    const [s,rows]=await Promise.all([hubRpc("get_hub_stats",{}),hubRpc("get_hub_recent",{})]);
+    const [s,live,rows]=await Promise.all([
+      hubRpc("get_hub_stats",{}),
+      hubRpc("get_hub_live_users",{}),
+      hubRpc("get_hub_recent_users",{})
+    ]);
     const n=v=>Number(v||0).toLocaleString("id-ID");
+    const who=u=>`<b>${esc(u.display_name||u.email||"-")}</b>${u.nickname?`<div class="small muted">${esc(u.nickname)}</div>`:""}`;
     box.innerHTML=`<div class="analytics-grid">
       <div class="stat"><div class="n">${n(s.active_now)}</div><div class="l">Aktif sekarang (±2 mnt)</div></div>
       <div class="stat"><div class="n">${n(s.unique_visitors)}</div><div class="l">Pengunjung unik</div></div>
@@ -2496,10 +2533,15 @@ async function loadAnalytics(){
       <div class="stat"><div class="n">${n(s.visits_24h)}</div><div class="l">Kunjungan 24 jam</div></div>
       <div class="stat"><div class="n">${n(s.total_visits)}</div><div class="l">Total kunjungan</div></div>
     </div>
-    <div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>Waktu</th><th>IP</th><th>Perangkat</th><th>Halaman</th><th>Bahasa / TZ</th><th>Layar</th></tr></thead><tbody>
-    ${rows.length?rows.map(r=>`<tr><td>${new Date(r.created_at).toLocaleString("id-ID")}</td><td class="mono">${esc(r.ip_masked||"-")}</td><td>${esc(deviceLabel(r.ua))}</td><td class="mono">${esc(r.path||"-")}</td><td>${esc(r.lang||"-")}<br><span class="small muted">${esc(r.tz||"")}</span></td><td>${esc(r.screen||"-")}</td></tr>`).join(""):`<tr><td colspan="6" class="muted">Belum ada kunjungan tercatat.</td></tr>`}
+    <h3 style="margin:18px 0 8px">Aktif sekarang <span class="chip ok">live</span></h3>
+    <div class="table-wrap"><table><thead><tr><th>Nama</th><th>Akun</th><th>Role</th><th>Halaman</th><th>Terakhir</th></tr></thead><tbody>
+    ${live.length?live.map(u=>`<tr><td>${who(u)}</td><td>${esc(u.email||"-")}</td><td>${esc(userRoleLabel(u.role))}</td><td class="mono">${esc(u.path||"-")}</td><td>${new Date(u.last_seen).toLocaleTimeString("id-ID")}</td></tr>`).join(""):`<tr><td colspan="5" class="muted">Tidak ada pengguna aktif dalam 2 menit terakhir.</td></tr>`}
     </tbody></table></div>
-    <div class="hint">IP disamarkan. Data mentah tidak dapat dibaca dari browser; hanya view agregat dan daftar terbaru yang diekspos.</div>
+    <h3 style="margin:18px 0 8px">Riwayat kunjungan</h3>
+    <div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Nama</th><th>Akun</th><th>Role</th><th>Halaman</th><th>Perangkat</th><th>IP</th></tr></thead><tbody>
+    ${rows.length?rows.map(r=>`<tr><td>${new Date(r.created_at).toLocaleString("id-ID")}</td><td>${who(r)}</td><td>${esc(r.email||"-")}</td><td>${esc(userRoleLabel(r.role))}</td><td class="mono">${esc(r.path||"-")}</td><td>${esc(deviceLabel(r.ua))}</td><td class="mono">${esc(r.ip_masked||"-")}</td></tr>`).join(""):`<tr><td colspan="7" class="muted">Belum ada kunjungan tercatat.</td></tr>`}
+    </tbody></table></div>
+    <div class="hint">Admin-only. Nama dan akun berasal dari sesi login yang tercatat; IP disamarkan. Data mentah tidak dapat dibaca dari browser pengguna biasa.</div>
     <div style="margin-top:8px"><button class="btn sm" data-act="analytics-refresh">Refresh statistik</button></div>`;
   }catch(e){box.innerHTML=`<p class="small" style="color:var(--danger)">Gagal memuat analitik: ${esc(e.message)}</p>`}
 }
@@ -2518,14 +2560,17 @@ function viewUsers(){
   const rows=state.users||[];
   const pending=rows.filter(u=>u.status==="pending").length;
   const owner=isOwner();
+  const projectRef=String(state.remote.cfg.url||"").replace(/^https?:\/\//,"").split(".")[0];
+  const authDash=projectRef?`https://supabase.com/dashboard/project/${projectRef}/auth/users`:"https://supabase.com/dashboard";
   return `<div class="breadcrumb">Knowledge Hub / Pengguna</div><h1>Kelola pengguna ${pending?`<span class="chip warn">${pending} menunggu</span>`:""}</h1>
-  <div class="banner info"><span>👥</span><span>Setujui atau tolak pendaftar, lalu atur role. <b>Viewer</b> hanya bisa membaca dan quiz; <b>Maintainer</b> bisa mengedit konten dan quiz; <b>Admin</b> bisa menyetujui pengguna dan melihat analitik; <b>Owner</b> bisa mengangkat admin.</span></div>
+  <div class="banner info"><span>👥</span><span>Setujui atau tolak pendaftar, lalu atur role. <b>Viewer</b> hanya bisa membaca dan quiz; <b>Maintainer</b> bisa mengedit konten dan quiz; <b>Admin</b> bisa menyetujui pengguna dan melihat analitik; <b>Owner</b> bisa mengangkat admin. <a href="${esc(authDash)}" target="_blank" rel="noopener">Tambah akun baru di Supabase Auth</a> — pembuatan akun tetap server-side; service role key tidak pernah masuk browser.</span></div>
   ${state.userLoading?'<p class="muted">Memuat pengguna…</p>':rows.length?`<div class="table-wrap"><table><thead><tr><th>Nama / email</th><th>Role</th><th>Status</th><th>Aktif</th><th>Aksi</th></tr></thead><tbody>
   ${rows.map(u=>{
     const self=state.auth&&state.auth.uid===u.id;
     const locked=self||(u.role==="owner"&&!owner)||(u.role==="admin"&&!owner);
     const roleOpts=["viewer","maintainer","admin","owner"].map(r=>`<option value="${r}" ${u.role===r?"selected":""} ${(!owner&&(r==="owner"||r==="admin"))?"disabled":""}>${userRoleLabel(r)}</option>`).join("");
-    return `<tr><td><b>${esc(u.display_name||u.email||"-")}</b><div class="small muted">${esc(u.email||"")}</div></td>
+    const sub=[u.email||"",u.nickname||"",u.bidang||""].filter(Boolean).map(esc).join(" · ");
+    return `<tr><td><b>${esc(u.display_name||u.email||"-")}</b><div class="small muted">${sub}</div></td>
       <td>${locked?`<b>${esc(userRoleLabel(u.role))}</b>`:`<select data-user-role data-uid="${esc(u.id)}" ${u.role==="owner"&&!owner?"disabled":""}>${roleOpts}</select>`}</td>
       <td>${userStatusChip(u.status)}</td>
       <td>${u.active?'<span class="chip ok">Aktif</span>':'<span class="chip warn">Nonaktif</span>'}</td>
@@ -2533,8 +2578,9 @@ function viewUsers(){
         ${u.status==="pending"?`<button class="btn sm primary" data-act="user-approve" data-uid="${esc(u.id)}" ${locked?"disabled":""}>Setujui</button><button class="btn sm danger" data-act="user-reject" data-uid="${esc(u.id)}" ${locked?"disabled":""}>Tolak</button>`:""}
         ${u.status==="rejected"?`<button class="btn sm" data-act="user-approve" data-uid="${esc(u.id)}" ${locked?"disabled":""}>Setujui</button>`:""}
         ${u.status==="approved"?`<button class="btn sm" data-act="user-toggle-active" data-uid="${esc(u.id)}" data-active="${u.active?"1":"0"}" ${locked?"disabled":""}>${u.active?"Nonaktifkan":"Aktifkan"}</button>`:""}
+        ${u.email?`<button class="btn sm" data-act="user-reset" data-email="${esc(u.email)}">Reset password</button>`:""}
       </div></td></tr>`}).join("")}</tbody></table></div>`:'<p class="muted">Belum ada pengguna.</p>'}
-  <p class="small muted" style="margin-top:12px">Akun owner tidak dapat diubah oleh admin. Hanya owner yang dapat memberikan role admin/owner.</p>`;
+  <p class="small muted" style="margin-top:12px">Akun owner tidak dapat diubah oleh admin. Hanya owner yang dapat memberikan role admin/owner. Reset password mengirim email dari Supabase; bila kena rate limit, set password lewat dashboard Auth.</p>`;
 }
 async function loadUsers(){
   if(!isAdmin()||state.userLoading)return;
@@ -2550,6 +2596,15 @@ async function updateUser(uid,changes){
     toast("Pengguna diperbarui");
     state.users=null;
     await loadUsers();
+  }catch(e){toast("Gagal: "+e.message)}
+}
+async function sendUserReset(email){
+  if(!email)return;
+  const cfg=state.remote.cfg||{};
+  try{
+    const r=await fetch(cfg.url.replace(/\/+$/,"")+"/auth/v1/recover",{method:"POST",headers:{apikey:cfg.key,"Content-Type":"application/json"},body:JSON.stringify({email,options:{redirect_to:location.origin+location.pathname}})});
+    if(!r.ok){const j=await r.json();throw new Error(j.msg||j.error_description||"Gagal mengirim.")}
+    toast("Email reset dikirim ke "+email);
   }catch(e){toast("Gagal: "+e.message)}
 }
 
@@ -2594,6 +2649,8 @@ function showAppPicker(){
   if(f)f.hidden=true;
   if(pc)pc.hidden=true;
   state.appChosen=false;
+  const who=$("#pickerUser");
+  if(who)who.textContent=state.auth?`Masuk sebagai ${authDisplay()} · ${userRoleLabel(authRole())}`:"";
   setAppLocked(true);
 }
 function showLockForm(msg){
@@ -2605,6 +2662,8 @@ function showLockForm(msg){
   const err=$("#lockError");if(err)err.textContent=msg||"";
   const lf=$("#lockLoginForm"),sf=$("#signupForm"),sm=$("#signupMsg");
   if(lf)lf.hidden=false;if(sf)sf.hidden=true;if(sm)sm.textContent="";
+  const ss=$("#showSignup");if(ss)ss.hidden=false;
+  const lo=$("#lockLogout");if(lo)lo.hidden=true;
   const lt=$("#lockTitle"),ls=$("#lockSubtitle");
   if(lt)lt.textContent="Masuk";
   if(ls)ls.textContent="Gunakan email dan password akun yang sudah disetujui admin.";
@@ -2632,7 +2691,20 @@ function showPending(status){
   }
   setAppLocked(true);
 }
-function lockApp(){logoutAuth()}
+function lockApp(){
+  if(!state.auth){showLockForm("");return}
+  state.relock=true;
+  state.data=clone(EMBEDDED);
+  try{sessionStorage.setItem("jmhub.locked","1")}catch(e){}
+  showLockForm("Aplikasi dikunci. Masukkan password untuk membuka.");
+  const lt=$("#lockTitle"),ls=$("#lockSubtitle"),ss=$("#showSignup");
+  const lo=$("#lockLogout");
+  if(lt)lt.textContent="Aplikasi terkunci";
+  if(ls)ls.textContent=`Masukkan password akun ${authEmail()} untuk membuka.`;
+  if(ss)ss.hidden=true;
+  if(lo)lo.hidden=false;
+}
+function lockedSession(){try{return sessionStorage.getItem("jmhub.locked")==="1"}catch(e){return false}}
 function showLockAuth(msg){showLockForm(msg)}
 async function tryUnlock(e){
   e.preventDefault();
@@ -2651,6 +2723,15 @@ async function tryUnlock(e){
     await loadProfile();await registerDevice();updateAuthUI();updateRoleUI();
     if(!hubOK()){showPending(state.auth.status==="approved"?"disabled":(state.auth.status||"pending"));return}
     await sbPull(false);
+    if(state.relock){
+      state.relock=false;
+      try{sessionStorage.removeItem("jmhub.locked")}catch(e){}
+      state.appChosen=true;
+      $("#lockScreen")?.setAttribute("hidden","");
+      setAppLocked(false);
+      startTracking();startRemote();route();toast("Aplikasi terbuka");
+      return;
+    }
     showAppPicker();
     toast("Login berhasil");
   }catch(x){if(err)err.textContent=x.message||"Login gagal."}
@@ -2709,6 +2790,7 @@ async function init(){
   $("#showSignup")?.addEventListener("click",()=>showSignup(true));
   $("#showLogin")?.addEventListener("click",()=>showSignup(false));
   $("#forgotPass")?.addEventListener("click",sendPasswordReset);
+  $("#lockLogout")?.addEventListener("click",logoutAuth);
   $("#pendingLogout")?.addEventListener("click",logoutAuth);
   $("#pendingRetry")?.addEventListener("click",async()=>{
     const btn=$("#pendingRetry");
@@ -2722,7 +2804,8 @@ async function init(){
     finally{if(btn){btn.disabled=false;btn.textContent="Cek lagi"}}
   });
   $("#chooseKnowledge")?.addEventListener("click",enterKnowledge);
-  $("#lockBtn")?.addEventListener("click",logoutAuth);
+  $("#lockBtn")?.addEventListener("click",lockApp);
+  $("#logoutBtn")?.addEventListener("click",logoutAuth);
   initTerms();applyTheme();applyEditMode();updateSavePill();updateSyncPill();
   const countEl=$('#nav button[data-nav="sessions"] .count');if(countEl)countEl.textContent=sessions().length;
   const sideCount=$("#sideCount");if(sideCount)sideCount.textContent=sessions().length;
@@ -2758,7 +2841,15 @@ async function init(){
   }
 
   if(hubOK()){
-    if(forceChooser||sessionStorage.getItem("jmhub.app")!=="kh"){
+    if(lockedSession()){
+      state.relock=true;
+      showLockForm("Aplikasi dikunci. Masukkan password untuk membuka.");
+      const lt=$("#lockTitle"),ls=$("#lockSubtitle"),ss=$("#showSignup");
+      if(lt)lt.textContent="Aplikasi terkunci";
+      if(ls)ls.textContent=`Masukkan password akun ${authEmail()} untuk membuka.`;
+      if(ss)ss.hidden=true;
+      const lo=$("#lockLogout");if(lo)lo.hidden=false;
+    }else if(forceChooser||sessionStorage.getItem("jmhub.app")!=="kh"){
       showAppPicker();
     }else{
       state.appChosen=true;
@@ -2769,6 +2860,7 @@ async function init(){
   }else if(state.auth){
     showPending(state.auth.status==="approved"?"disabled":(state.auth.status||"pending"));
   }else{
+    try{sessionStorage.removeItem("jmhub.locked")}catch(e){}
     showLockForm(state.authError||"");
   }
 
