@@ -2710,6 +2710,17 @@ async function init(){
   $("#showLogin")?.addEventListener("click",()=>showSignup(false));
   $("#forgotPass")?.addEventListener("click",sendPasswordReset);
   $("#pendingLogout")?.addEventListener("click",logoutAuth);
+  $("#pendingRetry")?.addEventListener("click",async()=>{
+    const btn=$("#pendingRetry");
+    if(btn){btn.disabled=true;btn.textContent="Memeriksa…"}
+    try{
+      await authInit();
+      if(hubOK()){showAppPicker();toast("Akun sudah disetujui")}
+      else if(!state.auth){showLockForm("Sesi berakhir. Silakan masuk lagi.")}
+      else showPending(state.auth?.active===false?"disabled":(state.auth?.status||"pending"));
+    }catch(e){toast("Gagal memeriksa: "+e.message)}
+    finally{if(btn){btn.disabled=false;btn.textContent="Cek lagi"}}
+  });
   $("#chooseKnowledge")?.addEventListener("click",enterKnowledge);
   $("#lockBtn")?.addEventListener("click",logoutAuth);
   initTerms();applyTheme();applyEditMode();updateSavePill();updateSyncPill();
