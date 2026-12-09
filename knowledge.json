@@ -98,7 +98,7 @@
     {
      "id": "d1-1-t1",
      "title": "Penjelasan oleh STO Group (Pak Yusuf)",
-     "content": "STO Group memimpin transformasi Jasa Marga di bawah Direktur Utama. Tugasnya mencakup tiga hal.\n\n- Memimpin, merencanakan, dan mengimplementasikan transformasi di JM.\n- Hal yang sama untuk evaluasi proses bisnis perusahaan di level strategis.\n- Hal yang sama pada budaya perusahaan.",
+     "content": "STO Group memimpin transformasi Jasa Marga di bawah Direktur Utama. Tugasnya:\n\n- Memimpin, merencanakan, dan mengimplementasikan transformasi di JM.\n- Sama seperti di atas: evaluasi proses bisnis perusahaan di level strategis.\n- Sama seperti di atas: pada budaya perusahaan.",
      "blocks": [
       {
        "type": "org",
@@ -144,14 +144,14 @@
       },
       {
        "type": "p",
-       "text": "STO Group memimpin transformasi Jasa Marga di bawah Direktur Utama. Tugasnya mencakup tiga hal."
+       "text": "STO Group memimpin transformasi Jasa Marga di bawah Direktur Utama. Tugasnya:"
       },
       {
        "type": "ul",
        "items": [
         "Memimpin, merencanakan, dan mengimplementasikan transformasi di JM.",
-        "Hal yang sama untuk evaluasi proses bisnis perusahaan di level strategis.",
-        "Hal yang sama pada budaya perusahaan."
+        "Sama seperti di atas: evaluasi proses bisnis perusahaan di level strategis.",
+        "Sama seperti di atas: pada budaya perusahaan."
        ]
       }
      ],
@@ -519,7 +519,7 @@
     {
      "id": "d1-2-t1",
      "title": "Sharing Session Dirut (Pak Rivan)",
-     "content": "Jasa Marga melaksanakan IPO pada 12 Nov 2007. Perusahaan memegang hak konsesi atas 36 ruas jalan tol sepanjang 1736 km. Dari 36 ruas itu, 13 sudah mature dan sisanya belum.\n\nKenaikan tarif tol mempertimbangkan:\n\n- Inflasi.\n- Pemenuhan SPM (Standar Pelayanan Minimum).\n- Panjang masa konsesi: pada konsesi yang panjang, tarif melihat willingness to pay di daerah tersebut dan tidak dibebankan seluruhnya saat tol baru dibuat.\n\nSkala layanan:\n\n- 3,6 juta kendaraan per hari. Ini kepercayaan yang harus dijaga.\n- 1,3 m kendaraan melintas per tahun (satuan sesuai catatan, perlu konfirmasi).\n- 3,6 juta data.\n- 3,6 juta peluang nilai yang dapat dimanfaatkan.\n\nEkosistem dan pelayanan harus tetap dijaga. Tantangan utama JM adalah mengelola asimetri perilaku pengguna jalan tol.",
+     "content": "Jasa Marga melaksanakan IPO pada 12 Nov 2007. Perusahaan memegang hak konsesi atas 36 ruas jalan tol sepanjang 1736 km. Dari 36 ruas itu, 13 sudah mature dan sisanya belum.\n\nKenaikan tarif tol mempertimbangkan:\n\n- Inflasi.\n- Pemenuhan SPM (Standar Pelayanan Minimum).\n- Konsesi yang panjang: pada konsesi yang panjang, tarif melihat willingness to pay di daerah tersebut dan tidak dibebankan seluruhnya saat tol baru dibuat.\n\nSkala layanan:\n\n- 3,6 juta kendaraan per hari. Ini kepercayaan yang harus dijaga.\n- 1,3 m kendaraan melintas per tahun (satuan sesuai catatan, perlu konfirmasi).\n- 3,6 juta data.\n- 3,6 juta peluang nilai yang dapat dimanfaatkan.\n\nEkosistem dan pelayanan harus tetap dijaga. Tantangan utama JM adalah mengelola asimetri perilaku pengguna jalan tol.",
      "blocks": [
       {
        "type": "p",
@@ -534,7 +534,7 @@
        "items": [
         "Inflasi.",
         "Pemenuhan SPM (Standar Pelayanan Minimum).",
-        "Panjang masa konsesi: pada konsesi yang panjang, tarif melihat willingness to pay di daerah tersebut dan tidak dibebankan seluruhnya saat tol baru dibuat."
+        "Konsesi yang panjang: pada konsesi yang panjang, tarif melihat willingness to pay di daerah tersebut dan tidak dibebankan seluruhnya saat tol baru dibuat."
        ]
       },
       {
@@ -594,14 +594,14 @@
     {
      "id": "d1-2-t3",
      "title": "Smart Toll Road Ecosystem Concept",
-     "content": "- Smart digital system: sensor, kamera, AI, Weigh In Motion, big data, ITS, dan informasi real time melalui Travoy.\n- Green Ecosystem: kalkulasi jejak karbon secara realtime dan EV tracking untuk SPKLU.\n- Social economic multiplier: pemanfaatan data operasional.",
+     "content": "- Smart digital system: sensor, kamera, AI, Weigh In Motion, big data, ITS, dan real time melalui Travoy.\n- Green Ecosystem: kalkulasi jejak karbon secara realtime dan EV tracking untuk SPKLU.\n- Social economic multiplier: data operasional.",
      "blocks": [
       {
        "type": "ul",
        "items": [
-        "Smart digital system: sensor, kamera, AI, Weigh In Motion, big data, ITS, dan informasi real time melalui Travoy.",
+        "Smart digital system: sensor, kamera, AI, Weigh In Motion, big data, ITS, dan real time melalui Travoy.",
         "Green Ecosystem: kalkulasi jejak karbon secara realtime dan EV tracking untuk SPKLU.",
-        "Social economic multiplier: pemanfaatan data operasional."
+        "Social economic multiplier: data operasional."
        ]
       }
      ],
@@ -626,7 +626,7 @@
     {
      "id": "d1-2-t5",
      "title": "Transformasi melalui shifting paradigm",
-     "content": "Paradigma bergeser dari infrastructure ke infraculture.\n\nIstilah yang muncul dalam pergeseran ini: Physical, Critical Trust, Experience, Value, dan Asset Services.",
+     "content": "Paradigma bergeser dari infrastructure ke infraculture.\n\nPhysical, Critical Trust, Experience, Value\n\nAsset Services",
      "blocks": [
       {
        "type": "p",
@@ -634,7 +634,11 @@
       },
       {
        "type": "p",
-       "text": "Istilah yang muncul dalam pergeseran ini: Physical, Critical Trust, Experience, Value, dan Asset Services."
+       "text": "Physical, Critical Trust, Experience, Value"
+      },
+      {
+       "type": "p",
+       "text": "Asset Services"
       }
      ],
      "children": []
@@ -642,7 +646,7 @@
     {
      "id": "d1-2-t6",
      "title": "JMTC",
-     "content": "Perangkat pemantauan lalu lintas:\n\n- Lebih dari 3500 CCTV.\n- 341 DMS.\n- 509 GPS.\n- 7 WIM.\n\nPerangkat smart CCTV:\n\n- 28 Speed Cam.\n- 117 ITA.\n- 246 Radar.\n- 114 IMS.\n\nFungsi yang didukung:\n\n- Sumber data lapangan.\n- Suara pelanggan.\n- Pemrosesan data dan analisis.\n\nArahnya bergeser dari monitoring menjadi memprediksi apa yang terjadi berikutnya (from monitoring to predicting what happens next). Travoy merupakan produk dari Jet Roadster 2016.",
+     "content": "Perangkat pemantauan lalu lintas:\n\n- Lebih dari 3500 CCTV.\n- 341 DMS.\n- 509 GPS.\n- 7 WIM.\n\nPerangkat smart CCTV:\n\n- 28 Speed Cam.\n- 117 ITA.\n- 246 Radar.\n- 114 IMS.\n\nSemua itu smart CCTV:\n\n- Sumber data lapangan.\n- Suara pelanggan.\n- Pemrosesan data dan analisis.\n\nArahnya bergeser dari monitoring menjadi memprediksi apa yang terjadi berikutnya (from monitoring to predicting what happens next). Travoy merupakan produk dari Jet Roadster 2016.",
      "blocks": [
       {
        "type": "p",
@@ -672,7 +676,7 @@
       },
       {
        "type": "p",
-       "text": "Fungsi yang didukung:"
+       "text": "Semua itu smart CCTV:"
       },
       {
        "type": "ul",
@@ -775,7 +779,7 @@
     {
      "id": "d1-3-t1",
      "title": "Peran CCO: Sustainability, Communication, Continuity Development",
-     "content": "CCO mengelola empat fungsi yang dibagi ke empat departemen.\n\nDepartemen  Fungsi                          Peran\nDept 01     ESG dan TJSL                    Substansi dan fondasi keberlanjutan\nDept 02     Corporate Branding              Diferensiasi dan persepsi publik\nDept 03     Corporate Communication         Pengendali narasi dan pelindung kepercayaan\nDept 04     Corporate Affairs dan Protocol  Pembangun dukungan dan legitimasi formal\n\nPembukaan lahan untuk jalan tol berpotensi menimbulkan gesekan. Gesekan itu dan masalah lain yang mungkin timbul perlu dimitigasi.",
+     "content": "CCO mengelola empat fungsi yang dibagi ke empat departemen.\n\nDepartemen  Fungsi                          Peran\nDept 01     ESG dan TJSL                    Substansi dan fondasi keberlanjutan\nDept 02     Corporate Branding              Diferensiasi dan persepsi publik\nDept 03     Corporate Communication         Pengendali narasi dan pelindung kepercayaan\nDept 04     Corporate Affairs dan Protocol  Pembangun dukungan dan legitimasi formal\n\nMitigasi kemungkinan gesekan akibat pembukaan lahan karena jalan tol, dan mitigasi masalah yang akan timbul.",
      "blocks": [
       {
        "type": "p",
@@ -813,7 +817,7 @@
       },
       {
        "type": "p",
-       "text": "Pembukaan lahan untuk jalan tol berpotensi menimbulkan gesekan. Gesekan itu dan masalah lain yang mungkin timbul perlu dimitigasi."
+       "text": "Mitigasi kemungkinan gesekan akibat pembukaan lahan karena jalan tol, dan mitigasi masalah yang akan timbul."
       }
      ],
      "children": []
@@ -821,19 +825,11 @@
     {
      "id": "d1-3-t2",
      "title": "Corporate Branding",
-     "content": "Corporate branding menjawab tiga pertanyaan:\n\n- Kita ingin dilihat seperti apa?\n- Di mana dan seperti apa positioning kita?\n- Apa bedanya kita dengan kompetitor?",
+     "content": "Kita ingin dilihat seperti apa, positioning-nya di mana dan seperti apa, perbedaan kita dengan kompetitor.",
      "blocks": [
       {
        "type": "p",
-       "text": "Corporate branding menjawab tiga pertanyaan:"
-      },
-      {
-       "type": "ul",
-       "items": [
-        "Kita ingin dilihat seperti apa?",
-        "Di mana dan seperti apa positioning kita?",
-        "Apa bedanya kita dengan kompetitor?"
-       ]
+       "text": "Kita ingin dilihat seperti apa, positioning-nya di mana dan seperti apa, perbedaan kita dengan kompetitor."
       }
      ],
      "children": []
@@ -5681,7 +5677,7 @@
     {
      "id": "d3-2-t5",
      "title": "Proses Bisnis Direktorat Operasi",
-     "content": "Didukung beberapa entitas di Jasa Marga Group:\n\n- JMTO: mendukung kegiatan operasional jalan tol, termasuk mengelola transaksi, pelayanan lalu lintas, dan operasional jalan tol\n- JMTM: mendukung kegiatan pemeliharaan dan pengelolaan infrastruktur jalan tol\n\nKolaborasi ini membuat kegiatan operasional dan pelayanan jalan tol berjalan terintegrasi.",
+     "content": "Didukung beberapa entitas di Jasa Marga Group:\n\n- JMTO: mendukung kegiatan operasional jalan tol, termasuk mengelola transaksi, pelayanan lalu lintas, dan operasional jalan tol\n- JMTM: mendukung kegiatan pemeliharaan dan pengelolaan infrastruktur jalan tol\n\nKolaborasi ini dilakukan agar kegiatan operasional dan pelayanan jalan tol berjalan terintegrasi.",
      "blocks": [
       {
        "type": "p",
@@ -5696,7 +5692,7 @@
       },
       {
        "type": "p",
-       "text": "Kolaborasi ini membuat kegiatan operasional dan pelayanan jalan tol berjalan terintegrasi."
+       "text": "Kolaborasi ini dilakukan agar kegiatan operasional dan pelayanan jalan tol berjalan terintegrasi."
       }
      ],
      "children": []
@@ -9406,7 +9402,7 @@
     {
      "id": "d4-1-t4",
      "title": "Pesan untuk Roadster 2026",
-     "content": "Tiga pesan untuk peserta MT:\n\n1. Terus belajar dan bekerja sama. Jangan berhenti mengembangkan diri, dan membangun kolaborasi dengan orang lain\n2. Think Like an Owner. Memiliki rasa tanggung jawab dan memahami perusahaan secara menyeluruh, tidak hanya fokus pada tugas masing-masing\n3. Menjaga integritas dan mengikuti proses. Integritas adalah fondasi dalam kerja. Tetap patuhi prosedur dan proses yang berlaku",
+     "content": "Tiga pesan untuk peserta MT:\n\n1. Terus belajar dan bekerja sama. Jangan berhenti mengembangkan diri, dan membangun kolaborasi dengan orang lain\n2. Think Like an Owner. Miliki rasa tanggung jawab dan pahami perusahaan secara menyeluruh, tidak hanya fokus pada tugas masing-masing\n3. Jaga integritas dan ikuti proses. Integritas adalah fondasi dalam kerja. Tetap patuhi prosedur dan proses yang berlaku",
      "blocks": [
       {
        "type": "p",
@@ -9416,8 +9412,8 @@
        "type": "ol",
        "items": [
         "Terus belajar dan bekerja sama. Jangan berhenti mengembangkan diri, dan membangun kolaborasi dengan orang lain",
-        "Think Like an Owner. Memiliki rasa tanggung jawab dan memahami perusahaan secara menyeluruh, tidak hanya fokus pada tugas masing-masing",
-        "Menjaga integritas dan mengikuti proses. Integritas adalah fondasi dalam kerja. Tetap patuhi prosedur dan proses yang berlaku"
+        "Think Like an Owner. Miliki rasa tanggung jawab dan pahami perusahaan secara menyeluruh, tidak hanya fokus pada tugas masing-masing",
+        "Jaga integritas dan ikuti proses. Integritas adalah fondasi dalam kerja. Tetap patuhi prosedur dan proses yang berlaku"
        ]
       }
      ],
@@ -10898,7 +10894,7 @@
       {
        "id": "d4-3-t6-2",
        "title": "Begin with the End in Mind",
-       "content": "Setiap tindakan harus memiliki arah. Ketahui dulu apa yang ingin dicapai, baru tentukan langkah.\n\nPembicara mengajak peserta membayangkan kontribusi dan kesan seperti apa yang ingin ditinggalkan suatu hari nanti. Pertanyaannya digunakan untuk memikirkan nilai hidup, bukan sekadar jabatan atau materi.\n\nJika ingin dikenang sebagai orang yang baik, bermanfaat, dan memberikan pengaruh positif, perilaku itu harus mulai dibangun sekarang.\n\nDalam karier:\n\n- Menentukan tujuan jangka panjang\n- Bayangkan posisi atau kontribusi yang ingin dicapai\n- Turunkan ke target jangka menengah dan pendek\n- Menentukan tindakan nyata tiap hari\n\nMimpi jangan dibatasi. Boleh cita-cita tinggi, termasuk menjadi pimpinan. Namun, harus diikuti persiapan, usaha, dan konsistensi.\n\nArah tiap orang berbeda, tetapi tujuan yang jelas membantu menentukan keputusan dan prioritas.",
+       "content": "Setiap tindakan harus memiliki arah. Ketahui dulu apa yang ingin dicapai, baru tentukan langkah.\n\nPembicara mengajak peserta membayangkan kontribusi dan kesan seperti apa yang ingin ditinggalkan suatu hari nanti. Pertanyaannya digunakan untuk memikirkan nilai hidup, bukan sekadar jabatan atau materi.\n\nJika ingin dikenang sebagai orang yang baik, bermanfaat, dan memberikan pengaruh positif, perilaku itu harus mulai dibangun sekarang.\n\nDalam karier:\n\n- Tentukan tujuan jangka panjang\n- Bayangkan posisi atau kontribusi yang ingin dicapai\n- Turunkan ke target jangka menengah dan pendek\n- Tentukan tindakan nyata tiap hari\n\nMimpi jangan dibatasi. Boleh cita-cita tinggi, termasuk menjadi pimpinan. Namun, harus diikuti persiapan, usaha, dan konsistensi.\n\nArah tiap orang berbeda, tetapi tujuan yang jelas membantu menentukan keputusan dan prioritas.",
        "blocks": [
         {
          "type": "p",
@@ -10919,10 +10915,10 @@
         {
          "type": "ul",
          "items": [
-          "Menentukan tujuan jangka panjang",
+          "Tentukan tujuan jangka panjang",
           "Bayangkan posisi atau kontribusi yang ingin dicapai",
           "Turunkan ke target jangka menengah dan pendek",
-          "Menentukan tindakan nyata tiap hari"
+          "Tentukan tindakan nyata tiap hari"
          ]
         },
         {
@@ -10975,11 +10971,11 @@
       {
        "id": "d4-3-t6-4",
        "title": "Think Win-Win",
-       "content": "Mencari hasil yang menguntungkan kedua belah pihak, bukan hanya menang sendiri.\n\nContoh sederhana: dua orang ingin bertemu tetapi lokasinya jauh. Daripada salah satu menempuh seluruh perjalanan, mencari titik tengah.\n\nDi belajar dan kerja:\n\n- Saling berbagi ilmu dan skill\n- Mencari solusi adil yang dapat diterima bersama\n- Jangan selalu paksakan kehendak sendiri\n- Pertimbangkan kebutuhan dan keterbatasan pihak lain\n- Membangun hubungan kerja yang saling menguntungkan\n\nWin-win bukan berarti salah satu harus terus mengalah. Tujuannya alternatif yang memberi manfaat bersama.",
+       "content": "Cari hasil yang menguntungkan kedua belah pihak, bukan hanya menang sendiri.\n\nContoh sederhana: dua orang ingin bertemu tetapi lokasinya jauh. Daripada salah satu menempuh seluruh perjalanan, mencari titik tengah.\n\nDi belajar dan kerja:\n\n- Saling berbagi ilmu dan skill\n- Mencari solusi adil yang dapat diterima bersama\n- Jangan selalu paksakan kehendak sendiri\n- Pertimbangkan kebutuhan dan keterbatasan pihak lain\n- Bangun hubungan kerja yang saling menguntungkan\n\nWin-win bukan berarti salah satu harus terus mengalah. Tujuannya alternatif yang memberi manfaat bersama.",
        "blocks": [
         {
          "type": "p",
-         "text": "Mencari hasil yang menguntungkan kedua belah pihak, bukan hanya menang sendiri."
+         "text": "Cari hasil yang menguntungkan kedua belah pihak, bukan hanya menang sendiri."
         },
         {
          "type": "p",
@@ -10996,7 +10992,7 @@
           "Mencari solusi adil yang dapat diterima bersama",
           "Jangan selalu paksakan kehendak sendiri",
           "Pertimbangkan kebutuhan dan keterbatasan pihak lain",
-          "Membangun hubungan kerja yang saling menguntungkan"
+          "Bangun hubungan kerja yang saling menguntungkan"
          ]
         },
         {
@@ -11088,11 +11084,11 @@
       {
        "id": "d4-3-t6-7",
        "title": "Sharpen the Saw",
-       "content": "Menjaga keseimbangan dan terus memperbarui kapasitas diri.\n\nEmpat dimensi:\n\n1. Fisik: kesehatan tubuh, kebugaran, istirahat, pola hidup\n2. Mental: kondisi pikiran, mengelola stres, terus belajar dan mengembangkan pengetahuan\n3. Sosial/emosional: menjaga hubungan dengan keluarga, teman, dan lingkungan\n4. Spiritual: menjaga kehidupan spiritual, nilai pribadi, dan hubungan dengan Tuhan\n\nMT dapat padat dan menuntut, tetapi kesehatan dan keseimbangan tidak boleh dikorbankan hanya karena fokus pada tugas dan evaluasi.\n\nMengembangkan diri bukan berarti kerja lebih keras saja. Fisik, mental, sosial, dan spiritual tetap dijaga agar pertumbuhannya berkelanjutan.",
+       "content": "Jaga keseimbangan dan terus perbarui kapasitas diri.\n\nEmpat dimensi:\n\n1. Fisik: kesehatan tubuh, kebugaran, istirahat, pola hidup\n2. Mental: kondisi pikiran, mengelola stres, terus belajar dan mengembangkan pengetahuan\n3. Sosial/emosional: menjaga hubungan dengan keluarga, teman, dan lingkungan\n4. Spiritual: menjaga kehidupan spiritual, nilai pribadi, dan hubungan dengan Tuhan\n\nMT dapat padat dan menuntut, tetapi kesehatan dan keseimbangan tidak boleh dikorbankan hanya karena fokus pada tugas dan evaluasi.\n\nMengembangkan diri bukan berarti kerja lebih keras saja. Fisik, mental, sosial, dan spiritual tetap dijaga agar pertumbuhannya berkelanjutan.",
        "blocks": [
         {
          "type": "p",
-         "text": "Menjaga keseimbangan dan terus memperbarui kapasitas diri."
+         "text": "Jaga keseimbangan dan terus perbarui kapasitas diri."
         },
         {
          "type": "p",
@@ -11385,7 +11381,7 @@
     {
      "id": "d4-3-t9",
      "title": "Pesan utama",
-     "content": "- Bersyukur melalui tindakan: kesempatan MT dibalas dengan keseriusan, fokus, dan usaha terbaik\n- Memiliki tujuan jelas: mimpi jangan dibatasi, tetapi turunkan ke langkah realistis dan terukur\n- Mengambil tanggung jawab atas diri sendiri: fokus pada hal yang dapat dikendalikan, pilih respons yang tepat\n- Dahulukan hal penting: jangan biarkan aktivitas kurang penting mengganggu tanggung jawab utama\n- Terus belajar dan adaptasi: latar belakang pendidikan bukan batas kemampuan\n- Membangun hubungan saling menguntungkan: pahami orang lain sebelum meminta dipahami\n- Utamakan sinergi: sukses tim memerlukan kontribusi dan keunggulan tiap individu\n- Menjaga keseimbangan hidup: fisik, mental, sosial, spiritual tetap diperhatikan\n- Terapkan budaya melalui perilaku: nilai perusahaan harus terlihat di tindakan sehari-hari dan kualitas layanan\n- Bertumbuh bersama: sukses bukan soal siapa paling unggul, tetapi bagaimana semua saling mendukung",
+     "content": "- Bersyukur melalui tindakan: kesempatan MT dibalas dengan keseriusan, fokus, dan usaha terbaik\n- Memiliki tujuan jelas: mimpi jangan dibatasi, tetapi turunkan ke langkah realistis dan terukur\n- Mengambil tanggung jawab atas diri sendiri: fokus pada hal yang dapat dikendalikan, pilih respons yang tepat\n- Dahulukan hal penting: jangan biarkan aktivitas kurang penting mengganggu tanggung jawab utama\n- Terus belajar dan adaptasi: latar belakang pendidikan bukan batas kemampuan\n- Bangun hubungan saling menguntungkan: pahami orang lain sebelum meminta dipahami\n- Utamakan sinergi: sukses tim memerlukan kontribusi dan keunggulan tiap individu\n- Jaga keseimbangan hidup: fisik, mental, sosial, spiritual tetap diperhatikan\n- Terapkan budaya melalui perilaku: nilai perusahaan harus terlihat di tindakan sehari-hari dan kualitas layanan\n- Bertumbuh bersama: sukses bukan soal siapa paling unggul, tetapi bagaimana semua saling mendukung",
      "blocks": [
       {
        "type": "ul",
@@ -11395,9 +11391,9 @@
         "Mengambil tanggung jawab atas diri sendiri: fokus pada hal yang dapat dikendalikan, pilih respons yang tepat",
         "Dahulukan hal penting: jangan biarkan aktivitas kurang penting mengganggu tanggung jawab utama",
         "Terus belajar dan adaptasi: latar belakang pendidikan bukan batas kemampuan",
-        "Membangun hubungan saling menguntungkan: pahami orang lain sebelum meminta dipahami",
+        "Bangun hubungan saling menguntungkan: pahami orang lain sebelum meminta dipahami",
         "Utamakan sinergi: sukses tim memerlukan kontribusi dan keunggulan tiap individu",
-        "Menjaga keseimbangan hidup: fisik, mental, sosial, spiritual tetap diperhatikan",
+        "Jaga keseimbangan hidup: fisik, mental, sosial, spiritual tetap diperhatikan",
         "Terapkan budaya melalui perilaku: nilai perusahaan harus terlihat di tindakan sehari-hari dan kualitas layanan",
         "Bertumbuh bersama: sukses bukan soal siapa paling unggul, tetapi bagaimana semua saling mendukung"
        ]
@@ -17158,7 +17154,7 @@
      "rows": [
       [
        "Penjelasan oleh STO Group (Pak Yusuf)",
-       "STO Group memimpin transformasi Jasa Marga di bawah Direktur Utama. Tugasnya mencakup tiga hal.  - Memimpin, merencanakan, dan mengimplementasikan transformasi di JM. - Hal yang sama untuk evaluasi proses bisnis perusaha…"
+       "STO Group memimpin transformasi Jasa Marga di bawah Direktur Utama. Tugasnya:  - Memimpin, merencanakan, dan mengimplementasikan transformasi di JM. - Sama seperti di atas: evaluasi proses bisnis perusahaan di level stra…"
       ],
       [
        "Core Value JM (MOVE)",
@@ -17273,7 +17269,7 @@
       ],
       [
        "Smart Toll Road Ecosystem Concept",
-       "- Smart digital system: sensor, kamera, AI, Weigh In Motion, big data, ITS, dan informasi real time melalui Travoy. - Green Ecosystem: kalkulasi jejak karbon secara realtime dan EV tracking untuk SPKLU. - Social economic…"
+       "- Smart digital system: sensor, kamera, AI, Weigh In Motion, big data, ITS, dan real time melalui Travoy. - Green Ecosystem: kalkulasi jejak karbon secara realtime dan EV tracking untuk SPKLU. - Social economic multiplie…"
       ],
       [
        "Visi JM ke depan",
@@ -17281,11 +17277,11 @@
       ],
       [
        "Transformasi melalui shifting paradigm",
-       "Paradigma bergeser dari infrastructure ke infraculture.  Istilah yang muncul dalam pergeseran ini: Physical, Critical Trust, Experience, Value, dan Asset Services."
+       "Paradigma bergeser dari infrastructure ke infraculture.  Physical, Critical Trust, Experience, Value  Asset Services"
       ],
       [
        "JMTC",
-       "Perangkat pemantauan lalu lintas:  - Lebih dari 3500 CCTV. - 341 DMS. - 509 GPS. - 7 WIM.  Perangkat smart CCTV:  - 28 Speed Cam. - 117 ITA. - 246 Radar. - 114 IMS.  Fungsi yang didukung:  - Sumber data lapangan. - Suara…"
+       "Perangkat pemantauan lalu lintas:  - Lebih dari 3500 CCTV. - 341 DMS. - 509 GPS. - 7 WIM.  Perangkat smart CCTV:  - 28 Speed Cam. - 117 ITA. - 246 Radar. - 114 IMS.  Semua itu smart CCTV:  - Sumber data lapangan. - Suara…"
       ],
       [
        "TROOPS",
@@ -17376,7 +17372,7 @@
       ],
       [
        "Corporate Branding",
-       "Corporate branding menjawab tiga pertanyaan:  - Kita ingin dilihat seperti apa? - Di mana dan seperti apa positioning kita? - Apa bedanya kita dengan kompetitor?"
+       "Kita ingin dilihat seperti apa, positioning-nya di mana dan seperti apa, perbedaan kita dengan kompetitor."
       ],
       [
        "Corporate Communication",
@@ -19367,7 +19363,7 @@
       ],
       [
        "Pesan untuk Roadster 2026",
-       "Tiga pesan untuk peserta MT:  1. Terus belajar dan bekerja sama. Jangan berhenti mengembangkan diri, dan membangun kolaborasi dengan orang lain 2. Think Like an Owner. Memiliki rasa tanggung jawab dan memahami perusahaan…"
+       "Tiga pesan untuk peserta MT:  1. Terus belajar dan bekerja sama. Jangan berhenti mengembangkan diri, dan membangun kolaborasi dengan orang lain 2. Think Like an Owner. Miliki rasa tanggung jawab dan pahami perusahaan sec…"
       ],
       [
        "Manajemen risiko",
@@ -19673,7 +19669,7 @@
       ],
       [
        "↳ Think Win-Win",
-       "Mencari hasil yang menguntungkan kedua belah pihak, bukan hanya menang sendiri.  Contoh sederhana: dua orang ingin bertemu tetapi lokasinya jauh. Daripada salah satu menempuh seluruh perjalanan, mencari titik tengah.  Di…"
+       "Cari hasil yang menguntungkan kedua belah pihak, bukan hanya menang sendiri.  Contoh sederhana: dua orang ingin bertemu tetapi lokasinya jauh. Daripada salah satu menempuh seluruh perjalanan, mencari titik tengah.  Di be…"
       ],
       [
        "↳ Seek First to Understand, Then to Be Understood",
@@ -19685,7 +19681,7 @@
       ],
       [
        "↳ Sharpen the Saw",
-       "Menjaga keseimbangan dan terus memperbarui kapasitas diri.  Empat dimensi:  1. Fisik: kesehatan tubuh, kebugaran, istirahat, pola hidup 2. Mental: kondisi pikiran, mengelola stres, terus belajar dan mengembangkan pengeta…"
+       "Jaga keseimbangan dan terus perbarui kapasitas diri.  Empat dimensi:  1. Fisik: kesehatan tubuh, kebugaran, istirahat, pola hidup 2. Mental: kondisi pikiran, mengelola stres, terus belajar dan mengembangkan pengetahuan 3…"
       ],
       [
        "Penerapan kebiasaan di program MT",
@@ -21125,7 +21121,7 @@
   {
    "file": "Day 1 - Kejasamargaan.txt",
    "sessionId": "d1-1",
-   "bytes": 7387,
+   "bytes": 7233,
    "modified": "2026-12-09 00:00"
   },
   {
@@ -21149,43 +21145,43 @@
   {
    "file": "Sesi 1 Day 4 - Direktur Keuangan dan Manajemen Risiko (Pak Sigit Prastowo).txt",
    "sessionId": "d4-1",
-   "bytes": 3318,
+   "bytes": 3230,
    "modified": "2026-12-09 00:00"
   },
   {
    "file": "Sesi 1 Day 5 - Human Capital Development (HCD) (Bu April).txt",
    "sessionId": "d5-1",
-   "bytes": 4047,
+   "bytes": 3961,
    "modified": "2026-12-09 00:00"
   },
   {
    "file": "Sesi 2 Day 2 - Trans Jawa Toll (JTT) (Pak Deri).txt",
    "sessionId": "d2-2",
-   "bytes": 1638,
+   "bytes": 1597,
    "modified": "2026-12-09 00:00"
   },
   {
    "file": "Sesi 2 Day 3 - Direktorat Operasi (Pak Yoga Tri Anggora).txt",
    "sessionId": "d3-2",
-   "bytes": 12306,
+   "bytes": 12313,
    "modified": "2026-12-09 00:00"
   },
   {
    "file": "Sesi 2 Day 4 - Risk, Quality, Health, Safety and Environment (RQHSE) (Dwi Lusyana).txt",
    "sessionId": "d4-2",
-   "bytes": 4701,
+   "bytes": 4588,
    "modified": "2026-12-09 00:00"
   },
   {
    "file": "Sesi 2 Day 5 - Human Capital Services (HCS) (Bu Windharti).txt",
    "sessionId": "d5-2",
-   "bytes": 6267,
+   "bytes": 6126,
    "modified": "2026-12-09 00:00"
   },
   {
    "file": "Sesi 3 Day 2 Tollroad Project Development (TPD).txt",
    "sessionId": "d2-3",
-   "bytes": 6394,
+   "bytes": 6266,
    "modified": "2026-12-09 00:00"
   },
   {
@@ -21197,19 +21193,19 @@
   {
    "file": "Sesi 3 Day 4 - Human Capital dan The 7 Habits of Highly Effective People (Pak Riksa Prakoso).txt",
    "sessionId": "d4-3",
-   "bytes": 20735,
+   "bytes": 20265,
    "modified": "2026-12-09 00:00"
   },
   {
    "file": "Sesi 3 Day 5 - Procurement & Fixed Asset Group (PFA).txt",
    "sessionId": "d5-3",
-   "bytes": 15052,
+   "bytes": 14770,
    "modified": "2026-12-09 00:00"
   },
   {
    "file": "Sesi 4 Day 2 - Jasa Marga Related Business (JMRB) (Mba Ria Allo).txt",
    "sessionId": "d2-4",
-   "bytes": 4464,
+   "bytes": 4391,
    "modified": "2026-12-09 00:00"
   },
   {
@@ -21221,19 +21217,19 @@
   {
    "file": "Sesi 4 Day 4 - Customer Experience Management Group (Pak Ari).txt",
    "sessionId": "d4-4",
-   "bytes": 4850,
+   "bytes": 4748,
    "modified": "2026-12-09 00:00"
   },
   {
    "file": "Sesi 4 Day 5 - Legal and Compliance Group.txt",
    "sessionId": "d5-4",
-   "bytes": 8987,
+   "bytes": 8807,
    "modified": "2026-12-09 00:00"
   },
   {
    "file": "Sesi 5 Day 2 - Non-Concession Business Management and Investment Group (NCB) (Syafira).txt",
    "sessionId": "d2-5",
-   "bytes": 3339,
+   "bytes": 3285,
    "modified": "2026-12-09 00:00"
   },
   {
@@ -21245,13 +21241,13 @@
   {
    "file": "Sesi 5 Day 4 - Corporate Finance and Investor Relations Group (CFI) (Mba Hanif).txt",
    "sessionId": "d4-5",
-   "bytes": 3512,
+   "bytes": 3434,
    "modified": "2026-12-09 00:00"
   },
   {
    "file": "Sesi 6 Day 2 - IT Group (Dept Head Bu Ayu).txt",
    "sessionId": "d2-6",
-   "bytes": 5410,
+   "bytes": 5305,
    "modified": "2026-12-09 00:00"
   },
   {

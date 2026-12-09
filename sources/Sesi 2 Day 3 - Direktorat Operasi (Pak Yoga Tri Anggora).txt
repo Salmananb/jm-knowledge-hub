@@ -50,7 +50,7 @@ Didukung beberapa entitas di Jasa Marga Group:
 - JMTO: mendukung kegiatan operasional jalan tol, termasuk mengelola transaksi, pelayanan lalu lintas, dan operasional jalan tol
 - JMTM: mendukung kegiatan pemeliharaan dan pengelolaan infrastruktur jalan tol
 
-Kolaborasi ini membuat kegiatan operasional dan pelayanan jalan tol berjalan terintegrasi.
+Kolaborasi ini dilakukan agar kegiatan operasional dan pelayanan jalan tol berjalan terintegrasi.
 
 6. Segmentasi Pengguna Jalan dan Pain Points
 

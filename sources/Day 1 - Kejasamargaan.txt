@@ -4,11 +4,11 @@ Penjelasan oleh STO Group (Pak Yusuf)
 
 Di bawah Dirut
 
-STO Group memimpin transformasi Jasa Marga di bawah Direktur Utama. Tugasnya mencakup tiga hal.
+STO Group memimpin transformasi Jasa Marga di bawah Direktur Utama. Tugasnya:
 
 - Memimpin, merencanakan, dan mengimplementasikan transformasi di JM.
-- Hal yang sama untuk evaluasi proses bisnis perusahaan di level strategis.
-- Hal yang sama pada budaya perusahaan.
+- Sama seperti di atas: evaluasi proses bisnis perusahaan di level strategis.
+- Sama seperti di atas: pada budaya perusahaan.
 
 Strukturnya
 
@@ -66,7 +66,7 @@ Kenaikan tarif tol mempertimbangkan:
 
 - Inflasi.
 - Pemenuhan SPM (Standar Pelayanan Minimum).
-- Panjang masa konsesi: pada konsesi yang panjang, tarif melihat willingness to pay di daerah tersebut dan tidak dibebankan seluruhnya saat tol baru dibuat.
+- Konsesi yang panjang: pada konsesi yang panjang, tarif melihat willingness to pay di daerah tersebut dan tidak dibebankan seluruhnya saat tol baru dibuat.
 
 Skala layanan:
 
@@ -93,9 +93,9 @@ Perilaku pengguna:
 
 Smart Toll Road Ecosystem Concept
 
-- Smart digital system: sensor, kamera, AI, Weigh In Motion, big data, ITS, dan informasi real time melalui Travoy.
+- Smart digital system: sensor, kamera, AI, Weigh In Motion, big data, ITS, dan real time melalui Travoy.
 - Green Ecosystem: kalkulasi jejak karbon secara realtime dan EV tracking untuk SPKLU.
-- Social economic multiplier: pemanfaatan data operasional.
+- Social economic multiplier: data operasional.
 
 Visi JM ke depan
 
@@ -107,7 +107,9 @@ Transformasi melalui shifting paradigm
 
 Paradigma bergeser dari infrastructure ke infraculture.
 
-Istilah yang muncul dalam pergeseran ini: Physical, Critical Trust, Experience, Value, dan Asset Services.
+Physical, Critical Trust, Experience, Value
+
+Asset Services
 
 JMTC
 
@@ -125,7 +127,7 @@ Perangkat smart CCTV:
 - 246 Radar.
 - 114 IMS.
 
-Fungsi yang didukung:
+Semua itu smart CCTV:
 
 - Sumber data lapangan.
 - Suara pelanggan.
@@ -158,15 +160,11 @@ Dept 02     Corporate Branding              Diferensiasi dan persepsi publik
 Dept 03     Corporate Communication         Pengendali narasi dan pelindung kepercayaan
 Dept 04     Corporate Affairs dan Protocol  Pembangun dukungan dan legitimasi formal
 
-Pembukaan lahan untuk jalan tol berpotensi menimbulkan gesekan. Gesekan itu dan masalah lain yang mungkin timbul perlu dimitigasi.
+Mitigasi kemungkinan gesekan akibat pembukaan lahan karena jalan tol, dan mitigasi masalah yang akan timbul.
 
 Corporate Branding
 
-Corporate branding menjawab tiga pertanyaan:
-
-- Kita ingin dilihat seperti apa?
-- Di mana dan seperti apa positioning kita?
-- Apa bedanya kita dengan kompetitor?
+Kita ingin dilihat seperti apa, positioning-nya di mana dan seperti apa, perbedaan kita dengan kompetitor.
 
 Corporate Communication
 
