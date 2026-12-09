@@ -2431,6 +2431,7 @@ function sbHeaders(auth){
 }
 function sbStatus(txt,ok){state.remote.status=txt;const el=$("#sbStatus");if(el){el.textContent=txt;el.dataset.ok=ok?"1":"0"}updateSyncPill()}
 async function sbPull(explicit){
+  if(lockedSession())return;
   if(!sbBase()||!state.remote.cfg.key){if(explicit)toast("Isi URL dan publishable key dulu");return}
   try{
     sbStatus("Menarik data…");
@@ -2475,7 +2476,7 @@ async function sbLogin(){
 function sbLogout(){state.remote.token="";sessionStorage.removeItem("jmhub.sb.token");sbStatus("Belum terhubung");route()}
 function startRemote(){
   const cfg=state.remote.cfg||{};
-  if(!cfg.url||!cfg.key||!hubOK())return;
+  if(!cfg.url||!cfg.key||!hubOK()||lockedSession())return;
   clearInterval(state.remote.timer);
   state.remote.timer=setInterval(()=>{if(!state.dirty)sbPull(false)},8000);
   sbPull(false);
@@ -2695,6 +2696,9 @@ function lockApp(){
   if(!state.auth){showLockForm("");return}
   state.relock=true;
   state.data=clone(EMBEDDED);
+  state.remote.rev=null;
+  clearInterval(state.remote.timer);state.remote.timer=null;
+  const c=$("#content"),t=$("#toc");if(c)c.innerHTML="";if(t)t.innerHTML="";
   try{sessionStorage.setItem("jmhub.locked","1")}catch(e){}
   showLockForm("Aplikasi dikunci. Masukkan password untuk membuka.");
   const lt=$("#lockTitle"),ls=$("#lockSubtitle"),ss=$("#showSignup");
@@ -2722,10 +2726,10 @@ async function tryUnlock(e){
     state.auth.status="";state.auth.role="";
     await loadProfile();await registerDevice();updateAuthUI();updateRoleUI();
     if(!hubOK()){showPending(state.auth.status==="approved"?"disabled":(state.auth.status||"pending"));return}
+    const relock=state.relock;
+    if(relock){state.relock=false;try{sessionStorage.removeItem("jmhub.locked")}catch(e){}}
     await sbPull(false);
-    if(state.relock){
-      state.relock=false;
-      try{sessionStorage.removeItem("jmhub.locked")}catch(e){}
+    if(relock){
       state.appChosen=true;
       $("#lockScreen")?.setAttribute("hidden","");
       setAppLocked(false);
