@@ -828,7 +828,7 @@ function certificateSheet(c){
       <div class="cert-brand"><img src="assets/logo.png" alt="Jasa Marga"><div><b>JASA MARGA</b><span>KNOWLEDGE HUB · CORPORATE LEARNING</span></div></div>
       <div class="cert-id"><div>SERTIFIKAT NOMOR</div><b>${no}</b><div>Diterbitkan ${esc(issued)}</div></div>
     </div>
-    <div class="cert-hero"><div class="cert-eyebrow">Sertifikat Kelulusan</div><h1>SERTIFIKAT</h1><h2>Kelulusan Ujian</h2><div class="cert-rule"></div><div class="cert-to">Diberikan dengan bangga kepada</div></div>
+    <div class="cert-hero"><h1>SERTIFIKAT</h1><h2>Kelulusan Ujian</h2><div class="cert-rule"></div><div class="cert-to">Diberikan dengan bangga kepada</div></div>
     <div class="cert-name">${name}</div>
     <div class="cert-name-line"></div>
     <div class="cert-details">
