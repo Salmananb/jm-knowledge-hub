@@ -836,9 +836,8 @@ function certificateSheet(c){
       <div><span>Bidang</span><b>${bidang}</b></div>
       <div class="wide"><span>Nama Ujian</span><b>${exam}</b></div>
     </div>
-    <div class="cert-body">Telah dinyatakan <b>LULUS</b> dan berhasil menyelesaikan ujian tersebut di atas dengan predikat <b>${predicate}</b>.
-      <div class="cert-score">Nilai akhir <strong>${score}</strong> / 100</div>
-    </div>
+    <div class="cert-body">Telah dinyatakan <b>LULUS</b> dan berhasil menyelesaikan ujian tersebut di atas dengan predikat <b>${predicate}</b>.</div>
+    <div class="cert-score">Nilai akhir <strong>${score}</strong> / 100</div>
     <div class="cert-bottom">
       <div class="cert-seal">JASA MARGA<span>★</span>KNOWLEDGE HUB<br>OFFICIAL CERTIFICATE</div>
       <div class="cert-qr"><div id="certQr" data-code="${esc(code)}"></div><div>Pindai untuk verifikasi</div><b>${esc(certVerifyUrl(code))}</b></div>
@@ -848,7 +847,7 @@ function certificateSheet(c){
 }
 function certificatePage(c,opts){
   return `<div class="certificate-page"><div class="breadcrumb">Knowledge Hub / Sertifikat</div>
-  <div class="certificate-actions"><button class="btn primary" data-act="cert-print">Cetak / simpan PDF</button><a class="btn" target="_blank" rel="noopener" href="#/verify/${encodeURIComponent(certCode(c.verify_code))}">Verifikasi publik</a><a class="btn ghost" href="#/certificates">Daftar sertifikat</a></div>
+  <div class="certificate-actions"><a class="btn" href="#/certificates">← Kembali</a><button class="btn primary" data-act="cert-print">Cetak / simpan PDF</button><a class="btn" target="_blank" rel="noopener" href="#/verify/${encodeURIComponent(certCode(c.verify_code))}">Verifikasi publik</a></div>
   ${c.status==="revoked"?`<div class="banner"><span>⚠️</span><span>Sertifikat ini berstatus <b>DICABUT</b> dan tidak berlaku.</span></div>`:""}
   ${certificateSheet(c)}
   <p class="small muted" style="text-align:center;margin-top:10px">${opts&&opts.masked?"NK ditampilkan dalam bentuk disamarkan pada halaman publik. Buka dari menu Sertifikat setelah login untuk data lengkap.":"Status: "+(c.status==="revoked"?"dicabut":"valid")+"."}</p></div>`;
