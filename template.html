@@ -61,7 +61,27 @@
   </div>
 </div>
 <div id="lockScreen" class="lock-screen">
-  <form class="lock-card" id="lockForm" autocomplete="off">
+  <section class="lock-card app-picker" id="appPicker" aria-labelledby="appPickerTitle">
+    <img src="__LOGO__" alt="Jasa Marga">
+    <div class="eyebrow">JM DIGITAL WORKSPACE</div>
+    <h1 id="appPickerTitle">Pilih aplikasi</h1>
+    <p>Pilih workspace yang ingin kamu buka.</p>
+    <div class="app-choice-grid">
+      <button class="app-choice" type="button" id="chooseKnowledge">
+        <span class="app-choice-icon">KH</span>
+        <span class="app-choice-copy"><b>JM Knowledge Hub</b><span>Corporate learning &amp; knowledge base</span></span>
+        <span class="app-choice-badge locked">Kata kunci</span>
+      </button>
+      <a class="app-choice" href="jh.html">
+        <span class="app-choice-icon jh">JH</span>
+        <span class="app-choice-copy"><b>Jetro Hub</b><span>Pengenalan angkatan, struktur &amp; games</span></span>
+        <span class="app-choice-badge open">Terbuka</span>
+      </a>
+    </div>
+    <div class="app-picker-note">JM Knowledge Hub tetap memakai kata kunci. Jetro Hub masih scaffold dan belum memakai password.</div>
+  </section>
+  <form class="lock-card" id="lockForm" autocomplete="off" hidden>
+    <button class="lock-back" type="button" id="lockBack">← Pilih aplikasi lain</button>
     <img src="__LOGO__" alt="Jasa Marga">
     <div class="eyebrow">RESTRICTED LEARNING PORTAL</div>
     <h1>Jasa Marga Knowledge Hub</h1>

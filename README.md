@@ -12,11 +12,28 @@ A single-file, offline-capable knowledge platform built from the Kejasamargaan t
 2. Use the sidebar to browse sessions, the mind map, topics, search, and learning paths.
 3. Edits are saved automatically to **this browser's localStorage**. This is not a server sync.
 
-## Access lock
+## Access lock and app picker
 
-**Current temporary mode:** the passphrase alone gives full read + edit access for 24 hours. Email login (magic link/password) is optional. Only a SHA-256 hash of the passphrase is stored in `app.js`.
+The entry screen is now an **app picker** with two choices:
+
+- **JM Knowledge Hub** — still protected by the passphrase. The passphrase gives full read + edit access for 24 hours; email login (magic link/password) is optional. Only a SHA-256 hash of the passphrase is stored in `app.js`.
+- **Jetro Hub (JH)** — open scaffold at `jh.html`, no password for now. It currently stops at the dashboard shell; program, peserta, modul, and auth are marked as next steps.
 
 The public HTML is a shell; learning content is fetched from Supabase after the passphrase. `knowledge.json` in the repo is still public by choice. This is a UI gate, not encryption — anyone with the passphrase can edit. Re-enable authenticated-only writes with the policies described below when email login is stable.
+
+## Jetro Hub scaffold
+
+`jh.html` is a standalone, password-free scaffold for the new Jetro Hub. Its focus is **pengenalan angkatan**:
+
+- Sidebar + topbar shell, responsive layout, logo, and JH monogram.
+- Batch picker for Batch 1 / 2 / 3 with sample dashboard context (stats, progress, agenda).
+- Full organizational-structure preview: Ketua, Wakil, Sekretaris, Bendahara, and six coordinator roles.
+- Bidang & anggota summary plus per-angkatan agenda.
+- Games area is **scaffold only**: four game cards (Bingo Perkenalan, Tebak Angkatan, Siapa Pengurusnya?, Cross-Batch Trivia) and a static ice-breaker preview. There is no gameplay yet.
+- Nav items outside Dashboard are intentionally non-functional (`Soon`) until the next phase.
+- “Pilih aplikasi” / “Kembali ke pemilih aplikasi” returns to the app picker at `index.html?apps=1`.
+
+`jh.html` is copied to `dist/` by the Pages workflow alongside `index.html` and `assets/`.
 
 ## Learning flow
 

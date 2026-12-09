@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jetro Hub — Pengenalan Angkatan</title>
+<meta name="description" content="Jetro Hub — scaffold pengenalan angkatan: profil angkatan, peserta, pengurus, struktur organisasi, dan agenda.">
+<link rel="icon" href="assets/logo.png">
+<style>
+:root{
+  --navy:#0b2a5b;--navy-2:#123a78;--navy-3:#081d40;--yellow:#f5c400;--yellow-soft:#fff4c2;
+  --teal:#0f766e;--teal-soft:#e6f6f2;
+  --bg:#f4f6f9;--panel:#fff;--panel-2:#eef2f7;--text:#172033;--muted:#647084;
+  --line:#e1e6ef;--line-2:#cfd6e3;--ok:#0e7a4f;--ok-soft:#e6f6ee;--warn:#9a6400;--warn-soft:#fff4df;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 12px 32px rgba(16,24,40,.07);
+  --radius:16px;--sidebar:272px;--font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+::selection{background:var(--yellow);color:#111}
+.app{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);min-height:100vh}
+
+/* sidebar */
+.sidebar{position:sticky;top:0;height:100vh;overflow:auto;background:linear-gradient(180deg,var(--navy-3),var(--navy) 42%,#0d3269);color:#eaf0fa;padding:20px 16px 16px;display:flex;flex-direction:column;gap:16px;z-index:50}
+.brand{display:flex;align-items:center;gap:8px;padding:4px 4px 16px;border-bottom:1px solid rgba(255,255,255,.13)}
+.brand img{width:96px;height:auto;background:#fff;border-radius:9px;padding:5px 7px;flex:0 0 auto}
+.brand-copy{min-width:0;flex:1;line-height:1.2}
+.brand-copy b{display:block;font-size:13px;color:#fff;letter-spacing:.2px}
+.brand-copy span{display:block;font-size:9.5px;color:#a9bbd8;margin-top:3px;white-space:normal}
+.jh-mark{margin-left:auto;flex:0 0 auto;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--yellow),#e0a800);color:#172033;font-size:10px;font-weight:800;letter-spacing:.5px}
+.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:#8fa3c4;padding:0 10px}
+.nav{display:flex;flex-direction:column;gap:3px}
+.nav-item{display:flex;align-items:center;gap:11px;width:100%;padding:10px 11px;border:0;border-radius:10px;background:none;color:#d7e1f2;font-size:13.5px;text-align:left;cursor:pointer;transition:background .12s,color .12s}
+.nav-item:hover{background:rgba(255,255,255,.08)}
+.nav-item.active{background:var(--yellow);color:#14213c;font-weight:700}
+.nav-item .ico{width:18px;text-align:center;font-size:15px;opacity:.92;flex:0 0 auto}
+.nav-item>span:not(.ico):not(.soon){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav-item .soon{margin-left:auto;flex:0 0 auto;font-size:9px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;background:rgba(255,255,255,.13);color:#dce6f7;border-radius:999px;padding:2px 7px}
+.nav-item.active .soon{background:rgba(11,42,91,.14);color:#24324d}
+.side-card{margin-top:4px;padding:14px;border:1px solid rgba(255,255,255,.14);border-radius:13px;background:rgba(255,255,255,.055)}
+.side-card-title{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:var(--yellow);font-weight:800;margin-bottom:7px}
+.side-card p{margin:0 0 11px;font-size:11.5px;line-height:1.5;color:#b9c8e0}
+.phase{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#c9d6ea;padding:3px 0}
+.dot{width:8px;height:8px;border-radius:50%;background:#60789d;flex:0 0 auto}
+.dot.done{background:#6fe3b0}
+.dot.current{background:var(--yellow);box-shadow:0 0 0 3px rgba(245,196,0,.16)}
+.side-foot{margin-top:auto;border-top:1px solid rgba(255,255,255,.13);padding:13px 6px 2px;display:flex;flex-direction:column;gap:8px;font-size:10.5px;color:#94a8c8}
+.switch-link{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:700;font-size:12px;width:max-content;padding:6px 9px;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:rgba(255,255,255,.06)}
+.switch-link:hover{background:rgba(255,255,255,.14)}
+
+/* main */
+.main{min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:12px 30px;background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.menu-btn{display:none;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:16px;color:var(--text);cursor:pointer}
+.crumb{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted);white-space:nowrap;min-width:0}
+.crumb i{opacity:.5;font-style:normal}
+.crumb b{color:var(--text)}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:9px}
+.env{font-size:10.5px;font-weight:700;letter-spacing:.35px;color:var(--warn);background:var(--warn-soft);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.icon-btn{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);cursor:pointer;font-size:15px;display:grid;place-items:center}
+.icon-btn:hover{border-color:var(--line-2);background:var(--panel-2)}
+.user{display:flex;align-items:center;gap:9px;padding-left:10px;border-left:1px solid var(--line)}
+.avatar{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--navy);color:#fff;font-size:11px;font-weight:800;letter-spacing:.4px}
+.user-copy{line-height:1.2}
+.user-copy b{display:block;font-size:12.5px}
+.user-copy small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+.content{width:100%;max-width:1220px;margin:0 auto;padding:28px 30px 40px;flex:1}
+
+/* hero */
+.hero{position:relative;overflow:hidden;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding:28px 30px;border-radius:var(--radius);background:linear-gradient(115deg,var(--navy-3),var(--navy) 58%,#154789);color:#fff;box-shadow:var(--shadow)}
+.hero>*{min-width:0}
+.hero:after{content:"";position:absolute;right:-70px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(245,196,0,.38),transparent 66%);pointer-events:none}
+.hero .eyebrow{color:var(--yellow)}
+.hero h1{margin:7px 0 8px;font-size:30px;line-height:1.15;letter-spacing:-.3px}
+.hero p{margin:0;max-width:720px;color:#c9d6ea;font-size:13.5px;line-height:1.65}
+.hero-chip{position:relative;z-index:1;flex:0 0 auto;min-width:104px;text-align:center;padding:12px 15px;border:1px solid rgba(255,255,255,.18);border-radius:13px;background:rgba(255,255,255,.08)}
+.hero-chip span{display:block;font-size:9px;letter-spacing:1.3px;text-transform:uppercase;color:var(--yellow);font-weight:800}
+.hero-chip b{display:block;font-size:24px;margin-top:3px;letter-spacing:.5px}
+.hero-meta{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:5px 11px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(255,255,255,.07);font-size:11px;color:#eaf0fa}
+.hero-meta b{color:var(--yellow);font-weight:800}
+.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--teal);font-weight:800}
+
+/* batch picker */
+.batch-section{margin-top:18px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.section-head h2{margin:2px 0 0;font-size:18px;color:var(--navy);letter-spacing:-.2px}
+.section-head .small{font-size:10.5px;color:var(--muted)}
+.batch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.batch-grid>*{min-width:0}
+.batch-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:15px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--text);text-align:left;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.04);transition:border-color .14s,box-shadow .14s,transform .14s}
+.batch-card:hover{border-color:var(--line-2);transform:translateY(-1px);box-shadow:var(--shadow)}
+.batch-card.active{border-color:var(--navy);box-shadow:0 0 0 2px rgba(11,42,91,.08),0 1px 2px rgba(16,24,40,.05)}
+.batch-card .year{font-size:10px;font-weight:800;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+.batch-card h3{margin:2px 0 1px;font-size:17px;color:var(--navy);letter-spacing:-.2px}
+.batch-card p{margin:0;font-size:11px;color:var(--muted)}
+.batch-card .batch-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:9px;font-size:10.5px;color:var(--muted)}
+.batch-card .status{margin-left:auto;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;border-radius:999px;padding:3px 7px;background:var(--panel-2);color:var(--muted)}
+.batch-card.active .status{background:var(--yellow-soft);color:#7a5a00}
+.batch-card .count{font-weight:700;color:var(--text)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 0}
+.stats>*{min-width:0}
+.stat{padding:17px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 1px 2px rgba(16,24,40,.04);min-width:0}
+.stat-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.55px}
+.stat-icon{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal);font-size:14px;flex:0 0 auto}
+.stat b{display:block;margin:8px 0 3px;font-size:30px;line-height:1;color:var(--navy);letter-spacing:-.5px}
+.stat small{display:block;font-size:10.5px;color:var(--muted);min-height:16px}
+.trend{display:inline-block;margin-top:9px;font-style:normal;font-size:10px;font-weight:700;color:var(--ok);background:var(--ok-soft);border-radius:999px;padding:2px 7px}
+
+/* cards */
+.grid-2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px;margin-top:18px}
+.grid-2>*{min-width:0}
+.card{padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);box-shadow:0 1px 2px rgba(16,24,40,.04);min-width:0}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:13px}
+.card h2{margin:3px 0 0;font-size:17px;line-height:1.25;color:var(--navy);letter-spacing:-.2px}
+.pill{display:inline-flex;align-items:center;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;border-radius:999px;padding:4px 9px;background:var(--panel-2);color:var(--muted);white-space:nowrap}
+.pill.current{background:var(--yellow-soft);color:#7a5a00}
+.card-note{margin:0 0 12px;font-size:11px;color:var(--muted);line-height:1.55}
+
+/* org chart */
+.org-card{grid-column:1/-1}
+.org-chart{display:flex;flex-direction:column;align-items:center}
+.org-group{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px}
+.org-group-label{font-size:9px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);font-weight:800}
+.org-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;width:100%}
+.org-row.coords{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:840px;gap:10px}
+.org-node{display:flex;align-items:center;gap:10px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--panel-2);text-align:left}
+.org-node.lead{background:var(--yellow-soft);border-color:#f0d77a}
+.org-node.core{background:var(--panel)}
+.org-avatar{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--navy);color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.4px;flex:0 0 auto}
+.org-node.lead .org-avatar{background:var(--yellow);color:#172033}
+.org-node.coord .org-avatar{background:var(--teal)}
+.org-node b{display:block;font-size:11.5px;line-height:1.3;color:var(--text)}
+.org-node small{display:block;font-size:9.5px;color:var(--muted);margin-top:1px;line-height:1.35}
+.org-connector{width:1px;height:18px;background:var(--line-2)}
+.org-note{margin-top:13px;text-align:center;font-size:10px;color:var(--muted)}
+
+/* bidang */
+.bidang-list{display:flex;flex-direction:column;gap:9px}
+.bidang-row{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:9px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
+.bidang-row:last-child{border-bottom:0}
+.bdot{width:9px;height:9px;border-radius:3px;background:var(--teal)}
+.bidang-row:nth-child(2) .bdot{background:var(--yellow)}
+.bidang-row:nth-child(3) .bdot{background:#3d8bd9}
+.bidang-row:nth-child(4) .bdot{background:#8b5cf6}
+.bidang-row:nth-child(5) .bdot{background:#e07b39}
+.bidang-row:nth-child(6) .bdot{background:#0e7a4f}
+.bidang-row b{display:block;font-size:12px;font-weight:600}
+.bidang-row small{display:block;font-size:10px;color:var(--muted);margin-top:1px}
+.bidang-row .num{font-size:10.5px;font-weight:700;color:var(--navy);white-space:nowrap}
+.bidang-row .num span{font-weight:400;color:var(--muted)}
+
+/* agenda */
+.agenda-list{display:flex;flex-direction:column;gap:8px}
+.agenda-item{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
+.agenda-item:last-child{border-bottom:0}
+.agenda-date{width:40px;border-radius:9px;background:var(--panel-2);text-align:center;padding:4px 2px;line-height:1.15;border:1px solid var(--line)}
+.agenda-date b{display:block;font-size:13px;color:var(--navy)}
+.agenda-date small{display:block;font-size:8px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.agenda-item .agenda-title b{display:block;font-size:11.5px}
+.agenda-item .agenda-title small{display:block;font-size:10px;color:var(--muted);margin-top:1px}
+.agenda-item .tag{margin-left:auto;font-size:8.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;background:var(--teal-soft);color:var(--teal);border-radius:999px;padding:2px 6px;white-space:nowrap}
+
+/* roadmap */
+.roadmap{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
+.roadmap li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line)}
+.roadmap li:last-child{border-bottom:0}
+.step{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--panel-2);color:var(--muted);font-size:10.5px;font-weight:800}
+.roadmap b{display:block;font-size:12.5px;color:var(--text)}
+.roadmap small{display:block;font-size:10.5px;color:var(--muted);margin-top:1px}
+.roadmap em{font-style:normal;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);padding-top:4px}
+.roadmap li.done .step{background:var(--ok-soft);color:var(--ok)}
+.roadmap li.done em{color:var(--ok)}
+.roadmap li.current .step{background:var(--yellow);color:#172033;box-shadow:0 0 0 3px var(--yellow-soft)}
+.roadmap li.current em{color:#7a5a00}
+.roadmap li.current b{color:var(--navy)}
+
+/* games */
+.game-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.game-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--panel-2);color:var(--text);text-align:left;cursor:default}
+.game-icon{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--panel);color:var(--teal);font-size:15px;border:1px solid var(--line);margin-bottom:2px}
+.game-card b{font-size:11.5px;line-height:1.3}
+.game-card small{font-size:10px;color:var(--muted);line-height:1.45}
+.game-card em{font-style:normal;font-size:8.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--warn);background:var(--warn-soft);border-radius:999px;padding:2px 6px;margin-top:4px}
+.ice-prompt{min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:16px;border:1px solid #d8e7e4;border-radius:12px;background:linear-gradient(135deg,#effaf7,#f8fbfa)}
+.ice-cat{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--teal)}
+.ice-prompt p{margin:0;font-size:16px;line-height:1.5;color:var(--navy);font-weight:600}
+.ice-actions{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.ice-btn{background:var(--teal);color:#fff;border:0;border-radius:9px;padding:9px 13px;font-size:11.5px;font-weight:700;cursor:pointer;transition:background .12s}
+.ice-btn:hover{background:#0b5f58}
+.ice-count{font-size:10px;color:var(--muted);margin-left:auto}
+.games-anchor{scroll-margin-top:80px}
+
+/* status & quick */
+.checklist{display:flex;flex-direction:column;gap:9px}
+.check{display:flex;align-items:flex-start;gap:9px;font-size:11.5px;color:var(--text)}
+.check .tick{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:var(--ok-soft);color:var(--ok);font-size:10px;font-weight:800;flex:0 0 auto}
+.check.pending .tick{background:var(--warn-soft);color:var(--warn)}
+.check small{display:block;font-size:10px;color:var(--muted);margin-top:1px}
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.quick-grid button{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--panel-2);color:var(--text);text-align:left;cursor:pointer;transition:border-color .12s,background .12s}
+.quick-grid button:hover{border-color:var(--teal);background:var(--teal-soft)}
+.quick-grid button span{font-size:16px;color:var(--teal)}
+.quick-grid button b{font-size:11.5px;font-weight:700}
+.quick-grid button small{font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.note{margin-top:13px;padding:10px 11px;border-radius:9px;background:var(--yellow-soft);color:#6b5200;font-size:10.5px;line-height:1.55}
+.page-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;padding:14px 2px 0;border-top:1px solid var(--line);font-size:10.5px;color:var(--muted)}
+.page-foot a{color:var(--teal);font-weight:700}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:24px;z-index:200;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#172033;color:#fff;font-size:12px;padding:10px 15px;border-radius:9px;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:opacity .18s,transform .18s;max-width:min(92vw,460px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1040px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-2{grid-template-columns:1fr}
+  .org-row.coords{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .app{display:block}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:min(286px,88vw);transform:translateX(-105%);transition:transform .2s ease;box-shadow:0 20px 60px rgba(0,0,0,.28)}
+  .sidebar.open{transform:none}
+  .menu-btn{display:block}
+  .content{padding:20px 16px 34px}
+  .topbar{padding:10px 16px}
+  .user-copy{display:none}
+  .hero{padding:22px;display:block}
+  .hero h1{font-size:24px}
+  .hero-chip{display:none}
+  .env{display:none}
+  .crumb span{display:none}
+  .crumb i{display:none}
+  .batch-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .stats{grid-template-columns:1fr}
+  .org-row.coords{grid-template-columns:1fr}
+  .quick-grid{grid-template-columns:1fr}
+  .game-grid{grid-template-columns:1fr}
+  .top-actions .icon-btn{display:none}
+  .page-foot{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <img src="assets/logo.png" alt="Jasa Marga">
+      <div class="brand-copy"><b>Jetro Hub</b><span>Pengenalan Angkatan</span></div>
+      <span class="jh-mark">JH</span>
+    </div>
+    <div class="nav-label">Workspace</div>
+    <nav class="nav" id="nav" aria-label="Navigasi Jetro Hub">
+      <button class="nav-item active" type="button" data-page="dashboard"><span class="ico">⌂</span><span>Dashboard</span></button>
+      <button class="nav-item" type="button" data-soon="Angkatan"><span class="ico">▤</span><span>Angkatan</span><span class="soon">Soon</span></button>
+      <button class="nav-item" type="button" data-soon="Struktur organisasi"><span class="ico">⌘</span><span>Struktur Organisasi</span><span class="soon">Soon</span></button>
+      <button class="nav-item" type="button" data-goto="gamesSection"><span class="ico">✦</span><span>Games</span><span class="soon">Preview</span></button>
+      <button class="nav-item" type="button" data-soon="Peserta"><span class="ico">◉</span><span>Peserta</span><span class="soon">Soon</span></button>
+      <button class="nav-item" type="button" data-soon="Agenda"><span class="ico">▦</span><span>Agenda</span><span class="soon">Soon</span></button>
+      <button class="nav-item" type="button" data-soon="Arsip"><span class="ico">▣</span><span>Arsip</span><span class="soon">Soon</span></button>
+      <button class="nav-item" type="button" data-soon="Pengaturan"><span class="ico">⚙</span><span>Pengaturan</span><span class="soon">Soon</span></button>
+    </nav>
+    <div class="side-card">
+      <div class="side-card-title">Scaffold phase</div>
+      <p>Dashboard dulu. Halaman per angkatan dan struktur penuh menyusul.</p>
+      <div class="phase"><span class="dot done"></span> Foundation</div>
+      <div class="phase"><span class="dot done"></span> App switcher</div>
+      <div class="phase"><span class="dot current"></span> Dashboard angkatan</div>
+      <div class="phase"><span class="dot"></span> Halaman per angkatan</div>
+      <div class="phase"><span class="dot"></span> Struktur organisasi</div>
+    </div>
+    <div class="side-foot">
+      <a class="switch-link" href="index.html?apps=1">← Pilih aplikasi</a>
+      <div>Jetro Hub v0.1 · tanpa password</div>
+      <div>Scaffold pengenalan angkatan · 2026</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+      <div class="crumb"><span>Jetro Hub</span><i>/</i><b>Dashboard</b></div>
+      <div class="top-actions">
+        <span class="env" id="envBatch">Scaffold · Batch 2</span>
+        <button class="icon-btn" type="button" data-soon="Notifikasi" aria-label="Notifikasi">🔔</button>
+        <div class="user">
+          <span class="avatar">JH</span>
+          <span class="user-copy"><b>Jetro Admin</b><small>Scaffold user</small></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Jetro Hub · Pengenalan Angkatan</div>
+          <h1>Pengenalan Angkatan</h1>
+          <p>Profil tiap angkatan Jetroadster: peserta, pengurus, struktur organisasi lengkap, agenda pengenalan, dan rencana games lintas angkatan. Pilih angkatan untuk melihat konteksnya.</p>
+          <div class="hero-meta">Batch aktif: <b id="heroBatch">Batch 2 · 2026</b> <span id="heroStatus">· Aktif</span></div>
+        </div>
+        <div class="hero-chip"><span>Scaffold</span><b>v0.1</b></div>
+      </section>
+
+      <section class="batch-section" aria-labelledby="batchTitle">
+        <div class="section-head">
+          <div><div class="eyebrow">Pilih angkatan</div><h2 id="batchTitle">Angkatan Jetroadster</h2></div>
+          <div class="small">Klik kartu untuk mengganti konteks dashboard.</div>
+        </div>
+        <div class="batch-grid">
+          <button class="batch-card" type="button" data-batch="1">
+            <span class="year">2025</span><h3>Batch 1</h3><p>Angkatan sebelumnya</p>
+            <span class="batch-meta"><span class="count">74 peserta</span> · 6 bidang <span class="status">Alumni</span></span>
+          </button>
+          <button class="batch-card active" type="button" data-batch="2">
+            <span class="year">2026</span><h3>Batch 2</h3><p>Angkatan berjalan</p>
+            <span class="batch-meta"><span class="count">87 peserta</span> · 6 bidang <span class="status">Aktif</span></span>
+          </button>
+          <button class="batch-card" type="button" data-batch="3">
+            <span class="year">2027</span><h3>Batch 3</h3><p>Angkatan persiapan</p>
+            <span class="batch-meta"><span class="count">45 calon</span> · 6 bidang <span class="status">Persiapan</span></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Ringkasan angkatan">
+        <article class="stat">
+          <div class="stat-top"><span>Peserta</span><span class="stat-icon">◉</span></div>
+          <b id="statPeserta">87</b><small id="statPesertaNote">Batch 2 · data contoh</small><i class="trend" id="statPesertaTrend">Angkatan aktif</i>
+        </article>
+        <article class="stat">
+          <div class="stat-top"><span>Bidang</span><span class="stat-icon">▦</span></div>
+          <b id="statBidang">6</b><small>Bidang angkatan</small><i class="trend">Struktur lengkap</i>
+        </article>
+        <article class="stat">
+          <div class="stat-top"><span>Pengurus inti</span><span class="stat-icon">⌘</span></div>
+          <b id="statPengurus">10</b><small>Ketua sampai koordinator</small><i class="trend">Struktur contoh</i>
+        </article>
+        <article class="stat">
+          <div class="stat-top"><span>Progress</span><span class="stat-icon">↗</span></div>
+          <b id="statProgress">62%</b><small id="statProgressNote">Pengenalan angkatan</small>
+          <div class="progress" style="margin-top:8px"><i id="progressBar" style="width:62%"></i></div>
+        </article>
+      </section>
+
+      <section class="grid-2">
+        <article class="card org-card">
+          <div class="card-head">
+            <div><div class="eyebrow">Struktur organisasi</div><h2>Struktur Organisasi <span id="orgBatch">Batch 2</span></h2></div>
+            <span class="pill">Contoh struktur lengkap</span>
+          </div>
+          <p class="card-note">Susunan pengurus inti dan koordinator bidang. Nama pengurus masih placeholder sampai data angkatan diisi.</p>
+          <div class="org-chart">
+            <div class="org-group">
+              <div class="org-group-label">Pimpinan</div>
+              <div class="org-row">
+                <div class="org-node lead"><span class="org-avatar">KA</span><div><b>Ketua Angkatan</b><small>Nama menyusul</small></div></div>
+              </div>
+            </div>
+            <div class="org-connector"></div>
+            <div class="org-group">
+              <div class="org-group-label">Wakil</div>
+              <div class="org-row">
+                <div class="org-node core"><span class="org-avatar">WK</span><div><b>Wakil Ketua</b><small>Nama menyusul</small></div></div>
+              </div>
+            </div>
+            <div class="org-connector"></div>
+            <div class="org-group">
+              <div class="org-group-label">Sekretariat &amp; keuangan</div>
+              <div class="org-row">
+                <div class="org-node core"><span class="org-avatar">SK</span><div><b>Sekretaris</b><small>Nama menyusul</small></div></div>
+                <div class="org-node core"><span class="org-avatar">BD</span><div><b>Bendahara</b><small>Nama menyusul</small></div></div>
+              </div>
+            </div>
+            <div class="org-connector"></div>
+            <div class="org-group">
+              <div class="org-group-label">Koordinator bidang</div>
+              <div class="org-row coords">
+                <div class="org-node coord"><span class="org-avatar">AM</span><div><b>Akademik &amp; Materi</b><small>Koordinator · nama menyusul</small></div></div>
+                <div class="org-node coord"><span class="org-avatar">EK</span><div><b>Event &amp; Kegiatan</b><small>Koordinator · nama menyusul</small></div></div>
+                <div class="org-node coord"><span class="org-avatar">MK</span><div><b>Media &amp; Komunikasi</b><small>Koordinator · nama menyusul</small></div></div>
+                <div class="org-node coord"><span class="org-avatar">SR</span><div><b>Sosial &amp; Relasi</b><small>Koordinator · nama menyusul</small></div></div>
+                <div class="org-node coord"><span class="org-avatar">LO</span><div><b>Logistik &amp; Operasional</b><small>Koordinator · nama menyusul</small></div></div>
+                <div class="org-node coord"><span class="org-avatar">DA</span><div><b>Dokumentasi &amp; Arsip</b><small>Koordinator · nama menyusul</small></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="org-note">10 pengurus inti · 6 bidang · struktur dapat berubah per angkatan</div>
+        </article>
+      </section>
+
+      <section class="grid-2 games-anchor" id="gamesSection">
+        <article class="card">
+          <div class="card-head">
+            <div><div class="eyebrow">Games</div><h2>Games perkenalan</h2></div>
+            <span class="pill">Scaffold · belum aktif</span>
+          </div>
+          <p class="card-note">Rencana game untuk saling mengenal lintas angkatan dan organisasi. Belum ada gameplay — hanya kartu rencana.</p>
+          <div class="game-grid">
+            <div class="game-card"><span class="game-icon">▦</span><b>Bingo Perkenalan</b><small>Cari orang dengan kriteria unik di kartu.</small><em>Segera</em></div>
+            <div class="game-card"><span class="game-icon">◈</span><b>Tebak Angkatan</b><small>Tebak asal angkatan dari petunjuk singkat.</small><em>Segera</em></div>
+            <div class="game-card"><span class="game-icon">⌘</span><b>Siapa Pengurusnya?</b><small>Cocokkan pengurus dengan bidangnya.</small><em>Segera</em></div>
+            <div class="game-card"><span class="game-icon">↗</span><b>Cross-Batch Trivia</b><small>Kuis ringan lintas angkatan dan organisasi.</small><em>Segera</em></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-head">
+            <div><div class="eyebrow">Preview</div><h2>Ice-breaker</h2></div>
+            <span class="pill">Belum bisa dimainkan</span>
+          </div>
+          <div class="ice-prompt">
+            <span class="ice-cat">Cross-angkatan</span>
+            <p>Cari satu orang dari angkatan lain dan tanyakan hal yang paling dia banggakan dari angkatannya.</p>
+          </div>
+          <div class="ice-actions">
+            <button class="ice-btn" type="button" disabled style="opacity:.55;cursor:not-allowed">Putar pertanyaan</button>
+            <span class="ice-count">Preview · scaffold UI</span>
+          </div>
+          <p class="card-note" style="margin:10px 0 0">Nanti game ini bisa dipakai untuk sesi perkenalan antar angkatan dan lintas bidang.</p>
+        </article>
+      </section>
+
+      <section class="grid-2">
+        <article class="card">
+          <div class="card-head">
+            <div><div class="eyebrow">Bidang</div><h2>Bidang &amp; anggota</h2></div>
+            <span class="pill">Contoh data</span>
+          </div>
+          <div class="bidang-list">
+            <div class="bidang-row"><span class="bdot"></span><div><b>Akademik &amp; Materi</b><small>Koordinator menyusul</small></div><span class="num">14 <span>anggota</span></span></div>
+            <div class="bidang-row"><span class="bdot"></span><div><b>Event &amp; Kegiatan</b><small>Koordinator menyusul</small></div><span class="num">15 <span>anggota</span></span></div>
+            <div class="bidang-row"><span class="bdot"></span><div><b>Media &amp; Komunikasi</b><small>Koordinator menyusul</small></div><span class="num">12 <span>anggota</span></span></div>
+            <div class="bidang-row"><span class="bdot"></span><div><b>Sosial &amp; Relasi</b><small>Koordinator menyusul</small></div><span class="num">10 <span>anggota</span></span></div>
+            <div class="bidang-row"><span class="bdot"></span><div><b>Logistik &amp; Operasional</b><small>Koordinator menyusul</small></div><span class="num">17 <span>anggota</span></span></div>
+            <div class="bidang-row"><span class="bdot"></span><div><b>Dokumentasi &amp; Arsip</b><small>Koordinator menyusul</small></div><span class="num">9 <span>anggota</span></span></div>
+          </div>
+          <div class="org-note">77 anggota bidang + 10 pengurus inti = 87 peserta</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div><div class="eyebrow">Agenda</div><h2>Agenda pengenalan</h2></div>
+            <span class="pill" id="agendaPill">Batch 2</span>
+          </div>
+          <div class="agenda-list" id="agendaList"></div>
+        </article>
+      </section>
+
+      <section class="grid-2">
+        <article class="card">
+          <div class="card-head">
+            <div><div class="eyebrow">Build plan</div><h2>Roadmap scaffold</h2></div>
+            <span class="pill current">3 / 6</span>
+          </div>
+          <ol class="roadmap">
+            <li class="done"><span class="step">1</span><div><b>Foundation</b><small>Shell, brand, navigasi, responsive</small></div><em>Selesai</em></li>
+            <li class="done"><span class="step">2</span><div><b>App switcher</b><small>Pemilih JM Knowledge Hub / Jetro Hub</small></div><em>Selesai</em></li>
+            <li class="current"><span class="step">3</span><div><b>Dashboard angkatan</b><small>Batch picker, ringkasan, struktur preview</small></div><em>Sekarang</em></li>
+            <li><span class="step">4</span><div><b>Halaman per angkatan</b><small>Profil, peserta, pengurus, agenda</small></div><em>Next</em></li>
+            <li><span class="step">5</span><div><b>Struktur organisasi full</b><small>Editor bagan dan data pengurus</small></div><em>Next</em></li>
+            <li><span class="step">6</span><div><b>Data nyata &amp; launch</b><small>Auth, database, dan hardening</small></div><em>Next</em></li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div><div class="eyebrow">Scaffold status</div><h2>Status data</h2></div>
+            <span class="pill">Placeholder</span>
+          </div>
+          <div class="checklist">
+            <div class="check"><span class="tick">✓</span><div>Data angkatan contoh<small>3 angkatan: 2025, 2026, 2027</small></div></div>
+            <div class="check pending"><span class="tick">!</span><div>Peserta belum terhubung<small>Menunggu sumber data angkatan</small></div></div>
+            <div class="check pending"><span class="tick">!</span><div>Struktur masih placeholder<small>Nama pengurus belum diisi</small></div></div>
+            <div class="check pending"><span class="tick">!</span><div>Auth belum aktif<small>JH sengaja tanpa password untuk sekarang</small></div></div>
+          </div>
+          <div class="quick-grid" style="margin-top:14px">
+            <button type="button" data-soon="Tambah angkatan"><span>▤</span><b>Tambah angkatan</b><small>Segera</small></button>
+            <button type="button" data-soon="Atur struktur"><span>⌘</span><b>Atur struktur</b><small>Segera</small></button>
+            <button type="button" data-soon="Tambah peserta"><span>◉</span><b>Tambah peserta</b><small>Segera</small></button>
+            <button type="button" data-soon="Buat agenda"><span>▦</span><b>Buat agenda</b><small>Segera</small></button>
+          </div>
+          <div class="note">Scaffold ini fokus pada dashboard dan pemilih angkatan. Halaman detail angkatan, editor struktur, dan data peserta dibuat pada tahap berikutnya.</div>
+        </article>
+      </section>
+
+      <footer class="page-foot">
+        <span>Jetro Hub · pengenalan angkatan · scaffold tanpa password</span>
+        <a href="index.html?apps=1">Kembali ke pemilih aplikasi</a>
+      </footer>
+    </main>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  const $=(s,r=document)=>r.querySelector(s);
+  const batches={
+    1:{name:"Batch 1",year:"2025",status:"Alumni",peserta:74,bidang:6,pengurus:10,progress:100,
+       agenda:[
+         {d:"12",m:"Jan",title:"Kick-off angkatan",meta:"Perkenalan & pembagian bidang",tag:"Selesai"},
+         {d:"26",m:"Jan",title:"Company visit",meta:"Kunjungan unit bisnis",tag:"Selesai"},
+         {d:"06",m:"Feb",title:"Closing & refleksi",meta:"Evaluasi dan arsip angkatan",tag:"Selesai"}
+       ]},
+    2:{name:"Batch 2",year:"2026",status:"Aktif",peserta:87,bidang:6,pengurus:10,progress:62,
+       agenda:[
+         {d:"12",m:"Jan",title:"Kick-off & perkenalan",meta:"Pembukaan angkatan dan struktur",tag:"Selesai"},
+         {d:"26",m:"Jan",title:"Company visit",meta:"Kunjungan unit bisnis",tag:"Mendatang"},
+         {d:"06",m:"Feb",title:"Closing & refleksi",meta:"Evaluasi dan arsip angkatan",tag:"Mendatang"}
+       ]},
+    3:{name:"Batch 3",year:"2027",status:"Persiapan",peserta:45,bidang:6,pengurus:8,progress:12,
+       agenda:[
+         {d:"18",m:"Nov",title:"Rekrutmen peserta",meta:"Seleksi calon anggota",tag:"Persiapan"},
+         {d:"09",m:"Des",title:"Pembentukan pengurus",meta:"Penyusunan struktur angkatan",tag:"Persiapan"},
+         {d:"20",m:"Jan",title:"Kick-off angkatan",meta:"Target pembukaan angkatan",tag:"Rencana"}
+       ]}
+  };
+
+  function renderAgenda(batch){
+    const wrap=$("#agendaList");
+    if(!wrap)return;
+    wrap.innerHTML=batch.agenda.map(item=>`<div class="agenda-item"><div class="agenda-date"><b>${item.d}</b><small>${item.m}</small></div><div class="agenda-title"><b>${item.title}</b><small>${item.meta}</small></div><span class="tag">${item.tag}</span></div>`).join("");
+  }
+
+  function setBatch(id){
+    const b=batches[id];
+    if(!b)return;
+    document.querySelectorAll(".batch-card").forEach(card=>{
+      const on=Number(card.dataset.batch)===id;
+      card.classList.toggle("active",on);
+      card.setAttribute("aria-pressed",String(on));
+    });
+    const set=(sel,val)=>{const el=$(sel);if(el)el.textContent=val};
+    set("#heroBatch",`${b.name} · ${b.year}`);
+    set("#heroStatus","· "+b.status);
+    set("#envBatch",`Scaffold · ${b.name}`);
+    set("#statPeserta",String(b.peserta));
+    set("#statPesertaNote",`${b.name} · data contoh`);
+    set("#statPesertaTrend",b.status==="Aktif"?"Angkatan aktif":b.status);
+    set("#statBidang",String(b.bidang));
+    set("#statPengurus",String(b.pengurus));
+    set("#statProgress",b.progress+"%");
+    set("#statProgressNote",`${b.name} · pengenalan angkatan`);
+    set("#orgBatch",b.name);
+    set("#agendaPill",b.name);
+    const bar=$("#progressBar");if(bar)bar.style.width=b.progress+"%";
+    renderAgenda(b);
+  }
+
+  document.querySelectorAll(".batch-card").forEach(card=>{
+    card.addEventListener("click",()=>{
+      const id=Number(card.dataset.batch);
+      setBatch(id);
+      const b=batches[id];
+      toast(`${b.name} · ${b.year} dipilih.`);
+      if(id!==2)toast(`${b.name} masih data contoh; Batch 2 adalah angkatan aktif.`);
+    });
+  });
+
+  const sidebar=$("#sidebar"),menu=$("#menuBtn");
+  let toastTimer=null;
+  function toast(msg){
+    const t=$("#toast");if(!t)return;
+    t.textContent=msg;t.classList.add("show");
+    clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600);
+  }
+  menu?.addEventListener("click",()=>{
+    const open=!sidebar.classList.contains("open");
+    sidebar.classList.toggle("open",open);
+    menu.setAttribute("aria-expanded",String(open));
+  });
+  document.addEventListener("click",e=>{
+    const go=e.target.closest("[data-goto]");
+    if(go){
+      document.getElementById(go.dataset.goto)?.scrollIntoView({behavior:"smooth",block:"start"});
+      sidebar.classList.remove("open");menu?.setAttribute("aria-expanded","false");
+      return;
+    }
+    const soon=e.target.closest("[data-soon]");
+    if(soon){toast(soon.dataset.soon+" akan dibangun setelah dashboard ini.");return}
+    if(!e.target.closest("#sidebar")&&!e.target.closest("#menuBtn")){
+      sidebar.classList.remove("open");menu?.setAttribute("aria-expanded","false");
+    }
+  });
+
+  setBatch(2);
+})();
+</script>
+</body>
+</html>

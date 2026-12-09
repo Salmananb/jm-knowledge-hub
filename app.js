@@ -2475,12 +2475,25 @@ function passOK(){
   }catch(e){return false}
 }
 function isPublicCertRoute(){return /^#\/(verify|certificate)(\/|$)/.test(location.hash)}
+function showAppPicker(){
+  const p=$("#appPicker"),f=$("#lockForm");
+  if(p)p.hidden=false;
+  if(f)f.hidden=true;
+}
+function showLockForm(){
+  const p=$("#appPicker"),f=$("#lockForm");
+  if(p)p.hidden=true;
+  if(f)f.hidden=false;
+  const i=$("#lockInput");if(i){i.value="";setTimeout(()=>i.focus(),40)}
+}
 function lockApp(){
   document.body.classList.add("locked");
   try{localStorage.removeItem("jmhub.unlocked");localStorage.removeItem("jmhub.unlocked_at")}catch(e){}
-  const i=$("#lockInput");if(i){i.value="";i.focus()}
+  showAppPicker();
+  const b=$("#chooseKnowledge");if(b)setTimeout(()=>b.focus(),40);
 }
 function showLockAuth(msg){
+  showLockForm();
   const m=$("#lockAuthMsg");if(m)m.textContent=msg||"";
   const em=$("#lockEmail");if(em&&!em.value)em.value=authEmail();
   const e=$("#lockEmail");if(e)setTimeout(()=>e.focus(),30);
@@ -2500,6 +2513,13 @@ async function tryUnlock(e){
     }
     else{err.textContent="Kata kunci salah.";input.select()}
   }catch(x){err.textContent="Browser ini tidak mendukung verifikasi kata kunci."}
+}
+async function enterKnowledge(){
+  if(!passOK()){showLockForm();return}
+  document.body.classList.remove("locked");
+  try{await sbPull(false)}catch(e){}
+  startTracking();
+  route();
 }
 async function lockSendMagic(){
   const email=$("#lockEmail")?.value.trim(),msg=$("#lockAuthMsg");
@@ -2530,10 +2550,14 @@ async function lockLogin(){
 }
 async function init(){
   const publicRoute=isPublicCertRoute();
-  if(passOK()||publicRoute)document.body.classList.remove("locked");else document.body.classList.add("locked");
+  const forceChooser=new URLSearchParams(location.search).get("apps")==="1";
+  if((passOK()&&!forceChooser)||publicRoute)document.body.classList.remove("locked");
+  else{document.body.classList.add("locked");showAppPicker()}
   $("#lockForm")?.addEventListener("submit",tryUnlock);
   $("#lockMagic")?.addEventListener("click",lockSendMagic);
   $("#lockLogin")?.addEventListener("click",lockLogin);
+  $("#chooseKnowledge")?.addEventListener("click",enterKnowledge);
+  $("#lockBack")?.addEventListener("click",showAppPicker);
   $("#lockBtn")?.addEventListener("click",lockApp);
   initTerms();applyTheme();applyEditMode();updateSavePill();updateSyncPill();
   const countEl=$('#nav button[data-nav="sessions"] .count');if(countEl)countEl.textContent=sessions().length;
@@ -2553,7 +2577,7 @@ async function init(){
   const su=state.data.meta.supabase||{};
   if((!state.remote.cfg.url||!state.remote.cfg.key)&&su.url&&su.key)state.remote.cfg={url:su.url,key:su.key};
   await authInit();
-  if(passOK()){
+  if(passOK()&&!forceChooser){
     document.body.classList.remove("locked");
     await sbPull(false);
     startTracking();
@@ -2562,6 +2586,7 @@ async function init(){
     document.body.classList.remove("locked");
   }else{
     document.body.classList.add("locked");
+    showAppPicker();
     if(state.authError)showLockAuth(state.authError+" Silakan kirim magic link baru.");
   }
   startRemote();
