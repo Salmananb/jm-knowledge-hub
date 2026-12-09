@@ -842,7 +842,21 @@ function certificateSheet(c){
       <div class="cert-meta"><span>Nilai akhir</span><strong>${score}</strong><span>/ 100</span></div>
     </div>
     <div class="cert-bottom">
-      <div class="cert-seal">JASA MARGA<span>★</span>KNOWLEDGE HUB<br>OFFICIAL CERTIFICATE</div>
+      <div class="cert-seal" aria-label="Official Jasa Marga Knowledge Hub seal">
+        <svg viewBox="0 0 160 160" role="img" aria-hidden="true">
+          <defs>
+            <path id="sealTopArc" d="M 18 80 A 62 62 0 0 1 142 80"/>
+            <path id="sealBottomArc" d="M 18 80 A 62 62 0 0 0 142 80"/>
+            <path id="sealInnerArc" d="M 30 80 A 50 50 0 0 0 130 80"/>
+          </defs>
+          <circle cx="80" cy="80" r="76" fill="#fff9e7" stroke="#c8a24a" stroke-width="2"/>
+          <circle cx="80" cy="80" r="68" fill="none" stroke="#d9c48b" stroke-width="1"/>
+          <text fill="#0b2a5b" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1"><textPath href="#sealTopArc" startOffset="50%" text-anchor="middle">JASA MARGA</textPath></text>
+          <text fill="#0b2a5b" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" letter-spacing="1"><textPath href="#sealBottomArc" startOffset="50%" text-anchor="middle">KNOWLEDGE HUB</textPath></text>
+          <text fill="#0b2a5b" font-family="Arial,sans-serif" font-size="8.5" font-weight="700" letter-spacing=".8"><textPath href="#sealInnerArc" startOffset="50%" text-anchor="middle">OFFICIAL CERTIFICATE</textPath></text>
+          <text x="80" y="89" text-anchor="middle" font-size="26" fill="#0b2a5b">★</text>
+        </svg>
+      </div>
       <div class="cert-qr"><div id="certQr" data-code="${esc(code)}"></div><div>Pindai untuk verifikasi</div><b>${esc(certVerifyUrl(code))}</b></div>
     </div>
     <div class="cert-footer">Diterbitkan secara elektronik oleh Jasa Marga Knowledge Hub — kontribusi dari IT JMK Jetro 2026 Batch 2. Keaslian dapat diverifikasi melalui nomor sertifikat dan QR code. Sertifikat ini merupakan bukti kelulusan ujian internal, bukan pengganti dokumen resmi perusahaan.</div>
