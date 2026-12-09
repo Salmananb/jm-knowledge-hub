@@ -1798,12 +1798,22 @@ function afterMap(refit){
        ${n.hasKids?`<g class="caret-wrap" data-toggle="${esc(n.id)}" transform="translate(${w-16},${h/2})"><circle class="caret" r="9"></circle><text class="caret-t" x="0" y="4" text-anchor="middle">${n.children&&n.children.length?"−":"+"}</text></g>`:""}
      </g>`
    }).join("");
-  $("#mapCanvas").onwheel=e=>{e.preventDefault();const z=state.map.zoom*(e.deltaY>0?0.9:1.1);zoomMap(Math.max(.3,Math.min(2.2,z)),e.offsetX,e.offsetY)};
-  let drag=null;
-  $("#mapCanvas").onpointerdown=e=>{if(e.target.closest("[data-toggle]"))return;drag={x:e.clientX,y:e.clientY,px:state.map.px,py:state.map.py};$("#mapCanvas").classList.add("grabbing");e.currentTarget.setPointerCapture(e.pointerId)};
-  $("#mapCanvas").onpointermove=e=>{if(!drag)return;state.map.px=drag.px+(e.clientX-drag.x);state.map.py=drag.py+(e.clientY-drag.y);applyMapTransform()};
-  $("#mapCanvas").onpointerup=()=>{drag=null;$("#mapCanvas").classList.remove("grabbing")};
-  $("#mapViewport").onclick=e=>{
+  const canvas=$("#mapCanvas");
+  canvas.onwheel=e=>{e.preventDefault();const r=canvas.getBoundingClientRect();const z=state.map.zoom*(e.deltaY>0?0.9:1.1);zoomMap(Math.max(.3,Math.min(2.2,z)),e.clientX-r.left,e.clientY-r.top)};
+  // Pointer capture starts only after the pointer moves. Capturing on pointerdown would retarget
+  // the click to the canvas, so node clicks inside the viewport would never reach their handler.
+  let drag=null,moved=false;
+  canvas.onpointerdown=e=>{if(e.button!==0)return;drag={x:e.clientX,y:e.clientY,px:state.map.px,py:state.map.py,id:e.pointerId};moved=false};
+  canvas.onpointermove=e=>{
+    if(!drag)return;
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(!moved){if(Math.hypot(dx,dy)<5)return;moved=true;canvas.classList.add("grabbing");canvas.setPointerCapture(drag.id)}
+    state.map.px=drag.px+dx;state.map.py=drag.py+dy;applyMapTransform();
+  };
+  const endDrag=()=>{drag=null;canvas.classList.remove("grabbing")};
+  canvas.onpointerup=endDrag;canvas.onpointercancel=endDrag;
+  canvas.onclick=e=>{
+    if(moved)return;
     const tog=e.target.closest("[data-toggle]");
     if(tog){const id=tog.dataset.toggle;state.map.expanded[id]=!state.map.expanded[id];afterMap(false);return}
     const g=e.target.closest("[data-node]");if(!g)return;const n=MAP_NODES[g.dataset.node];if(!n)return;
@@ -1817,7 +1827,7 @@ function afterMap(refit){
       }else go("#/session/"+n.sid+"/"+n.tid);
     }
     else if(n.type==="subtopic")go("#/session/"+n.sid+"/"+n.tid);
-    else if(n.type==="day"){state.map.expanded[n.id]=state.map.expanded[n.id]===false;afterMap(false)}
+    else if(n.type==="day"){state.map.expanded[n.id]=!state.map.expanded[n.id];afterMap(false)}
     else if(n.type==="root"){state.map.expanded={};afterMap(true)}
   };
   if(refit||!state.map.fitted){
