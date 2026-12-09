@@ -16,9 +16,9 @@ Fokusnya: mengoptimalkan portofolio dan infrastruktur yang sudah ada, sekaligus 
 
 Arahnya:
 
-- Optimalkan aset dan infrastruktur jalan tol yang sudah beroperasi
+- Mengoptimalkan aset dan infrastruktur jalan tol yang sudah beroperasi
 - Meningkatkan kualitas pelayanan operasional dan pemeliharaan
-- Pahami kebutuhan, karakteristik, dan ekspektasi pengguna jalan
+- Memahami kebutuhan, karakteristik, dan ekspektasi pengguna jalan
 - Meningkatkan kualitas pengalaman pengguna melalui perbaikan layanan
 
 1.2 Jangka Menengah (2030–2034)
@@ -105,8 +105,8 @@ Kriteria produk pengumpulan tol:
 Kriteria pengelolaan pendapatan tol:
 
 - Zero Loss: memastikan seluruh pendapatan tol yang menjadi hak perusahaan terkumpul dan tercatat benar
-- Aman: jamin keamanan transaksi dan penerimaan pendapatan
-- Efisien: optimalkan pengumpulan dan pengelolaan pendapatan, biaya dan proses yang tidak perlu diminimal
+- Aman: menjamin keamanan transaksi dan penerimaan pendapatan
+- Efisien: mengoptimalkan pengumpulan dan pengelolaan pendapatan, biaya dan proses yang tidak perlu diminimal
 
 Dengan demikian, pengembangan sistem pengumpulan tol tidak hanya soal kecepatan, tetapi juga akurasi, keamanan, dan optimalisasi penerimaan.
 
@@ -161,7 +161,7 @@ Pembagian ini menunjukkan pemisahan antara fungsi manajemen dan pengawasan denga
 Siklusnya berkesinambungan:
 
 1. Perencanaan: mengidentifikasi kebutuhan pemeliharaan, menentukan prioritas pekerjaan, dan menyusun rencana kegiatan berdasarkan kondisi infrastruktur
-2. Pelaksanaan: jalankan kegiatan pemeliharaan dan preservasi sesuai rencana
+2. Pelaksanaan: menjalankan kegiatan pemeliharaan dan preservasi sesuai rencana
 3. Pengendalian: memantau pelaksanaan pekerjaan dan memastikan hasilnya sesuai standar serta target
 4. Pengelolaan Dukungan: mengelola kebutuhan pendukung, termasuk teknologi, sumber daya, peralatan, dan informasi
 

@@ -6547,7 +6547,7 @@
     {
      "id": "d3-3-t2",
      "title": "Jenis transaksi pembayaran ATA",
-     "content": "Tiga jenis yang dikelola:\n\n- Pembayaran: bayar langsung ke vendor atau pihak terkait atas barang maupun jasa yang sudah diberikan ke perusahaan\n- Uang Muka: memberikan sejumlah dana di awal ke pihak yang memerlukan, untuk mendukung pelaksanaan kegiatan atau pekerjaan tertentu. Pertanggungjawabannya menyusul setelah dana digunakan\n- Penggantian (Reimbursement): mengganti dana kepada karyawan atau pihak yang sebelumnya menggunakan dana pribadi untuk keperluan perusahaan, dengan dokumen pertanggungjawaban\n\nSemua ada mekanisme administrasi dan verifikasi yang harus dipenuhi sebelum pembayaran jalan.",
+     "content": "Tiga jenis yang dikelola:\n\n- Pembayaran: membayar langsung kepada vendor atau pihak terkait atas barang maupun jasa yang sudah diberikan ke perusahaan\n- Uang Muka: memberikan sejumlah dana di awal ke pihak yang memerlukan, untuk mendukung pelaksanaan kegiatan atau pekerjaan tertentu. Pertanggungjawabannya menyusul setelah dana digunakan\n- Penggantian (Reimbursement): mengganti dana kepada karyawan atau pihak yang sebelumnya menggunakan dana pribadi untuk keperluan perusahaan, dengan dokumen pertanggungjawaban\n\nSemua ada mekanisme administrasi dan verifikasi yang harus dipenuhi sebelum pembayaran jalan.",
      "blocks": [
       {
        "type": "p",
@@ -6556,7 +6556,7 @@
       {
        "type": "ul",
        "items": [
-        "Pembayaran: bayar langsung ke vendor atau pihak terkait atas barang maupun jasa yang sudah diberikan ke perusahaan",
+        "Pembayaran: membayar langsung kepada vendor atau pihak terkait atas barang maupun jasa yang sudah diberikan ke perusahaan",
         "Uang Muka: memberikan sejumlah dana di awal ke pihak yang memerlukan, untuk mendukung pelaksanaan kegiatan atau pekerjaan tertentu. Pertanggungjawabannya menyusul setelah dana digunakan",
         "Penggantian (Reimbursement): mengganti dana kepada karyawan atau pihak yang sebelumnya menggunakan dana pribadi untuk keperluan perusahaan, dengan dokumen pertanggungjawaban"
        ]
@@ -6607,7 +6607,7 @@
     {
      "id": "d3-3-t4",
      "title": "Alur verifikasi dokumen",
-     "content": "Sebelum transaksi diproses lebih lanjut, dokumen diverifikasi lebih dahulu:\n\n1. Unit Kerja Jasa Marga: siapin dan ajukan dokumen transaksi beserta kelengkapan pendukung\n2. Payable Department: memeriksa dokumen dan kelengkapan administrasi terkait kewajiban pembayaran\n3. Tax Department: memeriksa aspek perpajakan yang berkaitan dengan transaksi\n\nTujuannya: memastikan dokumen pendukung sesuai, kewajiban pembayaran dapat dipertanggungjawabkan, dan aspek pajak sudah dihitung sebelum transaksi diselesaikan.",
+     "content": "Sebelum transaksi diproses lebih lanjut, dokumen diverifikasi lebih dahulu:\n\n1. Unit Kerja Jasa Marga: menyiapkan dan mengajukan dokumen transaksi beserta kelengkapan pendukung\n2. Payable Department: memeriksa dokumen dan kelengkapan administrasi terkait kewajiban pembayaran\n3. Tax Department: memeriksa aspek perpajakan yang berkaitan dengan transaksi\n\nTujuannya: memastikan dokumen pendukung sesuai, kewajiban pembayaran dapat dipertanggungjawabkan, dan aspek pajak sudah dihitung sebelum transaksi diselesaikan.",
      "blocks": [
       {
        "type": "p",
@@ -6616,7 +6616,7 @@
       {
        "type": "ol",
        "items": [
-        "Unit Kerja Jasa Marga: siapin dan ajukan dokumen transaksi beserta kelengkapan pendukung",
+        "Unit Kerja Jasa Marga: menyiapkan dan mengajukan dokumen transaksi beserta kelengkapan pendukung",
         "Payable Department: memeriksa dokumen dan kelengkapan administrasi terkait kewajiban pembayaran",
         "Tax Department: memeriksa aspek perpajakan yang berkaitan dengan transaksi"
        ]
@@ -6695,7 +6695,7 @@
       {
        "id": "d3-3-t6-1",
        "title": "Revenue Control Department",
-       "content": "Salah satu ruang lingkup utamanya: mengelola penerimaan pendapatan jalan tol.\n\nProsesnya:\n\n1. Penerimaan Dana: terima dana hasil pendapatan transaksi jalan tol\n2. Pemeriksaan Rekening Koran: memeriksa mutasi rekening bank untuk mengetahui dana yang masuk\n3. Pemeriksaan SAP dan BK: memastikan data penerimaan sesuai dengan pencatatan di SAP dan BK\n4. Rekonsiliasi Bank Bulanan: mencocokkan catatan keuangan perusahaan dengan mutasi rekening bank tiap bulan\n\nTujuannya: memastikan seluruh penerimaan pendapatan tol tercatat benar dan sesuai dana yang benar-benar diterima. Rekonsiliasi juga membantu menemukan perbedaan antara catatan internal dan data transaksi perbankan.",
+       "content": "Salah satu ruang lingkup utamanya: mengelola penerimaan pendapatan jalan tol.\n\nProsesnya:\n\n1. Penerimaan Dana: menerima dana hasil pendapatan transaksi jalan tol\n2. Pemeriksaan Rekening Koran: memeriksa mutasi rekening bank untuk mengetahui dana yang masuk\n3. Pemeriksaan SAP dan BK: memastikan data penerimaan sesuai dengan pencatatan di SAP dan BK\n4. Rekonsiliasi Bank Bulanan: mencocokkan catatan keuangan perusahaan dengan mutasi rekening bank tiap bulan\n\nTujuannya: memastikan seluruh penerimaan pendapatan tol tercatat benar dan sesuai dana yang benar-benar diterima. Rekonsiliasi juga membantu menemukan perbedaan antara catatan internal dan data transaksi perbankan.",
        "blocks": [
         {
          "type": "p",
@@ -6708,7 +6708,7 @@
         {
          "type": "ol",
          "items": [
-          "Penerimaan Dana: terima dana hasil pendapatan transaksi jalan tol",
+          "Penerimaan Dana: menerima dana hasil pendapatan transaksi jalan tol",
           "Pemeriksaan Rekening Koran: memeriksa mutasi rekening bank untuk mengetahui dana yang masuk",
           "Pemeriksaan SAP dan BK: memastikan data penerimaan sesuai dengan pencatatan di SAP dan BK",
           "Rekonsiliasi Bank Bulanan: mencocokkan catatan keuangan perusahaan dengan mutasi rekening bank tiap bulan"
@@ -7146,7 +7146,7 @@
       {
        "id": "d3-4-t1-1",
        "title": "Jangka Pendek (2025–2029)",
-       "content": "\"Optimize Existing Portfolio, Engage and Better Understand Our Customer\"\n\nFokusnya: mengoptimalkan portofolio dan infrastruktur yang sudah ada, sekaligus meningkatkan keterlibatan dengan pengguna jalan.\n\nArahnya:\n\n- Optimalkan aset dan infrastruktur jalan tol yang sudah beroperasi\n- Meningkatkan kualitas pelayanan operasional dan pemeliharaan\n- Pahami kebutuhan, karakteristik, dan ekspektasi pengguna jalan\n- Meningkatkan kualitas pengalaman pengguna melalui perbaikan layanan",
+       "content": "\"Optimize Existing Portfolio, Engage and Better Understand Our Customer\"\n\nFokusnya: mengoptimalkan portofolio dan infrastruktur yang sudah ada, sekaligus meningkatkan keterlibatan dengan pengguna jalan.\n\nArahnya:\n\n- Mengoptimalkan aset dan infrastruktur jalan tol yang sudah beroperasi\n- Meningkatkan kualitas pelayanan operasional dan pemeliharaan\n- Memahami kebutuhan, karakteristik, dan ekspektasi pengguna jalan\n- Meningkatkan kualitas pengalaman pengguna melalui perbaikan layanan",
        "blocks": [
         {
          "type": "p",
@@ -7163,9 +7163,9 @@
         {
          "type": "ul",
          "items": [
-          "Optimalkan aset dan infrastruktur jalan tol yang sudah beroperasi",
+          "Mengoptimalkan aset dan infrastruktur jalan tol yang sudah beroperasi",
           "Meningkatkan kualitas pelayanan operasional dan pemeliharaan",
-          "Pahami kebutuhan, karakteristik, dan ekspektasi pengguna jalan",
+          "Memahami kebutuhan, karakteristik, dan ekspektasi pengguna jalan",
           "Meningkatkan kualitas pengalaman pengguna melalui perbaikan layanan"
          ]
         }
@@ -7375,7 +7375,7 @@
       {
        "id": "d3-4-t5-2",
        "title": "Sistem Pengumpulan Tol (SISPULTOL)",
-       "content": "SISPULTOL mendukung proses transaksi dan pengelolaan penerimaan tarif tol.\n\nKriteria produk pengumpulan tol:\n\n- Cepat: proses transaksi singkat, tidak hambat arus kendaraan\n- Akurat: identifikasi kendaraan dan pengenaan tarif sesuai ketentuan\n- Mudah dan Sederhana: sistemnya mudah digunakan pengguna dan tidak rumit\n\nKriteria pengelolaan pendapatan tol:\n\n- Zero Loss: memastikan seluruh pendapatan tol yang menjadi hak perusahaan terkumpul dan tercatat benar\n- Aman: jamin keamanan transaksi dan penerimaan pendapatan\n- Efisien: optimalkan pengumpulan dan pengelolaan pendapatan, biaya dan proses yang tidak perlu diminimal\n\nDengan demikian, pengembangan sistem pengumpulan tol tidak hanya soal kecepatan, tetapi juga akurasi, keamanan, dan optimalisasi penerimaan.",
+       "content": "SISPULTOL mendukung proses transaksi dan pengelolaan penerimaan tarif tol.\n\nKriteria produk pengumpulan tol:\n\n- Cepat: proses transaksi singkat, tidak hambat arus kendaraan\n- Akurat: identifikasi kendaraan dan pengenaan tarif sesuai ketentuan\n- Mudah dan Sederhana: sistemnya mudah digunakan pengguna dan tidak rumit\n\nKriteria pengelolaan pendapatan tol:\n\n- Zero Loss: memastikan seluruh pendapatan tol yang menjadi hak perusahaan terkumpul dan tercatat benar\n- Aman: menjamin keamanan transaksi dan penerimaan pendapatan\n- Efisien: mengoptimalkan pengumpulan dan pengelolaan pendapatan, biaya dan proses yang tidak perlu diminimal\n\nDengan demikian, pengembangan sistem pengumpulan tol tidak hanya soal kecepatan, tetapi juga akurasi, keamanan, dan optimalisasi penerimaan.",
        "blocks": [
         {
          "type": "p",
@@ -7401,8 +7401,8 @@
          "type": "ul",
          "items": [
           "Zero Loss: memastikan seluruh pendapatan tol yang menjadi hak perusahaan terkumpul dan tercatat benar",
-          "Aman: jamin keamanan transaksi dan penerimaan pendapatan",
-          "Efisien: optimalkan pengumpulan dan pengelolaan pendapatan, biaya dan proses yang tidak perlu diminimal"
+          "Aman: menjamin keamanan transaksi dan penerimaan pendapatan",
+          "Efisien: mengoptimalkan pengumpulan dan pengelolaan pendapatan, biaya dan proses yang tidak perlu diminimal"
          ]
         },
         {
@@ -7541,7 +7541,7 @@
     {
      "id": "d3-4-t8",
      "title": "Proses bisnis manajemen layanan pemeliharaan",
-     "content": "Siklusnya berkesinambungan:\n\n1. Perencanaan: mengidentifikasi kebutuhan pemeliharaan, menentukan prioritas pekerjaan, dan menyusun rencana kegiatan berdasarkan kondisi infrastruktur\n2. Pelaksanaan: jalankan kegiatan pemeliharaan dan preservasi sesuai rencana\n3. Pengendalian: memantau pelaksanaan pekerjaan dan memastikan hasilnya sesuai standar serta target\n4. Pengelolaan Dukungan: mengelola kebutuhan pendukung, termasuk teknologi, sumber daya, peralatan, dan informasi\n\nHasil evaluasi menjadi masukan untuk perencanaan berikutnya.\n\nDengan demikian, pengelolaan pemeliharaan bukan hanya kegiatan saat kerusakan terjadi, tetapi siklus berkelanjutan: Perencanaan -> Pelaksanaan -> Pengendalian -> Pengelolaan Dukungan -> evaluasi -> perencanaan lagi.",
+     "content": "Siklusnya berkesinambungan:\n\n1. Perencanaan: mengidentifikasi kebutuhan pemeliharaan, menentukan prioritas pekerjaan, dan menyusun rencana kegiatan berdasarkan kondisi infrastruktur\n2. Pelaksanaan: menjalankan kegiatan pemeliharaan dan preservasi sesuai rencana\n3. Pengendalian: memantau pelaksanaan pekerjaan dan memastikan hasilnya sesuai standar serta target\n4. Pengelolaan Dukungan: mengelola kebutuhan pendukung, termasuk teknologi, sumber daya, peralatan, dan informasi\n\nHasil evaluasi menjadi masukan untuk perencanaan berikutnya.\n\nDengan demikian, pengelolaan pemeliharaan bukan hanya kegiatan saat kerusakan terjadi, tetapi siklus berkelanjutan: Perencanaan -> Pelaksanaan -> Pengendalian -> Pengelolaan Dukungan -> evaluasi -> perencanaan lagi.",
      "blocks": [
       {
        "type": "p",
@@ -7551,7 +7551,7 @@
        "type": "ol",
        "items": [
         "Perencanaan: mengidentifikasi kebutuhan pemeliharaan, menentukan prioritas pekerjaan, dan menyusun rencana kegiatan berdasarkan kondisi infrastruktur",
-        "Pelaksanaan: jalankan kegiatan pemeliharaan dan preservasi sesuai rencana",
+        "Pelaksanaan: menjalankan kegiatan pemeliharaan dan preservasi sesuai rencana",
         "Pengendalian: memantau pelaksanaan pekerjaan dan memastikan hasilnya sesuai standar serta target",
         "Pengelolaan Dukungan: mengelola kebutuhan pendukung, termasuk teknologi, sumber daya, peralatan, dan informasi"
        ]
@@ -8077,7 +8077,7 @@
     {
      "id": "d3-5-t2",
      "title": "Jasa Marga Tollroad Command Center (JMTC)",
-     "content": "JMTC itu pusat informasi dan pengendalian lalu lintas yang terintegrasi.\n\nJulukannya:\n\n\"The Eye of Tollroad\"\n\nJulukan itu menggambarkan perannya sebagai pusat pemantauan kondisi jalan tol dari berbagai sumber informasi dan teknologi pengawasan.\n\nBeberapa fungsi utama:\n\n- Memantau kondisi lalu lintas melalui CCTV dan perangkat pendukung lain\n- Kumpulkan informasi dari berbagai sumber data operasional\n- Mengolah informasi untuk mengetahui kondisi aktual jalan tol\n- Mendukung pengambilan keputusan dan koordinasi penanganan gangguan\n- Menyediakan informasi yang dapat diteruskan kepada pengguna melalui berbagai kanal layanan\n\nDengan JMTC, informasi dari berbagai ruas tol dapat dikumpulkan dan dikelola lebih terintegrasi.",
+     "content": "JMTC itu pusat informasi dan pengendalian lalu lintas yang terintegrasi.\n\nJulukannya:\n\n\"The Eye of Tollroad\"\n\nJulukan itu menggambarkan perannya sebagai pusat pemantauan kondisi jalan tol dari berbagai sumber informasi dan teknologi pengawasan.\n\nBeberapa fungsi utama:\n\n- Memantau kondisi lalu lintas melalui CCTV dan perangkat pendukung lain\n- Mengumpulkan informasi dari berbagai sumber data operasional\n- Mengolah informasi untuk mengetahui kondisi aktual jalan tol\n- Mendukung pengambilan keputusan dan koordinasi penanganan gangguan\n- Menyediakan informasi yang dapat diteruskan kepada pengguna melalui berbagai kanal layanan\n\nDengan JMTC, informasi dari berbagai ruas tol dapat dikumpulkan dan dikelola lebih terintegrasi.",
      "blocks": [
       {
        "type": "p",
@@ -8103,7 +8103,7 @@
        "type": "ul",
        "items": [
         "Memantau kondisi lalu lintas melalui CCTV dan perangkat pendukung lain",
-        "Kumpulkan informasi dari berbagai sumber data operasional",
+        "Mengumpulkan informasi dari berbagai sumber data operasional",
         "Mengolah informasi untuk mengetahui kondisi aktual jalan tol",
         "Mendukung pengambilan keputusan dan koordinasi penanganan gangguan",
         "Menyediakan informasi yang dapat diteruskan kepada pengguna melalui berbagai kanal layanan"
@@ -8636,7 +8636,7 @@
     {
      "id": "d3-6-t3",
      "title": "Layanan JMTM",
-     "content": "Beberapa layanan utama:\n\n- Preservasi jalan tol: menjaga kondisi jalan dan aset infrastruktur agar tetap memenuhi standar pelayanan\n- Survei jalan: memeriksa dan mengumpulkan data kondisi jalan untuk dasar evaluasi serta perencanaan pekerjaan\n- Inspeksi aset: memantau kondisi aset tol, termasuk jalan, jembatan, dan fasilitas pendukung\n- Pemeliharaan infrastruktur: mengerjakan perawatan dan perbaikan berdasarkan kondisi serta kebutuhan aset\n- Pekerjaan konstruksi: jalankan pekerjaan preservasi maupun proyek infrastruktur sesuai kontrak dan kebutuhan perusahaan",
+     "content": "Beberapa layanan utama:\n\n- Preservasi jalan tol: menjaga kondisi jalan dan aset infrastruktur agar tetap memenuhi standar pelayanan\n- Survei jalan: memeriksa dan mengumpulkan data kondisi jalan untuk dasar evaluasi serta perencanaan pekerjaan\n- Inspeksi aset: memantau kondisi aset tol, termasuk jalan, jembatan, dan fasilitas pendukung\n- Pemeliharaan infrastruktur: mengerjakan perawatan dan perbaikan berdasarkan kondisi serta kebutuhan aset\n- Pekerjaan konstruksi: menjalankan pekerjaan preservasi maupun proyek infrastruktur sesuai kontrak dan kebutuhan perusahaan",
      "blocks": [
       {
        "type": "p",
@@ -8649,7 +8649,7 @@
         "Survei jalan: memeriksa dan mengumpulkan data kondisi jalan untuk dasar evaluasi serta perencanaan pekerjaan",
         "Inspeksi aset: memantau kondisi aset tol, termasuk jalan, jembatan, dan fasilitas pendukung",
         "Pemeliharaan infrastruktur: mengerjakan perawatan dan perbaikan berdasarkan kondisi serta kebutuhan aset",
-        "Pekerjaan konstruksi: jalankan pekerjaan preservasi maupun proyek infrastruktur sesuai kontrak dan kebutuhan perusahaan"
+        "Pekerjaan konstruksi: menjalankan pekerjaan preservasi maupun proyek infrastruktur sesuai kontrak dan kebutuhan perusahaan"
        ]
       }
      ],
@@ -8745,7 +8745,7 @@
     {
      "id": "d3-6-t6",
      "title": "Proses bisnis Asset Management",
-     "content": "Asset Management itu pengelolaan aset secara berkelanjutan, dari pendataan kondisi sampai pelaksanaan pekerjaan dan pembayaran.\n\nAlurnya:\n\nInventarisasi Aset\n-> Inspeksi Aset\n-> Perencanaan Program\n-> Persetujuan\n-> Persiapan Pekerjaan\n-> Kontrak\n-> Eksekusi Pekerjaan\n-> Serah Terima\n-> Pembayaran\n-> Kembali ke Inventarisasi dan Inspeksi\n\nPenjelasannya:\n\n- Inventarisasi: data aset yang dimiliki atau dikelola, termasuk identitas dan karakteristiknya\n- Inspeksi aset: memeriksa kondisi aset untuk mengetahui kebutuhan pemeliharaan\n- Perencanaan program: menentukan pekerjaan yang dibutuhkan dari hasil inspeksi dan prioritas\n- Persetujuan: Memastikan rencana pekerjaan dapat persetujuan sesuai prosedur\n- Persiapan pekerjaan: siapkan kebutuhan teknis, administrasi, sumber daya, dan pelaksanaan\n- Kontrak: tetep kesepakatan pekerjaan dengan pihak pelaksana\n- Eksekusi: jalankan pekerjaan preservasi atau pemeliharaan\n- Serah terima: Memastikan hasil pekerjaan diserahkan sesuai ketentuan\n- Pembayaran: selesaikan pembayaran berdasarkan pekerjaan dan dokumen yang sudah diverifikasi\n\nProsesnya berulang. Setelah pekerjaan selesai, kondisi aset tetap perlu dipantau dan diinspeksi lagi untuk menentukan kebutuhan berikutnya.",
+     "content": "Asset Management itu pengelolaan aset secara berkelanjutan, dari pendataan kondisi sampai pelaksanaan pekerjaan dan pembayaran.\n\nAlurnya:\n\nInventarisasi Aset\n-> Inspeksi Aset\n-> Perencanaan Program\n-> Persetujuan\n-> Persiapan Pekerjaan\n-> Kontrak\n-> Eksekusi Pekerjaan\n-> Serah Terima\n-> Pembayaran\n-> Kembali ke Inventarisasi dan Inspeksi\n\nPenjelasannya:\n\n- Inventarisasi: data aset yang dimiliki atau dikelola, termasuk identitas dan karakteristiknya\n- Inspeksi aset: memeriksa kondisi aset untuk mengetahui kebutuhan pemeliharaan\n- Perencanaan program: menentukan pekerjaan yang dibutuhkan dari hasil inspeksi dan prioritas\n- Persetujuan: Memastikan rencana pekerjaan dapat persetujuan sesuai prosedur\n- Persiapan pekerjaan: menyiapkan kebutuhan teknis, administrasi, sumber daya, dan pelaksanaan\n- Kontrak: tetep kesepakatan pekerjaan dengan pihak pelaksana\n- Eksekusi: menjalankan pekerjaan preservasi atau pemeliharaan\n- Serah terima: Memastikan hasil pekerjaan diserahkan sesuai ketentuan\n- Pembayaran: menyelesaikan pembayaran berdasarkan pekerjaan dan dokumen yang sudah diverifikasi\n\nProsesnya berulang. Setelah pekerjaan selesai, kondisi aset tetap perlu dipantau dan diinspeksi lagi untuk menentukan kebutuhan berikutnya.",
      "blocks": [
       {
        "type": "p",
@@ -8781,11 +8781,11 @@
         "Inspeksi aset: memeriksa kondisi aset untuk mengetahui kebutuhan pemeliharaan",
         "Perencanaan program: menentukan pekerjaan yang dibutuhkan dari hasil inspeksi dan prioritas",
         "Persetujuan: Memastikan rencana pekerjaan dapat persetujuan sesuai prosedur",
-        "Persiapan pekerjaan: siapkan kebutuhan teknis, administrasi, sumber daya, dan pelaksanaan",
+        "Persiapan pekerjaan: menyiapkan kebutuhan teknis, administrasi, sumber daya, dan pelaksanaan",
         "Kontrak: tetep kesepakatan pekerjaan dengan pihak pelaksana",
-        "Eksekusi: jalankan pekerjaan preservasi atau pemeliharaan",
+        "Eksekusi: menjalankan pekerjaan preservasi atau pemeliharaan",
         "Serah terima: Memastikan hasil pekerjaan diserahkan sesuai ketentuan",
-        "Pembayaran: selesaikan pembayaran berdasarkan pekerjaan dan dokumen yang sudah diverifikasi"
+        "Pembayaran: menyelesaikan pembayaran berdasarkan pekerjaan dan dokumen yang sudah diverifikasi"
        ]
       },
       {
@@ -8798,7 +8798,7 @@
     {
      "id": "d3-6-t7",
      "title": "Proses bisnis JMTM sebagai General Contractor",
-     "content": "Selain mengelola aset, JMTM juga dapat menjadi General Contractor atau kontraktor umum dalam pelaksanaan proyek.\n\nAlurnya:\n\nPra-Kontrak\n-> Pelaksanaan Proyek\n-> Adendum?\n   -> Ya: Proses Adendum\n   -> Tidak: lanjut\n-> Provisional Hand Over (PHO)\n-> Masa Pemeliharaan\n-> Final Hand Over (FHO)\n\nPenjelasannya:\n\n- Pra-kontrak: persiapan sebelum pekerjaan mulai, termasuk pemenuhan persyaratan dan kesepakatan kontrak\n- Pelaksanaan proyek: jalankan pekerjaan sesuai ruang lingkup, spesifikasi, jadwal, dan ketentuan kontrak\n- Adendum: perubahan atau penyesuaian kontrak jika ada kebutuhan tertentu selama proyek berjalan\n- Provisional Hand Over (PHO): serah terima sementara setelah pekerjaan dinyatakan selesai sesuai persyaratan\n- Masa pemeliharaan: periode kontraktor masih bertanggung jawab atas perbaikan kekurangan atau kerusakan yang menjadi tanggung jawabnya\n- Final Hand Over (FHO): serah terima akhir setelah masa pemeliharaan dan kewajiban kontraktor selesai",
+     "content": "Selain mengelola aset, JMTM juga dapat menjadi General Contractor atau kontraktor umum dalam pelaksanaan proyek.\n\nAlurnya:\n\nPra-Kontrak\n-> Pelaksanaan Proyek\n-> Adendum?\n   -> Ya: Proses Adendum\n   -> Tidak: lanjut\n-> Provisional Hand Over (PHO)\n-> Masa Pemeliharaan\n-> Final Hand Over (FHO)\n\nPenjelasannya:\n\n- Pra-kontrak: persiapan sebelum pekerjaan mulai, termasuk pemenuhan persyaratan dan kesepakatan kontrak\n- Pelaksanaan proyek: menjalankan pekerjaan sesuai ruang lingkup, spesifikasi, jadwal, dan ketentuan kontrak\n- Adendum: perubahan atau penyesuaian kontrak jika ada kebutuhan tertentu selama proyek berjalan\n- Provisional Hand Over (PHO): serah terima sementara setelah pekerjaan dinyatakan selesai sesuai persyaratan\n- Masa pemeliharaan: periode kontraktor masih bertanggung jawab atas perbaikan kekurangan atau kerusakan yang menjadi tanggung jawabnya\n- Final Hand Over (FHO): serah terima akhir setelah masa pemeliharaan dan kewajiban kontraktor selesai",
      "blocks": [
       {
        "type": "p",
@@ -8829,7 +8829,7 @@
        "type": "ul",
        "items": [
         "Pra-kontrak: persiapan sebelum pekerjaan mulai, termasuk pemenuhan persyaratan dan kesepakatan kontrak",
-        "Pelaksanaan proyek: jalankan pekerjaan sesuai ruang lingkup, spesifikasi, jadwal, dan ketentuan kontrak",
+        "Pelaksanaan proyek: menjalankan pekerjaan sesuai ruang lingkup, spesifikasi, jadwal, dan ketentuan kontrak",
         "Adendum: perubahan atau penyesuaian kontrak jika ada kebutuhan tertentu selama proyek berjalan",
         "Provisional Hand Over (PHO): serah terima sementara setelah pekerjaan dinyatakan selesai sesuai persyaratan",
         "Masa pemeliharaan: periode kontraktor masih bertanggung jawab atas perbaikan kekurangan atau kerusakan yang menjadi tanggung jawabnya",
@@ -8887,7 +8887,7 @@
       {
        "id": "d3-6-t8-2",
        "title": "EWS (Early Warning System)",
-       "content": "Sistem peringatan dini untuk mendeteksi kondisi yang dapat mengganggu operasional jalan tol.\n\nDalam preservasi, salah satu penerapannya: memantau genangan air. Sistem ini membantu mendeteksi kenaikan atau kondisi air yang dapat membuat genangan, agar petugas dapat mengambil tindakan lebih awal.\n\nTujuannya:\n\n- Kurangi risiko gangguan lalu lintas karena genangan\n- Mempercepat respons petugas\n- Mendukung keselamatan pengguna jalan\n- Kurangi potensi kerusakan infrastruktur karena kondisi lingkungan",
+       "content": "Sistem peringatan dini untuk mendeteksi kondisi yang dapat mengganggu operasional jalan tol.\n\nDalam preservasi, salah satu penerapannya: memantau genangan air. Sistem ini membantu mendeteksi kenaikan atau kondisi air yang dapat membuat genangan, agar petugas dapat mengambil tindakan lebih awal.\n\nTujuannya:\n\n- Mengurangi risiko gangguan lalu lintas karena genangan\n- Mempercepat respons petugas\n- Mendukung keselamatan pengguna jalan\n- Mengurangi potensi kerusakan infrastruktur karena kondisi lingkungan",
        "blocks": [
         {
          "type": "p",
@@ -8904,10 +8904,10 @@
         {
          "type": "ul",
          "items": [
-          "Kurangi risiko gangguan lalu lintas karena genangan",
+          "Mengurangi risiko gangguan lalu lintas karena genangan",
           "Mempercepat respons petugas",
           "Mendukung keselamatan pengguna jalan",
-          "Kurangi potensi kerusakan infrastruktur karena kondisi lingkungan"
+          "Mengurangi potensi kerusakan infrastruktur karena kondisi lingkungan"
          ]
         }
        ],
@@ -8994,7 +8994,7 @@
       {
        "id": "d3-6-t8-6",
        "title": "Bridge Inspection Truck",
-       "content": "Kendaraan khusus untuk inspeksi bagian struktur jembatan yang sulit dijangkau, terutama bagian bawah jembatan.\n\nDilengkapi mekanisme boom atau lengan hidrolik yang dapat bergerak vertikal dan horizontal untuk menjangkau area inspeksi.\n\nManfaatnya:\n\n- Mudahkan pemeriksaan bagian bawah jembatan\n- Membantu mendeteksi kerusakan struktur sejak dini\n- Meningkatkan keselamatan petugas inspeksi\n- Membuat pemeriksaan lebih efektif dan efisien\n\nPemeriksaan dapat mencakup gelagar, lantai jembatan, sambungan, perletakan, pilar, dan bagian bawah struktur.",
+       "content": "Kendaraan khusus untuk inspeksi bagian struktur jembatan yang sulit dijangkau, terutama bagian bawah jembatan.\n\nDilengkapi mekanisme boom atau lengan hidrolik yang dapat bergerak vertikal dan horizontal untuk menjangkau area inspeksi.\n\nManfaatnya:\n\n- Memudahkan pemeriksaan bagian bawah jembatan\n- Membantu mendeteksi kerusakan struktur sejak dini\n- Meningkatkan keselamatan petugas inspeksi\n- Membuat pemeriksaan lebih efektif dan efisien\n\nPemeriksaan dapat mencakup gelagar, lantai jembatan, sambungan, perletakan, pilar, dan bagian bawah struktur.",
        "blocks": [
         {
          "type": "p",
@@ -9011,7 +9011,7 @@
         {
          "type": "ul",
          "items": [
-          "Mudahkan pemeriksaan bagian bawah jembatan",
+          "Memudahkan pemeriksaan bagian bawah jembatan",
           "Membantu mendeteksi kerusakan struktur sejak dini",
           "Meningkatkan keselamatan petugas inspeksi",
           "Membuat pemeriksaan lebih efektif dan efisien"
@@ -9953,7 +9953,7 @@
     {
      "id": "d4-2-t6",
      "title": "Budaya sadar risiko (Risk Awareness Culture)",
-     "content": "Empat elemen yang tercatat:\n\n1. Commitment from the Tone at the Top: komitmen dan keteladanan pimpinan dalam menerapkan manajemen risiko\n2. Risk-Based Decision Management: tiap keputusan mempertimbangkan risiko yang mungkin muncul\n3. Early Awareness and Prevention: membangun kesadaran dini dan melakukan pencegahan sebelum risiko menjadi masalah\n4. Open Communication: dorong komunikasi terbuka soal risiko, masalah, dan potensi ancaman",
+     "content": "Empat elemen yang tercatat:\n\n1. Commitment from the Tone at the Top: komitmen dan keteladanan pimpinan dalam menerapkan manajemen risiko\n2. Risk-Based Decision Management: tiap keputusan mempertimbangkan risiko yang mungkin muncul\n3. Early Awareness and Prevention: membangun kesadaran dini dan melakukan pencegahan sebelum risiko menjadi masalah\n4. Open Communication: mendorong komunikasi terbuka soal risiko, masalah, dan potensi ancaman",
      "blocks": [
       {
        "type": "p",
@@ -9965,7 +9965,7 @@
         "Commitment from the Tone at the Top: komitmen dan keteladanan pimpinan dalam menerapkan manajemen risiko",
         "Risk-Based Decision Management: tiap keputusan mempertimbangkan risiko yang mungkin muncul",
         "Early Awareness and Prevention: membangun kesadaran dini dan melakukan pencegahan sebelum risiko menjadi masalah",
-        "Open Communication: dorong komunikasi terbuka soal risiko, masalah, dan potensi ancaman"
+        "Open Communication: mendorong komunikasi terbuka soal risiko, masalah, dan potensi ancaman"
        ]
       }
      ],
@@ -10018,7 +10018,7 @@
     {
      "id": "d4-2-t9",
      "title": "Disaster Management",
-     "content": "Pengelolaan risiko dan penanganan keadaan darurat secara berkelanjutan.\n\nSiklusnya (disaster management cycle):\n\n1. Mitigation: kurangi potensi dampak bencana\n2. Preparedness: siapkan sumber daya, prosedur, dan kesiapan menghadapi bencana\n3. Response: tindakan saat bencana terjadi\n4. Recovery: pulihkan kondisi dan operasional setelah bencana\n\nSiklusnya berulang, agar kesiapan dan ketahanan organisasi terus meningkat.",
+     "content": "Pengelolaan risiko dan penanganan keadaan darurat secara berkelanjutan.\n\nSiklusnya (disaster management cycle):\n\n1. Mitigation: mengurangi potensi dampak bencana\n2. Preparedness: menyiapkan sumber daya, prosedur, dan kesiapan menghadapi bencana\n3. Response: tindakan saat bencana terjadi\n4. Recovery: pulihkan kondisi dan operasional setelah bencana\n\nSiklusnya berulang, agar kesiapan dan ketahanan organisasi terus meningkat.",
      "blocks": [
       {
        "type": "p",
@@ -10031,8 +10031,8 @@
       {
        "type": "ol",
        "items": [
-        "Mitigation: kurangi potensi dampak bencana",
-        "Preparedness: siapkan sumber daya, prosedur, dan kesiapan menghadapi bencana",
+        "Mitigation: mengurangi potensi dampak bencana",
+        "Preparedness: menyiapkan sumber daya, prosedur, dan kesiapan menghadapi bencana",
         "Response: tindakan saat bencana terjadi",
         "Recovery: pulihkan kondisi dan operasional setelah bencana"
        ]
@@ -11301,7 +11301,7 @@
       {
        "id": "d4-3-t8-1",
        "title": "Tantangan transformasi JM dari sisi SDM dan budaya",
-       "content": "Tantangan terbesar? Transformasi harus diarahkan pada pengalaman pelanggan. Perusahaan memahami kebutuhan pengguna jalan dan memastikan layanan menjawabnya.\n\nTiga fokus: aman dan nyaman, cepat, kualitas rest area.\n\nDari sisi SDM, tantangannya: nilai dan budaya benar-benar diterapkan semua karyawan. Memerlukan keteladanan pimpinan, internalisasi, dan konsistensi perilaku sehari-hari.\n\nTransformasi juga soal kualitas infrastruktur dan belajar dari praktik jalan tol negara lain. Disebut ada upaya kirim talenta untuk pelajari pengelolaan dan inovasi infrastruktur di luar negeri, termasuk Tiongkok.",
+       "content": "Tantangan terbesar? Transformasi harus diarahkan pada pengalaman pelanggan. Perusahaan memahami kebutuhan pengguna jalan dan memastikan layanan menjawabnya.\n\nTiga fokus: aman dan nyaman, cepat, kualitas rest area.\n\nDari sisi SDM, tantangannya: nilai dan budaya benar-benar diterapkan semua karyawan. Memerlukan keteladanan pimpinan, internalisasi, dan konsistensi perilaku sehari-hari.\n\nTransformasi juga soal kualitas infrastruktur dan belajar dari praktik jalan tol negara lain. Disebut ada upaya mengirim talenta untuk mempelajari pengelolaan dan inovasi infrastruktur di luar negeri, termasuk Tiongkok.",
        "blocks": [
         {
          "type": "p",
@@ -11317,7 +11317,7 @@
         },
         {
          "type": "p",
-         "text": "Transformasi juga soal kualitas infrastruktur dan belajar dari praktik jalan tol negara lain. Disebut ada upaya kirim talenta untuk pelajari pengelolaan dan inovasi infrastruktur di luar negeri, termasuk Tiongkok."
+         "text": "Transformasi juga soal kualitas infrastruktur dan belajar dari praktik jalan tol negara lain. Disebut ada upaya mengirim talenta untuk mempelajari pengelolaan dan inovasi infrastruktur di luar negeri, termasuk Tiongkok."
         }
        ],
        "children": []
@@ -11940,7 +11940,7 @@
     {
      "id": "d4-4-t6",
      "title": "CX100",
-     "content": "Indikator untuk mengukur pengalaman pelanggan melalui tiga aspek:\n\n- Ease: kemudahan pengguna mengakses dan menggunakan layanan\n- Emotion: perasaan dan respons emosional pengguna selama dapat layanan\n- Effectiveness: efektivitas layanan dalam penuhi kebutuhan dan selesaikan masalah pengguna\n\nKetiganya membantu mengevaluasi kualitas pengalaman pengguna lebih menyeluruh.",
+     "content": "Indikator untuk mengukur pengalaman pelanggan melalui tiga aspek:\n\n- Ease: kemudahan pengguna mengakses dan menggunakan layanan\n- Emotion: perasaan dan respons emosional pengguna selama dapat layanan\n- Effectiveness: efektivitas layanan dalam memenuhi kebutuhan dan menyelesaikan masalah pengguna\n\nKetiganya membantu mengevaluasi kualitas pengalaman pengguna lebih menyeluruh.",
      "blocks": [
       {
        "type": "p",
@@ -11951,7 +11951,7 @@
        "items": [
         "Ease: kemudahan pengguna mengakses dan menggunakan layanan",
         "Emotion: perasaan dan respons emosional pengguna selama dapat layanan",
-        "Effectiveness: efektivitas layanan dalam penuhi kebutuhan dan selesaikan masalah pengguna"
+        "Effectiveness: efektivitas layanan dalam memenuhi kebutuhan dan menyelesaikan masalah pengguna"
        ]
       },
       {
@@ -12466,7 +12466,7 @@
     {
      "id": "d4-5-t6",
      "title": "Key factors keberhasilan perolehan pendanaan",
-     "content": "Lima faktor utama:\n\n1. Feedback dari investor dan pihak terkait: pahami masukan, kebutuhan, dan ekspektasi investor serta pemangku kepentingan lain\n2. Sesuaikan kebutuhan perusahaan dengan aspirasi investor: strategi pendanaan harus penuhi kebutuhan perusahaan sekaligus perhatikan kepentingan investor\n3. Komitmen kuat dari Jasa Marga sebagai induk (holding): dukungan dan komitmen perusahaan induk penting untuk membangun kepercayaan terhadap pendanaan perusahaan maupun anak usaha\n4. Timing yang tepat: memilih waktu mencari pendanaan dengan memperhatikan kondisi pasar dan situasi ekonomi\n5. Dukungan regulator dan pihak terkait: pastikan proses pendanaan dapat dukungan regulator serta pihak-pihak yang berkepentingan",
+     "content": "Lima faktor utama:\n\n1. Feedback dari investor dan pihak terkait: memahami masukan, kebutuhan, dan ekspektasi investor serta pemangku kepentingan lain\n2. Sesuaikan kebutuhan perusahaan dengan aspirasi investor: strategi pendanaan harus penuhi kebutuhan perusahaan sekaligus perhatikan kepentingan investor\n3. Komitmen kuat dari Jasa Marga sebagai induk (holding): dukungan dan komitmen perusahaan induk penting untuk membangun kepercayaan terhadap pendanaan perusahaan maupun anak usaha\n4. Timing yang tepat: memilih waktu mencari pendanaan dengan memperhatikan kondisi pasar dan situasi ekonomi\n5. Dukungan regulator dan pihak terkait: memastikan proses pendanaan dapat dukungan regulator serta pihak-pihak yang berkepentingan",
      "blocks": [
       {
        "type": "p",
@@ -12475,11 +12475,11 @@
       {
        "type": "ol",
        "items": [
-        "Feedback dari investor dan pihak terkait: pahami masukan, kebutuhan, dan ekspektasi investor serta pemangku kepentingan lain",
+        "Feedback dari investor dan pihak terkait: memahami masukan, kebutuhan, dan ekspektasi investor serta pemangku kepentingan lain",
         "Sesuaikan kebutuhan perusahaan dengan aspirasi investor: strategi pendanaan harus penuhi kebutuhan perusahaan sekaligus perhatikan kepentingan investor",
         "Komitmen kuat dari Jasa Marga sebagai induk (holding): dukungan dan komitmen perusahaan induk penting untuk membangun kepercayaan terhadap pendanaan perusahaan maupun anak usaha",
         "Timing yang tepat: memilih waktu mencari pendanaan dengan memperhatikan kondisi pasar dan situasi ekonomi",
-        "Dukungan regulator dan pihak terkait: pastikan proses pendanaan dapat dukungan regulator serta pihak-pihak yang berkepentingan"
+        "Dukungan regulator dan pihak terkait: memastikan proses pendanaan dapat dukungan regulator serta pihak-pihak yang berkepentingan"
        ]
       }
      ],
@@ -12868,11 +12868,11 @@
       {
        "id": "d5-1-t1-1",
        "title": "HC Strategic Direction & Priorities",
-       "content": "Strategic objectives Jasa Marga yang jadi arah pengembangan Human Capital:\n\n1. Layanan dan infrastruktur jalan tol yang aman serta berstandar global\n2. Keunggulan operasional dan komersial\n3. Disiplin finansial dan optimalisasi nilai portofolio\n4. Pertumbuhan bisnis yang berkelanjutan\n\nStakeholder aspirations\n\nAspirasi dan ekspektasi tiap pemangku kepentingan:\n\n- Danantara: pengembangan layanan dan infrastruktur jalan tol yang aman serta berstandar global. Didukung keunggulan operasional dan komersial serta disiplin finansial\n- Regulator (PU): pemenuhan SPM, jamin keamanan dan keadilan, serta jalankan tata kelola perusahaan yang baik dan sesuai ketentuan\n- Customer: layanan pengoperasian dan preservasi jalan tol yang aman, nyaman, andal, mudah, dan berorientasi ke pelanggan\n- Pemegang Saham: kinerja portofolio optimal, pertumbuhan bisnis berkelanjutan, penciptaan nilai jangka panjang",
+       "content": "Strategic objectives Jasa Marga yang menjadi arah pengembangan Human Capital:\n\n1. Layanan dan infrastruktur jalan tol yang aman serta berstandar global\n2. Keunggulan operasional dan komersial\n3. Disiplin finansial dan optimalisasi nilai portofolio\n4. Pertumbuhan bisnis yang berkelanjutan\n\nStakeholder aspirations\n\nAspirasi dan ekspektasi tiap pemangku kepentingan:\n\n- Danantara: pengembangan layanan dan infrastruktur jalan tol yang aman serta berstandar global. Didukung keunggulan operasional dan komersial serta disiplin finansial\n- Regulator (PU): pemenuhan SPM, menjamin keamanan dan keadilan, serta menjalankan tata kelola perusahaan yang baik dan sesuai ketentuan\n- Customer: layanan pengoperasian dan preservasi jalan tol yang aman, nyaman, andal, mudah, dan berorientasi ke pelanggan\n- Pemegang Saham: kinerja portofolio optimal, pertumbuhan bisnis berkelanjutan, penciptaan nilai jangka panjang",
        "blocks": [
         {
          "type": "p",
-         "text": "Strategic objectives Jasa Marga yang jadi arah pengembangan Human Capital:"
+         "text": "Strategic objectives Jasa Marga yang menjadi arah pengembangan Human Capital:"
         },
         {
          "type": "ol",
@@ -12895,7 +12895,7 @@
          "type": "ul",
          "items": [
           "Danantara: pengembangan layanan dan infrastruktur jalan tol yang aman serta berstandar global. Didukung keunggulan operasional dan komersial serta disiplin finansial",
-          "Regulator (PU): pemenuhan SPM, jamin keamanan dan keadilan, serta jalankan tata kelola perusahaan yang baik dan sesuai ketentuan",
+          "Regulator (PU): pemenuhan SPM, menjamin keamanan dan keadilan, serta menjalankan tata kelola perusahaan yang baik dan sesuai ketentuan",
           "Customer: layanan pengoperasian dan preservasi jalan tol yang aman, nyaman, andal, mudah, dan berorientasi ke pelanggan",
           "Pemegang Saham: kinerja portofolio optimal, pertumbuhan bisnis berkelanjutan, penciptaan nilai jangka panjang"
          ]
@@ -12908,7 +12908,7 @@
     {
      "id": "d5-1-t2",
      "title": "Fungsi strategis Jasa Marga (RJPP 2026–2030)",
-     "content": "Dua fungsi utama:\n\n1. Pengoperasian Jalan Tol: kelola kegiatan operasional supaya layanan jalan aman, nyaman, dan optimal\n2. Investasi Jalan Tol: kelola investasi dan pengembangan bisnis jalan tol buat dukung pertumbuhan perusahaan",
+     "content": "Dua fungsi utama:\n\n1. Pengoperasian Jalan Tol: mengelola kegiatan operasional agar layanan jalan aman, nyaman, dan optimal\n2. Investasi Jalan Tol: mengelola investasi dan pengembangan bisnis jalan tol untuk mendukung pertumbuhan perusahaan",
      "blocks": [
       {
        "type": "p",
@@ -12917,8 +12917,8 @@
       {
        "type": "ol",
        "items": [
-        "Pengoperasian Jalan Tol: kelola kegiatan operasional supaya layanan jalan aman, nyaman, dan optimal",
-        "Investasi Jalan Tol: kelola investasi dan pengembangan bisnis jalan tol buat dukung pertumbuhan perusahaan"
+        "Pengoperasian Jalan Tol: mengelola kegiatan operasional agar layanan jalan aman, nyaman, dan optimal",
+        "Investasi Jalan Tol: mengelola investasi dan pengembangan bisnis jalan tol untuk mendukung pertumbuhan perusahaan"
        ]
       }
      ],
@@ -12927,19 +12927,19 @@
     {
      "id": "d5-1-t3",
      "title": "HC Challenges",
-     "content": "Tantangan Human Capital dalam dukung pencapaian strategi perusahaan:\n\n1. Organization Agility & Alignment: bangun organisasi adaptif, fleksibel, dan selaras dengan arah strategis\n2. Strategic & Future-Ready Capabilities: kembangkan kompetensi SDM yang relevan dengan kebutuhan bisnis sekarang maupun ke depan\n3. Talent Readiness & Availability: pastikan talenta kompeten tersedia dan siap isi posisi strategis\n4. Performance & Work Culture Transformation: naikin kinerja individu dan organisasi, bangun budaya kerja yang dukung produktivitas dan pencapaian target",
+     "content": "Tantangan Human Capital dalam mendukung pencapaian strategi perusahaan:\n\n1. Organization Agility & Alignment: membangun organisasi adaptif, fleksibel, dan selaras dengan arah strategis\n2. Strategic & Future-Ready Capabilities: mengembangkan kompetensi SDM yang relevan dengan kebutuhan bisnis sekarang maupun ke depan\n3. Talent Readiness & Availability: memastikan talenta kompeten tersedia dan siap mengisi posisi strategis\n4. Performance & Work Culture Transformation: meningkatkan kinerja individu dan organisasi, membangun budaya kerja yang mendukung produktivitas dan pencapaian target",
      "blocks": [
       {
        "type": "p",
-       "text": "Tantangan Human Capital dalam dukung pencapaian strategi perusahaan:"
+       "text": "Tantangan Human Capital dalam mendukung pencapaian strategi perusahaan:"
       },
       {
        "type": "ol",
        "items": [
-        "Organization Agility & Alignment: bangun organisasi adaptif, fleksibel, dan selaras dengan arah strategis",
-        "Strategic & Future-Ready Capabilities: kembangkan kompetensi SDM yang relevan dengan kebutuhan bisnis sekarang maupun ke depan",
-        "Talent Readiness & Availability: pastikan talenta kompeten tersedia dan siap isi posisi strategis",
-        "Performance & Work Culture Transformation: naikin kinerja individu dan organisasi, bangun budaya kerja yang dukung produktivitas dan pencapaian target"
+        "Organization Agility & Alignment: membangun organisasi adaptif, fleksibel, dan selaras dengan arah strategis",
+        "Strategic & Future-Ready Capabilities: mengembangkan kompetensi SDM yang relevan dengan kebutuhan bisnis sekarang maupun ke depan",
+        "Talent Readiness & Availability: memastikan talenta kompeten tersedia dan siap mengisi posisi strategis",
+        "Performance & Work Culture Transformation: meningkatkan kinerja individu dan organisasi, membangun budaya kerja yang mendukung produktivitas dan pencapaian target"
        ]
       }
      ],
@@ -12959,13 +12959,13 @@
       {
        "id": "d5-1-t4-1",
        "title": "Asset Owner",
-       "content": "- Tentukan visi, misi, dan arah strategis perusahaan\n- Kasih strategic leadership dalam pengelolaan aset jalan tol",
+       "content": "- Menentukan visi, misi, dan arah strategis perusahaan\n- Memberikan strategic leadership dalam pengelolaan aset jalan tol",
        "blocks": [
         {
          "type": "ul",
          "items": [
-          "Tentukan visi, misi, dan arah strategis perusahaan",
-          "Kasih strategic leadership dalam pengelolaan aset jalan tol"
+          "Menentukan visi, misi, dan arah strategis perusahaan",
+          "Memberikan strategic leadership dalam pengelolaan aset jalan tol"
          ]
         }
        ],
@@ -12996,18 +12996,18 @@
       {
        "id": "d5-1-t4-3",
        "title": "Service Provider",
-       "content": "Sediakan layanan dan pastikan aset jalan tol beroperasi optimal. Tiga fungsinya:\n\n- Asset Operator: kelola lalu lintas dan transaksi jalan tol\n- Asset Maintainer: laksanakan pemeliharaan dan preservasi aset\n- Asset Optimizer: optimalkan pemanfaatan aset dan kembangkan Total Cost of Ownership (TCO)",
+       "content": "Menyediakan layanan dan memastikan aset jalan tol beroperasi optimal. Tiga fungsinya:\n\n- Asset Operator: mengelola lalu lintas dan transaksi jalan tol\n- Asset Maintainer: laksanakan pemeliharaan dan preservasi aset\n- Asset Optimizer: mengoptimalkan pemanfaatan aset dan mengembangkan Total Cost of Ownership (TCO)",
        "blocks": [
         {
          "type": "p",
-         "text": "Sediakan layanan dan pastikan aset jalan tol beroperasi optimal. Tiga fungsinya:"
+         "text": "Menyediakan layanan dan memastikan aset jalan tol beroperasi optimal. Tiga fungsinya:"
         },
         {
          "type": "ul",
          "items": [
-          "Asset Operator: kelola lalu lintas dan transaksi jalan tol",
+          "Asset Operator: mengelola lalu lintas dan transaksi jalan tol",
           "Asset Maintainer: laksanakan pemeliharaan dan preservasi aset",
-          "Asset Optimizer: optimalkan pemanfaatan aset dan kembangkan Total Cost of Ownership (TCO)"
+          "Asset Optimizer: mengoptimalkan pemanfaatan aset dan mengembangkan Total Cost of Ownership (TCO)"
          ]
         }
        ],
@@ -13018,7 +13018,7 @@
     {
      "id": "d5-1-t5",
      "title": "Segmen ruas jalan tol",
-     "content": "Segmen Ruas / Representative Office (RO)\n\nSegmen ruas itu pengelompokan atau pengelolaan ruas tol yang dulu dimiliki atau dikelola JM, tapi kemudian dilepas atau berubah pengelolaannya karena ketentuan atau regulasi tertentu.\n\nPengelolaannya pakai pendekatan Representative Office (RO).",
+     "content": "Segmen Ruas / Representative Office (RO)\n\nSegmen ruas adalah pengelompokan atau pengelolaan ruas tol yang dulu dimiliki atau dikelola JM, tetapi kemudian dilepas atau berubah pengelolaannya karena ketentuan atau regulasi tertentu.\n\nPengelolaannya menggunakan pendekatan Representative Office (RO).",
      "blocks": [
       {
        "type": "p",
@@ -13026,11 +13026,11 @@
       },
       {
        "type": "p",
-       "text": "Segmen ruas itu pengelompokan atau pengelolaan ruas tol yang dulu dimiliki atau dikelola JM, tapi kemudian dilepas atau berubah pengelolaannya karena ketentuan atau regulasi tertentu."
+       "text": "Segmen ruas adalah pengelompokan atau pengelolaan ruas tol yang dulu dimiliki atau dikelola JM, tetapi kemudian dilepas atau berubah pengelolaannya karena ketentuan atau regulasi tertentu."
       },
       {
        "type": "p",
-       "text": "Pengelolaannya pakai pendekatan Representative Office (RO)."
+       "text": "Pengelolaannya menggunakan pendekatan Representative Office (RO)."
       }
      ],
      "children": []
@@ -13038,7 +13038,7 @@
     {
      "id": "d5-1-t6",
      "title": "JM Human Capital Management System",
-     "content": "Sistem pengelolaan Human Capital Jasa Marga:\n\n1. Create HC Architecture & Employee Value Proposition: bangun arsitektur Human Capital dan rumuskan nilai yang ditawarkan ke karyawan\n2. Develop Talent Management System: kembangkan sistem pengelolaan talenta, dari identifikasi, pengembangan, sampai penempatan\n3. Performance Management System: bangun sistem pengelolaan dan evaluasi kinerja yang selaras dengan target perusahaan\n4. Improve Total Reward System: naikin sistem penghargaan dan kompensasi, termasuk benefit dan insentif\n5. Working Environment: ciptakan lingkungan kerja kondusif, produktif, dan dukung kolaborasi\n6. Improve Talent Learning & Development: naikin program pembelajaran dan pengembangan kompetensi\n7. HC Information System: kembangkan sistem informasi Human Capital buat dukung pengelolaan data dan proses SDM secara terintegrasi",
+     "content": "Sistem pengelolaan Human Capital Jasa Marga:\n\n1. Create HC Architecture & Employee Value Proposition: membangun arsitektur Human Capital dan merumuskan nilai yang ditawarkan kepada karyawan\n2. Develop Talent Management System: mengembangkan sistem pengelolaan talenta, dari identifikasi, pengembangan, sampai penempatan\n3. Performance Management System: membangun sistem pengelolaan dan evaluasi kinerja yang selaras dengan target perusahaan\n4. Improve Total Reward System: meningkatkan sistem penghargaan dan kompensasi, termasuk benefit dan insentif\n5. Working Environment: menciptakan lingkungan kerja kondusif, produktif, dan mendukung kolaborasi\n6. Improve Talent Learning & Development: meningkatkan program pembelajaran dan pengembangan kompetensi\n7. HC Information System: mengembangkan sistem informasi Human Capital untuk mendukung pengelolaan data dan proses SDM secara terintegrasi",
      "blocks": [
       {
        "type": "p",
@@ -13047,13 +13047,13 @@
       {
        "type": "ol",
        "items": [
-        "Create HC Architecture & Employee Value Proposition: bangun arsitektur Human Capital dan rumuskan nilai yang ditawarkan ke karyawan",
-        "Develop Talent Management System: kembangkan sistem pengelolaan talenta, dari identifikasi, pengembangan, sampai penempatan",
-        "Performance Management System: bangun sistem pengelolaan dan evaluasi kinerja yang selaras dengan target perusahaan",
-        "Improve Total Reward System: naikin sistem penghargaan dan kompensasi, termasuk benefit dan insentif",
-        "Working Environment: ciptakan lingkungan kerja kondusif, produktif, dan dukung kolaborasi",
-        "Improve Talent Learning & Development: naikin program pembelajaran dan pengembangan kompetensi",
-        "HC Information System: kembangkan sistem informasi Human Capital buat dukung pengelolaan data dan proses SDM secara terintegrasi"
+        "Create HC Architecture & Employee Value Proposition: membangun arsitektur Human Capital dan merumuskan nilai yang ditawarkan kepada karyawan",
+        "Develop Talent Management System: mengembangkan sistem pengelolaan talenta, dari identifikasi, pengembangan, sampai penempatan",
+        "Performance Management System: membangun sistem pengelolaan dan evaluasi kinerja yang selaras dengan target perusahaan",
+        "Improve Total Reward System: meningkatkan sistem penghargaan dan kompensasi, termasuk benefit dan insentif",
+        "Working Environment: menciptakan lingkungan kerja kondusif, produktif, dan mendukung kolaborasi",
+        "Improve Talent Learning & Development: meningkatkan program pembelajaran dan pengembangan kompetensi",
+        "HC Information System: mengembangkan sistem informasi Human Capital untuk mendukung pengelolaan data dan proses SDM secara terintegrasi"
        ]
       }
      ],
@@ -13277,7 +13277,7 @@
      ]
     }
    ],
-   "updatedAt": "2026-12-07T19:50:31.700644"
+   "updatedAt": "2026-12-09T00:00:00"
   },
   {
    "id": "d5-2",
@@ -13320,7 +13320,7 @@
    "metaLines": [
     "Narasumber: Bu Windharti.",
     "Catatan: ini sesuai informasi di sesi. Untuk hitungan aktual tetap acu kebijakan internal dan ketentuan THR yang berlaku.",
-    "Catatan: durasi tiap jenis cuti perlu acu ketentuan internal JM. Di catatan ini tidak ada angka durasi spesifik, jadi tidak saya anggap sebagai kebijakan resmi."
+    "Catatan: durasi tiap jenis cuti perlu mengacu pada ketentuan internal JM. Di catatan ini tidak ada angka durasi spesifik, sehingga tidak saya anggap sebagai kebijakan resmi."
    ],
    "topics": [
     {
@@ -13346,7 +13346,7 @@
     {
      "id": "d5-2-t2",
      "title": "Struktur komponen penghasilan (Salary)",
-     "content": "Tiga bagian utama:\n\n- P1 – Gaji Pokok: penghasilan dasar sebagai kompensasi atas pekerjaan dan status kepegawaian\n- P2 – Tunjangan Posisi: tunjangan berdasarkan posisi atau jabatan yang diemban\n- P3 – Insentif Kinerja: insentif dari pencapaian kinerja unit kerja dan kinerja individu\n\nP1 jadi dasar penghasilan. P2 mencerminkan tanggung jawab dan posisi di struktur organisasi. P3 menghubungkan kompensasi dengan target — kinerja unit dan kontribusi individu bisa pengaruhi besaran insentif.\n\nJadi penghasilan tidak cuma ditentukan gaji pokok, tapi juga posisi dan pencapaian kinerja.",
+     "content": "Tiga bagian utama:\n\n- P1 – Gaji Pokok: penghasilan dasar sebagai kompensasi atas pekerjaan dan status kepegawaian\n- P2 – Tunjangan Posisi: tunjangan berdasarkan posisi atau jabatan yang diemban\n- P3 – Insentif Kinerja: insentif dari pencapaian kinerja unit kerja dan kinerja individu\n\nP1 menjadi dasar penghasilan. P2 mencerminkan tanggung jawab dan posisi di struktur organisasi. P3 menghubungkan kompensasi dengan target — kinerja unit dan kontribusi individu dapat memengaruhi besaran insentif.\n\nDengan demikian, penghasilan tidak hanya ditentukan gaji pokok, tetapi juga posisi dan pencapaian kinerja.",
      "blocks": [
       {
        "type": "p",
@@ -13362,11 +13362,11 @@
       },
       {
        "type": "p",
-       "text": "P1 jadi dasar penghasilan. P2 mencerminkan tanggung jawab dan posisi di struktur organisasi. P3 menghubungkan kompensasi dengan target — kinerja unit dan kontribusi individu bisa pengaruhi besaran insentif."
+       "text": "P1 menjadi dasar penghasilan. P2 mencerminkan tanggung jawab dan posisi di struktur organisasi. P3 menghubungkan kompensasi dengan target — kinerja unit dan kontribusi individu dapat memengaruhi besaran insentif."
       },
       {
        "type": "p",
-       "text": "Jadi penghasilan tidak cuma ditentukan gaji pokok, tapi juga posisi dan pencapaian kinerja."
+       "text": "Dengan demikian, penghasilan tidak hanya ditentukan gaji pokok, tetapi juga posisi dan pencapaian kinerja."
       }
      ],
      "children": []
@@ -13374,7 +13374,7 @@
     {
      "id": "d5-2-t3",
      "title": "Sistem pembayaran gaji (Payroll)",
-     "content": "- Pembayaran paling lambat akhir bulan\n- Tanggal normalnya sekitar 25 tiap bulan\n\nJadi karyawan bisa perkirakan gaji masuk tiap bulan, dengan tanggal 25 sebagai jadwal normal.",
+     "content": "- Pembayaran paling lambat akhir bulan\n- Tanggal normalnya sekitar 25 tiap bulan\n\nDengan demikian, karyawan dapat memperkirakan gaji yang masuk tiap bulan, dengan tanggal 25 sebagai jadwal normal.",
      "blocks": [
       {
        "type": "ul",
@@ -13385,7 +13385,7 @@
       },
       {
        "type": "p",
-       "text": "Jadi karyawan bisa perkirakan gaji masuk tiap bulan, dengan tanggal 25 sebagai jadwal normal."
+       "text": "Dengan demikian, karyawan dapat memperkirakan gaji yang masuk tiap bulan, dengan tanggal 25 sebagai jadwal normal."
       }
      ],
      "children": []
@@ -13393,7 +13393,7 @@
     {
      "id": "d5-2-t4",
      "title": "Kenaikan dan penyesuaian gaji",
-     "content": "- Tanggal penyesuaian: 1 April tiap tahun\n- Penyesuaian mengikuti kebijakan perusahaan\n\nIni bagian dari pengelolaan kompensasi biar penghasilan tetap sesuai kebijakan dan kondisi yang berlaku.\n\nPenyesuaian tahunan tidak selalu berarti kenaikan persentase yang sama untuk semua karyawan. Besaran dan mekanismenya mengikuti ketentuan perusahaan.",
+     "content": "- Tanggal penyesuaian: 1 April tiap tahun\n- Penyesuaian mengikuti kebijakan perusahaan\n\nIni bagian dari pengelolaan kompensasi agar penghasilan tetap sesuai kebijakan dan kondisi yang berlaku.\n\nPenyesuaian tahunan tidak selalu berarti kenaikan persentase yang sama untuk semua karyawan. Besaran dan mekanismenya mengikuti ketentuan perusahaan.",
      "blocks": [
       {
        "type": "ul",
@@ -13404,7 +13404,7 @@
       },
       {
        "type": "p",
-       "text": "Ini bagian dari pengelolaan kompensasi biar penghasilan tetap sesuai kebijakan dan kondisi yang berlaku."
+       "text": "Ini bagian dari pengelolaan kompensasi agar penghasilan tetap sesuai kebijakan dan kondisi yang berlaku."
       },
       {
        "type": "p",
@@ -13416,7 +13416,7 @@
     {
      "id": "d5-2-t5",
      "title": "Tunjangan Hari Raya (THR)",
-     "content": "Benefit tahunan yang dikasih menjelang hari raya keagamaan.\n\n- Masa kerja minimal 1 tahun: THR 2 kali gaji\n- Masa kerja kurang dari 1 tahun: THR proporsional sesuai masa kerja\n\nJadi masa kerja jadi salah satu penentu besaran THR.",
+     "content": "Benefit tahunan yang dikasih menjelang hari raya keagamaan.\n\n- Masa kerja minimal 1 tahun: THR 2 kali gaji\n- Masa kerja kurang dari 1 tahun: THR proporsional sesuai masa kerja\n\nDengan demikian, masa kerja menjadi salah satu penentu besaran THR.",
      "blocks": [
       {
        "type": "p",
@@ -13431,7 +13431,7 @@
       },
       {
        "type": "p",
-       "text": "Jadi masa kerja jadi salah satu penentu besaran THR."
+       "text": "Dengan demikian, masa kerja menjadi salah satu penentu besaran THR."
       }
      ],
      "children": []
@@ -13439,27 +13439,27 @@
     {
      "id": "d5-2-t6",
      "title": "Tunjangan pajak",
-     "content": "JM juga sediakan tunjangan pajak sebagai bagian dari benefit. Umumnya berkaitan dengan dukungan perusahaan atas kewajiban pajak penghasilan karyawan.\n\nMetode yang biasa dipakai dalam penggajian:\n\n- Gross: pajak ditanggung karyawan dan dipotong dari penghasilan\n- Gross-up: perusahaan kasih tunjangan pajak buat nutup beban pajak karyawan\n- Net: pajak ditanggung perusahaan, karyawan terima penghasilan bersih sesuai ketentuan\n\nMekanisme yang dipakai JM perlu dikonfirmasi lagi berdasarkan kebijakan payroll internal.",
+     "content": "JM juga menyediakan tunjangan pajak sebagai bagian dari benefit. Umumnya berkaitan dengan dukungan perusahaan atas kewajiban pajak penghasilan karyawan.\n\nMetode yang biasa digunakan dalam penggajian:\n\n- Gross: pajak ditanggung karyawan dan dipotong dari penghasilan\n- Gross-up: perusahaan memberikan tunjangan pajak untuk menutup beban pajak karyawan\n- Net: pajak ditanggung perusahaan, karyawan terima penghasilan bersih sesuai ketentuan\n\nMekanisme yang digunakan JM perlu dikonfirmasi lagi berdasarkan kebijakan payroll internal.",
      "blocks": [
       {
        "type": "p",
-       "text": "JM juga sediakan tunjangan pajak sebagai bagian dari benefit. Umumnya berkaitan dengan dukungan perusahaan atas kewajiban pajak penghasilan karyawan."
+       "text": "JM juga menyediakan tunjangan pajak sebagai bagian dari benefit. Umumnya berkaitan dengan dukungan perusahaan atas kewajiban pajak penghasilan karyawan."
       },
       {
        "type": "p",
-       "text": "Metode yang biasa dipakai dalam penggajian:"
+       "text": "Metode yang biasa digunakan dalam penggajian:"
       },
       {
        "type": "ul",
        "items": [
         "Gross: pajak ditanggung karyawan dan dipotong dari penghasilan",
-        "Gross-up: perusahaan kasih tunjangan pajak buat nutup beban pajak karyawan",
+        "Gross-up: perusahaan memberikan tunjangan pajak untuk menutup beban pajak karyawan",
         "Net: pajak ditanggung perusahaan, karyawan terima penghasilan bersih sesuai ketentuan"
        ]
       },
       {
        "type": "p",
-       "text": "Mekanisme yang dipakai JM perlu dikonfirmasi lagi berdasarkan kebijakan payroll internal."
+       "text": "Mekanisme yang digunakan JM perlu dikonfirmasi lagi berdasarkan kebijakan payroll internal."
       }
      ],
      "children": []
@@ -13467,7 +13467,7 @@
     {
      "id": "d5-2-t7",
      "title": "Employee Benefits & Facilities",
-     "content": "Fokusnya benefit setelah status Kartap.\n\nKategori benefit perusahaan:\n\n- Financial Benefits: kompensasi, tunjangan, insentif, THR\n- Health & Welfare: fasilitas kesehatan dan program kesejahteraan\n- Employee Facilities: fasilitas dan layanan buat dukung kebutuhan karyawan\n- Employee Engagement: kegiatan sosial, olahraga, komunitas, dan aktivitas bersama\n\nBenefit ini bagian dari Employee Value Proposition (EVP), yaitu nilai dan manfaat yang ditawarkan perusahaan ke karyawan dalam hubungan kerja.",
+     "content": "Fokusnya benefit setelah status Kartap.\n\nKategori benefit perusahaan:\n\n- Financial Benefits: kompensasi, tunjangan, insentif, THR\n- Health & Welfare: fasilitas kesehatan dan program kesejahteraan\n- Employee Facilities: fasilitas dan layanan untuk mendukung kebutuhan karyawan\n- Employee Engagement: kegiatan sosial, olahraga, komunitas, dan aktivitas bersama\n\nBenefit ini bagian dari Employee Value Proposition (EVP), yaitu nilai dan manfaat yang ditawarkan perusahaan kepada karyawan dalam hubungan kerja.",
      "blocks": [
       {
        "type": "p",
@@ -13482,13 +13482,13 @@
        "items": [
         "Financial Benefits: kompensasi, tunjangan, insentif, THR",
         "Health & Welfare: fasilitas kesehatan dan program kesejahteraan",
-        "Employee Facilities: fasilitas dan layanan buat dukung kebutuhan karyawan",
+        "Employee Facilities: fasilitas dan layanan untuk mendukung kebutuhan karyawan",
         "Employee Engagement: kegiatan sosial, olahraga, komunitas, dan aktivitas bersama"
        ]
       },
       {
        "type": "p",
-       "text": "Benefit ini bagian dari Employee Value Proposition (EVP), yaitu nilai dan manfaat yang ditawarkan perusahaan ke karyawan dalam hubungan kerja."
+       "text": "Benefit ini bagian dari Employee Value Proposition (EVP), yaitu nilai dan manfaat yang ditawarkan perusahaan kepada karyawan dalam hubungan kerja."
       }
      ],
      "children": []
@@ -13496,15 +13496,15 @@
     {
      "id": "d5-2-t8",
      "title": "Employee Clubs & Communities",
-     "content": "JM punya klub dan komunitas internal buat salurkan minat, hobi, dan interaksi sosial di luar pekerjaan.\n\nYang menarik: ada komunitas E-Sports. Agak tidak terduga, karena aktivitas komunitas perusahaan ternyata tidak cuma olahraga konvensional.\n\nTujuannya:\n\n1. Employee Engagement: naikin keterlibatan dan hubungan antarkaryawan\n2. Work-Life Balance: ruang buat aktivitas di luar kerja\n3. Networking: perluas relasi lintas divisi dan unit kerja\n4. Employee Well-being: dukung kesehatan fisik, mental, dan kesejahteraan sosial\n5. Talent & Interest Development: kesempatan kembangkan minat dan bakat\n\nKomunitas seperti E-Sports nunjukin perusahaan kasih ruang buat minat yang lebih modern dan beragam.",
+     "content": "JM memiliki klub dan komunitas internal untuk menyalurkan minat, hobi, dan interaksi sosial di luar pekerjaan.\n\nHal yang menarik: ada komunitas E-Sports. Agak tidak terduga, karena aktivitas komunitas perusahaan ternyata tidak hanya olahraga konvensional.\n\nTujuannya:\n\n1. Employee Engagement: meningkatkan keterlibatan dan hubungan antarkaryawan\n2. Work-Life Balance: ruang untuk aktivitas di luar kerja\n3. Networking: perluas relasi lintas divisi dan unit kerja\n4. Employee Well-being: mendukung kesehatan fisik, mental, dan kesejahteraan sosial\n5. Talent & Interest Development: kesempatan mengembangkan minat dan bakat\n\nKomunitas seperti E-Sports menunjukkan perusahaan memberikan ruang untuk minat yang lebih modern dan beragam.",
      "blocks": [
       {
        "type": "p",
-       "text": "JM punya klub dan komunitas internal buat salurkan minat, hobi, dan interaksi sosial di luar pekerjaan."
+       "text": "JM memiliki klub dan komunitas internal untuk menyalurkan minat, hobi, dan interaksi sosial di luar pekerjaan."
       },
       {
        "type": "p",
-       "text": "Yang menarik: ada komunitas E-Sports. Agak tidak terduga, karena aktivitas komunitas perusahaan ternyata tidak cuma olahraga konvensional."
+       "text": "Hal yang menarik: ada komunitas E-Sports. Agak tidak terduga, karena aktivitas komunitas perusahaan ternyata tidak hanya olahraga konvensional."
       },
       {
        "type": "p",
@@ -13513,16 +13513,16 @@
       {
        "type": "ol",
        "items": [
-        "Employee Engagement: naikin keterlibatan dan hubungan antarkaryawan",
-        "Work-Life Balance: ruang buat aktivitas di luar kerja",
+        "Employee Engagement: meningkatkan keterlibatan dan hubungan antarkaryawan",
+        "Work-Life Balance: ruang untuk aktivitas di luar kerja",
         "Networking: perluas relasi lintas divisi dan unit kerja",
-        "Employee Well-being: dukung kesehatan fisik, mental, dan kesejahteraan sosial",
-        "Talent & Interest Development: kesempatan kembangkan minat dan bakat"
+        "Employee Well-being: mendukung kesehatan fisik, mental, dan kesejahteraan sosial",
+        "Talent & Interest Development: kesempatan mengembangkan minat dan bakat"
        ]
       },
       {
        "type": "p",
-       "text": "Komunitas seperti E-Sports nunjukin perusahaan kasih ruang buat minat yang lebih modern dan beragam."
+       "text": "Komunitas seperti E-Sports menunjukkan perusahaan memberikan ruang untuk minat yang lebih modern dan beragam."
       }
      ],
      "children": []
@@ -13552,11 +13552,11 @@
     {
      "id": "d5-2-t10",
      "title": "Penghargaan masa kerja (Long Service Award)",
-     "content": "JM kasih apresiasi berdasarkan masa pengabdian.\n\n- Karyawan dengan masa kerja sekitar 25–35 tahun dapat penghargaan emas seberat 35 gram, sesuai informasi di sesi\n- Ini bentuk apresiasi atas loyalitas, dedikasi, dan kontribusi bertahun-tahun\n\nProgram ini juga bagian dari employee recognition buat naikin keterikatan dan penghargaan terhadap kontribusi karyawan.",
+     "content": "JM memberikan apresiasi berdasarkan masa pengabdian.\n\n- Karyawan dengan masa kerja sekitar 25–35 tahun dapat penghargaan emas seberat 35 gram, sesuai informasi di sesi\n- Ini bentuk apresiasi atas loyalitas, dedikasi, dan kontribusi bertahun-tahun\n\nProgram ini juga bagian dari employee recognition untuk meningkatkan keterikatan dan penghargaan terhadap kontribusi karyawan.",
      "blocks": [
       {
        "type": "p",
-       "text": "JM kasih apresiasi berdasarkan masa pengabdian."
+       "text": "JM memberikan apresiasi berdasarkan masa pengabdian."
       },
       {
        "type": "ul",
@@ -13567,7 +13567,7 @@
       },
       {
        "type": "p",
-       "text": "Program ini juga bagian dari employee recognition buat naikin keterikatan dan penghargaan terhadap kontribusi karyawan."
+       "text": "Program ini juga bagian dari employee recognition untuk meningkatkan keterikatan dan penghargaan terhadap kontribusi karyawan."
       }
      ],
      "children": []
@@ -13575,7 +13575,7 @@
     {
      "id": "d5-2-t11",
      "title": "Jenis-jenis cuti karyawan",
-     "content": "Jenis cuti yang dibahas:\n\n- Cuti Tahunan: hak cuti rutin buat keperluan pribadi dan istirahat\n- Cuti Sakit: saat tidak bisa bekerja karena kondisi kesehatan\n- Cuti Melahirkan: hak cuti terkait persalinan\n- Cuti Keguguran: cuti bagi karyawan perempuan yang mengalami keguguran\n- Cuti Menikah: cuti buat pernikahan karyawan\n- Cuti Keluarga: cuti buat keperluan atau peristiwa keluarga tertentu\n- Cuti di Luar Tanggungan Perusahaan: cuti khusus dengan ketentuan tersendiri sesuai kebijakan perusahaan",
+     "content": "Jenis cuti yang dibahas:\n\n- Cuti Tahunan: hak cuti rutin untuk keperluan pribadi dan istirahat\n- Cuti Sakit: saat tidak dapat bekerja karena kondisi kesehatan\n- Cuti Melahirkan: hak cuti terkait persalinan\n- Cuti Keguguran: cuti bagi karyawan perempuan yang mengalami keguguran\n- Cuti Menikah: cuti untuk pernikahan karyawan\n- Cuti Keluarga: cuti untuk keperluan atau peristiwa keluarga tertentu\n- Cuti di Luar Tanggungan Perusahaan: cuti khusus dengan ketentuan tersendiri sesuai kebijakan perusahaan",
      "blocks": [
       {
        "type": "p",
@@ -13584,12 +13584,12 @@
       {
        "type": "ul",
        "items": [
-        "Cuti Tahunan: hak cuti rutin buat keperluan pribadi dan istirahat",
-        "Cuti Sakit: saat tidak bisa bekerja karena kondisi kesehatan",
+        "Cuti Tahunan: hak cuti rutin untuk keperluan pribadi dan istirahat",
+        "Cuti Sakit: saat tidak dapat bekerja karena kondisi kesehatan",
         "Cuti Melahirkan: hak cuti terkait persalinan",
         "Cuti Keguguran: cuti bagi karyawan perempuan yang mengalami keguguran",
-        "Cuti Menikah: cuti buat pernikahan karyawan",
-        "Cuti Keluarga: cuti buat keperluan atau peristiwa keluarga tertentu",
+        "Cuti Menikah: cuti untuk pernikahan karyawan",
+        "Cuti Keluarga: cuti untuk keperluan atau peristiwa keluarga tertentu",
         "Cuti di Luar Tanggungan Perusahaan: cuti khusus dengan ketentuan tersendiri sesuai kebijakan perusahaan"
        ]
       }
@@ -13599,18 +13599,18 @@
     {
      "id": "d5-2-t12",
      "title": "Layanan psikolog (Rosalia)",
-     "content": "JM sediakan layanan psikolog bernama Rosalia buat dukungan psikologis karyawan.\n\n- Tersedia secara on-demand\n- Bisa diakses di Kantor Pusat Jasa Marga\n- Dipakai saat karyawan butuh konsultasi atau dukungan terkait kondisi psikologis dan kesejahteraan mental\n\nTujuannya:\n\n1. Dukung kesehatan mental dan kesejahteraan psikologis karyawan\n2. Sediakan ruang konsultasi saat menghadapi masalah pribadi maupun pekerjaan\n3. Bantu kelola stres dan tekanan kerja\n4. Ciptakan lingkungan kerja yang lebih sehat dan suportif",
+     "content": "JM menyediakan layanan psikolog bernama Rosalia untuk dukungan psikologis karyawan.\n\n- Tersedia secara on-demand\n- Dapat diakses di Kantor Pusat Jasa Marga\n- Digunakan saat karyawan memerlukan konsultasi atau dukungan terkait kondisi psikologis dan kesejahteraan mental\n\nTujuannya:\n\n1. Mendukung kesehatan mental dan kesejahteraan psikologis karyawan\n2. Menyediakan ruang konsultasi saat menghadapi masalah pribadi maupun pekerjaan\n3. Membantu mengelola stres dan tekanan kerja\n4. Menciptakan lingkungan kerja yang lebih sehat dan suportif",
      "blocks": [
       {
        "type": "p",
-       "text": "JM sediakan layanan psikolog bernama Rosalia buat dukungan psikologis karyawan."
+       "text": "JM menyediakan layanan psikolog bernama Rosalia untuk dukungan psikologis karyawan."
       },
       {
        "type": "ul",
        "items": [
         "Tersedia secara on-demand",
-        "Bisa diakses di Kantor Pusat Jasa Marga",
-        "Dipakai saat karyawan butuh konsultasi atau dukungan terkait kondisi psikologis dan kesejahteraan mental"
+        "Dapat diakses di Kantor Pusat Jasa Marga",
+        "Digunakan saat karyawan memerlukan konsultasi atau dukungan terkait kondisi psikologis dan kesejahteraan mental"
        ]
       },
       {
@@ -13620,10 +13620,10 @@
       {
        "type": "ol",
        "items": [
-        "Dukung kesehatan mental dan kesejahteraan psikologis karyawan",
-        "Sediakan ruang konsultasi saat menghadapi masalah pribadi maupun pekerjaan",
-        "Bantu kelola stres dan tekanan kerja",
-        "Ciptakan lingkungan kerja yang lebih sehat dan suportif"
+        "Mendukung kesehatan mental dan kesejahteraan psikologis karyawan",
+        "Menyediakan ruang konsultasi saat menghadapi masalah pribadi maupun pekerjaan",
+        "Membantu mengelola stres dan tekanan kerja",
+        "Menciptakan lingkungan kerja yang lebih sehat dan suportif"
        ]
       }
      ],
@@ -13847,7 +13847,7 @@
      ]
     }
    ],
-   "updatedAt": "2026-12-07T19:57:19.129873"
+   "updatedAt": "2026-12-09T00:00:00"
   },
   {
    "id": "d5-3",
@@ -13890,7 +13890,7 @@
     {
      "id": "d5-3-t1",
      "title": "Peran Procurement & Fixed Asset (PFA)",
-     "content": "Lima peran utama:\n\n1. Perencanaan dan Kebijakan Pengadaan\n- Susun rencana pengadaan berdasarkan kebutuhan perusahaan\n- Tetapkan kebijakan dan prosedur biar proses efektif, transparan, dan sesuai regulasi\n- Pastikan pengadaan selaras dengan anggaran dan prioritas\n\n2. Pelaksana Pemilihan Penyedia\n- Jalankan proses pemilihan vendor\n- Pastikan dipilih berdasarkan kualifikasi, kompetensi, harga, dan persyaratan\n- Jaga proses tetap kompetitif, objektif, akuntabel\n\n3. Monitoring, Evaluasi, dan Pengelolaan Data Penyedia\n- Pantau proses dan evaluasi kinerja penyedia\n- Kelola database penyedia JM\n- Pastikan info penyedia selalu mutakhir, termasuk status administrasi dan kualifikasi\n\n4. Pengelolaan dan Pengamanan Aset\n- Kelola aset supaya dimanfaatkan optimal\n- Pastikan aset tercatat, terinventarisasi, dan terdokumentasi jelas\n- Amankan aset dari kehilangan, penyalahgunaan, atau kerusakan\n\n5. Pengelolaan Sarana Prasarana, Logistik, Inventaris, dan Arsip\n- Kelola fasilitas dan sarana prasarana kantor\n- Atur distribusi serta ketersediaan logistik\n- Kelola inventaris dan administrasi arsip biar tertata",
+     "content": "Lima peran utama:\n\n1. Perencanaan dan Kebijakan Pengadaan\n- Menyusun rencana pengadaan berdasarkan kebutuhan perusahaan\n- Menetapkan kebijakan dan prosedur agar proses efektif, transparan, dan sesuai regulasi\n- Memastikan pengadaan selaras dengan anggaran dan prioritas\n\n2. Pelaksana Pemilihan Penyedia\n- Menjalankan proses pemilihan vendor\n- Memastikan dipilih berdasarkan kualifikasi, kompetensi, harga, dan persyaratan\n- Menjaga proses tetap kompetitif, objektif, akuntabel\n\n3. Monitoring, Evaluasi, dan Pengelolaan Data Penyedia\n- Memantau proses dan evaluasi kinerja penyedia\n- Mengelola database penyedia JM\n- Memastikan informasi penyedia selalu mutakhir, termasuk status administrasi dan kualifikasi\n\n4. Pengelolaan dan Pengamanan Aset\n- Mengelola aset agar dimanfaatkan optimal\n- Memastikan aset tercatat, terinventarisasi, dan terdokumentasi jelas\n- Mengamankan aset dari kehilangan, penyalahgunaan, atau kerusakan\n\n5. Pengelolaan Sarana Prasarana, Logistik, Inventaris, dan Arsip\n- Mengelola fasilitas dan sarana prasarana kantor\n- Mengatur distribusi serta ketersediaan logistik\n- Mengelola inventaris dan administrasi arsip agar tertata",
      "blocks": [
       {
        "type": "org",
@@ -13941,31 +13941,31 @@
       {
        "type": "ol",
        "items": [
-        "Perencanaan dan Kebijakan Pengadaan — Susun rencana pengadaan berdasarkan kebutuhan perusahaan — Tetapkan kebijakan dan prosedur biar proses efektif, transparan, dan sesuai regulasi — Pastikan pengadaan selaras dengan anggaran dan prioritas"
+        "Perencanaan dan Kebijakan Pengadaan — Menyusun rencana pengadaan berdasarkan kebutuhan perusahaan — Menetapkan kebijakan dan prosedur agar proses efektif, transparan, dan sesuai regulasi — Memastikan pengadaan selaras dengan anggaran dan prioritas"
        ]
       },
       {
        "type": "ol",
        "items": [
-        "Pelaksana Pemilihan Penyedia — Jalankan proses pemilihan vendor — Pastikan dipilih berdasarkan kualifikasi, kompetensi, harga, dan persyaratan — Jaga proses tetap kompetitif, objektif, akuntabel"
+        "Pelaksana Pemilihan Penyedia — Menjalankan proses pemilihan vendor — Memastikan dipilih berdasarkan kualifikasi, kompetensi, harga, dan persyaratan — Menjaga proses tetap kompetitif, objektif, akuntabel"
        ]
       },
       {
        "type": "ol",
        "items": [
-        "Monitoring, Evaluasi, dan Pengelolaan Data Penyedia — Pantau proses dan evaluasi kinerja penyedia — Kelola database penyedia JM — Pastikan info penyedia selalu mutakhir, termasuk status administrasi dan kualifikasi"
+        "Monitoring, Evaluasi, dan Pengelolaan Data Penyedia — Memantau proses dan evaluasi kinerja penyedia — Mengelola database penyedia JM — Memastikan informasi penyedia selalu mutakhir, termasuk status administrasi dan kualifikasi"
        ]
       },
       {
        "type": "ol",
        "items": [
-        "Pengelolaan dan Pengamanan Aset — Kelola aset supaya dimanfaatkan optimal — Pastikan aset tercatat, terinventarisasi, dan terdokumentasi jelas — Amankan aset dari kehilangan, penyalahgunaan, atau kerusakan"
+        "Pengelolaan dan Pengamanan Aset — Mengelola aset agar dimanfaatkan optimal — Memastikan aset tercatat, terinventarisasi, dan terdokumentasi jelas — Mengamankan aset dari kehilangan, penyalahgunaan, atau kerusakan"
        ]
       },
       {
        "type": "ol",
        "items": [
-        "Pengelolaan Sarana Prasarana, Logistik, Inventaris, dan Arsip — Kelola fasilitas dan sarana prasarana kantor — Atur distribusi serta ketersediaan logistik — Kelola inventaris dan administrasi arsip biar tertata"
+        "Pengelolaan Sarana Prasarana, Logistik, Inventaris, dan Arsip — Mengelola fasilitas dan sarana prasarana kantor — Mengatur distribusi serta ketersediaan logistik — Mengelola inventaris dan administrasi arsip agar tertata"
        ]
       }
      ],
@@ -13974,16 +13974,16 @@
     {
      "id": "d5-3-t2",
      "title": "Hubungan procurement dengan unit kerja",
-     "content": "- Unit Kerja Pengguna: yang butuh barang atau jasa buat dukung operasional dan bisnis. Menentukan spesifikasi dan kebutuhan\n- Unit Kerja Inisiator: yang menginisiasi atau mengusulkan kebutuhan pengadaan, lalu menyampaikannya ke fungsi terkait\n- Fungsi Procurement: kelola proses pengadaan dan pemilihan penyedia. Pastikan sesuai prosedur, regulasi, dan prinsip pengadaan\n- Fungsi Keuangan: pastikan anggaran tersedia dan pembiayaan sesuai, dukung administrasi pembayaran ke penyedia\n- Penyedia (Vendor): pihak eksternal yang sediakan barang atau jasa. Bertanggung jawab penuhi persyaratan, spesifikasi, dan kontrak\n\nAlurnya:\n\nIdentifikasi kebutuhan -> Inisiasi pengadaan -> Procurement pilih penyedia -> Penyedia kerjakan -> Keuangan proses pembayaran",
+     "content": "- Unit Kerja Pengguna: yang memerlukan barang atau jasa untuk mendukung operasional dan bisnis. Menentukan spesifikasi dan kebutuhan\n- Unit Kerja Inisiator: yang menginisiasi atau mengusulkan kebutuhan pengadaan, lalu menyampaikannya ke fungsi terkait\n- Fungsi Procurement: mengelola proses pengadaan dan pemilihan penyedia. Memastikan proses sesuai prosedur, regulasi, dan prinsip pengadaan\n- Fungsi Keuangan: memastikan anggaran tersedia dan pembiayaan sesuai, serta mendukung administrasi pembayaran ke penyedia\n- Penyedia (Vendor): pihak eksternal yang menyediakan barang atau jasa. Bertanggung jawab memenuhi persyaratan, spesifikasi, dan kontrak\n\nAlurnya:\n\nIdentifikasi kebutuhan -> Inisiasi pengadaan -> Procurement pilih penyedia -> Penyedia kerjakan -> Keuangan proses pembayaran",
      "blocks": [
       {
        "type": "ul",
        "items": [
-        "Unit Kerja Pengguna: yang butuh barang atau jasa buat dukung operasional dan bisnis. Menentukan spesifikasi dan kebutuhan",
+        "Unit Kerja Pengguna: yang memerlukan barang atau jasa untuk mendukung operasional dan bisnis. Menentukan spesifikasi dan kebutuhan",
         "Unit Kerja Inisiator: yang menginisiasi atau mengusulkan kebutuhan pengadaan, lalu menyampaikannya ke fungsi terkait",
-        "Fungsi Procurement: kelola proses pengadaan dan pemilihan penyedia. Pastikan sesuai prosedur, regulasi, dan prinsip pengadaan",
-        "Fungsi Keuangan: pastikan anggaran tersedia dan pembiayaan sesuai, dukung administrasi pembayaran ke penyedia",
-        "Penyedia (Vendor): pihak eksternal yang sediakan barang atau jasa. Bertanggung jawab penuhi persyaratan, spesifikasi, dan kontrak"
+        "Fungsi Procurement: mengelola proses pengadaan dan pemilihan penyedia. Memastikan proses sesuai prosedur, regulasi, dan prinsip pengadaan",
+        "Fungsi Keuangan: memastikan anggaran tersedia dan pembiayaan sesuai, serta mendukung administrasi pembayaran ke penyedia",
+        "Penyedia (Vendor): pihak eksternal yang menyediakan barang atau jasa. Bertanggung jawab memenuhi persyaratan, spesifikasi, dan kontrak"
        ]
       },
       {
@@ -14012,11 +14012,11 @@
       {
        "id": "d5-3-t3-1",
        "title": "Regulasi eksternal: PER-2/MBU/03/2023",
-       "content": "Peraturan Menteri BUMN yang jadi landasan tata kelola dan kegiatan korporasi signifikan BUMN, termasuk pengadaan barang dan jasa.\n\nTujuannya:\n\n- Pastikan proses sesuai Good Corporate Governance\n- Dorong transparansi dan akuntabilitas\n- Pastikan pengadaan efektif, efisien, dan beri nilai optimal",
+       "content": "Peraturan Menteri BUMN yang menjadi landasan tata kelola dan kegiatan korporasi signifikan BUMN, termasuk pengadaan barang dan jasa.\n\nTujuannya:\n\n- Memastikan proses sesuai Good Corporate Governance\n- Mendorong transparansi dan akuntabilitas\n- Memastikan pengadaan efektif, efisien, dan memberi nilai optimal",
        "blocks": [
         {
          "type": "p",
-         "text": "Peraturan Menteri BUMN yang jadi landasan tata kelola dan kegiatan korporasi signifikan BUMN, termasuk pengadaan barang dan jasa."
+         "text": "Peraturan Menteri BUMN yang menjadi landasan tata kelola dan kegiatan korporasi signifikan BUMN, termasuk pengadaan barang dan jasa."
         },
         {
          "type": "p",
@@ -14025,9 +14025,9 @@
         {
          "type": "ul",
          "items": [
-          "Pastikan proses sesuai Good Corporate Governance",
-          "Dorong transparansi dan akuntabilitas",
-          "Pastikan pengadaan efektif, efisien, dan beri nilai optimal"
+          "Memastikan proses sesuai Good Corporate Governance",
+          "Mendorong transparansi dan akuntabilitas",
+          "Memastikan pengadaan efektif, efisien, dan memberi nilai optimal"
          ]
         }
        ],
@@ -14036,7 +14036,7 @@
       {
        "id": "d5-3-t3-2",
        "title": "Regulasi internal: SK 110/KPTS/2023",
-       "content": "Pedoman pelaksanaan pengadaan di lingkungan JM. Fungsinya:\n\n- Jabarkan ketentuan pengadaan di perusahaan\n- Atur prosedur dan mekanisme pemilihan penyedia\n- Tentukan tanggung jawab masing-masing pihak\n- Beri pedoman biar pelaksanaan konsisten dan terkontrol",
+       "content": "Pedoman pelaksanaan pengadaan di lingkungan JM. Fungsinya:\n\n- Jabarkan ketentuan pengadaan di perusahaan\n- Mengatur prosedur dan mekanisme pemilihan penyedia\n- Menentukan tanggung jawab masing-masing pihak\n- Memberi pedoman agar pelaksanaan konsisten dan terkontrol",
        "blocks": [
         {
          "type": "p",
@@ -14046,9 +14046,9 @@
          "type": "ul",
          "items": [
           "Jabarkan ketentuan pengadaan di perusahaan",
-          "Atur prosedur dan mekanisme pemilihan penyedia",
-          "Tentukan tanggung jawab masing-masing pihak",
-          "Beri pedoman biar pelaksanaan konsisten dan terkontrol"
+          "Mengatur prosedur dan mekanisme pemilihan penyedia",
+          "Menentukan tanggung jawab masing-masing pihak",
+          "Memberi pedoman agar pelaksanaan konsisten dan terkontrol"
          ]
         }
        ],
@@ -14057,11 +14057,11 @@
       {
        "id": "d5-3-t3-3",
        "title": "Implementasi",
-       "content": "Regulasi dipakai di semua tahapan: perencanaan, persiapan, pemilihan penyedia, pelaksanaan kontrak, serah terima, dan pembayaran.",
+       "content": "Regulasi digunakan di semua tahapan: perencanaan, persiapan, pemilihan penyedia, pelaksanaan kontrak, serah terima, dan pembayaran.",
        "blocks": [
         {
          "type": "p",
-         "text": "Regulasi dipakai di semua tahapan: perencanaan, persiapan, pemilihan penyedia, pelaksanaan kontrak, serah terima, dan pembayaran."
+         "text": "Regulasi digunakan di semua tahapan: perencanaan, persiapan, pemilihan penyedia, pelaksanaan kontrak, serah terima, dan pembayaran."
         }
        ],
        "children": []
@@ -14071,7 +14071,7 @@
     {
      "id": "d5-3-t4",
      "title": "End-to-End (E2E) Procurement Process",
-     "content": "Enam tahapan:\n\n1. Identifikasi Kebutuhan: lihat barang atau jasa yang dibutuhkan dari kebutuhan operasional dan bisnis\n2. Perencanaan Pengadaan: susun rencana, tentukan anggaran, spesifikasi awal, jadwal, dan metode\n3. Persiapan Pengadaan: siapkan dokumen, spesifikasi teknis, persyaratan administrasi, dan ketentuan pemilihan\n4. Pemilihan Penyedia: seleksi atau tender buat dapet penyedia yang memenuhi syarat dan kasih penawaran terbaik\n5. Pelaksanaan dan Pengendalian Kontrak: pastikan kerja sesuai ruang lingkup, spesifikasi, jadwal, dan kontrak\n6. Serah Terima dan Pembayaran: pastikan barang atau jasa diterima sesuai syarat, dokumentasikan serah terima, proses pembayaran\n\nContoh pengadaan komputer kantor: identifikasi kebutuhan -> tentukan jumlah, spesifikasi, anggaran, jadwal -> siapkan dokumen dan syarat teknis -> seleksi penyedia -> tetapkan penyedia dan tanda tangan kontrak -> periksa perangkat yang diterima, lalu bayar.",
+     "content": "Enam tahapan:\n\n1. Identifikasi Kebutuhan: lihat barang atau jasa yang dibutuhkan dari kebutuhan operasional dan bisnis\n2. Perencanaan Pengadaan: menyusun rencana, menentukan anggaran, spesifikasi awal, jadwal, dan metode\n3. Persiapan Pengadaan: menyiapkan dokumen, spesifikasi teknis, persyaratan administrasi, dan ketentuan pemilihan\n4. Pemilihan Penyedia: seleksi atau tender untuk mendapat penyedia yang memenuhi syarat dan memberikan penawaran terbaik\n5. Pelaksanaan dan Pengendalian Kontrak: memastikan kerja sesuai ruang lingkup, spesifikasi, jadwal, dan kontrak\n6. Serah Terima dan Pembayaran: memastikan barang atau jasa diterima sesuai syarat, mendokumentasikan serah terima, dan memproses pembayaran\n\nContoh pengadaan komputer kantor:\n\nIdentifikasi kebutuhan -> Menentukan jumlah, spesifikasi, anggaran, dan jadwal -> Menyiapkan dokumen dan syarat teknis -> Menyeleksi penyedia -> Menetapkan penyedia dan menandatangani kontrak -> Memeriksa perangkat yang diterima, lalu membayar",
      "blocks": [
       {
        "type": "p",
@@ -14081,22 +14081,26 @@
        "type": "ol",
        "items": [
         "Identifikasi Kebutuhan: lihat barang atau jasa yang dibutuhkan dari kebutuhan operasional dan bisnis",
-        "Perencanaan Pengadaan: susun rencana, tentukan anggaran, spesifikasi awal, jadwal, dan metode",
-        "Persiapan Pengadaan: siapkan dokumen, spesifikasi teknis, persyaratan administrasi, dan ketentuan pemilihan",
-        "Pemilihan Penyedia: seleksi atau tender buat dapet penyedia yang memenuhi syarat dan kasih penawaran terbaik",
-        "Pelaksanaan dan Pengendalian Kontrak: pastikan kerja sesuai ruang lingkup, spesifikasi, jadwal, dan kontrak",
-        "Serah Terima dan Pembayaran: pastikan barang atau jasa diterima sesuai syarat, dokumentasikan serah terima, proses pembayaran"
+        "Perencanaan Pengadaan: menyusun rencana, menentukan anggaran, spesifikasi awal, jadwal, dan metode",
+        "Persiapan Pengadaan: menyiapkan dokumen, spesifikasi teknis, persyaratan administrasi, dan ketentuan pemilihan",
+        "Pemilihan Penyedia: seleksi atau tender untuk mendapat penyedia yang memenuhi syarat dan memberikan penawaran terbaik",
+        "Pelaksanaan dan Pengendalian Kontrak: memastikan kerja sesuai ruang lingkup, spesifikasi, jadwal, dan kontrak",
+        "Serah Terima dan Pembayaran: memastikan barang atau jasa diterima sesuai syarat, mendokumentasikan serah terima, dan memproses pembayaran"
        ]
+      },
+      {
+       "type": "p",
+       "text": "Contoh pengadaan komputer kantor:"
       },
       {
        "type": "flow",
        "steps": [
-        "Contoh pengadaan komputer kantor: identifikasi kebutuhan",
-        "tentukan jumlah, spesifikasi, anggaran, jadwal",
-        "siapkan dokumen dan syarat teknis",
-        "seleksi penyedia",
-        "tetapkan penyedia dan tanda tangan kontrak",
-        "periksa perangkat yang diterima, lalu bayar."
+        "Identifikasi kebutuhan",
+        "Menentukan jumlah, spesifikasi, anggaran, dan jadwal",
+        "Menyiapkan dokumen dan syarat teknis",
+        "Menyeleksi penyedia",
+        "Menetapkan penyedia dan menandatangani kontrak",
+        "Memeriksa perangkat yang diterima, lalu membayar"
        ]
       }
      ],
@@ -14105,15 +14109,15 @@
     {
      "id": "d5-3-t5",
      "title": "Value for Money (VfM)",
-     "content": "Prinsip pengadaan buat dapet nilai terbaik dengan perhatikan biaya, kualitas, manfaat, dan risiko sepanjang siklus.\n\nBukan sekadar cari harga termurah, tapi solusi yang kasih manfaat paling optimal terhadap biaya yang dikeluarkan.\n\nTiga konsep:\n\n- Economy (ekonomis): dapet barang atau jasa dengan biaya wajar dan sesuai kebutuhan; hindari pengeluaran tidak perlu\n- Efficiency (efisiensi): maksimalin output dengan sumber daya yang ada; proses tidak buang waktu, biaya, dan tenaga\n- Effectiveness (efektivitas): hasil benar-benar penuhi kebutuhan dan tujuan; barang atau jasa bisa dipakai dan kasih manfaat sesuai tujuan\n\nContoh: butuh 100 komputer. Vendor A lebih murah tapi kualitas dan garansinya lebih rendah. Vendor B sedikit lebih mahal, tapi spesifikasi lebih baik, garansi lebih panjang, biaya pemeliharaan lebih rendah. Di perspektif VfM, Vendor B bisa lebih baik karena nilai jangka panjangnya lebih optimal.\n\nIntinya: harga termurah belum tentu terbaik. Yang dicari kombinasi terbaik biaya, kualitas, manfaat, dan risiko.",
+     "content": "Prinsip pengadaan untuk mendapat nilai terbaik dengan memperhatikan biaya, kualitas, manfaat, dan risiko sepanjang siklus.\n\nBukan sekadar mencari harga termurah, tetapi solusi yang memberikan manfaat paling optimal terhadap biaya yang dikeluarkan.\n\nTiga konsep:\n\n- Economy (ekonomis): mendapat barang atau jasa dengan biaya wajar dan sesuai kebutuhan; menghindari pengeluaran yang tidak perlu\n- Efficiency (efisiensi): maksimalin output dengan sumber daya yang ada; proses tidak buang waktu, biaya, dan tenaga\n- Effectiveness (efektivitas): hasil benar-benar memenuhi kebutuhan dan tujuan; barang atau jasa dapat digunakan dan memberikan manfaat sesuai tujuan\n\nContoh: memerlukan 100 komputer. Vendor A lebih murah tetapi kualitas dan garansinya lebih rendah. Vendor B sedikit lebih mahal, tetapi spesifikasi lebih baik, garansi lebih panjang, biaya pemeliharaan lebih rendah. Dari perspektif VfM, Vendor B dapat lebih baik karena nilai jangka panjangnya lebih optimal.\n\nIntinya: harga termurah belum tentu terbaik. Yang dicari kombinasi terbaik biaya, kualitas, manfaat, dan risiko.",
      "blocks": [
       {
        "type": "p",
-       "text": "Prinsip pengadaan buat dapet nilai terbaik dengan perhatikan biaya, kualitas, manfaat, dan risiko sepanjang siklus."
+       "text": "Prinsip pengadaan untuk mendapat nilai terbaik dengan memperhatikan biaya, kualitas, manfaat, dan risiko sepanjang siklus."
       },
       {
        "type": "p",
-       "text": "Bukan sekadar cari harga termurah, tapi solusi yang kasih manfaat paling optimal terhadap biaya yang dikeluarkan."
+       "text": "Bukan sekadar mencari harga termurah, tetapi solusi yang memberikan manfaat paling optimal terhadap biaya yang dikeluarkan."
       },
       {
        "type": "p",
@@ -14122,14 +14126,14 @@
       {
        "type": "ul",
        "items": [
-        "Economy (ekonomis): dapet barang atau jasa dengan biaya wajar dan sesuai kebutuhan; hindari pengeluaran tidak perlu",
+        "Economy (ekonomis): mendapat barang atau jasa dengan biaya wajar dan sesuai kebutuhan; menghindari pengeluaran yang tidak perlu",
         "Efficiency (efisiensi): maksimalin output dengan sumber daya yang ada; proses tidak buang waktu, biaya, dan tenaga",
-        "Effectiveness (efektivitas): hasil benar-benar penuhi kebutuhan dan tujuan; barang atau jasa bisa dipakai dan kasih manfaat sesuai tujuan"
+        "Effectiveness (efektivitas): hasil benar-benar memenuhi kebutuhan dan tujuan; barang atau jasa dapat digunakan dan memberikan manfaat sesuai tujuan"
        ]
       },
       {
        "type": "p",
-       "text": "Contoh: butuh 100 komputer. Vendor A lebih murah tapi kualitas dan garansinya lebih rendah. Vendor B sedikit lebih mahal, tapi spesifikasi lebih baik, garansi lebih panjang, biaya pemeliharaan lebih rendah. Di perspektif VfM, Vendor B bisa lebih baik karena nilai jangka panjangnya lebih optimal."
+       "text": "Contoh: memerlukan 100 komputer. Vendor A lebih murah tetapi kualitas dan garansinya lebih rendah. Vendor B sedikit lebih mahal, tetapi spesifikasi lebih baik, garansi lebih panjang, biaya pemeliharaan lebih rendah. Dari perspektif VfM, Vendor B dapat lebih baik karena nilai jangka panjangnya lebih optimal."
       },
       {
        "type": "p",
@@ -14141,11 +14145,11 @@
     {
      "id": "d5-3-t6",
      "title": "E-Procurement Jasa Marga",
-     "content": "Sistem pengadaan elektronik biar proses lebih transparan, efisien, terdokumentasi, dan mudah dipantau.\n\nAlurnya:\n\n1. DRJM – Daftar Rekanan Jasa Marga: database penyedia yang sudah daftar dan lewat verifikasi serta kualifikasi\n2. RUP – Rencana Umum Pengadaan: info rencana kebutuhan pengadaan perusahaan\n3. Tender: pemilihan penyedia lewat kompetisi sesuai metode dan ketentuan\n4. E-Catalogue: katalog elektronik berisi spesifikasi dan harga barang atau jasa\n5. E-Invoice: sistem elektronik buat pengajuan dan administrasi tagihan penyedia\n6. E-Dashboard: sarana pantau informasi dan perkembangan proses pengadaan secara terintegrasi\n\nSistem ini dukung digitalisasi procurement dari pengelolaan penyedia, perencanaan, pemilihan, transaksi, sampai monitoring.",
+     "content": "Sistem pengadaan elektronik agar proses lebih transparan, efisien, terdokumentasi, dan mudah dipantau.\n\nAlurnya:\n\n1. DRJM – Daftar Rekanan Jasa Marga: database penyedia yang sudah daftar dan melalui verifikasi serta kualifikasi\n2. RUP – Rencana Umum Pengadaan: informasi rencana kebutuhan pengadaan perusahaan\n3. Tender: pemilihan penyedia melalui kompetisi sesuai metode dan ketentuan\n4. E-Catalogue: katalog elektronik berisi spesifikasi dan harga barang atau jasa\n5. E-Invoice: sistem elektronik untuk pengajuan dan administrasi tagihan penyedia\n6. E-Dashboard: sarana memantau informasi dan perkembangan proses pengadaan secara terintegrasi\n\nSistem ini mendukung digitalisasi procurement dari pengelolaan penyedia, perencanaan, pemilihan, transaksi, sampai monitoring.",
      "blocks": [
       {
        "type": "p",
-       "text": "Sistem pengadaan elektronik biar proses lebih transparan, efisien, terdokumentasi, dan mudah dipantau."
+       "text": "Sistem pengadaan elektronik agar proses lebih transparan, efisien, terdokumentasi, dan mudah dipantau."
       },
       {
        "type": "p",
@@ -14154,17 +14158,17 @@
       {
        "type": "ol",
        "items": [
-        "DRJM – Daftar Rekanan Jasa Marga: database penyedia yang sudah daftar dan lewat verifikasi serta kualifikasi",
-        "RUP – Rencana Umum Pengadaan: info rencana kebutuhan pengadaan perusahaan",
-        "Tender: pemilihan penyedia lewat kompetisi sesuai metode dan ketentuan",
+        "DRJM – Daftar Rekanan Jasa Marga: database penyedia yang sudah daftar dan melalui verifikasi serta kualifikasi",
+        "RUP – Rencana Umum Pengadaan: informasi rencana kebutuhan pengadaan perusahaan",
+        "Tender: pemilihan penyedia melalui kompetisi sesuai metode dan ketentuan",
         "E-Catalogue: katalog elektronik berisi spesifikasi dan harga barang atau jasa",
-        "E-Invoice: sistem elektronik buat pengajuan dan administrasi tagihan penyedia",
-        "E-Dashboard: sarana pantau informasi dan perkembangan proses pengadaan secara terintegrasi"
+        "E-Invoice: sistem elektronik untuk pengajuan dan administrasi tagihan penyedia",
+        "E-Dashboard: sarana memantau informasi dan perkembangan proses pengadaan secara terintegrasi"
        ]
       },
       {
        "type": "p",
-       "text": "Sistem ini dukung digitalisasi procurement dari pengelolaan penyedia, perencanaan, pemilihan, transaksi, sampai monitoring."
+       "text": "Sistem ini mendukung digitalisasi procurement dari pengelolaan penyedia, perencanaan, pemilihan, transaksi, sampai monitoring."
       }
      ],
      "children": []
@@ -14178,15 +14182,15 @@
       {
        "id": "d5-3-t7-1",
        "title": "Pengertian",
-       "content": "Database penyedia barang dan jasa yang terdaftar di sistem pengadaan JM. Instrumen buat pastikan akses ke penyedia yang memenuhi syarat administrasi, teknis, dan kualifikasi sesuai bidang usahanya.\n\nPenyedia yang mau ikut pengadaan harus lewat pendaftaran dan pemeriksaan sesuai ketentuan.",
+       "content": "Database penyedia barang dan jasa yang terdaftar di sistem pengadaan JM. Instrumen untuk memastikan akses ke penyedia yang memenuhi syarat administrasi, teknis, dan kualifikasi sesuai bidang usahanya.\n\nPenyedia yang ingin mengikuti pengadaan harus melalui pendaftaran dan pemeriksaan sesuai ketentuan.",
        "blocks": [
         {
          "type": "p",
-         "text": "Database penyedia barang dan jasa yang terdaftar di sistem pengadaan JM. Instrumen buat pastikan akses ke penyedia yang memenuhi syarat administrasi, teknis, dan kualifikasi sesuai bidang usahanya."
+         "text": "Database penyedia barang dan jasa yang terdaftar di sistem pengadaan JM. Instrumen untuk memastikan akses ke penyedia yang memenuhi syarat administrasi, teknis, dan kualifikasi sesuai bidang usahanya."
         },
         {
          "type": "p",
-         "text": "Penyedia yang mau ikut pengadaan harus lewat pendaftaran dan pemeriksaan sesuai ketentuan."
+         "text": "Penyedia yang ingin mengikuti pengadaan harus melalui pendaftaran dan pemeriksaan sesuai ketentuan."
         }
        ],
        "children": []
@@ -14194,17 +14198,17 @@
       {
        "id": "d5-3-t7-2",
        "title": "Fungsi utama",
-       "content": "1. Database terpusat penyedia: pusat info penyedia terdaftar, mudahkan cari berdasarkan bidang, spesialisasi, dan kualifikasi; hindari data vendor tersebar di tiap unit\n2. Verifikasi identitas dan legalitas: pastikan identitas penyedia bisa dipertanggungjawabkan, periksa dokumen legalitas dan administrasi, kurangi risiko kerja sama dengan pihak tanpa legalitas\n3. Evaluasi kualifikasi: pastikan kemampuan sesuai pekerjaan, pertimbangkan pengalaman, kompetensi, kapasitas, dan bidang usaha\n4. Permudah pemilihan penyedia: beri referensi yang sudah terdaftar dan memenuhi syarat, percepat administrasi dan pemeriksaan awal\n5. Monitoring dan evaluasi kinerja vendor: kelola info status penyedia, evaluasi performa, jadi referensi kelayakan pengadaan berikutnya\n6. Mitigasi risiko pengadaan: kurangi risiko administrasi dan legalitas, identifikasi penyedia bermasalah, dukung pengendalian bagi yang kena pembatasan atau sanksi",
+       "content": "1. Database terpusat penyedia: pusat informasi penyedia terdaftar, memudahkan pencarian berdasarkan bidang, spesialisasi, dan kualifikasi; menghindari data vendor tersebar di tiap unit\n2. Verifikasi identitas dan legalitas: memastikan identitas penyedia dapat dipertanggungjawabkan, memeriksa dokumen legalitas dan administrasi, serta mengurangi risiko kerja sama dengan pihak tanpa legalitas\n3. Evaluasi kualifikasi: memastikan kemampuan sesuai pekerjaan, mempertimbangkan pengalaman, kompetensi, kapasitas, dan bidang usaha\n4. Mempermudah pemilihan penyedia: memberi referensi yang sudah terdaftar dan memenuhi syarat, mempercepat administrasi dan pemeriksaan awal\n5. Monitoring dan evaluasi kinerja vendor: mengelola informasi status penyedia, evaluasi performa, dan menjadi referensi kelayakan pengadaan berikutnya\n6. Mitigasi risiko pengadaan: mengurangi risiko administrasi dan legalitas, mengidentifikasi penyedia bermasalah, dan mendukung pengendalian terhadap penyedia yang terkena pembatasan atau sanksi",
        "blocks": [
         {
          "type": "ol",
          "items": [
-          "Database terpusat penyedia: pusat info penyedia terdaftar, mudahkan cari berdasarkan bidang, spesialisasi, dan kualifikasi; hindari data vendor tersebar di tiap unit",
-          "Verifikasi identitas dan legalitas: pastikan identitas penyedia bisa dipertanggungjawabkan, periksa dokumen legalitas dan administrasi, kurangi risiko kerja sama dengan pihak tanpa legalitas",
-          "Evaluasi kualifikasi: pastikan kemampuan sesuai pekerjaan, pertimbangkan pengalaman, kompetensi, kapasitas, dan bidang usaha",
-          "Permudah pemilihan penyedia: beri referensi yang sudah terdaftar dan memenuhi syarat, percepat administrasi dan pemeriksaan awal",
-          "Monitoring dan evaluasi kinerja vendor: kelola info status penyedia, evaluasi performa, jadi referensi kelayakan pengadaan berikutnya",
-          "Mitigasi risiko pengadaan: kurangi risiko administrasi dan legalitas, identifikasi penyedia bermasalah, dukung pengendalian bagi yang kena pembatasan atau sanksi"
+          "Database terpusat penyedia: pusat informasi penyedia terdaftar, memudahkan pencarian berdasarkan bidang, spesialisasi, dan kualifikasi; menghindari data vendor tersebar di tiap unit",
+          "Verifikasi identitas dan legalitas: memastikan identitas penyedia dapat dipertanggungjawabkan, memeriksa dokumen legalitas dan administrasi, serta mengurangi risiko kerja sama dengan pihak tanpa legalitas",
+          "Evaluasi kualifikasi: memastikan kemampuan sesuai pekerjaan, mempertimbangkan pengalaman, kompetensi, kapasitas, dan bidang usaha",
+          "Mempermudah pemilihan penyedia: memberi referensi yang sudah terdaftar dan memenuhi syarat, mempercepat administrasi dan pemeriksaan awal",
+          "Monitoring dan evaluasi kinerja vendor: mengelola informasi status penyedia, evaluasi performa, dan menjadi referensi kelayakan pengadaan berikutnya",
+          "Mitigasi risiko pengadaan: mengurangi risiko administrasi dan legalitas, mengidentifikasi penyedia bermasalah, dan mendukung pengendalian terhadap penyedia yang terkena pembatasan atau sanksi"
          ]
         }
        ],
@@ -14213,7 +14217,7 @@
       {
        "id": "d5-3-t7-3",
        "title": "Kenapa penting",
-       "content": "Kualitas penyedia berdampak langsung ke keberhasilan pengadaan dan operasional.\n\n- Reliability: pastikan kerja sama dengan penyedia yang kualifikasinya sesuai\n- Transparency: dukung transparansi administrasi dan info penyedia\n- Efficiency: kurangi waktu pemeriksaan awal vendor\n- Risk Management: kurangi risiko penyedia tidak memenuhi syarat atau gagal menyelesaikan pekerjaan\n- Accountability: sediakan rekam info penyedia buat evaluasi dan pertanggungjawaban\n\nContoh: JM butuh kontraktor pemeliharaan jalan tol. Dengan DRJM, bisa cari penyedia yang klasifikasi usaha dan pengalamannya relevan di konstruksi atau pemeliharaan jalan. Identifikasi kandidat jadi lebih terarah.",
+       "content": "Kualitas penyedia berdampak langsung ke keberhasilan pengadaan dan operasional.\n\n- Reliability: memastikan kerja sama dengan penyedia yang kualifikasinya sesuai\n- Transparency: mendukung transparansi administrasi dan informasi penyedia\n- Efficiency: mengurangi waktu pemeriksaan awal vendor\n- Risk Management: mengurangi risiko penyedia tidak memenuhi syarat atau gagal menyelesaikan pekerjaan\n- Accountability: menyediakan rekam informasi penyedia untuk evaluasi dan pertanggungjawaban\n\nContoh: JM memerlukan kontraktor pemeliharaan jalan tol. Dengan DRJM, dapat mencari penyedia yang klasifikasi usaha dan pengalamannya relevan di konstruksi atau pemeliharaan jalan. Identifikasi kandidat menjadi lebih terarah.",
        "blocks": [
         {
          "type": "p",
@@ -14222,16 +14226,16 @@
         {
          "type": "ul",
          "items": [
-          "Reliability: pastikan kerja sama dengan penyedia yang kualifikasinya sesuai",
-          "Transparency: dukung transparansi administrasi dan info penyedia",
-          "Efficiency: kurangi waktu pemeriksaan awal vendor",
-          "Risk Management: kurangi risiko penyedia tidak memenuhi syarat atau gagal menyelesaikan pekerjaan",
-          "Accountability: sediakan rekam info penyedia buat evaluasi dan pertanggungjawaban"
+          "Reliability: memastikan kerja sama dengan penyedia yang kualifikasinya sesuai",
+          "Transparency: mendukung transparansi administrasi dan informasi penyedia",
+          "Efficiency: mengurangi waktu pemeriksaan awal vendor",
+          "Risk Management: mengurangi risiko penyedia tidak memenuhi syarat atau gagal menyelesaikan pekerjaan",
+          "Accountability: menyediakan rekam informasi penyedia untuk evaluasi dan pertanggungjawaban"
          ]
         },
         {
          "type": "p",
-         "text": "Contoh: JM butuh kontraktor pemeliharaan jalan tol. Dengan DRJM, bisa cari penyedia yang klasifikasi usaha dan pengalamannya relevan di konstruksi atau pemeliharaan jalan. Identifikasi kandidat jadi lebih terarah."
+         "text": "Contoh: JM memerlukan kontraktor pemeliharaan jalan tol. Dengan DRJM, dapat mencari penyedia yang klasifikasi usaha dan pengalamannya relevan di konstruksi atau pemeliharaan jalan. Identifikasi kandidat menjadi lebih terarah."
         }
        ],
        "children": []
@@ -14239,15 +14243,15 @@
       {
        "id": "d5-3-t7-4",
        "title": "Landasan SK 110/KPTS/2023: Pasal 107 dan 112",
-       "content": "Pengelolaan DRJM berkaitan dengan Pasal 107 dan Pasal 112. Kedua pasal jadi rujukan ketentuan pengelolaan dan administrasi penyedia.\n\nSubstansi spesifik tiap pasal perlu dicocokkan dengan dokumen SK 110/KPTS/2023 yang berlaku, supaya tidak salah interpretasi.",
+       "content": "Pengelolaan DRJM berkaitan dengan Pasal 107 dan Pasal 112. Kedua pasal menjadi rujukan ketentuan pengelolaan dan administrasi penyedia.\n\nSubstansi spesifik tiap pasal perlu dicocokkan dengan dokumen SK 110/KPTS/2023 yang berlaku, agar tidak salah interpretasi.",
        "blocks": [
         {
          "type": "p",
-         "text": "Pengelolaan DRJM berkaitan dengan Pasal 107 dan Pasal 112. Kedua pasal jadi rujukan ketentuan pengelolaan dan administrasi penyedia."
+         "text": "Pengelolaan DRJM berkaitan dengan Pasal 107 dan Pasal 112. Kedua pasal menjadi rujukan ketentuan pengelolaan dan administrasi penyedia."
         },
         {
          "type": "p",
-         "text": "Substansi spesifik tiap pasal perlu dicocokkan dengan dokumen SK 110/KPTS/2023 yang berlaku, supaya tidak salah interpretasi."
+         "text": "Substansi spesifik tiap pasal perlu dicocokkan dengan dokumen SK 110/KPTS/2023 yang berlaku, agar tidak salah interpretasi."
         }
        ],
        "children": []
@@ -14255,16 +14259,16 @@
       {
        "id": "d5-3-t7-5",
        "title": "Tahapan pendaftaran dan pengelolaan DRJM",
-       "content": "1. Pendaftaran Penyedia: registrasi dan sampaikan info serta dokumen persyaratan\n2. Verifikasi dan Kualifikasi: periksa legalitas, administrasi, dan kemampuan\n3. Klarifikasi Penyedia: minta penjelasan atau dokumen tambahan kalau ada yang belum jelas\n4. Evaluasi: nilai kesesuaian berdasarkan syarat dan kualifikasi\n5. Pemutakhiran Data: perbarui info dan status biar database tetap akurat",
+       "content": "1. Pendaftaran Penyedia: registrasi dan menyampaikan informasi serta dokumen persyaratan\n2. Verifikasi dan Kualifikasi: memeriksa legalitas, administrasi, dan kemampuan\n3. Klarifikasi Penyedia: meminta penjelasan atau dokumen tambahan jika ada yang belum jelas\n4. Evaluasi: nilai kesesuaian berdasarkan syarat dan kualifikasi\n5. Pemutakhiran Data: memperbarui informasi dan status agar database tetap akurat",
        "blocks": [
         {
          "type": "ol",
          "items": [
-          "Pendaftaran Penyedia: registrasi dan sampaikan info serta dokumen persyaratan",
-          "Verifikasi dan Kualifikasi: periksa legalitas, administrasi, dan kemampuan",
-          "Klarifikasi Penyedia: minta penjelasan atau dokumen tambahan kalau ada yang belum jelas",
+          "Pendaftaran Penyedia: registrasi dan menyampaikan informasi serta dokumen persyaratan",
+          "Verifikasi dan Kualifikasi: memeriksa legalitas, administrasi, dan kemampuan",
+          "Klarifikasi Penyedia: meminta penjelasan atau dokumen tambahan jika ada yang belum jelas",
           "Evaluasi: nilai kesesuaian berdasarkan syarat dan kualifikasi",
-          "Pemutakhiran Data: perbarui info dan status biar database tetap akurat"
+          "Pemutakhiran Data: memperbarui informasi dan status agar database tetap akurat"
          ]
         }
        ],
@@ -14315,15 +14319,15 @@
       {
        "id": "d5-3-t8-2",
        "title": "Tahapan pengusulan RUP",
-       "content": "1. Identifikasi Kebutuhan: unit kerja lihat barang atau jasa yang dibutuhkan buat operasional dan target\n2. Penetapan Cara Pengadaan: tentukan metode sesuai karakteristik, nilai, dan ketentuan\n3. Penyesuaian Usulan Program: selaraskan dengan program kerja dan prioritas perusahaan\n4. Penyusunan RAB: susun Rencana Anggaran Biaya buat estimasi dana\n5. Penetapan dan Usulan RUP: unit kerja tetapkan kebutuhan yang diusulkan\n6. Penyusunan RUP oleh Unit Pengadaan: fungsi pengadaan konsolidasikan usulan unit\n7. Pengesahan dan Pengumuman RUP: setelah disetujui, disahkan dan diumumkan sesuai mekanisme",
+       "content": "1. Identifikasi Kebutuhan: unit kerja melihat barang atau jasa yang dibutuhkan untuk operasional dan target\n2. Penetapan Cara Pengadaan: menentukan metode sesuai karakteristik, nilai, dan ketentuan\n3. Penyesuaian Usulan Program: selaraskan dengan program kerja dan prioritas perusahaan\n4. Penyusunan RAB: menyusun Rencana Anggaran Biaya untuk estimasi dana\n5. Penetapan dan Usulan RUP: unit kerja tetapkan kebutuhan yang diusulkan\n6. Penyusunan RUP oleh Unit Pengadaan: fungsi pengadaan konsolidasikan usulan unit\n7. Pengesahan dan Pengumuman RUP: setelah disetujui, disahkan dan diumumkan sesuai mekanisme",
        "blocks": [
         {
          "type": "ol",
          "items": [
-          "Identifikasi Kebutuhan: unit kerja lihat barang atau jasa yang dibutuhkan buat operasional dan target",
-          "Penetapan Cara Pengadaan: tentukan metode sesuai karakteristik, nilai, dan ketentuan",
+          "Identifikasi Kebutuhan: unit kerja melihat barang atau jasa yang dibutuhkan untuk operasional dan target",
+          "Penetapan Cara Pengadaan: menentukan metode sesuai karakteristik, nilai, dan ketentuan",
           "Penyesuaian Usulan Program: selaraskan dengan program kerja dan prioritas perusahaan",
-          "Penyusunan RAB: susun Rencana Anggaran Biaya buat estimasi dana",
+          "Penyusunan RAB: menyusun Rencana Anggaran Biaya untuk estimasi dana",
           "Penetapan dan Usulan RUP: unit kerja tetapkan kebutuhan yang diusulkan",
           "Penyusunan RUP oleh Unit Pengadaan: fungsi pengadaan konsolidasikan usulan unit",
           "Pengesahan dan Pengumuman RUP: setelah disetujui, disahkan dan diumumkan sesuai mekanisme"
@@ -14335,22 +14339,22 @@
       {
        "id": "d5-3-t8-3",
        "title": "Kenapa penting",
-       "content": "- Transparansi rencana pengadaan\n- Bantu atur prioritas kebutuhan\n- Pastikan anggaran tersedia sebelum pengadaan jalan\n- Hindari pengadaan tidak terencana\n- Bantu procurement susun jadwal dan strategi\n- Mudahkan monitoring dan evaluasi realisasi\n\nContoh: unit kerja butuh perangkat IT tahun depan. Idealnya sudah diidentifikasi dan masuk perencanaan, supaya anggaran dan pemilihan penyedia bisa disiapkan lebih awal.",
+       "content": "- Transparansi rencana pengadaan\n- Membantu mengatur prioritas kebutuhan\n- Memastikan anggaran tersedia sebelum pengadaan jalan\n- Menghindari pengadaan tidak terencana\n- Membantu procurement menyusun jadwal dan strategi\n- Memudahkan monitoring dan evaluasi realisasi\n\nContoh: unit kerja memerlukan perangkat IT tahun depan. Idealnya sudah diidentifikasi dan masuk perencanaan, agar anggaran dan pemilihan penyedia dapat disiapkan lebih awal.",
        "blocks": [
         {
          "type": "ul",
          "items": [
           "Transparansi rencana pengadaan",
-          "Bantu atur prioritas kebutuhan",
-          "Pastikan anggaran tersedia sebelum pengadaan jalan",
-          "Hindari pengadaan tidak terencana",
-          "Bantu procurement susun jadwal dan strategi",
-          "Mudahkan monitoring dan evaluasi realisasi"
+          "Membantu mengatur prioritas kebutuhan",
+          "Memastikan anggaran tersedia sebelum pengadaan jalan",
+          "Menghindari pengadaan tidak terencana",
+          "Membantu procurement menyusun jadwal dan strategi",
+          "Memudahkan monitoring dan evaluasi realisasi"
          ]
         },
         {
          "type": "p",
-         "text": "Contoh: unit kerja butuh perangkat IT tahun depan. Idealnya sudah diidentifikasi dan masuk perencanaan, supaya anggaran dan pemilihan penyedia bisa disiapkan lebih awal."
+         "text": "Contoh: unit kerja memerlukan perangkat IT tahun depan. Idealnya sudah diidentifikasi dan masuk perencanaan, agar anggaran dan pemilihan penyedia dapat disiapkan lebih awal."
         }
        ],
        "children": []
@@ -14371,7 +14375,7 @@
       {
        "id": "d5-3-t9-1",
        "title": "Tender Umum / Seleksi Umum",
-       "content": "Penyedia yang memenuhi syarat boleh ikut secara terbuka.\n\n- Cari persaingan kompetitif\n- Penawaran sesuai dokumen pengadaan\n- Evaluasi administrasi, teknis, dan harga\n- Tujuannya dapet penyedia paling sesuai\n\nContoh: pengadaan jasa konstruksi atau pemeliharaan tol dengan spesifikasi sudah ditentukan.",
+       "content": "Penyedia yang memenuhi syarat boleh ikut secara terbuka.\n\n- Mencari persaingan kompetitif\n- Penawaran sesuai dokumen pengadaan\n- Evaluasi administrasi, teknis, dan harga\n- Tujuannya mendapat penyedia paling sesuai\n\nContoh: pengadaan jasa konstruksi atau pemeliharaan tol dengan spesifikasi sudah ditentukan.",
        "blocks": [
         {
          "type": "p",
@@ -14380,10 +14384,10 @@
         {
          "type": "ul",
          "items": [
-          "Cari persaingan kompetitif",
+          "Mencari persaingan kompetitif",
           "Penawaran sesuai dokumen pengadaan",
           "Evaluasi administrasi, teknis, dan harga",
-          "Tujuannya dapet penyedia paling sesuai"
+          "Tujuannya mendapat penyedia paling sesuai"
          ]
         },
         {
@@ -14396,7 +14400,7 @@
       {
        "id": "d5-3-t9-2",
        "title": "Tender Terbatas / Seleksi Terbatas",
-       "content": "Pesuratnya dibatasi pada penyedia tertentu yang memenuhi kualifikasi atau syarat khusus.\n\n- Dipakai kalau butuh kompetensi atau spesialisasi tertentu\n- Peserta dipilih berdasarkan kriteria kualifikasi relevan\n- Evaluasi tetap dilakukan\n\nContoh: pekerjaan dengan teknologi khusus yang hanya bisa dikerjakan penyedia dengan kompetensi tertentu.",
+       "content": "Pesuratnya dibatasi pada penyedia tertentu yang memenuhi kualifikasi atau syarat khusus.\n\n- Digunakan jika memerlukan kompetensi atau spesialisasi tertentu\n- Peserta dipilih berdasarkan kriteria kualifikasi relevan\n- Evaluasi tetap dilakukan\n\nContoh: pekerjaan dengan teknologi khusus yang hanya dapat dikerjakan penyedia dengan kompetensi tertentu.",
        "blocks": [
         {
          "type": "p",
@@ -14405,14 +14409,14 @@
         {
          "type": "ul",
          "items": [
-          "Dipakai kalau butuh kompetensi atau spesialisasi tertentu",
+          "Digunakan jika memerlukan kompetensi atau spesialisasi tertentu",
           "Peserta dipilih berdasarkan kriteria kualifikasi relevan",
           "Evaluasi tetap dilakukan"
          ]
         },
         {
          "type": "p",
-         "text": "Contoh: pekerjaan dengan teknologi khusus yang hanya bisa dikerjakan penyedia dengan kompetensi tertentu."
+         "text": "Contoh: pekerjaan dengan teknologi khusus yang hanya dapat dikerjakan penyedia dengan kompetensi tertentu."
         }
        ],
        "children": []
@@ -14420,7 +14424,7 @@
       {
        "id": "d5-3-t9-3",
        "title": "Penunjukan Langsung",
-       "content": "Tunjuk penyedia tertentu berdasarkan kondisi dan alasan yang diperbolehkan ketentuan.\n\n- Tidak lewat kompetisi tender umum\n- Harus punya dasar dan justifikasi yang bisa dipertanggungjawabkan\n- Tetap perhatikan kewajaran harga, kualifikasi, dan kontrak\n\nContoh: kondisi yang butuh penyedia khusus atau penanganan segera sesuai kriteria perusahaan.",
+       "content": "Tunjuk penyedia tertentu berdasarkan kondisi dan alasan yang diperbolehkan ketentuan.\n\n- Tidak melalui kompetisi tender umum\n- Harus memiliki dasar dan justifikasi yang dapat dipertanggungjawabkan\n- Tetap perhatikan kewajaran harga, kualifikasi, dan kontrak\n\nContoh: kondisi yang memerlukan penyedia khusus atau penanganan segera sesuai kriteria perusahaan.",
        "blocks": [
         {
          "type": "p",
@@ -14429,14 +14433,14 @@
         {
          "type": "ul",
          "items": [
-          "Tidak lewat kompetisi tender umum",
-          "Harus punya dasar dan justifikasi yang bisa dipertanggungjawabkan",
+          "Tidak melalui kompetisi tender umum",
+          "Harus memiliki dasar dan justifikasi yang dapat dipertanggungjawabkan",
           "Tetap perhatikan kewajaran harga, kualifikasi, dan kontrak"
          ]
         },
         {
          "type": "p",
-         "text": "Contoh: kondisi yang butuh penyedia khusus atau penanganan segera sesuai kriteria perusahaan."
+         "text": "Contoh: kondisi yang memerlukan penyedia khusus atau penanganan segera sesuai kriteria perusahaan."
         }
        ],
        "children": []
@@ -14444,7 +14448,7 @@
       {
        "id": "d5-3-t9-4",
        "title": "Pengadaan Langsung",
-       "content": "Pengadaan langsung ke penyedia tanpa tender umum.\n\n- Umumnya buat kebutuhan dengan karakteristik atau nilai tertentu sesuai batasan regulasi\n- Administrasi dan evaluasi lebih sederhana\n- Tetap penuhi syarat dan prinsip pengadaan\n\nContoh: beli barang atau jasa dengan nilai relatif kecil sesuai batasan pengadaan langsung.",
+       "content": "Pengadaan langsung ke penyedia tanpa tender umum.\n\n- Umumnya untuk kebutuhan dengan karakteristik atau nilai tertentu sesuai batasan regulasi\n- Administrasi dan evaluasi lebih sederhana\n- Tetap penuhi syarat dan prinsip pengadaan\n\nContoh: beli barang atau jasa dengan nilai relatif kecil sesuai batasan pengadaan langsung.",
        "blocks": [
         {
          "type": "p",
@@ -14453,7 +14457,7 @@
         {
          "type": "ul",
          "items": [
-          "Umumnya buat kebutuhan dengan karakteristik atau nilai tertentu sesuai batasan regulasi",
+          "Umumnya untuk kebutuhan dengan karakteristik atau nilai tertentu sesuai batasan regulasi",
           "Administrasi dan evaluasi lebih sederhana",
           "Tetap penuhi syarat dan prinsip pengadaan"
          ]
@@ -14486,7 +14490,7 @@
     {
      "id": "d5-3-t10",
      "title": "Perbandingan metode pengadaan",
-     "content": "- Tender Umum: kompetisi terbuka bagi penyedia yang memenuhi syarat\n- Tender Terbatas: kompetisi dengan peserta dibatasi berdasarkan kualifikasi\n- Penunjukan Langsung: tunjuk penyedia tertentu berdasarkan alasan yang diperbolehkan\n- Pengadaan Langsung: proses langsung dengan mekanisme lebih sederhana\n- Penetapan Langsung: penetapan penyedia lewat mekanisme khusus sesuai ketentuan\n\nPemilihan metode tidak cuma berdasarkan kemudahan proses, tapi harus perhatikan tata kelola, transparansi, efisiensi, dan kepentingan perusahaan.",
+     "content": "- Tender Umum: kompetisi terbuka bagi penyedia yang memenuhi syarat\n- Tender Terbatas: kompetisi dengan peserta dibatasi berdasarkan kualifikasi\n- Penunjukan Langsung: tunjuk penyedia tertentu berdasarkan alasan yang diperbolehkan\n- Pengadaan Langsung: proses langsung dengan mekanisme lebih sederhana\n- Penetapan Langsung: penetapan penyedia melalui mekanisme khusus sesuai ketentuan\n\nPemilihan metode tidak hanya berdasarkan kemudahan proses, tetapi harus memperhatikan tata kelola, transparansi, efisiensi, dan kepentingan perusahaan.",
      "blocks": [
       {
        "type": "ul",
@@ -14495,12 +14499,12 @@
         "Tender Terbatas: kompetisi dengan peserta dibatasi berdasarkan kualifikasi",
         "Penunjukan Langsung: tunjuk penyedia tertentu berdasarkan alasan yang diperbolehkan",
         "Pengadaan Langsung: proses langsung dengan mekanisme lebih sederhana",
-        "Penetapan Langsung: penetapan penyedia lewat mekanisme khusus sesuai ketentuan"
+        "Penetapan Langsung: penetapan penyedia melalui mekanisme khusus sesuai ketentuan"
        ]
       },
       {
        "type": "p",
-       "text": "Pemilihan metode tidak cuma berdasarkan kemudahan proses, tapi harus perhatikan tata kelola, transparansi, efisiensi, dan kepentingan perusahaan."
+       "text": "Pemilihan metode tidak hanya berdasarkan kemudahan proses, tetapi harus memperhatikan tata kelola, transparansi, efisiensi, dan kepentingan perusahaan."
       }
      ],
      "children": []
@@ -14508,17 +14512,17 @@
     {
      "id": "d5-3-t11",
      "title": "Prinsip-prinsip penting dalam procurement",
-     "content": "1. Efisien: optimalkan sumber daya, waktu, dan biaya\n2. Efektif: hasil sesuai kebutuhan perusahaan\n3. Transparan: beri kejelasan info dan proses\n4. Terbuka dan kompetitif: kasih kesempatan ke penyedia yang memenuhi syarat sesuai metode\n5. Adil dan tidak diskriminatif: perlakukan penyedia objektif dan setara\n6. Akuntabel: seluruh proses bisa dipertanggungjawabkan",
+     "content": "1. Efisien: mengoptimalkan sumber daya, waktu, dan biaya\n2. Efektif: hasil sesuai kebutuhan perusahaan\n3. Transparan: memberi kejelasan informasi dan proses\n4. Terbuka dan kompetitif: memberikan kesempatan kepada penyedia yang memenuhi syarat sesuai metode\n5. Adil dan tidak diskriminatif: perlakukan penyedia objektif dan setara\n6. Akuntabel: seluruh proses dapat dipertanggungjawabkan",
      "blocks": [
       {
        "type": "ol",
        "items": [
-        "Efisien: optimalkan sumber daya, waktu, dan biaya",
+        "Efisien: mengoptimalkan sumber daya, waktu, dan biaya",
         "Efektif: hasil sesuai kebutuhan perusahaan",
-        "Transparan: beri kejelasan info dan proses",
-        "Terbuka dan kompetitif: kasih kesempatan ke penyedia yang memenuhi syarat sesuai metode",
+        "Transparan: memberi kejelasan informasi dan proses",
+        "Terbuka dan kompetitif: memberikan kesempatan kepada penyedia yang memenuhi syarat sesuai metode",
         "Adil dan tidak diskriminatif: perlakukan penyedia objektif dan setara",
-        "Akuntabel: seluruh proses bisa dipertanggungjawabkan"
+        "Akuntabel: seluruh proses dapat dipertanggungjawabkan"
        ]
       }
      ],
@@ -14527,11 +14531,11 @@
     {
      "id": "d5-3-t12",
      "title": "Kesimpulan sesi",
-     "content": "PFA berperan penting dukung keberlangsungan operasional JM lewat pengadaan dan pengelolaan aset.\n\nProcurement bukan sekadar beli barang atau pilih vendor. Ini proses terintegrasi: identifikasi kebutuhan -> perencanaan anggaran -> pemilihan penyedia -> pengendalian kontrak -> serah terima dan pembayaran.\n\nPoin penting:\n\n- DRJM: database penyedia terverifikasi dan berkualifikasi sesuai kebutuhan\n- RUP: kebutuhan direncanakan sejak awal dan selaras dengan program serta anggaran\n- E-Procurement: dukung digitalisasi, transparansi, dan monitoring\n- Value for Money: cari manfaat optimal, bukan sekadar harga termurah\n- Regulasi: proses sesuai ketentuan eksternal dan internal\n- Fixed Asset: aset dikelola, diinventarisasi, dimanfaatkan, dan diamankan\n\nInsight utama: procurement itu fungsi strategis, karena keputusannya berdampak langsung ke efisiensi biaya, kualitas operasional, pengelolaan risiko, dan keberlanjutan bisnis JM.",
+     "content": "PFA berperan penting mendukung keberlangsungan operasional JM melalui pengadaan dan pengelolaan aset.\n\nProcurement bukan sekadar beli barang atau pilih vendor. Ini proses terintegrasi: identifikasi kebutuhan -> perencanaan anggaran -> pemilihan penyedia -> pengendalian kontrak -> serah terima dan pembayaran.\n\nPoin penting:\n\n- DRJM: database penyedia terverifikasi dan berkualifikasi sesuai kebutuhan\n- RUP: kebutuhan direncanakan sejak awal dan selaras dengan program serta anggaran\n- E-Procurement: mendukung digitalisasi, transparansi, dan monitoring\n- Value for Money: mencari manfaat optimal, bukan sekadar harga termurah\n- Regulasi: proses sesuai ketentuan eksternal dan internal\n- Fixed Asset: aset dikelola, diinventarisasi, dimanfaatkan, dan diamankan\n\nInsight utama: procurement itu fungsi strategis, karena keputusannya berdampak langsung ke efisiensi biaya, kualitas operasional, pengelolaan risiko, dan keberlanjutan bisnis JM.",
      "blocks": [
       {
        "type": "p",
-       "text": "PFA berperan penting dukung keberlangsungan operasional JM lewat pengadaan dan pengelolaan aset."
+       "text": "PFA berperan penting mendukung keberlangsungan operasional JM melalui pengadaan dan pengelolaan aset."
       },
       {
        "type": "flow",
@@ -14552,8 +14556,8 @@
        "items": [
         "DRJM: database penyedia terverifikasi dan berkualifikasi sesuai kebutuhan",
         "RUP: kebutuhan direncanakan sejak awal dan selaras dengan program serta anggaran",
-        "E-Procurement: dukung digitalisasi, transparansi, dan monitoring",
-        "Value for Money: cari manfaat optimal, bukan sekadar harga termurah",
+        "E-Procurement: mendukung digitalisasi, transparansi, dan monitoring",
+        "Value for Money: mencari manfaat optimal, bukan sekadar harga termurah",
         "Regulasi: proses sesuai ketentuan eksternal dan internal",
         "Fixed Asset: aset dikelola, diinventarisasi, dimanfaatkan, dan diamankan"
        ]
@@ -14881,7 +14885,7 @@
      ]
     }
    ],
-   "updatedAt": "2026-12-07T20:09:11.182698"
+   "updatedAt": "2026-12-09T00:00:00"
   },
   {
    "id": "d5-4",
@@ -15041,14 +15045,14 @@
     {
      "id": "d5-4-t3",
      "title": "Sejarah regulasi jalan tol",
-     "content": "- Periode I (1978–1987): UU No. 13 Tahun 1980 tentang Jalan. Peran JM: operator tunggal jalan tol\n- Periode II (1987–2004): UU No. 13/1980, PP No. 8/1990, PP No. 40/2001. JM jadi operator dan otorisator jalan tol; pemerintah kasih kesempatan ke swasta mengusahakan jalan tol dengan JM\n- Periode III (2004–sekarang): UU No. 38/2004 (diubah UU No. 2/2022), PP No. 23/2024. JM pengembang dan operator; fungsi otorisator kembali ke pemerintah, JM jadi operator murni",
+     "content": "- Periode I (1978–1987): UU No. 13 Tahun 1980 tentang Jalan. Peran JM: operator tunggal jalan tol\n- Periode II (1987–2004): UU No. 13/1980, PP No. 8/1990, PP No. 40/2001. JM menjadi operator dan otorisator jalan tol; pemerintah memberikan kesempatan kepada swasta untuk mengusahakan jalan tol dengan JM\n- Periode III (2004–sekarang): UU No. 38/2004 (diubah UU No. 2/2022), PP No. 23/2024. JM menjadi pengembang dan operator; fungsi otorisator kembali ke pemerintah, JM menjadi operator murni",
      "blocks": [
       {
        "type": "ul",
        "items": [
         "Periode I (1978–1987): UU No. 13 Tahun 1980 tentang Jalan. Peran JM: operator tunggal jalan tol",
-        "Periode II (1987–2004): UU No. 13/1980, PP No. 8/1990, PP No. 40/2001. JM jadi operator dan otorisator jalan tol; pemerintah kasih kesempatan ke swasta mengusahakan jalan tol dengan JM",
-        "Periode III (2004–sekarang): UU No. 38/2004 (diubah UU No. 2/2022), PP No. 23/2024. JM pengembang dan operator; fungsi otorisator kembali ke pemerintah, JM jadi operator murni"
+        "Periode II (1987–2004): UU No. 13/1980, PP No. 8/1990, PP No. 40/2001. JM menjadi operator dan otorisator jalan tol; pemerintah memberikan kesempatan kepada swasta untuk mengusahakan jalan tol dengan JM",
+        "Periode III (2004–sekarang): UU No. 38/2004 (diubah UU No. 2/2022), PP No. 23/2024. JM menjadi pengembang dan operator; fungsi otorisator kembali ke pemerintah, JM menjadi operator murni"
        ]
       }
      ],
@@ -15077,7 +15081,7 @@
     {
      "id": "d5-4-t5",
      "title": "Litigation Department",
-     "content": "Tujuh lingkup tugas:\n\n1. Kembangkan dan susun standarisasi pelayanan bantuan hukum serta dokumentasi litigasi\n2. Kelola, evaluasi, dan tangani layanan bantuan hukum internal/eksternal perusahaan\n3. Kaji dan rekomendasikan alternatif solusi permasalahan hukum\n4. Wakili perusahaan dalam penyelesaian perkara di dalam maupun luar pengadilan\n5. Kelola database perkara\n6. Kelola hubungan kerja sama dengan konsultan hukum serta stakeholder terkait litigasi/non-litigasi\n7. Kasih pelayanan dan bantuan hukum di lingkungan perusahaan\n\nAlurnya: sengketa atau panggilan sidang masuk ke unit kerja -> koordinasi ke LCO -> tim Litigation mendampingi atau mewakili perusahaan, di dalam maupun di luar pengadilan. Contoh: unit kerja terima panggilan dari Komisi Informasi, lalu Litigation mendampingi.\n\nHasil kerja: prosedur pelayanan hukum, sistem dokumentasi litigasi, bantuan hukum (nasional) dan kajian hukum, laporan pelaksanaan bantuan hukum, dan database konsultasi hukum.",
+     "content": "Tujuh lingkup tugas:\n\n1. Mengembangkan dan menyusun standarisasi pelayanan bantuan hukum serta dokumentasi litigasi\n2. Mengelola, mengevaluasi, dan menangani layanan bantuan hukum internal/eksternal perusahaan\n3. Mengkaji dan merekomendasikan alternatif solusi permasalahan hukum\n4. Wakili perusahaan dalam penyelesaian perkara di dalam maupun luar pengadilan\n5. Mengelola database perkara\n6. Mengelola hubungan kerja sama dengan konsultan hukum serta stakeholder terkait litigasi/non-litigasi\n7. Memberikan pelayanan dan bantuan hukum di lingkungan perusahaan\n\nAlurnya: sengketa atau panggilan sidang masuk ke unit kerja -> koordinasi ke LCO -> tim Litigation mendampingi atau mewakili perusahaan, di dalam maupun di luar pengadilan. Contoh: unit kerja terima panggilan dari Komisi Informasi, lalu Litigation mendampingi.\n\nHasil kerja: prosedur pelayanan hukum, sistem dokumentasi litigasi, bantuan hukum (nasional) dan kajian hukum, laporan pelaksanaan bantuan hukum, dan database konsultasi hukum.",
      "blocks": [
       {
        "type": "p",
@@ -15086,13 +15090,13 @@
       {
        "type": "ol",
        "items": [
-        "Kembangkan dan susun standarisasi pelayanan bantuan hukum serta dokumentasi litigasi",
-        "Kelola, evaluasi, dan tangani layanan bantuan hukum internal/eksternal perusahaan",
-        "Kaji dan rekomendasikan alternatif solusi permasalahan hukum",
+        "Mengembangkan dan menyusun standarisasi pelayanan bantuan hukum serta dokumentasi litigasi",
+        "Mengelola, mengevaluasi, dan menangani layanan bantuan hukum internal/eksternal perusahaan",
+        "Mengkaji dan merekomendasikan alternatif solusi permasalahan hukum",
         "Wakili perusahaan dalam penyelesaian perkara di dalam maupun luar pengadilan",
-        "Kelola database perkara",
-        "Kelola hubungan kerja sama dengan konsultan hukum serta stakeholder terkait litigasi/non-litigasi",
-        "Kasih pelayanan dan bantuan hukum di lingkungan perusahaan"
+        "Mengelola database perkara",
+        "Mengelola hubungan kerja sama dengan konsultan hukum serta stakeholder terkait litigasi/non-litigasi",
+        "Memberikan pelayanan dan bantuan hukum di lingkungan perusahaan"
        ]
       },
       {
@@ -15113,7 +15117,7 @@
     {
      "id": "d5-4-t6",
      "title": "Corporate Legal Department",
-     "content": "Empat lingkup tugas:\n\n1. Susun dan evaluasi prosedur atau standar draf perjanjian serta dokumen hukum perusahaan (BA, Surat Kuasa, Surat Pernyataan, dll.)\n2. Review aspek hukum draf perjanjian/kontrak dan dokumen perusahaan\n3. Susun kajian legal/LDO atas aspek hukum dan kegiatan bisnis, dukung pelaksanaan sesuai ketentuan PPU\n4. Susun dan siapkan salinan dokumen hukum serta perjanjian aksi korporasi\n\nLayanan hukum saat ini terpusat: kantor pusat, unit pembina, dan anak perusahaan berkonsultasi lewat LCO. Ke depan ada kemungkinan personel Legal ditempatkan di unit bisnis tertentu.\n\nHasil kerja: standar penyusunan kontrak/perjanjian dan dokumen hukum, draf final kontrak/perjanjian dan dokumen hukum, serta kajian legal.",
+     "content": "Empat lingkup tugas:\n\n1. Menyusun dan mengevaluasi prosedur atau standar draf perjanjian serta dokumen hukum perusahaan (BA, Surat Kuasa, Surat Pernyataan, dan lain-lain)\n2. Review aspek hukum draf perjanjian/kontrak dan dokumen perusahaan\n3. Menyusun kajian legal/LDO atas aspek hukum dan kegiatan bisnis, mendukung pelaksanaan sesuai ketentuan PPU\n4. Menyusun dan menyiapkan salinan dokumen hukum serta perjanjian aksi korporasi\n\nLayanan hukum saat ini terpusat: kantor pusat, unit pembina, dan anak perusahaan berkonsultasi melalui LCO. Ke depan ada kemungkinan personel Legal ditempatkan di unit bisnis tertentu.\n\nHasil kerja: standar penyusunan kontrak/perjanjian dan dokumen hukum, draf final kontrak/perjanjian dan dokumen hukum, serta kajian legal.",
      "blocks": [
       {
        "type": "p",
@@ -15122,15 +15126,15 @@
       {
        "type": "ol",
        "items": [
-        "Susun dan evaluasi prosedur atau standar draf perjanjian serta dokumen hukum perusahaan (BA, Surat Kuasa, Surat Pernyataan, dll.)",
+        "Menyusun dan mengevaluasi prosedur atau standar draf perjanjian serta dokumen hukum perusahaan (BA, Surat Kuasa, Surat Pernyataan, dan lain-lain)",
         "Review aspek hukum draf perjanjian/kontrak dan dokumen perusahaan",
-        "Susun kajian legal/LDO atas aspek hukum dan kegiatan bisnis, dukung pelaksanaan sesuai ketentuan PPU",
-        "Susun dan siapkan salinan dokumen hukum serta perjanjian aksi korporasi"
+        "Menyusun kajian legal/LDO atas aspek hukum dan kegiatan bisnis, mendukung pelaksanaan sesuai ketentuan PPU",
+        "Menyusun dan menyiapkan salinan dokumen hukum serta perjanjian aksi korporasi"
        ]
       },
       {
        "type": "p",
-       "text": "Layanan hukum saat ini terpusat: kantor pusat, unit pembina, dan anak perusahaan berkonsultasi lewat LCO. Ke depan ada kemungkinan personel Legal ditempatkan di unit bisnis tertentu."
+       "text": "Layanan hukum saat ini terpusat: kantor pusat, unit pembina, dan anak perusahaan berkonsultasi melalui LCO. Ke depan ada kemungkinan personel Legal ditempatkan di unit bisnis tertentu."
       },
       {
        "type": "p",
@@ -15142,7 +15146,7 @@
     {
      "id": "d5-4-t7",
      "title": "Regulation Department",
-     "content": "Enam lingkup tugas:\n\n1. Kendalikan pengembangan, penyusunan, dan evaluasi standarisasi kebijakan pelayanan perancangan peraturan internal\n2. Kendalikan, evaluasi, dan kelola kajian hukum dampak peraturan eksternal\n3. Lakukan pemutakhiran dan harmonisasi peraturan internal\n4. Kendalikan inventarisasi dan kodifikasi database perundang-undangan\n5. Kendalikan pelaksanaan sosialisasi peraturan eksternal dan arahkan sosialisasi peraturan internal\n6. Kasih pelayanan hukum terkait regulasi\n\nAlurnya: ada aturan eksternal baru -> kaji dampaknya ke perusahaan -> sesuaikan aturan internal -> dokumentasikan di JDIH dan sosialisasikan.\n\nHasil kerja: sistem daftar peraturan (JDIH), pedoman penyusunan peraturan internal, koreksi final usulan rancangan peraturan internal, laporan update peraturan eksternal, dan sosialisasi peraturan eksternal.",
+     "content": "Enam lingkup tugas:\n\n1. Mengendalikan pengembangan, penyusunan, dan evaluasi standarisasi kebijakan pelayanan perancangan peraturan internal\n2. Mengendalikan, mengevaluasi, dan mengelola kajian hukum dampak peraturan eksternal\n3. Melakukan pemutakhiran dan harmonisasi peraturan internal\n4. Mengendalikan inventarisasi dan kodifikasi database perundang-undangan\n5. Mengendalikan pelaksanaan sosialisasi peraturan eksternal dan mengarahkan sosialisasi peraturan internal\n6. Memberikan pelayanan hukum terkait regulasi\n\nAlurnya: ada aturan eksternal baru -> kaji dampaknya ke perusahaan -> sesuaikan aturan internal -> dokumentasikan di JDIH dan sosialisasikan.\n\nHasil kerja: sistem daftar peraturan (JDIH), pedoman penyusunan peraturan internal, koreksi final usulan rancangan peraturan internal, laporan update peraturan eksternal, dan sosialisasi peraturan eksternal.",
      "blocks": [
       {
        "type": "p",
@@ -15151,12 +15155,12 @@
       {
        "type": "ol",
        "items": [
-        "Kendalikan pengembangan, penyusunan, dan evaluasi standarisasi kebijakan pelayanan perancangan peraturan internal",
-        "Kendalikan, evaluasi, dan kelola kajian hukum dampak peraturan eksternal",
-        "Lakukan pemutakhiran dan harmonisasi peraturan internal",
-        "Kendalikan inventarisasi dan kodifikasi database perundang-undangan",
-        "Kendalikan pelaksanaan sosialisasi peraturan eksternal dan arahkan sosialisasi peraturan internal",
-        "Kasih pelayanan hukum terkait regulasi"
+        "Mengendalikan pengembangan, penyusunan, dan evaluasi standarisasi kebijakan pelayanan perancangan peraturan internal",
+        "Mengendalikan, mengevaluasi, dan mengelola kajian hukum dampak peraturan eksternal",
+        "Melakukan pemutakhiran dan harmonisasi peraturan internal",
+        "Mengendalikan inventarisasi dan kodifikasi database perundang-undangan",
+        "Mengendalikan pelaksanaan sosialisasi peraturan eksternal dan mengarahkan sosialisasi peraturan internal",
+        "Memberikan pelayanan hukum terkait regulasi"
        ]
       },
       {
@@ -15178,7 +15182,7 @@
     {
      "id": "d5-4-t8",
      "title": "Governance & Compliance Department",
-     "content": "Tiga bidang:\n\nGovernance\n\n- Pastikan proses bisnis jalan sesuai prinsip GCG\n- Mutakhirkan kebijakan GCG terhadap peraturan eksternal yang berlaku di Indonesia\n- Tangani Whistleblowing System (WBS)\n- Dokumentasikan risalah Rapat Direksi dan Rapat Gabungan Direksi serta Dewan Komisaris\n- Tangani gratifikasi\n\nCompliance\n\n- Penuhi kepatuhan terhadap peraturan perundang-undangan, tidak hanya di bidang pasar modal dan GCG tapi juga unsur kepatuhan lain di perusahaan\n- Susun dan pantau Daftar Kewajiban Kepatuhan Induk Perusahaan\n- Pantau self assessment pemenuhan daftar kewajiban kepatuhan anak perusahaan\n- Urus RUPS Tahunan / RUPS Luar Biasa\n- Keterbukaan informasi atau fakta material\n- Laksanakan pengukuran GCG\n\nSistem Manajemen Anti Penyuapan (SMAP)\n\n- Jalankan SMAP berdasarkan ISO 37001\n- Penilaian risiko fraud (Fraud Risk Assessment)\n- Tinjauan manajemen puncak dan Dewan Pengarah\n- Pantau tindakan korektif SMAP\n- Tingkatkan kompetensi lewat pelatihan awareness SMAP\n- Peringati Hari Anti Korupsi Sedunia\n\nTujuh hasil kerja: laporan pengendalian gratifikasi, laporan WBS, laporan keterbukaan informasi/fakta material, laporan tugas dan fungsi penganggung jawab anti fraud, laporan tata kelola terintegrasi, laporan hasil pengukuran GCG.",
+     "content": "Tiga bidang:\n\nGovernance\n\n- Memastikan proses bisnis jalan sesuai prinsip GCG\n- Mutakhirkan kebijakan GCG terhadap peraturan eksternal yang berlaku di Indonesia\n- Menangani Whistleblowing System (WBS)\n- Mendokumentasikan risalah Rapat Direksi dan Rapat Gabungan Direksi serta Dewan Komisaris\n- Menangani gratifikasi\n\nCompliance\n\n- Memenuhi kepatuhan terhadap peraturan perundang-undangan, tidak hanya di bidang pasar modal dan GCG tetapi juga unsur kepatuhan lain di perusahaan\n- Menyusun dan memantau Daftar Kewajiban Kepatuhan Induk Perusahaan\n- Memantau self assessment pemenuhan daftar kewajiban kepatuhan anak perusahaan\n- Urus RUPS Tahunan / RUPS Luar Biasa\n- Keterbukaan informasi atau fakta material\n- Laksanakan pengukuran GCG\n\nSistem Manajemen Anti Penyuapan (SMAP)\n\n- Menjalankan SMAP berdasarkan ISO 37001\n- Penilaian risiko fraud (Fraud Risk Assessment)\n- Tinjauan manajemen puncak dan Dewan Pengarah\n- Memantau tindakan korektif SMAP\n- Meningkatkan kompetensi melalui pelatihan awareness SMAP\n- Peringati Hari Anti Korupsi Sedunia\n\nTujuh hasil kerja: laporan pengendalian gratifikasi, laporan WBS, laporan keterbukaan informasi/fakta material, laporan tugas dan fungsi penganggung jawab anti fraud, laporan tata kelola terintegrasi, laporan hasil pengukuran GCG.",
      "blocks": [
       {
        "type": "p",
@@ -15191,11 +15195,11 @@
       {
        "type": "ul",
        "items": [
-        "Pastikan proses bisnis jalan sesuai prinsip GCG",
+        "Memastikan proses bisnis jalan sesuai prinsip GCG",
         "Mutakhirkan kebijakan GCG terhadap peraturan eksternal yang berlaku di Indonesia",
-        "Tangani Whistleblowing System (WBS)",
-        "Dokumentasikan risalah Rapat Direksi dan Rapat Gabungan Direksi serta Dewan Komisaris",
-        "Tangani gratifikasi"
+        "Menangani Whistleblowing System (WBS)",
+        "Mendokumentasikan risalah Rapat Direksi dan Rapat Gabungan Direksi serta Dewan Komisaris",
+        "Menangani gratifikasi"
        ]
       },
       {
@@ -15205,9 +15209,9 @@
       {
        "type": "ul",
        "items": [
-        "Penuhi kepatuhan terhadap peraturan perundang-undangan, tidak hanya di bidang pasar modal dan GCG tapi juga unsur kepatuhan lain di perusahaan",
-        "Susun dan pantau Daftar Kewajiban Kepatuhan Induk Perusahaan",
-        "Pantau self assessment pemenuhan daftar kewajiban kepatuhan anak perusahaan",
+        "Memenuhi kepatuhan terhadap peraturan perundang-undangan, tidak hanya di bidang pasar modal dan GCG tetapi juga unsur kepatuhan lain di perusahaan",
+        "Menyusun dan memantau Daftar Kewajiban Kepatuhan Induk Perusahaan",
+        "Memantau self assessment pemenuhan daftar kewajiban kepatuhan anak perusahaan",
         "Urus RUPS Tahunan / RUPS Luar Biasa",
         "Keterbukaan informasi atau fakta material",
         "Laksanakan pengukuran GCG"
@@ -15220,11 +15224,11 @@
       {
        "type": "ul",
        "items": [
-        "Jalankan SMAP berdasarkan ISO 37001",
+        "Menjalankan SMAP berdasarkan ISO 37001",
         "Penilaian risiko fraud (Fraud Risk Assessment)",
         "Tinjauan manajemen puncak dan Dewan Pengarah",
-        "Pantau tindakan korektif SMAP",
-        "Tingkatkan kompetensi lewat pelatihan awareness SMAP",
+        "Memantau tindakan korektif SMAP",
+        "Meningkatkan kompetensi melalui pelatihan awareness SMAP",
         "Peringati Hari Anti Korupsi Sedunia"
        ]
       },
@@ -15307,7 +15311,7 @@
     {
      "id": "d5-4-t12",
      "title": "Gratifikasi dan pelaporan",
-     "content": "Uji mandiri sebelum bertindak:\n\n- Dampak Perusahaan: apakah tindakan ini merugikan JM?\n- Uji Transparansi: apakah saya menyembunyikan sesuatu dari audit?\n- Motif Pemberian: apakah bertujuan melancarkan urusan bisnis?\n\nKalau terpaksa menerima hadiah:\n\n- Amankan dan foto barang, dokumentasikan wujud serta identitas pengirim\n- Laporkan lewat formulir gratifikasi online maksimal 30 hari kerja\n- Negative list: hadiah rekan kerja maksimal Rp500 ribu per kejadian dan Rp1,5 juta per tahun\n\nDugaan pelanggaran dilaporkan lewat WBS.\n\nKanal WBS:\n\n- Website: idn.deloitte-halo.com/whistleblowing.tips/wbs/@jasamarga/\n- Email: jasamarga.wbs@tipoffs.info\n- WhatsApp/SMS: 081-119-785-03\n- Telepon: 021-395-288-55\n- Surat fisik: PO BOX 3025 JKP 10030 Jakarta-Cikampek",
+     "content": "Uji mandiri sebelum bertindak:\n\n- Dampak Perusahaan: apakah tindakan ini merugikan JM?\n- Uji Transparansi: apakah saya menyembunyikan sesuatu dari audit?\n- Motif Pemberian: apakah bertujuan melancarkan urusan bisnis?\n\nJika terpaksa menerima hadiah:\n\n- Amankan dan foto barang, dokumentasikan wujud serta identitas pengirim\n- Laporkan melalui formulir gratifikasi online maksimal 30 hari kerja\n- Negative list: hadiah rekan kerja maksimal Rp500 ribu per kejadian dan Rp1,5 juta per tahun\n\nDugaan pelanggaran dilaporkan melalui WBS.\n\nKanal WBS:\n\n- Website: idn.deloitte-halo.com/whistleblowing.tips/wbs/@jasamarga/\n- Email: jasamarga.wbs@tipoffs.info\n- WhatsApp/SMS: 081-119-785-03\n- Telepon: 021-395-288-55\n- Surat fisik: PO BOX 3025 JKP 10030 Jakarta-Cikampek",
      "blocks": [
       {
        "type": "p",
@@ -15323,19 +15327,19 @@
       },
       {
        "type": "p",
-       "text": "Kalau terpaksa menerima hadiah:"
+       "text": "Jika terpaksa menerima hadiah:"
       },
       {
        "type": "ul",
        "items": [
         "Amankan dan foto barang, dokumentasikan wujud serta identitas pengirim",
-        "Laporkan lewat formulir gratifikasi online maksimal 30 hari kerja",
+        "Laporkan melalui formulir gratifikasi online maksimal 30 hari kerja",
         "Negative list: hadiah rekan kerja maksimal Rp500 ribu per kejadian dan Rp1,5 juta per tahun"
        ]
       },
       {
        "type": "p",
-       "text": "Dugaan pelanggaran dilaporkan lewat WBS."
+       "text": "Dugaan pelanggaran dilaporkan melalui WBS."
       },
       {
        "type": "p",
@@ -15572,7 +15576,7 @@
      ]
     }
    ],
-   "updatedAt": "2026-12-07T20:12:38.372869"
+   "updatedAt": "2026-12-09T00:00:00"
   },
   {
    "id": "d6-1",
@@ -18793,7 +18797,7 @@
       ],
       [
        "Jenis transaksi pembayaran ATA",
-       "Tiga jenis yang dikelola:  - Pembayaran: bayar langsung ke vendor atau pihak terkait atas barang maupun jasa yang sudah diberikan ke perusahaan - Uang Muka: memberikan sejumlah dana di awal ke pihak yang memerlukan, untu…"
+       "Tiga jenis yang dikelola:  - Pembayaran: membayar langsung kepada vendor atau pihak terkait atas barang maupun jasa yang sudah diberikan ke perusahaan - Uang Muka: memberikan sejumlah dana di awal ke pihak yang memerluka…"
       ],
       [
        "Flow transaksi keuangan",
@@ -18801,7 +18805,7 @@
       ],
       [
        "Alur verifikasi dokumen",
-       "Sebelum transaksi diproses lebih lanjut, dokumen diverifikasi lebih dahulu:  1. Unit Kerja Jasa Marga: siapin dan ajukan dokumen transaksi beserta kelengkapan pendukung 2. Payable Department: memeriksa dokumen dan keleng…"
+       "Sebelum transaksi diproses lebih lanjut, dokumen diverifikasi lebih dahulu:  1. Unit Kerja Jasa Marga: menyiapkan dan mengajukan dokumen transaksi beserta kelengkapan pendukung 2. Payable Department: memeriksa dokumen da…"
       ],
       [
        "Jenis pajak",
@@ -18813,7 +18817,7 @@
       ],
       [
        "↳ Revenue Control Department",
-       "Salah satu ruang lingkup utamanya: mengelola penerimaan pendapatan jalan tol.  Prosesnya:  1. Penerimaan Dana: terima dana hasil pendapatan transaksi jalan tol 2. Pemeriksaan Rekening Koran: memeriksa mutasi rekening ban…"
+       "Salah satu ruang lingkup utamanya: mengelola penerimaan pendapatan jalan tol.  Prosesnya:  1. Penerimaan Dana: menerima dana hasil pendapatan transaksi jalan tol 2. Pemeriksaan Rekening Koran: memeriksa mutasi rekening b…"
       ],
       [
        "Pengelolaan kas (Cash Management)",
@@ -18937,7 +18941,7 @@
       ],
       [
        "↳ Jangka Pendek (2025–2029)",
-       "\"Optimize Existing Portfolio, Engage and Better Understand Our Customer\"  Fokusnya: mengoptimalkan portofolio dan infrastruktur yang sudah ada, sekaligus meningkatkan keterlibatan dengan pengguna jalan.  Arahnya:  - Opti…"
+       "\"Optimize Existing Portfolio, Engage and Better Understand Our Customer\"  Fokusnya: mengoptimalkan portofolio dan infrastruktur yang sudah ada, sekaligus meningkatkan keterlibatan dengan pengguna jalan.  Arahnya:  - Meng…"
       ],
       [
        "↳ Jangka Menengah (2030–2034)",
@@ -19001,7 +19005,7 @@
       ],
       [
        "Proses bisnis manajemen layanan pemeliharaan",
-       "Siklusnya berkesinambungan:  1. Perencanaan: mengidentifikasi kebutuhan pemeliharaan, menentukan prioritas pekerjaan, dan menyusun rencana kegiatan berdasarkan kondisi infrastruktur 2. Pelaksanaan: jalankan kegiatan peme…"
+       "Siklusnya berkesinambungan:  1. Perencanaan: mengidentifikasi kebutuhan pemeliharaan, menentukan prioritas pekerjaan, dan menyusun rencana kegiatan berdasarkan kondisi infrastruktur 2. Pelaksanaan: menjalankan kegiatan p…"
       ],
       [
        "Teknologi pendukung preservasi",
@@ -19569,7 +19573,7 @@
       ],
       [
        "Disaster Management",
-       "Pengelolaan risiko dan penanganan keadaan darurat secara berkelanjutan.  Siklusnya (disaster management cycle):  1. Mitigation: kurangi potensi dampak bencana 2. Preparedness: siapkan sumber daya, prosedur, dan kesiapan …"
+       "Pengelolaan risiko dan penanganan keadaan darurat secara berkelanjutan.  Siklusnya (disaster management cycle):  1. Mitigation: mengurangi potensi dampak bencana 2. Preparedness: menyiapkan sumber daya, prosedur, dan kes…"
       ],
       [
        "SIAP (Sadar, Ingatkan, Panggil)",
@@ -20068,7 +20072,7 @@
       ],
       [
        "Key factors keberhasilan perolehan pendanaan",
-       "Lima faktor utama:  1. Feedback dari investor dan pihak terkait: pahami masukan, kebutuhan, dan ekspektasi investor serta pemangku kepentingan lain 2. Sesuaikan kebutuhan perusahaan dengan aspirasi investor: strategi pen…"
+       "Lima faktor utama:  1. Feedback dari investor dan pihak terkait: memahami masukan, kebutuhan, dan ekspektasi investor serta pemangku kepentingan lain 2. Sesuaikan kebutuhan perusahaan dengan aspirasi investor: strategi p…"
       ],
       [
        "Pendalaman Modul JET 2026 — Corporate Finance",
@@ -20172,15 +20176,15 @@
       ],
       [
        "↳ HC Strategic Direction & Priorities",
-       "Strategic objectives Jasa Marga yang jadi arah pengembangan Human Capital:  1. Layanan dan infrastruktur jalan tol yang aman serta berstandar global 2. Keunggulan operasional dan komersial 3. Disiplin finansial dan optim…"
+       "Strategic objectives Jasa Marga yang menjadi arah pengembangan Human Capital:  1. Layanan dan infrastruktur jalan tol yang aman serta berstandar global 2. Keunggulan operasional dan komersial 3. Disiplin finansial dan op…"
       ],
       [
        "Fungsi strategis Jasa Marga (RJPP 2026–2030)",
-       "Dua fungsi utama:  1. Pengoperasian Jalan Tol: kelola kegiatan operasional supaya layanan jalan aman, nyaman, dan optimal 2. Investasi Jalan Tol: kelola investasi dan pengembangan bisnis jalan tol buat dukung pertumbuhan…"
+       "Dua fungsi utama:  1. Pengoperasian Jalan Tol: mengelola kegiatan operasional agar layanan jalan aman, nyaman, dan optimal 2. Investasi Jalan Tol: mengelola investasi dan pengembangan bisnis jalan tol untuk mendukung per…"
       ],
       [
        "HC Challenges",
-       "Tantangan Human Capital dalam dukung pencapaian strategi perusahaan:  1. Organization Agility & Alignment: bangun organisasi adaptif, fleksibel, dan selaras dengan arah strategis 2. Strategic & Future-Ready Capabilities:…"
+       "Tantangan Human Capital dalam mendukung pencapaian strategi perusahaan:  1. Organization Agility & Alignment: membangun organisasi adaptif, fleksibel, dan selaras dengan arah strategis 2. Strategic & Future-Ready Capabil…"
       ],
       [
        "JM Strategic Roles",
@@ -20188,7 +20192,7 @@
       ],
       [
        "↳ Asset Owner",
-       "- Tentukan visi, misi, dan arah strategis perusahaan - Kasih strategic leadership dalam pengelolaan aset jalan tol"
+       "- Menentukan visi, misi, dan arah strategis perusahaan - Memberikan strategic leadership dalam pengelolaan aset jalan tol"
       ],
       [
        "↳ Asset Manager",
@@ -20196,15 +20200,15 @@
       ],
       [
        "↳ Service Provider",
-       "Sediakan layanan dan pastikan aset jalan tol beroperasi optimal. Tiga fungsinya:  - Asset Operator: kelola lalu lintas dan transaksi jalan tol - Asset Maintainer: laksanakan pemeliharaan dan preservasi aset - Asset Optim…"
+       "Menyediakan layanan dan memastikan aset jalan tol beroperasi optimal. Tiga fungsinya:  - Asset Operator: mengelola lalu lintas dan transaksi jalan tol - Asset Maintainer: laksanakan pemeliharaan dan preservasi aset - Ass…"
       ],
       [
        "Segmen ruas jalan tol",
-       "Segmen Ruas / Representative Office (RO)  Segmen ruas itu pengelompokan atau pengelolaan ruas tol yang dulu dimiliki atau dikelola JM, tapi kemudian dilepas atau berubah pengelolaannya karena ketentuan atau regulasi tert…"
+       "Segmen Ruas / Representative Office (RO)  Segmen ruas adalah pengelompokan atau pengelolaan ruas tol yang dulu dimiliki atau dikelola JM, tetapi kemudian dilepas atau berubah pengelolaannya karena ketentuan atau regulasi…"
       ],
       [
        "JM Human Capital Management System",
-       "Sistem pengelolaan Human Capital Jasa Marga:  1. Create HC Architecture & Employee Value Proposition: bangun arsitektur Human Capital dan rumuskan nilai yang ditawarkan ke karyawan 2. Develop Talent Management System: ke…"
+       "Sistem pengelolaan Human Capital Jasa Marga:  1. Create HC Architecture & Employee Value Proposition: membangun arsitektur Human Capital dan merumuskan nilai yang ditawarkan kepada karyawan 2. Develop Talent Management S…"
       ],
       [
        "Pendalaman Modul JET 2026 — Human Capital System",
@@ -20308,19 +20312,19 @@
       ],
       [
        "Sistem pembayaran gaji (Payroll)",
-       "- Pembayaran paling lambat akhir bulan - Tanggal normalnya sekitar 25 tiap bulan  Jadi karyawan bisa perkirakan gaji masuk tiap bulan, dengan tanggal 25 sebagai jadwal normal."
+       "- Pembayaran paling lambat akhir bulan - Tanggal normalnya sekitar 25 tiap bulan  Dengan demikian, karyawan dapat memperkirakan gaji yang masuk tiap bulan, dengan tanggal 25 sebagai jadwal normal."
       ],
       [
        "Kenaikan dan penyesuaian gaji",
-       "- Tanggal penyesuaian: 1 April tiap tahun - Penyesuaian mengikuti kebijakan perusahaan  Ini bagian dari pengelolaan kompensasi biar penghasilan tetap sesuai kebijakan dan kondisi yang berlaku.  Penyesuaian tahunan tidak …"
+       "- Tanggal penyesuaian: 1 April tiap tahun - Penyesuaian mengikuti kebijakan perusahaan  Ini bagian dari pengelolaan kompensasi agar penghasilan tetap sesuai kebijakan dan kondisi yang berlaku.  Penyesuaian tahunan tidak …"
       ],
       [
        "Tunjangan Hari Raya (THR)",
-       "Benefit tahunan yang dikasih menjelang hari raya keagamaan.  - Masa kerja minimal 1 tahun: THR 2 kali gaji - Masa kerja kurang dari 1 tahun: THR proporsional sesuai masa kerja  Jadi masa kerja jadi salah satu penentu bes…"
+       "Benefit tahunan yang dikasih menjelang hari raya keagamaan.  - Masa kerja minimal 1 tahun: THR 2 kali gaji - Masa kerja kurang dari 1 tahun: THR proporsional sesuai masa kerja  Dengan demikian, masa kerja menjadi salah s…"
       ],
       [
        "Tunjangan pajak",
-       "JM juga sediakan tunjangan pajak sebagai bagian dari benefit. Umumnya berkaitan dengan dukungan perusahaan atas kewajiban pajak penghasilan karyawan.  Metode yang biasa dipakai dalam penggajian:  - Gross: pajak ditanggun…"
+       "JM juga menyediakan tunjangan pajak sebagai bagian dari benefit. Umumnya berkaitan dengan dukungan perusahaan atas kewajiban pajak penghasilan karyawan.  Metode yang biasa digunakan dalam penggajian:  - Gross: pajak dita…"
       ],
       [
        "Employee Benefits & Facilities",
@@ -20328,7 +20332,7 @@
       ],
       [
        "Employee Clubs & Communities",
-       "JM punya klub dan komunitas internal buat salurkan minat, hobi, dan interaksi sosial di luar pekerjaan.  Yang menarik: ada komunitas E-Sports. Agak tidak terduga, karena aktivitas komunitas perusahaan ternyata tidak cuma…"
+       "JM memiliki klub dan komunitas internal untuk menyalurkan minat, hobi, dan interaksi sosial di luar pekerjaan.  Hal yang menarik: ada komunitas E-Sports. Agak tidak terduga, karena aktivitas komunitas perusahaan ternyata…"
       ],
       [
        "Poin penting yang perlu diingat",
@@ -20336,15 +20340,15 @@
       ],
       [
        "Penghargaan masa kerja (Long Service Award)",
-       "JM kasih apresiasi berdasarkan masa pengabdian.  - Karyawan dengan masa kerja sekitar 25–35 tahun dapat penghargaan emas seberat 35 gram, sesuai informasi di sesi - Ini bentuk apresiasi atas loyalitas, dedikasi, dan kont…"
+       "JM memberikan apresiasi berdasarkan masa pengabdian.  - Karyawan dengan masa kerja sekitar 25–35 tahun dapat penghargaan emas seberat 35 gram, sesuai informasi di sesi - Ini bentuk apresiasi atas loyalitas, dedikasi, dan…"
       ],
       [
        "Jenis-jenis cuti karyawan",
-       "Jenis cuti yang dibahas:  - Cuti Tahunan: hak cuti rutin buat keperluan pribadi dan istirahat - Cuti Sakit: saat tidak bisa bekerja karena kondisi kesehatan - Cuti Melahirkan: hak cuti terkait persalinan - Cuti Keguguran…"
+       "Jenis cuti yang dibahas:  - Cuti Tahunan: hak cuti rutin untuk keperluan pribadi dan istirahat - Cuti Sakit: saat tidak dapat bekerja karena kondisi kesehatan - Cuti Melahirkan: hak cuti terkait persalinan - Cuti Kegugur…"
       ],
       [
        "Layanan psikolog (Rosalia)",
-       "JM sediakan layanan psikolog bernama Rosalia buat dukungan psikologis karyawan.  - Tersedia secara on-demand - Bisa diakses di Kantor Pusat Jasa Marga - Dipakai saat karyawan butuh konsultasi atau dukungan terkait kondis…"
+       "JM menyediakan layanan psikolog bernama Rosalia untuk dukungan psikologis karyawan.  - Tersedia secara on-demand - Dapat diakses di Kantor Pusat Jasa Marga - Digunakan saat karyawan memerlukan konsultasi atau dukungan te…"
       ],
       [
        "Pendalaman Modul JET 2026 — Human Capital Services",
@@ -20440,11 +20444,11 @@
      "rows": [
       [
        "Peran Procurement & Fixed Asset (PFA)",
-       "Lima peran utama:  1. Perencanaan dan Kebijakan Pengadaan - Susun rencana pengadaan berdasarkan kebutuhan perusahaan - Tetapkan kebijakan dan prosedur biar proses efektif, transparan, dan sesuai regulasi - Pastikan penga…"
+       "Lima peran utama:  1. Perencanaan dan Kebijakan Pengadaan - Menyusun rencana pengadaan berdasarkan kebutuhan perusahaan - Menetapkan kebijakan dan prosedur agar proses efektif, transparan, dan sesuai regulasi - Memastika…"
       ],
       [
        "Hubungan procurement dengan unit kerja",
-       "- Unit Kerja Pengguna: yang butuh barang atau jasa buat dukung operasional dan bisnis. Menentukan spesifikasi dan kebutuhan - Unit Kerja Inisiator: yang menginisiasi atau mengusulkan kebutuhan pengadaan, lalu menyampaika…"
+       "- Unit Kerja Pengguna: yang memerlukan barang atau jasa untuk mendukung operasional dan bisnis. Menentukan spesifikasi dan kebutuhan - Unit Kerja Inisiator: yang menginisiasi atau mengusulkan kebutuhan pengadaan, lalu me…"
       ],
       [
        "Landasan dan regulasi pengadaan",
@@ -20452,27 +20456,27 @@
       ],
       [
        "↳ Regulasi eksternal: PER-2/MBU/03/2023",
-       "Peraturan Menteri BUMN yang jadi landasan tata kelola dan kegiatan korporasi signifikan BUMN, termasuk pengadaan barang dan jasa.  Tujuannya:  - Pastikan proses sesuai Good Corporate Governance - Dorong transparansi dan …"
+       "Peraturan Menteri BUMN yang menjadi landasan tata kelola dan kegiatan korporasi signifikan BUMN, termasuk pengadaan barang dan jasa.  Tujuannya:  - Memastikan proses sesuai Good Corporate Governance - Mendorong transpara…"
       ],
       [
        "↳ Regulasi internal: SK 110/KPTS/2023",
-       "Pedoman pelaksanaan pengadaan di lingkungan JM. Fungsinya:  - Jabarkan ketentuan pengadaan di perusahaan - Atur prosedur dan mekanisme pemilihan penyedia - Tentukan tanggung jawab masing-masing pihak - Beri pedoman biar …"
+       "Pedoman pelaksanaan pengadaan di lingkungan JM. Fungsinya:  - Jabarkan ketentuan pengadaan di perusahaan - Mengatur prosedur dan mekanisme pemilihan penyedia - Menentukan tanggung jawab masing-masing pihak - Memberi pedo…"
       ],
       [
        "↳ Implementasi",
-       "Regulasi dipakai di semua tahapan: perencanaan, persiapan, pemilihan penyedia, pelaksanaan kontrak, serah terima, dan pembayaran."
+       "Regulasi digunakan di semua tahapan: perencanaan, persiapan, pemilihan penyedia, pelaksanaan kontrak, serah terima, dan pembayaran."
       ],
       [
        "End-to-End (E2E) Procurement Process",
-       "Enam tahapan:  1. Identifikasi Kebutuhan: lihat barang atau jasa yang dibutuhkan dari kebutuhan operasional dan bisnis 2. Perencanaan Pengadaan: susun rencana, tentukan anggaran, spesifikasi awal, jadwal, dan metode 3. P…"
+       "Enam tahapan:  1. Identifikasi Kebutuhan: lihat barang atau jasa yang dibutuhkan dari kebutuhan operasional dan bisnis 2. Perencanaan Pengadaan: menyusun rencana, menentukan anggaran, spesifikasi awal, jadwal, dan metode…"
       ],
       [
        "Value for Money (VfM)",
-       "Prinsip pengadaan buat dapet nilai terbaik dengan perhatikan biaya, kualitas, manfaat, dan risiko sepanjang siklus.  Bukan sekadar cari harga termurah, tapi solusi yang kasih manfaat paling optimal terhadap biaya yang di…"
+       "Prinsip pengadaan untuk mendapat nilai terbaik dengan memperhatikan biaya, kualitas, manfaat, dan risiko sepanjang siklus.  Bukan sekadar mencari harga termurah, tetapi solusi yang memberikan manfaat paling optimal terha…"
       ],
       [
        "E-Procurement Jasa Marga",
-       "Sistem pengadaan elektronik biar proses lebih transparan, efisien, terdokumentasi, dan mudah dipantau.  Alurnya:  1. DRJM – Daftar Rekanan Jasa Marga: database penyedia yang sudah daftar dan lewat verifikasi serta kualif…"
+       "Sistem pengadaan elektronik agar proses lebih transparan, efisien, terdokumentasi, dan mudah dipantau.  Alurnya:  1. DRJM – Daftar Rekanan Jasa Marga: database penyedia yang sudah daftar dan melalui verifikasi serta kual…"
       ],
       [
        "DRJM (Daftar Rekanan Jasa Marga)",
@@ -20480,23 +20484,23 @@
       ],
       [
        "↳ Pengertian",
-       "Database penyedia barang dan jasa yang terdaftar di sistem pengadaan JM. Instrumen buat pastikan akses ke penyedia yang memenuhi syarat administrasi, teknis, dan kualifikasi sesuai bidang usahanya.  Penyedia yang mau iku…"
+       "Database penyedia barang dan jasa yang terdaftar di sistem pengadaan JM. Instrumen untuk memastikan akses ke penyedia yang memenuhi syarat administrasi, teknis, dan kualifikasi sesuai bidang usahanya.  Penyedia yang ingi…"
       ],
       [
        "↳ Fungsi utama",
-       "1. Database terpusat penyedia: pusat info penyedia terdaftar, mudahkan cari berdasarkan bidang, spesialisasi, dan kualifikasi; hindari data vendor tersebar di tiap unit 2. Verifikasi identitas dan legalitas: pastikan ide…"
+       "1. Database terpusat penyedia: pusat informasi penyedia terdaftar, memudahkan pencarian berdasarkan bidang, spesialisasi, dan kualifikasi; menghindari data vendor tersebar di tiap unit 2. Verifikasi identitas dan legalit…"
       ],
       [
        "↳ Kenapa penting",
-       "Kualitas penyedia berdampak langsung ke keberhasilan pengadaan dan operasional.  - Reliability: pastikan kerja sama dengan penyedia yang kualifikasinya sesuai - Transparency: dukung transparansi administrasi dan info pen…"
+       "Kualitas penyedia berdampak langsung ke keberhasilan pengadaan dan operasional.  - Reliability: memastikan kerja sama dengan penyedia yang kualifikasinya sesuai - Transparency: mendukung transparansi administrasi dan inf…"
       ],
       [
        "↳ Landasan SK 110/KPTS/2023: Pasal 107 dan 112",
-       "Pengelolaan DRJM berkaitan dengan Pasal 107 dan Pasal 112. Kedua pasal jadi rujukan ketentuan pengelolaan dan administrasi penyedia.  Substansi spesifik tiap pasal perlu dicocokkan dengan dokumen SK 110/KPTS/2023 yang be…"
+       "Pengelolaan DRJM berkaitan dengan Pasal 107 dan Pasal 112. Kedua pasal menjadi rujukan ketentuan pengelolaan dan administrasi penyedia.  Substansi spesifik tiap pasal perlu dicocokkan dengan dokumen SK 110/KPTS/2023 yang…"
       ],
       [
        "↳ Tahapan pendaftaran dan pengelolaan DRJM",
-       "1. Pendaftaran Penyedia: registrasi dan sampaikan info serta dokumen persyaratan 2. Verifikasi dan Kualifikasi: periksa legalitas, administrasi, dan kemampuan 3. Klarifikasi Penyedia: minta penjelasan atau dokumen tambah…"
+       "1. Pendaftaran Penyedia: registrasi dan menyampaikan informasi serta dokumen persyaratan 2. Verifikasi dan Kualifikasi: memeriksa legalitas, administrasi, dan kemampuan 3. Klarifikasi Penyedia: meminta penjelasan atau do…"
       ],
       [
        "↳ Status penyedia",
@@ -20512,11 +20516,11 @@
       ],
       [
        "↳ Tahapan pengusulan RUP",
-       "1. Identifikasi Kebutuhan: unit kerja lihat barang atau jasa yang dibutuhkan buat operasional dan target 2. Penetapan Cara Pengadaan: tentukan metode sesuai karakteristik, nilai, dan ketentuan 3. Penyesuaian Usulan Progr…"
+       "1. Identifikasi Kebutuhan: unit kerja melihat barang atau jasa yang dibutuhkan untuk operasional dan target 2. Penetapan Cara Pengadaan: menentukan metode sesuai karakteristik, nilai, dan ketentuan 3. Penyesuaian Usulan …"
       ],
       [
        "↳ Kenapa penting",
-       "- Transparansi rencana pengadaan - Bantu atur prioritas kebutuhan - Pastikan anggaran tersedia sebelum pengadaan jalan - Hindari pengadaan tidak terencana - Bantu procurement susun jadwal dan strategi - Mudahkan monitori…"
+       "- Transparansi rencana pengadaan - Membantu mengatur prioritas kebutuhan - Memastikan anggaran tersedia sebelum pengadaan jalan - Menghindari pengadaan tidak terencana - Membantu procurement menyusun jadwal dan strategi …"
       ],
       [
        "Metode pengadaan barang dan jasa",
@@ -20524,19 +20528,19 @@
       ],
       [
        "↳ Tender Umum / Seleksi Umum",
-       "Penyedia yang memenuhi syarat boleh ikut secara terbuka.  - Cari persaingan kompetitif - Penawaran sesuai dokumen pengadaan - Evaluasi administrasi, teknis, dan harga - Tujuannya dapet penyedia paling sesuai  Contoh: pen…"
+       "Penyedia yang memenuhi syarat boleh ikut secara terbuka.  - Mencari persaingan kompetitif - Penawaran sesuai dokumen pengadaan - Evaluasi administrasi, teknis, dan harga - Tujuannya mendapat penyedia paling sesuai  Conto…"
       ],
       [
        "↳ Tender Terbatas / Seleksi Terbatas",
-       "Pesuratnya dibatasi pada penyedia tertentu yang memenuhi kualifikasi atau syarat khusus.  - Dipakai kalau butuh kompetensi atau spesialisasi tertentu - Peserta dipilih berdasarkan kriteria kualifikasi relevan - Evaluasi …"
+       "Pesuratnya dibatasi pada penyedia tertentu yang memenuhi kualifikasi atau syarat khusus.  - Digunakan jika memerlukan kompetensi atau spesialisasi tertentu - Peserta dipilih berdasarkan kriteria kualifikasi relevan - Eva…"
       ],
       [
        "↳ Penunjukan Langsung",
-       "Tunjuk penyedia tertentu berdasarkan kondisi dan alasan yang diperbolehkan ketentuan.  - Tidak lewat kompetisi tender umum - Harus punya dasar dan justifikasi yang bisa dipertanggungjawabkan - Tetap perhatikan kewajaran …"
+       "Tunjuk penyedia tertentu berdasarkan kondisi dan alasan yang diperbolehkan ketentuan.  - Tidak melalui kompetisi tender umum - Harus memiliki dasar dan justifikasi yang dapat dipertanggungjawabkan - Tetap perhatikan kewa…"
       ],
       [
        "↳ Pengadaan Langsung",
-       "Pengadaan langsung ke penyedia tanpa tender umum.  - Umumnya buat kebutuhan dengan karakteristik atau nilai tertentu sesuai batasan regulasi - Administrasi dan evaluasi lebih sederhana - Tetap penuhi syarat dan prinsip p…"
+       "Pengadaan langsung ke penyedia tanpa tender umum.  - Umumnya untuk kebutuhan dengan karakteristik atau nilai tertentu sesuai batasan regulasi - Administrasi dan evaluasi lebih sederhana - Tetap penuhi syarat dan prinsip …"
       ],
       [
        "↳ Penetapan Langsung",
@@ -20548,11 +20552,11 @@
       ],
       [
        "Prinsip-prinsip penting dalam procurement",
-       "1. Efisien: optimalkan sumber daya, waktu, dan biaya 2. Efektif: hasil sesuai kebutuhan perusahaan 3. Transparan: beri kejelasan info dan proses 4. Terbuka dan kompetitif: kasih kesempatan ke penyedia yang memenuhi syara…"
+       "1. Efisien: mengoptimalkan sumber daya, waktu, dan biaya 2. Efektif: hasil sesuai kebutuhan perusahaan 3. Transparan: memberi kejelasan informasi dan proses 4. Terbuka dan kompetitif: memberikan kesempatan kepada penyedi…"
       ],
       [
        "Kesimpulan sesi",
-       "PFA berperan penting dukung keberlangsungan operasional JM lewat pengadaan dan pengelolaan aset.  Procurement bukan sekadar beli barang atau pilih vendor. Ini proses terintegrasi: identifikasi kebutuhan -> perencanaan an…"
+       "PFA berperan penting mendukung keberlangsungan operasional JM melalui pengadaan dan pengelolaan aset.  Procurement bukan sekadar beli barang atau pilih vendor. Ini proses terintegrasi: identifikasi kebutuhan -> perencana…"
       ],
       [
        "Pendalaman Modul JET 2026 — PFA",
@@ -20589,7 +20593,7 @@
      "type": "ol",
      "items": [
       "Identifikasi kebutuhan → Inisiasi pengadaan → Procurement pilih penyedia → Penyedia kerjakan → Keuangan proses pembayaran",
-      "Contoh pengadaan komputer kantor: identifikasi kebutuhan → tentukan jumlah, spesifikasi, anggaran, jadwal → siapkan dokumen dan syarat teknis → seleksi penyedia → tetapkan penyedia dan tanda tangan kontrak → periksa perangkat yang diterima, lalu bayar.",
+      "Identifikasi kebutuhan → Menentukan jumlah, spesifikasi, anggaran, dan jadwal → Menyiapkan dokumen dan syarat teknis → Menyeleksi penyedia → Menetapkan penyedia dan menandatangani kontrak → Memeriksa perangkat yang diterima, lalu membayar",
       "Procurement bukan sekadar beli barang atau pilih vendor. Ini proses terintegrasi: identifikasi kebutuhan → perencanaan anggaran → pemilihan penyedia → pengendalian kontrak → serah terima dan pembayaran."
      ]
     },
@@ -20669,7 +20673,7 @@
       ],
       [
        "Sejarah regulasi jalan tol",
-       "- Periode I (1978–1987): UU No. 13 Tahun 1980 tentang Jalan. Peran JM: operator tunggal jalan tol - Periode II (1987–2004): UU No. 13/1980, PP No. 8/1990, PP No. 40/2001. JM jadi operator dan otorisator jalan tol; pemeri…"
+       "- Periode I (1978–1987): UU No. 13 Tahun 1980 tentang Jalan. Peran JM: operator tunggal jalan tol - Periode II (1987–2004): UU No. 13/1980, PP No. 8/1990, PP No. 40/2001. JM menjadi operator dan otorisator jalan tol; pem…"
       ],
       [
        "Regulasi core business",
@@ -20677,19 +20681,19 @@
       ],
       [
        "Litigation Department",
-       "Tujuh lingkup tugas:  1. Kembangkan dan susun standarisasi pelayanan bantuan hukum serta dokumentasi litigasi 2. Kelola, evaluasi, dan tangani layanan bantuan hukum internal/eksternal perusahaan 3. Kaji dan rekomendasika…"
+       "Tujuh lingkup tugas:  1. Mengembangkan dan menyusun standarisasi pelayanan bantuan hukum serta dokumentasi litigasi 2. Mengelola, mengevaluasi, dan menangani layanan bantuan hukum internal/eksternal perusahaan 3. Mengkaj…"
       ],
       [
        "Corporate Legal Department",
-       "Empat lingkup tugas:  1. Susun dan evaluasi prosedur atau standar draf perjanjian serta dokumen hukum perusahaan (BA, Surat Kuasa, Surat Pernyataan, dll.) 2. Review aspek hukum draf perjanjian/kontrak dan dokumen perusah…"
+       "Empat lingkup tugas:  1. Menyusun dan mengevaluasi prosedur atau standar draf perjanjian serta dokumen hukum perusahaan (BA, Surat Kuasa, Surat Pernyataan, dan lain-lain) 2. Review aspek hukum draf perjanjian/kontrak dan…"
       ],
       [
        "Regulation Department",
-       "Enam lingkup tugas:  1. Kendalikan pengembangan, penyusunan, dan evaluasi standarisasi kebijakan pelayanan perancangan peraturan internal 2. Kendalikan, evaluasi, dan kelola kajian hukum dampak peraturan eksternal 3. Lak…"
+       "Enam lingkup tugas:  1. Mengendalikan pengembangan, penyusunan, dan evaluasi standarisasi kebijakan pelayanan perancangan peraturan internal 2. Mengendalikan, mengevaluasi, dan mengelola kajian hukum dampak peraturan eks…"
       ],
       [
        "Governance & Compliance Department",
-       "Tiga bidang:  Governance  - Pastikan proses bisnis jalan sesuai prinsip GCG - Mutakhirkan kebijakan GCG terhadap peraturan eksternal yang berlaku di Indonesia - Tangani Whistleblowing System (WBS) - Dokumentasikan risala…"
+       "Tiga bidang:  Governance  - Memastikan proses bisnis jalan sesuai prinsip GCG - Mutakhirkan kebijakan GCG terhadap peraturan eksternal yang berlaku di Indonesia - Menangani Whistleblowing System (WBS) - Mendokumentasikan…"
       ],
       [
        "Kebijakan anti fraud JM",
@@ -20705,7 +20709,7 @@
       ],
       [
        "Gratifikasi dan pelaporan",
-       "Uji mandiri sebelum bertindak:  - Dampak Perusahaan: apakah tindakan ini merugikan JM? - Uji Transparansi: apakah saya menyembunyikan sesuatu dari audit? - Motif Pemberian: apakah bertujuan melancarkan urusan bisnis?  Ka…"
+       "Uji mandiri sebelum bertindak:  - Dampak Perusahaan: apakah tindakan ini merugikan JM? - Uji Transparansi: apakah saya menyembunyikan sesuatu dari audit? - Motif Pemberian: apakah bertujuan melancarkan urusan bisnis?  Ji…"
       ],
       [
        "Pendalaman Modul JET 2026 — Legal & Compliance",
@@ -21227,8 +21231,8 @@
   {
    "file": "Sesi 1 Day 5 - Human Capital Development (HCD) (Bu April).txt",
    "sessionId": "d5-1",
-   "bytes": 3844,
-   "modified": "2026-12-07 19:50"
+   "bytes": 4047,
+   "modified": "2026-12-09 00:00"
   },
   {
    "file": "Sesi 2 Day 2 - Trans Jawa Toll (JTT) (Pak Deri).txt",
@@ -21245,14 +21249,14 @@
   {
    "file": "Sesi 2 Day 4 - Risk, Quality, Health, Safety and Environment (RQHSE) (Dwi Lusyana).txt",
    "sessionId": "d4-2",
-   "bytes": 4692,
+   "bytes": 4701,
    "modified": "2026-12-09 00:00"
   },
   {
    "file": "Sesi 2 Day 5 - Human Capital Services (HCS) (Bu Windharti).txt",
    "sessionId": "d5-2",
-   "bytes": 5956,
-   "modified": "2026-12-07 19:57"
+   "bytes": 6267,
+   "modified": "2026-12-09 00:00"
   },
   {
    "file": "Sesi 3 Day 2 Tollroad Project Development (TPD).txt",
@@ -21263,20 +21267,20 @@
   {
    "file": "Sesi 3 Day 3 - Accounting & Tax Group (ATA).txt",
    "sessionId": "d3-3",
-   "bytes": 7189,
+   "bytes": 7206,
    "modified": "2026-12-09 00:00"
   },
   {
    "file": "Sesi 3 Day 4 - Human Capital dan The 7 Habits of Highly Effective People (Pak Riksa Prakoso).txt",
    "sessionId": "d4-3",
-   "bytes": 20729,
+   "bytes": 20735,
    "modified": "2026-12-09 00:00"
   },
   {
    "file": "Sesi 3 Day 5 - Procurement & Fixed Asset Group (PFA).txt",
    "sessionId": "d5-3",
-   "bytes": 14289,
-   "modified": "2026-12-07 20:09"
+   "bytes": 15052,
+   "modified": "2026-12-09 00:00"
   },
   {
    "file": "Sesi 4 Day 2 - Jasa Marga Related Business (JMRB) (Mba Ria Allo).txt",
@@ -21287,20 +21291,20 @@
   {
    "file": "Sesi 4 Day 3 - Operation & Maintenance Management Group (OMM) (Pak I Ketut Adiputra Karang).txt",
    "sessionId": "d3-4",
-   "bytes": 10559,
+   "bytes": 10575,
    "modified": "2026-12-09 00:00"
   },
   {
    "file": "Sesi 4 Day 4 - Customer Experience Management Group (Pak Ari).txt",
    "sessionId": "d4-4",
-   "bytes": 4845,
+   "bytes": 4850,
    "modified": "2026-12-09 00:00"
   },
   {
    "file": "Sesi 4 Day 5 - Legal and Compliance Group.txt",
    "sessionId": "d5-4",
-   "bytes": 8553,
-   "modified": "2026-12-07 20:12"
+   "bytes": 8885,
+   "modified": "2026-12-09 00:00"
   },
   {
    "file": "Sesi 5 Day 2 - Non-Concession Business Management and Investment Group (NCB) (Syafira).txt",
@@ -21311,13 +21315,13 @@
   {
    "file": "Sesi 5 Day 3 - JMTO - Edukasi Command Center dan Travoy (Pak Sendi).txt",
    "sessionId": "d3-5",
-   "bytes": 6758,
+   "bytes": 6761,
    "modified": "2026-12-09 00:00"
   },
   {
    "file": "Sesi 5 Day 4 - Corporate Finance and Investor Relations Group (CFI) (Mba Hanif).txt",
    "sessionId": "d4-5",
-   "bytes": 3508,
+   "bytes": 3512,
    "modified": "2026-12-09 00:00"
   },
   {
@@ -21329,7 +21333,7 @@
   {
    "file": "Sesi 6 Day 3 - JMTM (Jasa Marga Tollroad Maintenance) (Cindo Riswina).txt",
    "sessionId": "d3-6",
-   "bytes": 8914,
+   "bytes": 8937,
    "modified": "2026-12-09 00:00"
   },
   {

@@ -32,7 +32,7 @@ Beberapa layanan utama:
 - Survei jalan: memeriksa dan mengumpulkan data kondisi jalan untuk dasar evaluasi serta perencanaan pekerjaan
 - Inspeksi aset: memantau kondisi aset tol, termasuk jalan, jembatan, dan fasilitas pendukung
 - Pemeliharaan infrastruktur: mengerjakan perawatan dan perbaikan berdasarkan kondisi serta kebutuhan aset
-- Pekerjaan konstruksi: jalankan pekerjaan preservasi maupun proyek infrastruktur sesuai kontrak dan kebutuhan perusahaan
+- Pekerjaan konstruksi: menjalankan pekerjaan preservasi maupun proyek infrastruktur sesuai kontrak dan kebutuhan perusahaan
 
 4. Standar Pelayanan Minimal (SPM) jalan tol
 
@@ -92,11 +92,11 @@ Penjelasannya:
 - Inspeksi aset: memeriksa kondisi aset untuk mengetahui kebutuhan pemeliharaan
 - Perencanaan program: menentukan pekerjaan yang dibutuhkan dari hasil inspeksi dan prioritas
 - Persetujuan: Memastikan rencana pekerjaan dapat persetujuan sesuai prosedur
-- Persiapan pekerjaan: siapkan kebutuhan teknis, administrasi, sumber daya, dan pelaksanaan
+- Persiapan pekerjaan: menyiapkan kebutuhan teknis, administrasi, sumber daya, dan pelaksanaan
 - Kontrak: tetep kesepakatan pekerjaan dengan pihak pelaksana
-- Eksekusi: jalankan pekerjaan preservasi atau pemeliharaan
+- Eksekusi: menjalankan pekerjaan preservasi atau pemeliharaan
 - Serah terima: Memastikan hasil pekerjaan diserahkan sesuai ketentuan
-- Pembayaran: selesaikan pembayaran berdasarkan pekerjaan dan dokumen yang sudah diverifikasi
+- Pembayaran: menyelesaikan pembayaran berdasarkan pekerjaan dan dokumen yang sudah diverifikasi
 
 Prosesnya berulang. Setelah pekerjaan selesai, kondisi aset tetap perlu dipantau dan diinspeksi lagi untuk menentukan kebutuhan berikutnya.
 
@@ -118,7 +118,7 @@ Pra-Kontrak
 Penjelasannya:
 
 - Pra-kontrak: persiapan sebelum pekerjaan mulai, termasuk pemenuhan persyaratan dan kesepakatan kontrak
-- Pelaksanaan proyek: jalankan pekerjaan sesuai ruang lingkup, spesifikasi, jadwal, dan ketentuan kontrak
+- Pelaksanaan proyek: menjalankan pekerjaan sesuai ruang lingkup, spesifikasi, jadwal, dan ketentuan kontrak
 - Adendum: perubahan atau penyesuaian kontrak jika ada kebutuhan tertentu selama proyek berjalan
 - Provisional Hand Over (PHO): serah terima sementara setelah pekerjaan dinyatakan selesai sesuai persyaratan
 - Masa pemeliharaan: periode kontraktor masih bertanggung jawab atas perbaikan kekurangan atau kerusakan yang menjadi tanggung jawabnya
@@ -152,10 +152,10 @@ Dalam preservasi, salah satu penerapannya: memantau genangan air. Sistem ini mem
 
 Tujuannya:
 
-- Kurangi risiko gangguan lalu lintas karena genangan
+- Mengurangi risiko gangguan lalu lintas karena genangan
 - Mempercepat respons petugas
 - Mendukung keselamatan pengguna jalan
-- Kurangi potensi kerusakan infrastruktur karena kondisi lingkungan
+- Mengurangi potensi kerusakan infrastruktur karena kondisi lingkungan
 
 c. Smart PJU (Penerangan Jalan Umum)
 
@@ -199,7 +199,7 @@ Dilengkapi mekanisme boom atau lengan hidrolik yang dapat bergerak vertikal dan 
 
 Manfaatnya:
 
-- Mudahkan pemeriksaan bagian bawah jembatan
+- Memudahkan pemeriksaan bagian bawah jembatan
 - Membantu mendeteksi kerusakan struktur sejak dini
 - Meningkatkan keselamatan petugas inspeksi
 - Membuat pemeriksaan lebih efektif dan efisien

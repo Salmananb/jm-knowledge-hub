@@ -69,7 +69,7 @@ Empat elemen yang tercatat:
 1. Commitment from the Tone at the Top: komitmen dan keteladanan pimpinan dalam menerapkan manajemen risiko
 2. Risk-Based Decision Management: tiap keputusan mempertimbangkan risiko yang mungkin muncul
 3. Early Awareness and Prevention: membangun kesadaran dini dan melakukan pencegahan sebelum risiko menjadi masalah
-4. Open Communication: dorong komunikasi terbuka soal risiko, masalah, dan potensi ancaman
+4. Open Communication: mendorong komunikasi terbuka soal risiko, masalah, dan potensi ancaman
 
 Catatan: dua elemen lainnya belum tercatat di catatan sesi.
 
@@ -97,8 +97,8 @@ Pengelolaan risiko dan penanganan keadaan darurat secara berkelanjutan.
 
 Siklusnya (disaster management cycle):
 
-1. Mitigation: kurangi potensi dampak bencana
-2. Preparedness: siapkan sumber daya, prosedur, dan kesiapan menghadapi bencana
+1. Mitigation: mengurangi potensi dampak bencana
+2. Preparedness: menyiapkan sumber daya, prosedur, dan kesiapan menghadapi bencana
 3. Response: tindakan saat bencana terjadi
 4. Recovery: pulihkan kondisi dan operasional setelah bencana
 

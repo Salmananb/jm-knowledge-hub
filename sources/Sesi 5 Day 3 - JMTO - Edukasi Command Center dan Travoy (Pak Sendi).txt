@@ -25,7 +25,7 @@ Julukan itu menggambarkan perannya sebagai pusat pemantauan kondisi jalan tol da
 Beberapa fungsi utama:
 
 - Memantau kondisi lalu lintas melalui CCTV dan perangkat pendukung lain
-- Kumpulkan informasi dari berbagai sumber data operasional
+- Mengumpulkan informasi dari berbagai sumber data operasional
 - Mengolah informasi untuk mengetahui kondisi aktual jalan tol
 - Mendukung pengambilan keputusan dan koordinasi penanganan gangguan
 - Menyediakan informasi yang dapat diteruskan kepada pengguna melalui berbagai kanal layanan

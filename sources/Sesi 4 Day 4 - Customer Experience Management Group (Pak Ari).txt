@@ -69,7 +69,7 @@ Indikator untuk mengukur pengalaman pelanggan melalui tiga aspek:
 
 - Ease: kemudahan pengguna mengakses dan menggunakan layanan
 - Emotion: perasaan dan respons emosional pengguna selama dapat layanan
-- Effectiveness: efektivitas layanan dalam penuhi kebutuhan dan selesaikan masalah pengguna
+- Effectiveness: efektivitas layanan dalam memenuhi kebutuhan dan menyelesaikan masalah pengguna
 
 Ketiganya membantu mengevaluasi kualitas pengalaman pengguna lebih menyeluruh.
 

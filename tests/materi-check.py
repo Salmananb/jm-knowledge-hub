@@ -65,6 +65,11 @@ def has(term, text):
     return re.search(r"(?<![A-Za-z0-9])" + re.escape(term) + r"(?![A-Za-z0-9])", text, re.I) is not None
 
 
+def tokens(text):
+    """Alamat email, URL, dan nama domain harus persis sama."""
+    return set(re.findall(r"\S*@\S+|https?://\S+|[\w-]+\.(?:com|id|co|info|net)", text))
+
+
 def ids(data):
     return [(s["id"], [(t["id"], [c["id"] for c in t["children"]]) for t in s["topics"]]) for s in data["sessions"]]
 
@@ -99,6 +104,9 @@ def main():
             added = sorted(t for t in fn(after) - fn(before) if t not in ok_new and not (label == "singkatan" and has(t, before)))
             if added:
                 notes_new.append(f"{sid}: {label} baru: {added}")
+        broken = sorted(tokens(before) - tokens(after))
+        if broken:
+            fails.append(f"{sid}: email/URL berubah atau hilang: {broken}")
         lost = sorted(t for t in terms if has(t, before) and not has(t, after) and t not in ok_lost)
         if lost:
             fails.append(f"{sid}: istilah glosarium hilang: {lost}")

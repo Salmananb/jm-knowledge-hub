@@ -17,7 +17,7 @@ Keempatnya saling terhubung, agar aktivitas keuangan berjalan terstruktur, akunt
 
 Tiga jenis yang dikelola:
 
-- Pembayaran: bayar langsung ke vendor atau pihak terkait atas barang maupun jasa yang sudah diberikan ke perusahaan
+- Pembayaran: membayar langsung kepada vendor atau pihak terkait atas barang maupun jasa yang sudah diberikan ke perusahaan
 - Uang Muka: memberikan sejumlah dana di awal ke pihak yang memerlukan, untuk mendukung pelaksanaan kegiatan atau pekerjaan tertentu. Pertanggungjawabannya menyusul setelah dana digunakan
 - Penggantian (Reimbursement): mengganti dana kepada karyawan atau pihak yang sebelumnya menggunakan dana pribadi untuk keperluan perusahaan, dengan dokumen pertanggungjawaban
 
@@ -48,7 +48,7 @@ Penyelesaian transaksi tidak hanya di bagian keuangan. Ada koordinasi antara uni
 
 Sebelum transaksi diproses lebih lanjut, dokumen diverifikasi lebih dahulu:
 
-1. Unit Kerja Jasa Marga: siapin dan ajukan dokumen transaksi beserta kelengkapan pendukung
+1. Unit Kerja Jasa Marga: menyiapkan dan mengajukan dokumen transaksi beserta kelengkapan pendukung
 2. Payable Department: memeriksa dokumen dan kelengkapan administrasi terkait kewajiban pembayaran
 3. Tax Department: memeriksa aspek perpajakan yang berkaitan dengan transaksi
 
@@ -79,7 +79,7 @@ Salah satu ruang lingkup utamanya: mengelola penerimaan pendapatan jalan tol.
 
 Prosesnya:
 
-1. Penerimaan Dana: terima dana hasil pendapatan transaksi jalan tol
+1. Penerimaan Dana: menerima dana hasil pendapatan transaksi jalan tol
 2. Pemeriksaan Rekening Koran: memeriksa mutasi rekening bank untuk mengetahui dana yang masuk
 3. Pemeriksaan SAP dan BK: memastikan data penerimaan sesuai dengan pencatatan di SAP dan BK
 4. Rekonsiliasi Bank Bulanan: mencocokkan catatan keuangan perusahaan dengan mutasi rekening bank tiap bulan

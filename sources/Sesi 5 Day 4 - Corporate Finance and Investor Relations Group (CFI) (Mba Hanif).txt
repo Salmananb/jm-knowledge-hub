@@ -71,8 +71,8 @@ KIK-EBA = Kontrak Investasi Kolektif Efek Beragun Aset.
 
 Lima faktor utama:
 
-1. Feedback dari investor dan pihak terkait: pahami masukan, kebutuhan, dan ekspektasi investor serta pemangku kepentingan lain
+1. Feedback dari investor dan pihak terkait: memahami masukan, kebutuhan, dan ekspektasi investor serta pemangku kepentingan lain
 2. Sesuaikan kebutuhan perusahaan dengan aspirasi investor: strategi pendanaan harus penuhi kebutuhan perusahaan sekaligus perhatikan kepentingan investor
 3. Komitmen kuat dari Jasa Marga sebagai induk (holding): dukungan dan komitmen perusahaan induk penting untuk membangun kepercayaan terhadap pendanaan perusahaan maupun anak usaha
 4. Timing yang tepat: memilih waktu mencari pendanaan dengan memperhatikan kondisi pasar dan situasi ekonomi
-5. Dukungan regulator dan pihak terkait: pastikan proses pendanaan dapat dukungan regulator serta pihak-pihak yang berkepentingan
+5. Dukungan regulator dan pihak terkait: memastikan proses pendanaan dapat dukungan regulator serta pihak-pihak yang berkepentingan
