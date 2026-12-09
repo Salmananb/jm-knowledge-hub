@@ -2438,7 +2438,7 @@ async function loginPassword(){
     const j=await r.json();if(!r.ok)throw new Error(j.error_description||j.msg||"Login gagal");
     authSave(j,email,j.user?.id,true);state.auth.status="";state.auth.role="";await loadProfile();await registerDevice();updateAuthUI();updateRoleUI();closeModal();
     if(!hubOK()){showPending(state.auth.status==="approved"?"disabled":(state.auth.status||"pending"));return}
-    await sbPull(false);await loadFlags();showAppPicker();toast("Login berhasil");
+    await loadFlags();if(appAllowed("knowledge_hub"))await sbPull(false);showAppPicker();toast("Login berhasil");
   }catch(e){if(st)st.textContent=e.message}
 }
 async function authInit(){
@@ -2457,8 +2457,7 @@ async function authInit(){
   if(state.auth&&!state.auth.started_at){state.auth.started_at=Date.now();setStore("jmhub.auth",state.auth)}
   if(state.auth&&sessionExpired()){state.auth=null;state.remote.token="";try{localStorage.removeItem("jmhub.auth")}catch(e){}}
   await authRefreshIfNeeded();
-  if(state.auth){state.remote.token=state.auth.access_token;await loadProfile();await registerDevice();if(hubOK()&&!lockedSession())await sbPull(false)}
-  if(hubOK())await loadFlags();
+  if(state.auth){state.remote.token=state.auth.access_token;await loadProfile();await registerDevice();if(hubOK())await loadFlags();if(hubOK()&&!lockedSession()&&appAllowed("knowledge_hub"))await sbPull(false)}
   updateAuthUI();updateRoleUI();
 }
 function logoutAuth(){state.auth=null;state.remote.token="";state.remote.rev=null;state.remote.pending=false;state.data=clone(EMBEDDED);state.appChosen=false;state.relock=false;try{localStorage.removeItem("jmhub.auth");localStorage.removeItem(DATA_KEY);sessionStorage.removeItem("jmhub.app");sessionStorage.removeItem("jmhub.locked")}catch(e){}showLockForm("");updateAuthUI();updateRoleUI();try{route()}catch(e){}toast("Sudah keluar")}
@@ -2814,8 +2813,9 @@ async function tryUnlock(e){
     if(!hubOK()){showPending(state.auth.status==="approved"?"disabled":(state.auth.status||"pending"));return}
     const relock=state.relock;
     if(relock){state.relock=false;try{sessionStorage.removeItem("jmhub.locked")}catch(e){}}
-    await sbPull(false);
     await loadFlags();
+    if(relock&&!appAllowed("knowledge_hub")){showAppPicker();toast("Knowledge Hub sedang dinonaktifkan");return}
+    if(appAllowed("knowledge_hub"))await sbPull(false);
     if(relock){
       state.appChosen=true;
       $("#lockScreen")?.setAttribute("hidden","");
