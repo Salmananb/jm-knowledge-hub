@@ -148,6 +148,17 @@ backups outside Git.
   and fetches fresh data. Use **Export JSON** for backups.
 - The Data page (`#/data`) is admin-only and shows masked analytics.
 
+## Jetro Hub Bingo photos
+
+- Bingo Perkenalan loads participant photos from
+  `assets/games/participants/`. Name each image `Jet<ID>_<Full Name>.<ext>`,
+  for example `Jet00251_Grace Mutiara Nauli.jpeg`.
+- After adding or renaming photos, run `node scripts/build_game_roster.mjs` to
+  regenerate `assets/games/participants.json`. Answer labels use the Jet ID and
+  the first two name tokens, such as `Jet00251_Grace Mutiara`.
+- These are static assets on GitHub Pages: image URLs are publicly fetchable
+  even though access to the Jetro Hub interface requires login.
+
 ## Security rules
 
 - **Never** put the `service_role`/secret key in the frontend, `index.html`,
