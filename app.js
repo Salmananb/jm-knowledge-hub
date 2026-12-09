@@ -2324,23 +2324,39 @@ async function loadFlags(){
   catch(e){state.flags={}}
   updateAppPickerFlags();
 }
+function appFlag(key){
+  const defaults={
+    knowledge_hub:{enabled:true,wip:false,roles:["owner","admin","maintainer","viewer"]},
+    jetro_hub:{enabled:true,wip:true,roles:["owner","admin"]},
+    admin_app:{enabled:true,wip:false,roles:["owner","admin"]}
+  };
+  return {...(defaults[key]||{enabled:true,wip:false,roles:["owner","admin","maintainer","viewer"]}),...(state.flags&&state.flags[key]||{})};
+}
+function appAllowed(key){
+  const c=appFlag(key),role=authRole();
+  return c.enabled!==false&&Array.isArray(c.roles)&&c.roles.includes(role);
+}
 function updateAppPickerFlags(){
-  const card=$("#chooseJetro");if(!card)return;
-  const cfg=state.flags?.jetro_hub||{wip:true,roles:["owner","admin"]};
-  const role=authRole();
-  const allowed=!cfg.wip||(Array.isArray(cfg.roles)&&cfg.roles.includes(role));
-  const badge=$("#jhBadge"),note=$("#jhNote");
-  card.classList.toggle("disabled",!allowed);
-  card.setAttribute("aria-disabled",String(!allowed));
-  if(allowed){
-    card.setAttribute("href","jh.html");
-    if(badge)badge.textContent=cfg.wip?"WIP":"Login";
-    if(note)note.textContent=cfg.wip?`Pengenalan angkatan · WIP (${(cfg.roles||[]).map(userRoleLabel).join(", ")})`:"Pengenalan angkatan, struktur & games";
-  }else{
-    card.removeAttribute("href");
-    if(badge)badge.textContent="WIP";
-    if(note)note.textContent="Belum dibuka untuk role kamu";
-  }
+  const apply=(key,card,badge,note,text)=>{
+    if(!card)return;
+    const c=appFlag(key),allowed=appAllowed(key);
+    if(key==="admin_app"&&!isAdmin()){card.hidden=true;return}
+    if(key==="admin_app")card.hidden=false;
+    else card.hidden=c.enabled===false;
+    card.classList.toggle("disabled",!allowed);
+    card.setAttribute("aria-disabled",String(!allowed));
+    if(card.tagName==="A"){
+      if(allowed)card.setAttribute("href",key==="admin_app"?"admin.html":"jh.html");
+      else card.removeAttribute("href");
+    }else{
+      card.disabled=!allowed;
+    }
+    if(badge)badge.textContent=!allowed?"Terkunci":(c.wip?"WIP":"Login");
+    if(note)note.textContent=!allowed?(c.enabled===false?"Aplikasi dinonaktifkan":"Belum dibuka untuk role kamu"):(c.wip?`${text} · WIP` : text);
+  };
+  apply("knowledge_hub",$("#chooseKnowledge"),$("#khBadge"),$("#khNote"),"Jetro learning & knowledge base");
+  apply("jetro_hub",$("#chooseJetro"),$("#jhBadge"),$("#jhNote"),"Pengenalan angkatan, struktur & games");
+  apply("admin_app",$("#chooseAdmin"),$("#adminBadge"),$("#adminNote"),"Akun, role, analitik & audit");
 }
 function openAuthModal(){
   openModal(`<div class="field"><label>Email</label><input id="authEmail" type="email" value="${esc(authEmail())}" placeholder="nama@email.com" autocomplete="username"></div>
@@ -2814,6 +2830,7 @@ async function tryUnlock(e){
 }
 async function enterKnowledge(){
   if(!hubOK()){showLockForm("Masuk dulu untuk membuka knowledge.");return}
+  if(!appAllowed("knowledge_hub")){toast("Knowledge Hub belum dibuka untuk role kamu");showAppPicker();return}
   state.appChosen=true;
   try{sessionStorage.setItem("jmhub.app","kh")}catch(e){}
   $("#lockScreen")?.setAttribute("hidden","");
@@ -2924,7 +2941,7 @@ async function init(){
       if(ls)ls.textContent=`Masukkan password akun ${authEmail()} untuk membuka.`;
       if(ss)ss.hidden=true;
       const lo=$("#lockLogout");if(lo)lo.hidden=false;
-    }else if(forceChooser||sessionStorage.getItem("jmhub.app")!=="kh"){
+    }else if(forceChooser||sessionStorage.getItem("jmhub.app")!=="kh"||!appAllowed("knowledge_hub")){
       showAppPicker();
     }else{
       state.appChosen=true;

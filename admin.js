@@ -9,6 +9,17 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const roleLabel = (r) => r === "owner" ? "Owner" : r === "admin" ? "Admin" : r === "maintainer" ? "Maintainer" : r === "viewer" ? "Viewer" : (r || "-");
+  const ALL_ROLES = ["owner", "admin", "maintainer", "viewer"];
+  const APPS = [
+    { key: "knowledge_hub", name: "Jetro Knowledge Hub", desc: "Materi, learning path, quiz, dan sertifikat." },
+    { key: "jetro_hub", name: "Jetro Hub", desc: "Pengenalan angkatan, struktur, dan games." },
+    { key: "admin_app", name: "Admin", desc: "Akun, role, analitik, dan audit. Selalu tersedia untuk owner/admin.", locked: true }
+  ];
+  function defaultFlag(key) {
+    if (key === "knowledge_hub") return { enabled: true, wip: false, roles: ALL_ROLES };
+    if (key === "jetro_hub") return { enabled: true, wip: true, roles: ["owner", "admin"] };
+    return { enabled: true, wip: false, roles: ["owner", "admin"] };
+  }
   const statusChip = (s) => s === "approved" ? '<span class="chip ok">Disetujui</span>' : s === "rejected" ? '<span class="chip danger">Ditolak</span>' : '<span class="chip warn">Menunggu</span>';
   const fmt = (iso) => { try { return new Date(iso).toLocaleString("id-ID"); } catch (e) { return "-"; } };
   const n = (v) => Number(v || 0).toLocaleString("id-ID");
@@ -165,6 +176,13 @@
     }
     state.sess = sess;
     state.profile = profile;
+    const flags = await rpc("get_app_flags", {}).catch(() => ({}));
+    const adminFlag = flags.admin_app || { enabled: true, roles: ["owner", "admin"] };
+    if (!Array.isArray(adminFlag.roles) || !adminFlag.roles.includes(profile.role)) {
+      showDenied("Admin app dibatasi untuk: " + (adminFlag.roles || []).map(roleLabel).join(", ") + ".");
+      return;
+    }
+    state.flags = flags;
     showApp();
     await loadAll();
     renderAll();
@@ -319,32 +337,40 @@
   }
 
   function renderApps() {
-    const jh = state.flags?.jetro_hub || { wip: true, roles: ["owner", "admin"] };
-    const roles = ["owner", "admin", "maintainer", "viewer"];
-    const selected = Array.isArray(jh.roles) ? jh.roles : [];
-    const all = roles.every((r) => selected.includes(r));
-    $("#tab-apps").innerHTML = `<div class="card"><h2>Jetro Hub</h2>
-      <p class="small muted">Atur status WIP dan role yang boleh membuka Jetro Hub. Pengaturan ini dibaca oleh app picker dan Jetro Hub.</p>
-      <label style="display:flex;align-items:center;gap:8px;padding:8px 0;font-weight:700"><input type="checkbox" id="jhWip" ${jh.wip ? "checked" : ""}> Tandai Jetro Hub sebagai WIP</label>
-      <div style="border-top:1px solid var(--line);margin:10px 0 12px"></div>
-      <label style="display:flex;align-items:center;gap:8px;font-weight:700"><input type="checkbox" id="jhAll" ${all ? "checked" : ""}> Semua role</label>
-      <div style="display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 14px">
-        ${roles.map((r) => `<label style="display:flex;align-items:center;gap:7px"><input type="checkbox" data-jh-role="${r}" ${selected.includes(r) ? "checked" : ""}> ${roleLabel(r)}</label>`).join("")}
-      </div>
-      <div class="actions"><button class="btn primary" data-act="save-app-flags">Simpan pengaturan</button><button class="btn ghost" data-act="refresh">Refresh</button></div>
-      <p class="small muted" style="margin-top:10px">Jika WIP aktif, hanya role yang dicentang yang bisa membuka. Jika WIP mati, semua role approved bisa membuka. Minimal satu role harus dipilih.</p>
-    </div>`;
+    $("#tab-apps").innerHTML = APPS.map((app) => {
+      const f = { ...defaultFlag(app.key), ...(state.flags?.[app.key] || {}) };
+      const selected = Array.isArray(f.roles) ? f.roles : [];
+      const roleList = app.key === "admin_app" ? ["owner", "admin"] : ALL_ROLES;
+      const all = roleList.every((r) => selected.includes(r));
+      return `<div class="card" data-app-card="${app.key}" style="margin-bottom:12px">
+        <h2>${esc(app.name)} ${app.locked ? '<span class="chip">selalu tersedia</span>' : ""}</h2>
+        <p class="small muted">${esc(app.desc)}</p>
+        <label style="display:flex;align-items:center;gap:8px;padding:6px 0;font-weight:700"><input type="checkbox" data-app-enabled ${f.enabled !== false ? "checked" : ""} ${app.locked ? "disabled" : ""}> Aktif di app picker</label>
+        <label style="display:flex;align-items:center;gap:8px;padding:6px 0;font-weight:700"><input type="checkbox" data-app-wip ${f.wip ? "checked" : ""}> Tandai sebagai WIP</label>
+        <div style="border-top:1px solid var(--line);margin:8px 0 10px"></div>
+        <label style="display:flex;align-items:center;gap:8px;font-weight:700"><input type="checkbox" data-app-all ${all ? "checked" : ""}> Semua role</label>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 14px">
+          ${roleList.map((r) => `<label style="display:flex;align-items:center;gap:7px"><input type="checkbox" data-app-role data-role="${r}" ${selected.includes(r) || (app.key === "admin_app" && r === "owner") ? "checked" : ""} ${app.key === "admin_app" && r === "owner" ? "disabled" : ""}> ${roleLabel(r)}</label>`).join("")}
+        </div>
+        <div class="actions"><button class="btn primary" data-act="save-app" data-key="${app.key}">Simpan ${esc(app.name)}</button></div>
+        <p class="small muted" style="margin-top:10px">Jika WIP aktif, role tetap bisa dibatasi. Minimal satu role harus dipilih. Admin tidak bisa dimatikan.</p>
+      </div>`;
+    }).join("");
   }
 
-  async function saveAppFlags() {
-    const wip = !!$("#jhWip")?.checked;
-    let roles = $$("input[data-jh-role]:checked").map((x) => x.dataset.jhRole);
-    if ($("#jhAll")?.checked) roles = ["owner", "admin", "maintainer", "viewer"];
+  async function saveApp(key) {
+    const card = document.querySelector('[data-app-card="' + key + '"]');
+    if (!card) return;
+    const locked = key === "admin_app";
+    const enabled = locked ? true : !!card.querySelector("[data-app-enabled]")?.checked;
+    const wip = !!card.querySelector("[data-app-wip]")?.checked;
+    let roles = [...card.querySelectorAll("[data-app-role]:checked")].map((x) => x.dataset.role);
+    if (card.querySelector("[data-app-all]")?.checked) roles = ALL_ROLES;
     roles = [...new Set(roles)];
     if (!roles.length) { notice("Pilih minimal satu role.", "danger"); return; }
     try {
-      await rpc("set_app_flag", { p_key: "jetro_hub", p_value: { wip, roles } });
-      notice("Pengaturan Jetro Hub disimpan.", "ok");
+      await rpc("set_app_flag", { p_key: key, p_value: { enabled, wip, roles } });
+      notice("Pengaturan " + key + " disimpan.", "ok");
       await loadAll();
       renderAll();
     } catch (e) { notice("Gagal: " + e.message, "danger"); }
@@ -420,12 +446,13 @@
     if (a === "user-reset") { sendReset(b.dataset.email); return; }
     if (a === "create-user") { createUser(); return; }
     if (a === "export") { exportData(); return; }
-    if (a === "save-app-flags") { saveAppFlags(); return; }
+    if (a === "save-app") { saveApp(b.dataset.key); return; }
   });
 
   document.addEventListener("change", (e) => {
-    if (e.target.id === "jhAll") {
-      $$("input[data-jh-role]").forEach((x) => { x.checked = e.target.checked; });
+    if (e.target.matches("[data-app-all]")) {
+      const card = e.target.closest("[data-app-card]");
+      if (card) card.querySelectorAll("[data-app-role]").forEach((x) => { x.checked = e.target.checked; });
       return;
     }
     const s = e.target.closest("select[data-user-role]");

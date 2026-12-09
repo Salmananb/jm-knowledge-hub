@@ -634,9 +634,13 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
       return false;
     }
     const flags=await appFlags(sess);
-    const jh=flags?.jetro_hub||{wip:true,roles:["owner","admin"]};
-    if(jh.wip&&!(Array.isArray(jh.roles)&&jh.roles.includes(profile.role))){
-      showDenied(`Jetro Hub masih WIP. Akses dibuka untuk: ${(jh.roles||[]).map(roleLabel).join(", ")||"belum ada role"}.`);
+    const jh=flags?.jetro_hub||{enabled:true,wip:true,roles:["owner","admin"]};
+    if(jh.enabled===false){
+      showDenied("Jetro Hub sedang dinonaktifkan admin.");
+      return false;
+    }
+    if(!Array.isArray(jh.roles)||!jh.roles.includes(profile.role)){
+      showDenied(`${jh.wip?"Jetro Hub masih WIP. ":""}Akses dibuka untuk: ${(jh.roles||[]).map(roleLabel).join(", ")||"belum ada role"}.`);
       return false;
     }
     setAppLocked(false);
