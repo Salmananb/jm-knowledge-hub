@@ -31,7 +31,7 @@ jobs:
         run: |
           test -f index.html
           test -f jh.html
-          grep -q "Jasa Marga Knowledge Hub" index.html
+          grep -q "Jetro Knowledge Hub" index.html
           grep -q "Jetro Hub" jh.html
           grep -q "Admin Module" admin.html
           mkdir -p dist
