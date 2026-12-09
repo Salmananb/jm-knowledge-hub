@@ -36,6 +36,6 @@ Pengembangan dan pengelolaan ruas tol
 
 Jalan Tol Probolinggo - Banyuwangi menjadi salah satu contoh ruas tol yang tidak berada di bawah JTT.
 
-Salah satu pertimbangan yang perlu dipahami adalah perbedaan fokus pengelolaan berdasarkan tahapan pengembangan jalan tol. Ruas yang belum beroperasi atau masih dalam tahap konstruksi punya karakteristik dan kebutuhan pengelolaan yang berbeda.
+Salah satu pertimbangan yang perlu dipahami adalah perbedaan fokus pengelolaan berdasarkan tahapan pengembangan jalan tol. Ruas yang belum beroperasi atau masih dalam tahap konstruksi memiliki karakteristik dan kebutuhan pengelolaan yang berbeda.
 
 Fokus JTT lebih diarahkan pada pengoperasian ruas tol yang sudah beroperasi (operational toll roads), bukan pada ruas yang masih dalam tahap konstruksi atau belum beroperasi.

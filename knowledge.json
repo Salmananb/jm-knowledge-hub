@@ -1792,14 +1792,14 @@
    ],
    "sourceFile": "Sesi 1 Day 2 - Concession Business Planning (Pak Fahmi).txt",
    "sourceLabel": "Sesi 1 Day 2 - Concession Business Planning (Pak Fahmi)",
-   "overview": "- Amanah dari Danantara: Jasa Marga fokus mengambil alih jalan tol eksisting, alias brownfield.\n- Greenfield makin sulit karena banyak proyek tidak feasible secara bisnis dalam kondisi ekonomi sekarang.\n- Struktur organisasi Jasa Marga relatif lebih kecil dibanding perusahaan lain. Koordinasi antar divisi bisa lebih intens, dan ini membuka ruang pembelajaran lintas divisi.",
+   "overview": "- Amanah dari Danantara: Jasa Marga fokus mengambil alih jalan tol eksisting, yaitu brownfield.\n- Greenfield semakin sulit karena banyak proyek tidak feasible secara bisnis dalam kondisi ekonomi sekarang.\n- Struktur organisasi Jasa Marga relatif lebih kecil dibanding perusahaan lain. Koordinasi antar divisi dapat lebih intens, dan ini membuka ruang pembelajaran lintas divisi.",
    "overviewBlocks": [
     {
      "type": "ul",
      "items": [
-      "Amanah dari Danantara: Jasa Marga fokus mengambil alih jalan tol eksisting, alias brownfield.",
-      "Greenfield makin sulit karena banyak proyek tidak feasible secara bisnis dalam kondisi ekonomi sekarang.",
-      "Struktur organisasi Jasa Marga relatif lebih kecil dibanding perusahaan lain. Koordinasi antar divisi bisa lebih intens, dan ini membuka ruang pembelajaran lintas divisi."
+      "Amanah dari Danantara: Jasa Marga fokus mengambil alih jalan tol eksisting, yaitu brownfield.",
+      "Greenfield semakin sulit karena banyak proyek tidak feasible secara bisnis dalam kondisi ekonomi sekarang.",
+      "Struktur organisasi Jasa Marga relatif lebih kecil dibanding perusahaan lain. Koordinasi antar divisi dapat lebih intens, dan ini membuka ruang pembelajaran lintas divisi."
      ]
     }
    ],
@@ -1810,14 +1810,14 @@
     {
      "id": "d2-1-t1",
      "title": "Arah dan fokus bisnis Jasa Marga",
-     "content": "- Amanah dari Danantara: Jasa Marga fokus mengambil alih jalan tol eksisting, alias brownfield.\n- Greenfield makin sulit karena banyak proyek tidak feasible secara bisnis dalam kondisi ekonomi sekarang.\n- Struktur organisasi Jasa Marga relatif lebih kecil dibanding perusahaan lain. Koordinasi antar divisi bisa lebih intens, dan ini membuka ruang pembelajaran lintas divisi.",
+     "content": "- Amanah dari Danantara: Jasa Marga fokus mengambil alih jalan tol eksisting, yaitu brownfield.\n- Greenfield semakin sulit karena banyak proyek tidak feasible secara bisnis dalam kondisi ekonomi sekarang.\n- Struktur organisasi Jasa Marga relatif lebih kecil dibanding perusahaan lain. Koordinasi antar divisi dapat lebih intens, dan ini membuka ruang pembelajaran lintas divisi.",
      "blocks": [
       {
        "type": "ul",
        "items": [
-        "Amanah dari Danantara: Jasa Marga fokus mengambil alih jalan tol eksisting, alias brownfield.",
-        "Greenfield makin sulit karena banyak proyek tidak feasible secara bisnis dalam kondisi ekonomi sekarang.",
-        "Struktur organisasi Jasa Marga relatif lebih kecil dibanding perusahaan lain. Koordinasi antar divisi bisa lebih intens, dan ini membuka ruang pembelajaran lintas divisi."
+        "Amanah dari Danantara: Jasa Marga fokus mengambil alih jalan tol eksisting, yaitu brownfield.",
+        "Greenfield semakin sulit karena banyak proyek tidak feasible secara bisnis dalam kondisi ekonomi sekarang.",
+        "Struktur organisasi Jasa Marga relatif lebih kecil dibanding perusahaan lain. Koordinasi antar divisi dapat lebih intens, dan ini membuka ruang pembelajaran lintas divisi."
        ]
       }
      ],
@@ -1849,13 +1849,13 @@
     {
      "id": "d2-1-t3",
      "title": "Kompensasi tarif dan kebijakan pemerintah",
-     "content": "- Kementerian Keuangan bisa meminta kompensasi di luar ketentuan PPJT.\n- Contohnya akses jalan tol Summarecon Sentul. Kalau ada kebijakan atau permintaan dari pemerintah, kompensasi tarif bisa diajukan.\n- Kenaikan tarif tol dilakukan setiap dua tahun dan harus memenuhi Standar Pelayanan Minimum (SPM).",
+     "content": "- Kementerian Keuangan dapat meminta kompensasi di luar ketentuan PPJT.\n- Contohnya akses jalan tol Summarecon Sentul. Jika ada kebijakan atau permintaan dari pemerintah, kompensasi tarif dapat diajukan.\n- Kenaikan tarif tol dilakukan setiap dua tahun dan harus memenuhi Standar Pelayanan Minimum (SPM).",
      "blocks": [
       {
        "type": "ul",
        "items": [
-        "Kementerian Keuangan bisa meminta kompensasi di luar ketentuan PPJT.",
-        "Contohnya akses jalan tol Summarecon Sentul. Kalau ada kebijakan atau permintaan dari pemerintah, kompensasi tarif bisa diajukan.",
+        "Kementerian Keuangan dapat meminta kompensasi di luar ketentuan PPJT.",
+        "Contohnya akses jalan tol Summarecon Sentul. Jika ada kebijakan atau permintaan dari pemerintah, kompensasi tarif dapat diajukan.",
         "Kenaikan tarif tol dilakukan setiap dua tahun dan harus memenuhi Standar Pelayanan Minimum (SPM)."
        ]
       }
@@ -1895,11 +1895,11 @@
     {
      "id": "d2-1-t6",
      "title": "Penilaian potensi akuisisi saham",
-     "content": "Beberapa indikator yang dipakai:\n\n- EBITDA Margin > 50%.\n- Interest Coverage Ratio (ICR) > 1x.\n- Net Debt to EBITDA < 15x.",
+     "content": "Beberapa indikator yang digunakan:\n\n- EBITDA Margin > 50%.\n- Interest Coverage Ratio (ICR) > 1x.\n- Net Debt to EBITDA < 15x.",
      "blocks": [
       {
        "type": "p",
-       "text": "Beberapa indikator yang dipakai:"
+       "text": "Beberapa indikator yang digunakan:"
       },
       {
        "type": "ul",
@@ -2223,7 +2223,7 @@
      ]
     }
    ],
-   "updatedAt": "2026-12-07T21:49:35.529641"
+   "updatedAt": "2026-12-09T00:00:00"
   },
   {
    "id": "d2-2",
@@ -2351,7 +2351,7 @@
     {
      "id": "d2-2-t5",
      "title": "Pengembangan dan pengelolaan ruas tol",
-     "content": "Jalan Tol Probolinggo - Banyuwangi menjadi salah satu contoh ruas tol yang tidak berada di bawah JTT.\n\nSalah satu pertimbangan yang perlu dipahami adalah perbedaan fokus pengelolaan berdasarkan tahapan pengembangan jalan tol. Ruas yang belum beroperasi atau masih dalam tahap konstruksi punya karakteristik dan kebutuhan pengelolaan yang berbeda.\n\nFokus JTT lebih diarahkan pada pengoperasian ruas tol yang sudah beroperasi (operational toll roads), bukan pada ruas yang masih dalam tahap konstruksi atau belum beroperasi.",
+     "content": "Jalan Tol Probolinggo - Banyuwangi menjadi salah satu contoh ruas tol yang tidak berada di bawah JTT.\n\nSalah satu pertimbangan yang perlu dipahami adalah perbedaan fokus pengelolaan berdasarkan tahapan pengembangan jalan tol. Ruas yang belum beroperasi atau masih dalam tahap konstruksi memiliki karakteristik dan kebutuhan pengelolaan yang berbeda.\n\nFokus JTT lebih diarahkan pada pengoperasian ruas tol yang sudah beroperasi (operational toll roads), bukan pada ruas yang masih dalam tahap konstruksi atau belum beroperasi.",
      "blocks": [
       {
        "type": "p",
@@ -2359,7 +2359,7 @@
       },
       {
        "type": "p",
-       "text": "Salah satu pertimbangan yang perlu dipahami adalah perbedaan fokus pengelolaan berdasarkan tahapan pengembangan jalan tol. Ruas yang belum beroperasi atau masih dalam tahap konstruksi punya karakteristik dan kebutuhan pengelolaan yang berbeda."
+       "text": "Salah satu pertimbangan yang perlu dipahami adalah perbedaan fokus pengelolaan berdasarkan tahapan pengembangan jalan tol. Ruas yang belum beroperasi atau masih dalam tahap konstruksi memiliki karakteristik dan kebutuhan pengelolaan yang berbeda."
       },
       {
        "type": "p",
@@ -2586,7 +2586,7 @@
      ]
     }
    ],
-   "updatedAt": "2026-12-02T20:55:27.183520"
+   "updatedAt": "2026-12-09T00:00:00"
   },
   {
    "id": "d2-3",
@@ -2615,14 +2615,14 @@
    ],
    "sourceFile": "Sesi 3 Day 2 Tollroad Project Development (TPD).txt",
    "sourceLabel": "Sesi 3 Day 2 Tollroad Project Development (TPD)",
-   "overview": "- TPD berfokus pada pengembangan jalan tol baru (Greenfield).\n- Memiliki market share terbesar dalam kegiatan pengembangan proyek jalan tol.\n- Pengembangan bisnis tidak hanya mencakup pembangunan jalan tol, tapi juga potensi bisnis yang ada di dalam maupun di sekitar jalan tol.\n- Pengembangan proyek mempertimbangkan aspek teknis, ekonomi, komersial, hukum, lingkungan, dan investasi.",
+   "overview": "- TPD berfokus pada pengembangan jalan tol baru (Greenfield).\n- Memiliki market share terbesar dalam kegiatan pengembangan proyek jalan tol.\n- Pengembangan bisnis tidak hanya mencakup pembangunan jalan tol, tetapi juga potensi bisnis yang ada di dalam maupun di sekitar jalan tol.\n- Pengembangan proyek mempertimbangkan aspek teknis, ekonomi, komersial, hukum, lingkungan, dan investasi.",
    "overviewBlocks": [
     {
      "type": "ul",
      "items": [
       "TPD berfokus pada pengembangan jalan tol baru (Greenfield).",
       "Memiliki market share terbesar dalam kegiatan pengembangan proyek jalan tol.",
-      "Pengembangan bisnis tidak hanya mencakup pembangunan jalan tol, tapi juga potensi bisnis yang ada di dalam maupun di sekitar jalan tol.",
+      "Pengembangan bisnis tidak hanya mencakup pembangunan jalan tol, tetapi juga potensi bisnis yang ada di dalam maupun di sekitar jalan tol.",
       "Pengembangan proyek mempertimbangkan aspek teknis, ekonomi, komersial, hukum, lingkungan, dan investasi."
      ]
     }
@@ -2632,7 +2632,7 @@
     {
      "id": "d2-3-t1",
      "title": "Fokus dan lingkup bisnis",
-     "content": "- TPD berfokus pada pengembangan jalan tol baru (Greenfield).\n- Memiliki market share terbesar dalam kegiatan pengembangan proyek jalan tol.\n- Pengembangan bisnis tidak hanya mencakup pembangunan jalan tol, tapi juga potensi bisnis yang ada di dalam maupun di sekitar jalan tol.\n- Pengembangan proyek mempertimbangkan aspek teknis, ekonomi, komersial, hukum, lingkungan, dan investasi.",
+     "content": "- TPD berfokus pada pengembangan jalan tol baru (Greenfield).\n- Memiliki market share terbesar dalam kegiatan pengembangan proyek jalan tol.\n- Pengembangan bisnis tidak hanya mencakup pembangunan jalan tol, tetapi juga potensi bisnis yang ada di dalam maupun di sekitar jalan tol.\n- Pengembangan proyek mempertimbangkan aspek teknis, ekonomi, komersial, hukum, lingkungan, dan investasi.",
      "blocks": [
       {
        "type": "image",
@@ -2645,7 +2645,7 @@
        "items": [
         "TPD berfokus pada pengembangan jalan tol baru (Greenfield).",
         "Memiliki market share terbesar dalam kegiatan pengembangan proyek jalan tol.",
-        "Pengembangan bisnis tidak hanya mencakup pembangunan jalan tol, tapi juga potensi bisnis yang ada di dalam maupun di sekitar jalan tol.",
+        "Pengembangan bisnis tidak hanya mencakup pembangunan jalan tol, tetapi juga potensi bisnis yang ada di dalam maupun di sekitar jalan tol.",
         "Pengembangan proyek mempertimbangkan aspek teknis, ekonomi, komersial, hukum, lingkungan, dan investasi."
        ]
       }
@@ -2716,11 +2716,11 @@
     {
      "id": "d2-3-t5",
      "title": "Studi kelayakan (Feasibility Study)",
-     "content": "Studi kelayakan adalah kajian lebih mendalam untuk memastikan proyek bisa dilaksanakan dari berbagai aspek.\n\nTahapannya:\n\n- Pendahuluan.\n- Kajian hukum dan kelembagaan.\n- Kajian teknis (Document-Based Design).\n- Kajian ekonomi dan komersial.\n- Kajian lingkungan dan sosial.\n- Kajian bentuk kerja sama.\n- Kajian risiko.\n- Kajian dokumen pemerintah dan/atau jaminan pemerintah.\n- Kajian terhadap hal-hal yang perlu ditindaklanjuti.",
+     "content": "Studi kelayakan adalah kajian lebih mendalam untuk memastikan proyek dapat dilaksanakan dari berbagai aspek.\n\nTahapannya:\n\n- Pendahuluan.\n- Kajian hukum dan kelembagaan.\n- Kajian teknis (Document-Based Design).\n- Kajian ekonomi dan komersial.\n- Kajian lingkungan dan sosial.\n- Kajian bentuk kerja sama.\n- Kajian risiko.\n- Kajian dokumen pemerintah dan/atau jaminan pemerintah.\n- Kajian terhadap hal-hal yang perlu ditindaklanjuti.",
      "blocks": [
       {
        "type": "p",
-       "text": "Studi kelayakan adalah kajian lebih mendalam untuk memastikan proyek bisa dilaksanakan dari berbagai aspek."
+       "text": "Studi kelayakan adalah kajian lebih mendalam untuk memastikan proyek dapat dilaksanakan dari berbagai aspek."
       },
       {
        "type": "p",
@@ -2777,11 +2777,11 @@
     {
      "id": "d2-3-t7",
      "title": "Pengelolaan dampak lingkungan",
-     "content": "Pengelolaan lingkungan jadi aspek penting dalam pengembangan jalan tol, mulai dari perencanaan, pembangunan, sampai operasional.\n\n1. Tahap perencanaan\n\nPada tahap ini disusun AMDAL (Analisis Mengenai Dampak Lingkungan Hidup), yaitu kajian untuk mengidentifikasi, memprediksi, dan mengevaluasi dampak penting dari rencana kegiatan terhadap lingkungan hidup.\n\nProses penyusunan dokumen AMDAL:\n\n- KA-ANDAL (Kerangka Acuan ANDAL): menentukan ruang lingkup kajian AMDAL, termasuk dampak yang perlu dianalisis, batas wilayah studi, dan metode yang dipakai.\n- ANDAL (Analisis Dampak Lingkungan Hidup): menganalisis secara mendalam dampak penting yang mungkin timbul akibat pembangunan jalan tol.\n- RKL (Rencana Pengelolaan Lingkungan Hidup): menentukan langkah untuk mencegah, mengurangi, atau menangani dampak lingkungan.\n- RPL (Rencana Pemantauan Lingkungan Hidup): menentukan bagaimana dampak lingkungan dipantau, termasuk parameter, lokasi, metode, dan periode pemantauan.\n- Persetujuan Lingkungan: persetujuan yang diperoleh setelah dokumen AMDAL dinilai memenuhi persyaratan.\n\n2. Tahap pembangunan dan operasional\n\nSetelah persetujuan lingkungan diperoleh, pengelolaan lingkungan tetap harus dijalankan selama pembangunan dan operasional jalan tol.\n\nLingkup kegiatannya:\n\n- Implementasi RKL dan RPL sesuai dokumen AMDAL.\n- Penggunaan material yang lebih ramah lingkungan.\n- Pengelolaan penggunaan energi.\n- Pengendalian emisi gas rumah kaca.\n- Pengelolaan limbah.\n- Pengelolaan dan pemantauan kualitas air.\n- Pengelolaan aspek lingkungan lainnya.\n\nPelaporan RKL-RPL:\n\n- Pelaksanaan pengelolaan dan pemantauan lingkungan wajib didokumentasikan.\n- Laporan pelaksanaan RKL-RPL disampaikan setiap enam bulan sesuai ketentuan yang berlaku.\n- Laporan dipakai untuk mengevaluasi pelaksanaan pengelolaan lingkungan dan mengidentifikasi dampak yang butuh penanganan lebih lanjut.",
+     "content": "Pengelolaan lingkungan menjadi aspek penting dalam pengembangan jalan tol, mulai dari perencanaan, pembangunan, sampai operasional.\n\n1. Tahap perencanaan\n\nPada tahap ini disusun AMDAL (Analisis Mengenai Dampak Lingkungan Hidup), yaitu kajian untuk mengidentifikasi, memprediksi, dan mengevaluasi dampak penting dari rencana kegiatan terhadap lingkungan hidup.\n\nProses penyusunan dokumen AMDAL:\n\n- KA-ANDAL (Kerangka Acuan ANDAL): menentukan ruang lingkup kajian AMDAL, termasuk dampak yang perlu dianalisis, batas wilayah studi, dan metode yang digunakan.\n- ANDAL (Analisis Dampak Lingkungan Hidup): menganalisis secara mendalam dampak penting yang mungkin timbul akibat pembangunan jalan tol.\n- RKL (Rencana Pengelolaan Lingkungan Hidup): menentukan langkah untuk mencegah, mengurangi, atau menangani dampak lingkungan.\n- RPL (Rencana Pemantauan Lingkungan Hidup): menentukan bagaimana dampak lingkungan dipantau, termasuk parameter, lokasi, metode, dan periode pemantauan.\n- Persetujuan Lingkungan: persetujuan yang diperoleh setelah dokumen AMDAL dinilai memenuhi persyaratan.\n\n2. Tahap pembangunan dan operasional\n\nSetelah persetujuan lingkungan diperoleh, pengelolaan lingkungan tetap harus dijalankan selama pembangunan dan operasional jalan tol.\n\nLingkup kegiatannya:\n\n- Implementasi RKL dan RPL sesuai dokumen AMDAL.\n- Penggunaan material yang lebih ramah lingkungan.\n- Pengelolaan penggunaan energi.\n- Pengendalian emisi gas rumah kaca.\n- Pengelolaan limbah.\n- Pengelolaan dan pemantauan kualitas air.\n- Pengelolaan aspek lingkungan lainnya.\n\nPelaporan RKL-RPL:\n\n- Pelaksanaan pengelolaan dan pemantauan lingkungan wajib didokumentasikan.\n- Laporan pelaksanaan RKL-RPL disampaikan setiap enam bulan sesuai ketentuan yang berlaku.\n- Laporan digunakan untuk mengevaluasi pelaksanaan pengelolaan lingkungan dan mengidentifikasi dampak yang memerlukan penanganan lebih lanjut.",
      "blocks": [
       {
        "type": "p",
-       "text": "Pengelolaan lingkungan jadi aspek penting dalam pengembangan jalan tol, mulai dari perencanaan, pembangunan, sampai operasional."
+       "text": "Pengelolaan lingkungan menjadi aspek penting dalam pengembangan jalan tol, mulai dari perencanaan, pembangunan, sampai operasional."
       },
       {
        "type": "ol",
@@ -2800,7 +2800,7 @@
       {
        "type": "ul",
        "items": [
-        "KA-ANDAL (Kerangka Acuan ANDAL): menentukan ruang lingkup kajian AMDAL, termasuk dampak yang perlu dianalisis, batas wilayah studi, dan metode yang dipakai.",
+        "KA-ANDAL (Kerangka Acuan ANDAL): menentukan ruang lingkup kajian AMDAL, termasuk dampak yang perlu dianalisis, batas wilayah studi, dan metode yang digunakan.",
         "ANDAL (Analisis Dampak Lingkungan Hidup): menganalisis secara mendalam dampak penting yang mungkin timbul akibat pembangunan jalan tol.",
         "RKL (Rencana Pengelolaan Lingkungan Hidup): menentukan langkah untuk mencegah, mengurangi, atau menangani dampak lingkungan.",
         "RPL (Rencana Pemantauan Lingkungan Hidup): menentukan bagaimana dampak lingkungan dipantau, termasuk parameter, lokasi, metode, dan periode pemantauan.",
@@ -2842,7 +2842,7 @@
        "items": [
         "Pelaksanaan pengelolaan dan pemantauan lingkungan wajib didokumentasikan.",
         "Laporan pelaksanaan RKL-RPL disampaikan setiap enam bulan sesuai ketentuan yang berlaku.",
-        "Laporan dipakai untuk mengevaluasi pelaksanaan pengelolaan lingkungan dan mengidentifikasi dampak yang butuh penanganan lebih lanjut."
+        "Laporan digunakan untuk mengevaluasi pelaksanaan pengelolaan lingkungan dan mengidentifikasi dampak yang memerlukan penanganan lebih lanjut."
        ]
       }
      ],
@@ -2851,7 +2851,7 @@
     {
      "id": "d2-3-t8",
      "title": "Pengadaan dan pembebasan lahan",
-     "content": "- Salah satu tahapan penting dalam pembangunan jalan tol adalah pengadaan tanah untuk kebutuhan pembangunan.\n- Penlok (Penetapan Lokasi) adalah penetapan lokasi pembangunan untuk kepentingan umum, termasuk pembangunan jalan tol.\n- Penetapan lokasi dilakukan oleh Gubernur sesuai kewenangan dan ketentuan pengadaan tanah.\n- Penlok jadi dasar untuk melanjutkan proses pengadaan tanah dan pembebasan lahan.\n- Proses pengadaan tanah melibatkan pemerintah serta instansi yang memerlukan tanah.\n- Setelah Penlok ditetapkan, proses dilanjutkan dengan inventarisasi dan identifikasi tanah, penilaian ganti kerugian, musyawarah, sampai pelepasan hak atas tanah.",
+     "content": "- Salah satu tahapan penting dalam pembangunan jalan tol adalah pengadaan tanah untuk kebutuhan pembangunan.\n- Penlok (Penetapan Lokasi) adalah penetapan lokasi pembangunan untuk kepentingan umum, termasuk pembangunan jalan tol.\n- Penetapan lokasi dilakukan oleh Gubernur sesuai kewenangan dan ketentuan pengadaan tanah.\n- Penlok menjadi dasar untuk melanjutkan proses pengadaan tanah dan pembebasan lahan.\n- Proses pengadaan tanah melibatkan pemerintah serta instansi yang memerlukan tanah.\n- Setelah Penlok ditetapkan, proses dilanjutkan dengan inventarisasi dan identifikasi tanah, penilaian ganti kerugian, musyawarah, sampai pelepasan hak atas tanah.",
      "blocks": [
       {
        "type": "ul",
@@ -2859,7 +2859,7 @@
         "Salah satu tahapan penting dalam pembangunan jalan tol adalah pengadaan tanah untuk kebutuhan pembangunan.",
         "Penlok (Penetapan Lokasi) adalah penetapan lokasi pembangunan untuk kepentingan umum, termasuk pembangunan jalan tol.",
         "Penetapan lokasi dilakukan oleh Gubernur sesuai kewenangan dan ketentuan pengadaan tanah.",
-        "Penlok jadi dasar untuk melanjutkan proses pengadaan tanah dan pembebasan lahan.",
+        "Penlok menjadi dasar untuk melanjutkan proses pengadaan tanah dan pembebasan lahan.",
         "Proses pengadaan tanah melibatkan pemerintah serta instansi yang memerlukan tanah.",
         "Setelah Penlok ditetapkan, proses dilanjutkan dengan inventarisasi dan identifikasi tanah, penilaian ganti kerugian, musyawarah, sampai pelepasan hak atas tanah."
        ]
@@ -3194,7 +3194,7 @@
      ]
     }
    ],
-   "updatedAt": "2026-12-02T21:10:57.365241"
+   "updatedAt": "2026-12-09T00:00:00"
   },
   {
    "id": "d2-4",
@@ -3223,7 +3223,7 @@
    ],
    "sourceFile": "Sesi 4 Day 2 - Jasa Marga Related Business (JMRB) (Mba Ria Allo).txt",
    "sourceLabel": "Sesi 4 Day 2 - Jasa Marga Related Business (JMRB) (Mba Ria Allo)",
-   "overview": "- JMRB merupakan penggerak pendapatan non-tol di lingkungan Jasa Marga Group.\n- Kepemilikan saham JMRB sebesar 99,94% dimiliki Jasa Marga.\n- Total aset JMRB mencapai sekitar Rp2,4 triliun.\n- Mengelola 26 rest area.\n- Memiliki tiga lini bisnis utama.\n- JMRB didirikan untuk memaksimalkan peluang bisnis di luar bisnis utama jalan tol.\n- Posisinya strategis karena menjadi salah satu entitas di Jasa Marga Group yang berinteraksi langsung dengan pengguna jalan tol lewat layanan dan fasilitas rest area.",
+   "overview": "- JMRB merupakan penggerak pendapatan non-tol di lingkungan Jasa Marga Group.\n- Kepemilikan saham JMRB sebesar 99,94% dimiliki Jasa Marga.\n- Total aset JMRB mencapai sekitar Rp2,4 triliun.\n- Mengelola 26 rest area.\n- Memiliki tiga lini bisnis utama.\n- JMRB didirikan untuk memaksimalkan peluang bisnis di luar bisnis utama jalan tol.\n- Posisinya strategis karena menjadi salah satu entitas di Jasa Marga Group yang berinteraksi langsung dengan pengguna jalan tol melalui layanan dan fasilitas rest area.",
    "overviewBlocks": [
     {
      "type": "ul",
@@ -3234,7 +3234,7 @@
       "Mengelola 26 rest area.",
       "Memiliki tiga lini bisnis utama.",
       "JMRB didirikan untuk memaksimalkan peluang bisnis di luar bisnis utama jalan tol.",
-      "Posisinya strategis karena menjadi salah satu entitas di Jasa Marga Group yang berinteraksi langsung dengan pengguna jalan tol lewat layanan dan fasilitas rest area."
+      "Posisinya strategis karena menjadi salah satu entitas di Jasa Marga Group yang berinteraksi langsung dengan pengguna jalan tol melalui layanan dan fasilitas rest area."
      ]
     }
    ],
@@ -3246,7 +3246,7 @@
     {
      "id": "d2-4-t1",
      "title": "Profil dan peran JMRB",
-     "content": "- JMRB merupakan penggerak pendapatan non-tol di lingkungan Jasa Marga Group.\n- Kepemilikan saham JMRB sebesar 99,94% dimiliki Jasa Marga.\n- Total aset JMRB mencapai sekitar Rp2,4 triliun.\n- Mengelola 26 rest area.\n- Memiliki tiga lini bisnis utama.\n- JMRB didirikan untuk memaksimalkan peluang bisnis di luar bisnis utama jalan tol.\n- Posisinya strategis karena menjadi salah satu entitas di Jasa Marga Group yang berinteraksi langsung dengan pengguna jalan tol lewat layanan dan fasilitas rest area.",
+     "content": "- JMRB merupakan penggerak pendapatan non-tol di lingkungan Jasa Marga Group.\n- Kepemilikan saham JMRB sebesar 99,94% dimiliki Jasa Marga.\n- Total aset JMRB mencapai sekitar Rp2,4 triliun.\n- Mengelola 26 rest area.\n- Memiliki tiga lini bisnis utama.\n- JMRB didirikan untuk memaksimalkan peluang bisnis di luar bisnis utama jalan tol.\n- Posisinya strategis karena menjadi salah satu entitas di Jasa Marga Group yang berinteraksi langsung dengan pengguna jalan tol melalui layanan dan fasilitas rest area.",
      "blocks": [
       {
        "type": "ul",
@@ -3257,7 +3257,7 @@
         "Mengelola 26 rest area.",
         "Memiliki tiga lini bisnis utama.",
         "JMRB didirikan untuk memaksimalkan peluang bisnis di luar bisnis utama jalan tol.",
-        "Posisinya strategis karena menjadi salah satu entitas di Jasa Marga Group yang berinteraksi langsung dengan pengguna jalan tol lewat layanan dan fasilitas rest area."
+        "Posisinya strategis karena menjadi salah satu entitas di Jasa Marga Group yang berinteraksi langsung dengan pengguna jalan tol melalui layanan dan fasilitas rest area."
        ]
       }
      ],
@@ -3266,14 +3266,14 @@
     {
      "id": "d2-4-t2",
      "title": "Tiga poros bisnis JMRB",
-     "content": "- Rest Area: pengelolaan dan pengembangan tempat istirahat dan pelayanan (TIP) di sepanjang jalan tol.\n- Pengembangan Area: optimalisasi dan pengembangan potensi kawasan di sekitar aset Jasa Marga.\n- Iklan, Utilitas, dan Lainnya: pengembangan pendapatan lewat media iklan, pemanfaatan utilitas, serta peluang bisnis lainnya.",
+     "content": "- Rest Area: pengelolaan dan pengembangan tempat istirahat dan pelayanan (TIP) di sepanjang jalan tol.\n- Pengembangan Area: optimalisasi dan pengembangan potensi kawasan di sekitar aset Jasa Marga.\n- Iklan, Utilitas, dan Lainnya: pengembangan pendapatan melalui media iklan, pemanfaatan utilitas, serta peluang bisnis lainnya.",
      "blocks": [
       {
        "type": "ul",
        "items": [
         "Rest Area: pengelolaan dan pengembangan tempat istirahat dan pelayanan (TIP) di sepanjang jalan tol.",
         "Pengembangan Area: optimalisasi dan pengembangan potensi kawasan di sekitar aset Jasa Marga.",
-        "Iklan, Utilitas, dan Lainnya: pengembangan pendapatan lewat media iklan, pemanfaatan utilitas, serta peluang bisnis lainnya."
+        "Iklan, Utilitas, dan Lainnya: pengembangan pendapatan melalui media iklan, pemanfaatan utilitas, serta peluang bisnis lainnya."
        ]
       }
      ],
@@ -3282,14 +3282,14 @@
     {
      "id": "d2-4-t3",
      "title": "Pengelolaan rest area",
-     "content": "- JMRB mengelola total 26 rest area.\n- 25 rest area dikelola sepenuhnya oleh JMRB.\n- Satu rest area dikelola lewat kerja sama antara JMRB dan mitra.",
+     "content": "- JMRB mengelola total 26 rest area.\n- 25 rest area dikelola sepenuhnya oleh JMRB.\n- Satu rest area dikelola melalui kerja sama antara JMRB dan mitra.",
      "blocks": [
       {
        "type": "ul",
        "items": [
         "JMRB mengelola total 26 rest area.",
         "25 rest area dikelola sepenuhnya oleh JMRB.",
-        "Satu rest area dikelola lewat kerja sama antara JMRB dan mitra."
+        "Satu rest area dikelola melalui kerja sama antara JMRB dan mitra."
        ]
       }
      ],
@@ -3298,17 +3298,17 @@
     {
      "id": "d2-4-t4",
      "title": "Klasifikasi rest area berdasarkan standar PU",
-     "content": "Ada tiga tipe tempat istirahat dan pelayanan (TIP) berdasarkan klasifikasi yang dipakai dalam penyelenggaraan jalan tol:\n\n- Tipe A: rest area dengan fasilitas paling lengkap, termasuk SPBU, fasilitas umum, tempat makan, toilet, tempat ibadah, dan fasilitas pendukung lainnya.\n- Tipe B: rest area dengan fasilitas umum seperti tempat makan, toilet, tempat ibadah, dan fasilitas pendukung lainnya, tapi tidak memiliki SPBU.\n- Tipe C: rest area dengan fasilitas lebih terbatas dan umumnya bersifat sementara atau dioperasikan pada kondisi tertentu, seperti periode arus mudik dan balik.",
+     "content": "Ada tiga tipe tempat istirahat dan pelayanan (TIP) berdasarkan klasifikasi yang digunakan dalam penyelenggaraan jalan tol:\n\n- Tipe A: rest area dengan fasilitas paling lengkap, termasuk SPBU, fasilitas umum, tempat makan, toilet, tempat ibadah, dan fasilitas pendukung lainnya.\n- Tipe B: rest area dengan fasilitas umum seperti tempat makan, toilet, tempat ibadah, dan fasilitas pendukung lainnya, tetapi tidak memiliki SPBU.\n- Tipe C: rest area dengan fasilitas lebih terbatas dan umumnya bersifat sementara atau dioperasikan pada kondisi tertentu, seperti periode arus mudik dan balik.",
      "blocks": [
       {
        "type": "p",
-       "text": "Ada tiga tipe tempat istirahat dan pelayanan (TIP) berdasarkan klasifikasi yang dipakai dalam penyelenggaraan jalan tol:"
+       "text": "Ada tiga tipe tempat istirahat dan pelayanan (TIP) berdasarkan klasifikasi yang digunakan dalam penyelenggaraan jalan tol:"
       },
       {
        "type": "ul",
        "items": [
         "Tipe A: rest area dengan fasilitas paling lengkap, termasuk SPBU, fasilitas umum, tempat makan, toilet, tempat ibadah, dan fasilitas pendukung lainnya.",
-        "Tipe B: rest area dengan fasilitas umum seperti tempat makan, toilet, tempat ibadah, dan fasilitas pendukung lainnya, tapi tidak memiliki SPBU.",
+        "Tipe B: rest area dengan fasilitas umum seperti tempat makan, toilet, tempat ibadah, dan fasilitas pendukung lainnya, tetapi tidak memiliki SPBU.",
         "Tipe C: rest area dengan fasilitas lebih terbatas dan umumnya bersifat sementara atau dioperasikan pada kondisi tertentu, seperti periode arus mudik dan balik."
        ]
       }
@@ -3318,21 +3318,21 @@
     {
      "id": "d2-4-t5",
      "title": "Pengembangan bisnis dan sumber pendapatan",
-     "content": "JMRB mengembangkan berbagai peluang bisnis untuk meningkatkan pendapatan non-tol, salah satunya lewat optimalisasi rest area.\n\nPengembangan bisnis lewat Travoy Rest:\n\n- Tenant Food and Beverage (F&B): kerja sama dengan tenant makanan dan minuman.\n- Publikasi promo tenant: mempromosikan produk dan penawaran tenant lewat kanal informasi yang tersedia.\n- Kios dan booth temporer: penyediaan ruang usaha sementara untuk promosi maupun penjualan.\n- Naming rights rest area: kerja sama pemberian nama komersial pada rest area.\n- Media iklan konvensional dan digital: pemanfaatan ruang iklan untuk menghasilkan pendapatan.\n- Kerja sama mitra strategis: kolaborasi dengan berbagai perusahaan untuk mengembangkan peluang bisnis baru.",
+     "content": "JMRB mengembangkan berbagai peluang bisnis untuk meningkatkan pendapatan non-tol, salah satunya melalui optimalisasi rest area.\n\nPengembangan bisnis melalui Travoy Rest:\n\n- Tenant Food and Beverage (F&B): kerja sama dengan tenant makanan dan minuman.\n- Publikasi promo tenant: mempromosikan produk dan penawaran tenant melalui kanal informasi yang tersedia.\n- Kios dan booth temporer: penyediaan ruang usaha sementara untuk promosi maupun penjualan.\n- Naming rights rest area: kerja sama pemberian nama komersial pada rest area.\n- Media iklan konvensional dan digital: pemanfaatan ruang iklan untuk menghasilkan pendapatan.\n- Kerja sama mitra strategis: kolaborasi dengan berbagai perusahaan untuk mengembangkan peluang bisnis baru.",
      "blocks": [
       {
        "type": "p",
-       "text": "JMRB mengembangkan berbagai peluang bisnis untuk meningkatkan pendapatan non-tol, salah satunya lewat optimalisasi rest area."
+       "text": "JMRB mengembangkan berbagai peluang bisnis untuk meningkatkan pendapatan non-tol, salah satunya melalui optimalisasi rest area."
       },
       {
        "type": "p",
-       "text": "Pengembangan bisnis lewat Travoy Rest:"
+       "text": "Pengembangan bisnis melalui Travoy Rest:"
       },
       {
        "type": "ul",
        "items": [
         "Tenant Food and Beverage (F&B): kerja sama dengan tenant makanan dan minuman.",
-        "Publikasi promo tenant: mempromosikan produk dan penawaran tenant lewat kanal informasi yang tersedia.",
+        "Publikasi promo tenant: mempromosikan produk dan penawaran tenant melalui kanal informasi yang tersedia.",
         "Kios dan booth temporer: penyediaan ruang usaha sementara untuk promosi maupun penjualan.",
         "Naming rights rest area: kerja sama pemberian nama komersial pada rest area.",
         "Media iklan konvensional dan digital: pemanfaatan ruang iklan untuk menghasilkan pendapatan.",
@@ -3345,15 +3345,15 @@
     {
      "id": "d2-4-t6",
      "title": "Standar operasional dan dukungan UMKM",
-     "content": "- JMRB menerapkan standar operasional untuk menjaga kualitas layanan dan fasilitas rest area.\n- Mendukung pengembangan UMKM lewat penyediaan ruang usaha bagi pelaku usaha kecil dan menengah.\n- Lebih dari 30% alokasi lahan diperuntukkan bagi UMKM.\n- Pengelolaan dan pemantauan operasional dilakukan lewat sistem Smart Monitoring 24 jam sehari, 7 hari seminggu (24/7).\n- Standardisasi operasional diperlukan untuk menjaga konsistensi pelayanan di seluruh rest area.",
+     "content": "- JMRB menerapkan standar operasional untuk menjaga kualitas layanan dan fasilitas rest area.\n- Mendukung pengembangan UMKM melalui penyediaan ruang usaha bagi pelaku usaha kecil dan menengah.\n- Lebih dari 30% alokasi lahan diperuntukkan bagi UMKM.\n- Pengelolaan dan pemantauan operasional dilakukan melalui sistem Smart Monitoring 24 jam sehari, 7 hari seminggu (24/7).\n- Standardisasi operasional diperlukan untuk menjaga konsistensi pelayanan di seluruh rest area.",
      "blocks": [
       {
        "type": "ul",
        "items": [
         "JMRB menerapkan standar operasional untuk menjaga kualitas layanan dan fasilitas rest area.",
-        "Mendukung pengembangan UMKM lewat penyediaan ruang usaha bagi pelaku usaha kecil dan menengah.",
+        "Mendukung pengembangan UMKM melalui penyediaan ruang usaha bagi pelaku usaha kecil dan menengah.",
         "Lebih dari 30% alokasi lahan diperuntukkan bagi UMKM.",
-        "Pengelolaan dan pemantauan operasional dilakukan lewat sistem Smart Monitoring 24 jam sehari, 7 hari seminggu (24/7).",
+        "Pengelolaan dan pemantauan operasional dilakukan melalui sistem Smart Monitoring 24 jam sehari, 7 hari seminggu (24/7).",
         "Standardisasi operasional diperlukan untuk menjaga konsistensi pelayanan di seluruh rest area."
        ]
       }
@@ -3363,11 +3363,11 @@
     {
      "id": "d2-4-t7",
      "title": "Peta jalan investasi portofolio",
-     "content": "JMRB punya peluang pengembangan investasi dan diversifikasi bisnis lewat beberapa sektor:\n\n- Wisata tematik: mengembangkan kawasan wisata dengan tema dan daya tarik tertentu.\n- Industrial Hub: pengembangan kawasan industri atau pusat aktivitas bisnis yang terintegrasi dengan akses jalan tol.\n- Retail Outlet: pengembangan kawasan perdagangan dan gerai ritel untuk meningkatkan pemanfaatan aset serta pendapatan non-tol.",
+     "content": "JMRB memiliki peluang pengembangan investasi dan diversifikasi bisnis melalui beberapa sektor:\n\n- Wisata tematik: mengembangkan kawasan wisata dengan tema dan daya tarik tertentu.\n- Industrial Hub: pengembangan kawasan industri atau pusat aktivitas bisnis yang terintegrasi dengan akses jalan tol.\n- Retail Outlet: pengembangan kawasan perdagangan dan gerai ritel untuk meningkatkan pemanfaatan aset serta pendapatan non-tol.",
      "blocks": [
       {
        "type": "p",
-       "text": "JMRB punya peluang pengembangan investasi dan diversifikasi bisnis lewat beberapa sektor:"
+       "text": "JMRB memiliki peluang pengembangan investasi dan diversifikasi bisnis melalui beberapa sektor:"
       },
       {
        "type": "ul",
@@ -3383,17 +3383,17 @@
     {
      "id": "d2-4-t8",
      "title": "Transformasi rest area",
-     "content": "Salah satu arah pengembangan JMRB adalah mengubah konsep rest area dari sekadar tempat singgah menjadi kawasan yang punya nilai ekonomi dan daya tarik tersendiri.\n\n- Transit Area: rest area berfungsi sebagai tempat istirahat sementara bagi pengguna jalan tol untuk makan, beribadah, mengisi bahan bakar, dan memenuhi kebutuhan perjalanan.\n- Destination Area: rest area dikembangkan jadi destinasi yang punya daya tarik sendiri, sehingga pengguna jalan tidak hanya singgah untuk beristirahat, tapi juga menikmati fasilitas, berbelanja, berwisata, dan melakukan aktivitas lain.\n\nTujuan akhirnya adalah meningkatkan pengalaman pengguna jalan sekaligus memaksimalkan potensi pendapatan non-tol Jasa Marga Group.",
+     "content": "Salah satu arah pengembangan JMRB adalah mengubah konsep rest area dari sekadar tempat singgah menjadi kawasan yang memiliki nilai ekonomi dan daya tarik tersendiri.\n\n- Transit Area: rest area berfungsi sebagai tempat istirahat sementara bagi pengguna jalan tol untuk makan, beribadah, mengisi bahan bakar, dan memenuhi kebutuhan perjalanan.\n- Destination Area: rest area dikembangkan menjadi destinasi yang memiliki daya tarik sendiri, sehingga pengguna jalan tidak hanya singgah untuk beristirahat, tetapi juga menikmati fasilitas, berbelanja, berwisata, dan melakukan aktivitas lain.\n\nTujuan akhirnya adalah meningkatkan pengalaman pengguna jalan sekaligus memaksimalkan potensi pendapatan non-tol Jasa Marga Group.",
      "blocks": [
       {
        "type": "p",
-       "text": "Salah satu arah pengembangan JMRB adalah mengubah konsep rest area dari sekadar tempat singgah menjadi kawasan yang punya nilai ekonomi dan daya tarik tersendiri."
+       "text": "Salah satu arah pengembangan JMRB adalah mengubah konsep rest area dari sekadar tempat singgah menjadi kawasan yang memiliki nilai ekonomi dan daya tarik tersendiri."
       },
       {
        "type": "ul",
        "items": [
         "Transit Area: rest area berfungsi sebagai tempat istirahat sementara bagi pengguna jalan tol untuk makan, beribadah, mengisi bahan bakar, dan memenuhi kebutuhan perjalanan.",
-        "Destination Area: rest area dikembangkan jadi destinasi yang punya daya tarik sendiri, sehingga pengguna jalan tidak hanya singgah untuk beristirahat, tapi juga menikmati fasilitas, berbelanja, berwisata, dan melakukan aktivitas lain."
+        "Destination Area: rest area dikembangkan menjadi destinasi yang memiliki daya tarik sendiri, sehingga pengguna jalan tidak hanya singgah untuk beristirahat, tetapi juga menikmati fasilitas, berbelanja, berwisata, dan melakukan aktivitas lain."
        ]
       },
       {
@@ -3621,7 +3621,7 @@
      ]
     }
    ],
-   "updatedAt": "2026-12-02T21:19:21.799949"
+   "updatedAt": "2026-12-09T00:00:00"
   },
   {
    "id": "d2-5",
@@ -3650,14 +3650,14 @@
    ],
    "sourceFile": "Sesi 5 Day 2 - Non-Concession Business Management and Investment Group (NCB) (Syafira).txt",
    "sourceLabel": "Sesi 5 Day 2 - Non-Concession Business Management and Investment Group (NCB) (Syafira)",
-   "overview": "- NCB (Non-Concession Business Management and Investment Group) berfokus pada pengelolaan bisnis non-konsesi dan investasi di lingkungan Jasa Marga Group.\n- Berperan dalam pembinaan service provider, khususnya PT JMTM dan PT JMTO.\n- Jalan tol adalah bisnis yang terikat masa konsesi. Tapi selama masih beroperasi, selalu dibutuhkan aktivitas pendukung supaya operasional, pemeliharaan, dan pelayanan tetap berjalan.\n- NCB berperan mengendalikan lini bisnis prospektif, pengoperasian, serta preservasi jalan tol Jasa Marga.\n- Tupoksi adalah singkatan dari Tugas Pokok dan Fungsi, yaitu uraian tanggung jawab dan ruang lingkup pekerjaan suatu unit organisasi.",
+   "overview": "- NCB (Non-Concession Business Management and Investment Group) berfokus pada pengelolaan bisnis non-konsesi dan investasi di lingkungan Jasa Marga Group.\n- Berperan dalam pembinaan service provider, khususnya PT JMTM dan PT JMTO.\n- Jalan tol adalah bisnis yang terikat masa konsesi. Namun, selama masih beroperasi, selalu dibutuhkan aktivitas pendukung agar operasional, pemeliharaan, dan pelayanan tetap berjalan.\n- NCB berperan mengendalikan lini bisnis prospektif, pengoperasian, serta preservasi jalan tol Jasa Marga.\n- Tupoksi adalah singkatan dari Tugas Pokok dan Fungsi, yaitu uraian tanggung jawab dan ruang lingkup pekerjaan suatu unit organisasi.",
    "overviewBlocks": [
     {
      "type": "ul",
      "items": [
       "NCB (Non-Concession Business Management and Investment Group) berfokus pada pengelolaan bisnis non-konsesi dan investasi di lingkungan Jasa Marga Group.",
       "Berperan dalam pembinaan service provider, khususnya PT JMTM dan PT JMTO.",
-      "Jalan tol adalah bisnis yang terikat masa konsesi. Tapi selama masih beroperasi, selalu dibutuhkan aktivitas pendukung supaya operasional, pemeliharaan, dan pelayanan tetap berjalan.",
+      "Jalan tol adalah bisnis yang terikat masa konsesi. Namun, selama masih beroperasi, selalu dibutuhkan aktivitas pendukung agar operasional, pemeliharaan, dan pelayanan tetap berjalan.",
       "NCB berperan mengendalikan lini bisnis prospektif, pengoperasian, serta preservasi jalan tol Jasa Marga.",
       "Tupoksi adalah singkatan dari Tugas Pokok dan Fungsi, yaitu uraian tanggung jawab dan ruang lingkup pekerjaan suatu unit organisasi."
      ]
@@ -3668,14 +3668,14 @@
     {
      "id": "d2-5-t1",
      "title": "Profil dan lingkup NCB",
-     "content": "- NCB (Non-Concession Business Management and Investment Group) berfokus pada pengelolaan bisnis non-konsesi dan investasi di lingkungan Jasa Marga Group.\n- Berperan dalam pembinaan service provider, khususnya PT JMTM dan PT JMTO.\n- Jalan tol adalah bisnis yang terikat masa konsesi. Tapi selama masih beroperasi, selalu dibutuhkan aktivitas pendukung supaya operasional, pemeliharaan, dan pelayanan tetap berjalan.\n- NCB berperan mengendalikan lini bisnis prospektif, pengoperasian, serta preservasi jalan tol Jasa Marga.\n- Tupoksi adalah singkatan dari Tugas Pokok dan Fungsi, yaitu uraian tanggung jawab dan ruang lingkup pekerjaan suatu unit organisasi.",
+     "content": "- NCB (Non-Concession Business Management and Investment Group) berfokus pada pengelolaan bisnis non-konsesi dan investasi di lingkungan Jasa Marga Group.\n- Berperan dalam pembinaan service provider, khususnya PT JMTM dan PT JMTO.\n- Jalan tol adalah bisnis yang terikat masa konsesi. Namun, selama masih beroperasi, selalu dibutuhkan aktivitas pendukung agar operasional, pemeliharaan, dan pelayanan tetap berjalan.\n- NCB berperan mengendalikan lini bisnis prospektif, pengoperasian, serta preservasi jalan tol Jasa Marga.\n- Tupoksi adalah singkatan dari Tugas Pokok dan Fungsi, yaitu uraian tanggung jawab dan ruang lingkup pekerjaan suatu unit organisasi.",
      "blocks": [
       {
        "type": "ul",
        "items": [
         "NCB (Non-Concession Business Management and Investment Group) berfokus pada pengelolaan bisnis non-konsesi dan investasi di lingkungan Jasa Marga Group.",
         "Berperan dalam pembinaan service provider, khususnya PT JMTM dan PT JMTO.",
-        "Jalan tol adalah bisnis yang terikat masa konsesi. Tapi selama masih beroperasi, selalu dibutuhkan aktivitas pendukung supaya operasional, pemeliharaan, dan pelayanan tetap berjalan.",
+        "Jalan tol adalah bisnis yang terikat masa konsesi. Namun, selama masih beroperasi, selalu dibutuhkan aktivitas pendukung agar operasional, pemeliharaan, dan pelayanan tetap berjalan.",
         "NCB berperan mengendalikan lini bisnis prospektif, pengoperasian, serta preservasi jalan tol Jasa Marga.",
         "Tupoksi adalah singkatan dari Tugas Pokok dan Fungsi, yaitu uraian tanggung jawab dan ruang lingkup pekerjaan suatu unit organisasi."
        ]
@@ -3686,7 +3686,7 @@
     {
      "id": "d2-5-t2",
      "title": "Ekosistem pengelolaan jalan tol",
-     "content": "Ada tiga entitas utama dalam ekosistem pengelolaan jalan tol Jasa Marga:\n\n1. Asset Owner - Jasa Marga (JM)\n- Bertindak sebagai pemilik aset jalan tol.\n- Memiliki tanggung jawab terhadap pengelolaan dan optimalisasi aset.\n\n2. Asset Manager\n- Terdiri dari regional, BUJT, dan anak perusahaan terkait.\n- Bertanggung jawab atas pengelolaan aset dan kegiatan operasional sesuai lingkup kewenangannya.\n\n3. Service Provider\n- Terdiri dari PT JMTO dan PT JMTM.\n- Menyediakan layanan pendukung supaya operasional dan pemeliharaan jalan tol berjalan dengan baik.",
+     "content": "Ada tiga entitas utama dalam ekosistem pengelolaan jalan tol Jasa Marga:\n\n1. Asset Owner - Jasa Marga (JM)\n- Bertindak sebagai pemilik aset jalan tol.\n- Memiliki tanggung jawab terhadap pengelolaan dan optimalisasi aset.\n\n2. Asset Manager\n- Terdiri dari regional, BUJT, dan anak perusahaan terkait.\n- Bertanggung jawab atas pengelolaan aset dan kegiatan operasional sesuai lingkup kewenangannya.\n\n3. Service Provider\n- Terdiri dari PT JMTO dan PT JMTM.\n- Menyediakan layanan pendukung agar operasional dan pemeliharaan jalan tol berjalan dengan baik.",
      "blocks": [
       {
        "type": "org",
@@ -3737,7 +3737,7 @@
       {
        "type": "ol",
        "items": [
-        "Service Provider — Terdiri dari PT JMTO dan PT JMTM. — Menyediakan layanan pendukung supaya operasional dan pemeliharaan jalan tol berjalan dengan baik."
+        "Service Provider — Terdiri dari PT JMTO dan PT JMTM. — Menyediakan layanan pendukung agar operasional dan pemeliharaan jalan tol berjalan dengan baik."
        ]
       }
      ],
@@ -3746,7 +3746,7 @@
     {
      "id": "d2-5-t3",
      "title": "Ekosistem digital PT JMTO",
-     "content": "PT JMTO mengembangkan ekosistem layanan digital untuk mendukung operasional jalan tol dan meningkatkan pelayanan kepada pengguna.\n\n- JMTC (Jasa Marga Tollroad Command Center): pusat kendali dan pemantauan operasional jalan tol yang mengintegrasikan informasi kondisi lalu lintas dan operasional.\n- Call Center 14080: layanan informasi dan pengaduan pengguna jalan tol. Catatan: nomor 133 perlu dikonfirmasi kembali karena belum jelas apakah perubahan nomor atau layanan yang berbeda.\n- Travoy Apps: aplikasi layanan digital untuk pengguna jalan tol, menyediakan informasi perjalanan dan berbagai layanan pendukung.\n- Resi Digital: digitalisasi bukti transaksi atau pembayaran jalan tol.\n- Derek Online: layanan pemesanan bantuan derek kendaraan lewat kanal digital.",
+     "content": "PT JMTO mengembangkan ekosistem layanan digital untuk mendukung operasional jalan tol dan meningkatkan pelayanan kepada pengguna.\n\n- JMTC (Jasa Marga Tollroad Command Center): pusat kendali dan pemantauan operasional jalan tol yang mengintegrasikan informasi kondisi lalu lintas dan operasional.\n- Call Center 14080: layanan informasi dan pengaduan pengguna jalan tol. Catatan: nomor 133 perlu dikonfirmasi kembali karena belum jelas apakah perubahan nomor atau layanan yang berbeda.\n- Travoy Apps: aplikasi layanan digital untuk pengguna jalan tol, menyediakan informasi perjalanan dan berbagai layanan pendukung.\n- Resi Digital: digitalisasi bukti transaksi atau pembayaran jalan tol.\n- Derek Online: layanan pemesanan bantuan derek kendaraan melalui kanal digital.",
      "blocks": [
       {
        "type": "p",
@@ -3759,7 +3759,7 @@
         "Call Center 14080: layanan informasi dan pengaduan pengguna jalan tol. Catatan: nomor 133 perlu dikonfirmasi kembali karena belum jelas apakah perubahan nomor atau layanan yang berbeda.",
         "Travoy Apps: aplikasi layanan digital untuk pengguna jalan tol, menyediakan informasi perjalanan dan berbagai layanan pendukung.",
         "Resi Digital: digitalisasi bukti transaksi atau pembayaran jalan tol.",
-        "Derek Online: layanan pemesanan bantuan derek kendaraan lewat kanal digital."
+        "Derek Online: layanan pemesanan bantuan derek kendaraan melalui kanal digital."
        ]
       }
      ],
@@ -4026,7 +4026,7 @@
      ]
     }
    ],
-   "updatedAt": "2026-12-02T21:27:09.663252"
+   "updatedAt": "2026-12-09T00:00:00"
   },
   {
    "id": "d2-6",
@@ -4073,7 +4073,7 @@
     {
      "id": "d2-6-t1",
      "title": "IT Planning Department",
-     "content": "Bertanggung jawab atas perencanaan strategis teknologi informasi, penyusunan arsitektur TI, serta perencanaan program dan investasi TI agar selaras dengan arah bisnis perusahaan.\n\nAlur kerja:\n\n- Strategi dan arsitektur TI: menentukan arah pengembangan teknologi informasi berdasarkan kebutuhan dan strategi perusahaan.\n- Program dan investasi: menentukan program kerja serta kebutuhan investasi TI.\n- Kebutuhan dan desain: mengidentifikasi kebutuhan teknologi dan menyusun rancangan solusi.\n- Pendanaan dan proyek: mengelola perencanaan pendanaan serta pelaksanaan proyek TI.\n- Layanan TI: memastikan solusi teknologi yang dikembangkan bisa mendukung kebutuhan perusahaan.\n\nRSTI (Rencana Strategis Teknologi Informasi)\n\n- RSTI adalah dokumen perencanaan strategis TI yang jadi pedoman pengembangan teknologi informasi perusahaan.\n- RSTI diturunkan dari RJPP (Rencana Jangka Panjang Perusahaan).\n- Rencana strategis itu lalu diterjemahkan jadi RKAP TI (Rencana Kerja dan Anggaran Perusahaan bidang Teknologi Informasi).\n- Perubahan pada RJPP bisa berdampak pada arah dan prioritas RSTI maupun RKAP TI.\n\nAlur perencanaan:\n\nRJPP -> RSTI -> RKAP TI",
+     "content": "Bertanggung jawab atas perencanaan strategis teknologi informasi, penyusunan arsitektur TI, serta perencanaan program dan investasi TI agar selaras dengan arah bisnis perusahaan.\n\nAlur kerja:\n\n- Strategi dan arsitektur TI: menentukan arah pengembangan teknologi informasi berdasarkan kebutuhan dan strategi perusahaan.\n- Program dan investasi: menentukan program kerja serta kebutuhan investasi TI.\n- Kebutuhan dan desain: mengidentifikasi kebutuhan teknologi dan menyusun rancangan solusi.\n- Pendanaan dan proyek: mengelola perencanaan pendanaan serta pelaksanaan proyek TI.\n- Layanan TI: memastikan solusi teknologi yang dikembangkan dapat mendukung kebutuhan perusahaan.\n\nRSTI (Rencana Strategis Teknologi Informasi)\n\n- RSTI adalah dokumen perencanaan strategis TI yang menjadi pedoman pengembangan teknologi informasi perusahaan.\n- RSTI diturunkan dari RJPP (Rencana Jangka Panjang Perusahaan).\n- Rencana strategis itu lalu diterjemahkan menjadi RKAP TI (Rencana Kerja dan Anggaran Perusahaan bidang Teknologi Informasi).\n- Perubahan pada RJPP dapat berdampak pada arah dan prioritas RSTI maupun RKAP TI.\n\nAlur perencanaan:\n\nRJPP -> RSTI -> RKAP TI",
      "blocks": [
       {
        "type": "org",
@@ -4132,7 +4132,7 @@
         "Program dan investasi: menentukan program kerja serta kebutuhan investasi TI.",
         "Kebutuhan dan desain: mengidentifikasi kebutuhan teknologi dan menyusun rancangan solusi.",
         "Pendanaan dan proyek: mengelola perencanaan pendanaan serta pelaksanaan proyek TI.",
-        "Layanan TI: memastikan solusi teknologi yang dikembangkan bisa mendukung kebutuhan perusahaan."
+        "Layanan TI: memastikan solusi teknologi yang dikembangkan dapat mendukung kebutuhan perusahaan."
        ]
       },
       {
@@ -4142,10 +4142,10 @@
       {
        "type": "ul",
        "items": [
-        "RSTI adalah dokumen perencanaan strategis TI yang jadi pedoman pengembangan teknologi informasi perusahaan.",
+        "RSTI adalah dokumen perencanaan strategis TI yang menjadi pedoman pengembangan teknologi informasi perusahaan.",
         "RSTI diturunkan dari RJPP (Rencana Jangka Panjang Perusahaan).",
-        "Rencana strategis itu lalu diterjemahkan jadi RKAP TI (Rencana Kerja dan Anggaran Perusahaan bidang Teknologi Informasi).",
-        "Perubahan pada RJPP bisa berdampak pada arah dan prioritas RSTI maupun RKAP TI."
+        "Rencana strategis itu lalu diterjemahkan menjadi RKAP TI (Rencana Kerja dan Anggaran Perusahaan bidang Teknologi Informasi).",
+        "Perubahan pada RJPP dapat berdampak pada arah dan prioritas RSTI maupun RKAP TI."
        ]
       },
       {
@@ -4166,11 +4166,11 @@
     {
      "id": "d2-6-t2",
      "title": "IT Development Department",
-     "content": "Bertanggung jawab atas pengembangan aplikasi dan sistem informasi perusahaan, mulai dari perancangan sampai aplikasi siap dipakai.\n\nTahapan pengembangan:\n\n- Desain dan dokumentasi: menyusun desain sistem, kebutuhan fungsional, serta dokumentasi teknis.\n- Implementasi proyek: melaksanakan pengembangan dan implementasi solusi TI.\n- Pengujian dan QA: memastikan aplikasi berjalan sesuai kebutuhan dan standar kualitas.\n- Persiapan dan sosialisasi: mempersiapkan implementasi serta memberi sosialisasi ke pengguna.\n- Rilis aplikasi: meluncurkan aplikasi supaya bisa dipakai pengguna.\n\nMetode pengembangan:\n\n- Waterfall: metode pengembangan yang dilakukan bertahap dan berurutan, mulai dari analisis kebutuhan, desain, implementasi, pengujian, sampai rilis.\n- Agile: metode pengembangan iteratif dan inkremental, dengan pembagian pekerjaan ke beberapa sprint serta evaluasi berkala.\n\nSaat ini IT Development memakai pendekatan Waterfall dan Agile sesuai kebutuhan proyek.",
+     "content": "Bertanggung jawab atas pengembangan aplikasi dan sistem informasi perusahaan, mulai dari perancangan sampai aplikasi siap digunakan.\n\nTahapan pengembangan:\n\n- Desain dan dokumentasi: menyusun desain sistem, kebutuhan fungsional, serta dokumentasi teknis.\n- Implementasi proyek: melaksanakan pengembangan dan implementasi solusi TI.\n- Pengujian dan QA: memastikan aplikasi berjalan sesuai kebutuhan dan standar kualitas.\n- Persiapan dan sosialisasi: mempersiapkan implementasi serta memberi sosialisasi ke pengguna.\n- Rilis aplikasi: meluncurkan aplikasi agar dapat digunakan pengguna.\n\nMetode pengembangan:\n\n- Waterfall: metode pengembangan yang dilakukan bertahap dan berurutan, mulai dari analisis kebutuhan, desain, implementasi, pengujian, sampai rilis.\n- Agile: metode pengembangan iteratif dan inkremental, dengan pembagian pekerjaan ke beberapa sprint serta evaluasi berkala.\n\nSaat ini IT Development menggunakan pendekatan Waterfall dan Agile sesuai kebutuhan proyek.",
      "blocks": [
       {
        "type": "p",
-       "text": "Bertanggung jawab atas pengembangan aplikasi dan sistem informasi perusahaan, mulai dari perancangan sampai aplikasi siap dipakai."
+       "text": "Bertanggung jawab atas pengembangan aplikasi dan sistem informasi perusahaan, mulai dari perancangan sampai aplikasi siap digunakan."
       },
       {
        "type": "p",
@@ -4183,7 +4183,7 @@
         "Implementasi proyek: melaksanakan pengembangan dan implementasi solusi TI.",
         "Pengujian dan QA: memastikan aplikasi berjalan sesuai kebutuhan dan standar kualitas.",
         "Persiapan dan sosialisasi: mempersiapkan implementasi serta memberi sosialisasi ke pengguna.",
-        "Rilis aplikasi: meluncurkan aplikasi supaya bisa dipakai pengguna."
+        "Rilis aplikasi: meluncurkan aplikasi agar dapat digunakan pengguna."
        ]
       },
       {
@@ -4199,7 +4199,7 @@
       },
       {
        "type": "p",
-       "text": "Saat ini IT Development memakai pendekatan Waterfall dan Agile sesuai kebutuhan proyek."
+       "text": "Saat ini IT Development menggunakan pendekatan Waterfall dan Agile sesuai kebutuhan proyek."
       }
      ],
      "children": []
@@ -4207,7 +4207,7 @@
     {
      "id": "d2-6-t3",
      "title": "IT Support and Services Department",
-     "content": "Bertanggung jawab atas layanan dukungan teknologi informasi bagi karyawan dan unit kerja, termasuk penanganan kendala perangkat maupun aplikasi.\n\nLingkup pekerjaan:\n\n- Kebutuhan dan perubahan: menerima serta mengelola permintaan layanan dan perubahan kebutuhan TI.\n- Service Desk: jadi pusat penerimaan laporan kendala dan permintaan bantuan TI.\n- Pemantauan SLA (Service Level Agreement): memantau pemenuhan standar waktu dan kualitas layanan TI.\n- Dukungan dan pemeliharaan: memberi dukungan teknis serta pemeliharaan perangkat dan sistem.\n- Keamanan TI, Backup, dan DRC: mendukung keamanan sistem, pencadangan data, serta kesiapan pemulihan layanan saat terjadi gangguan atau bencana.",
+     "content": "Bertanggung jawab atas layanan dukungan teknologi informasi bagi karyawan dan unit kerja, termasuk penanganan kendala perangkat maupun aplikasi.\n\nLingkup pekerjaan:\n\n- Kebutuhan dan perubahan: menerima serta mengelola permintaan layanan dan perubahan kebutuhan TI.\n- Service Desk: menjadi pusat penerimaan laporan kendala dan permintaan bantuan TI.\n- Pemantauan SLA (Service Level Agreement): memantau pemenuhan standar waktu dan kualitas layanan TI.\n- Dukungan dan pemeliharaan: memberi dukungan teknis serta pemeliharaan perangkat dan sistem.\n- Keamanan TI, Backup, dan DRC: mendukung keamanan sistem, pencadangan data, serta kesiapan pemulihan layanan saat terjadi gangguan atau bencana.",
      "blocks": [
       {
        "type": "p",
@@ -4221,7 +4221,7 @@
        "type": "ul",
        "items": [
         "Kebutuhan dan perubahan: menerima serta mengelola permintaan layanan dan perubahan kebutuhan TI.",
-        "Service Desk: jadi pusat penerimaan laporan kendala dan permintaan bantuan TI.",
+        "Service Desk: menjadi pusat penerimaan laporan kendala dan permintaan bantuan TI.",
         "Pemantauan SLA (Service Level Agreement): memantau pemenuhan standar waktu dan kualitas layanan TI.",
         "Dukungan dan pemeliharaan: memberi dukungan teknis serta pemeliharaan perangkat dan sistem.",
         "Keamanan TI, Backup, dan DRC: mendukung keamanan sistem, pencadangan data, serta kesiapan pemulihan layanan saat terjadi gangguan atau bencana."
@@ -4275,15 +4275,15 @@
     {
      "id": "d2-6-t6",
      "title": "Layanan Bantuan TI (Help Desk)",
-     "content": "Kalau karyawan butuh bantuan terkait teknologi informasi, bisa menghubungi layanan Help Desk.\n\nContoh kebutuhan yang bisa disampaikan:\n\n- Permintaan instalasi aplikasi.\n- Kendala pada laptop atau perangkat kerja.\n- Permasalahan aplikasi dan sistem informasi.\n- Gangguan jaringan atau konektivitas.\n- Permintaan bantuan teknis lainnya.\n\nKanal layanan yang disediakan:\n\n- Nomor Help Desk: [Akan dilengkapi]\n- Email: [Akan dilengkapi]\n- Portal layanan TI: [Akan dilengkapi]\n\nIstilah penting\n\n- RJPP: Rencana Jangka Panjang Perusahaan.\n- RSTI: Rencana Strategis Teknologi Informasi.\n- RKAP TI: Rencana Kerja dan Anggaran Perusahaan bidang Teknologi Informasi.\n- SLA: Service Level Agreement, standar kesepakatan tingkat layanan.\n- QA: Quality Assurance, proses penjaminan kualitas.\n- DRC: Disaster Recovery Center, fasilitas atau sistem untuk pemulihan layanan TI saat terjadi bencana atau gangguan besar.\n- Waterfall: metode pengembangan sistem secara berurutan.\n- Agile: metode pengembangan sistem secara iteratif dan fleksibel.\n- Service Desk: pusat layanan untuk menerima dan menangani permintaan serta kendala TI.",
+     "content": "Jika karyawan memerlukan bantuan terkait teknologi informasi, dapat menghubungi layanan Help Desk.\n\nContoh kebutuhan yang dapat disampaikan:\n\n- Permintaan instalasi aplikasi.\n- Kendala pada laptop atau perangkat kerja.\n- Permasalahan aplikasi dan sistem informasi.\n- Gangguan jaringan atau konektivitas.\n- Permintaan bantuan teknis lainnya.\n\nKanal layanan yang disediakan:\n\n- Nomor Help Desk: [Akan dilengkapi]\n- Email: [Akan dilengkapi]\n- Portal layanan TI: [Akan dilengkapi]\n\nIstilah penting\n\n- RJPP: Rencana Jangka Panjang Perusahaan.\n- RSTI: Rencana Strategis Teknologi Informasi.\n- RKAP TI: Rencana Kerja dan Anggaran Perusahaan bidang Teknologi Informasi.\n- SLA: Service Level Agreement, standar kesepakatan tingkat layanan.\n- QA: Quality Assurance, proses penjaminan kualitas.\n- DRC: Disaster Recovery Center, fasilitas atau sistem untuk pemulihan layanan TI saat terjadi bencana atau gangguan besar.\n- Waterfall: metode pengembangan sistem secara berurutan.\n- Agile: metode pengembangan sistem secara iteratif dan fleksibel.\n- Service Desk: pusat layanan untuk menerima dan menangani permintaan serta kendala TI.",
      "blocks": [
       {
        "type": "p",
-       "text": "Kalau karyawan butuh bantuan terkait teknologi informasi, bisa menghubungi layanan Help Desk."
+       "text": "Jika karyawan memerlukan bantuan terkait teknologi informasi, dapat menghubungi layanan Help Desk."
       },
       {
        "type": "p",
-       "text": "Contoh kebutuhan yang bisa disampaikan:"
+       "text": "Contoh kebutuhan yang dapat disampaikan:"
       },
       {
        "type": "ul",
@@ -4626,7 +4626,7 @@
      ]
     }
    ],
-   "updatedAt": "2026-12-02T21:34:35.826910"
+   "updatedAt": "2026-12-09T00:00:00"
   },
   {
    "id": "d3-1",
@@ -17675,7 +17675,7 @@
     {
      "heading": "Ringkasan singkat",
      "type": "p",
-     "text": "- Amanah dari Danantara: Jasa Marga fokus mengambil alih jalan tol eksisting, alias brownfield.\n- Greenfield makin sulit karena banyak proyek tidak feasible secara bisnis dalam kondisi ekonomi sekarang.\n- Struktur organisasi Jasa Marga relatif lebih kecil dibanding perusahaan lain. Koordinasi antar divisi bisa lebih intens, dan ini membuka ruang pembelajaran lintas divisi."
+     "text": "- Amanah dari Danantara: Jasa Marga fokus mengambil alih jalan tol eksisting, yaitu brownfield.\n- Greenfield semakin sulit karena banyak proyek tidak feasible secara bisnis dalam kondisi ekonomi sekarang.\n- Struktur organisasi Jasa Marga relatif lebih kecil dibanding perusahaan lain. Koordinasi antar divisi dapat lebih intens, dan ini membuka ruang pembelajaran lintas divisi."
     },
     {
      "heading": "Yang harus dipahami",
@@ -17696,7 +17696,7 @@
      "rows": [
       [
        "Arah dan fokus bisnis Jasa Marga",
-       "- Amanah dari Danantara: Jasa Marga fokus mengambil alih jalan tol eksisting, alias brownfield. - Greenfield makin sulit karena banyak proyek tidak feasible secara bisnis dalam kondisi ekonomi sekarang. - Struktur organi…"
+       "- Amanah dari Danantara: Jasa Marga fokus mengambil alih jalan tol eksisting, yaitu brownfield. - Greenfield semakin sulit karena banyak proyek tidak feasible secara bisnis dalam kondisi ekonomi sekarang. - Struktur orga…"
       ],
       [
        "Fungsi dan lingkup tugas",
@@ -17704,7 +17704,7 @@
       ],
       [
        "Kompensasi tarif dan kebijakan pemerintah",
-       "- Kementerian Keuangan bisa meminta kompensasi di luar ketentuan PPJT. - Contohnya akses jalan tol Summarecon Sentul. Kalau ada kebijakan atau permintaan dari pemerintah, kompensasi tarif bisa diajukan. - Kenaikan tarif …"
+       "- Kementerian Keuangan dapat meminta kompensasi di luar ketentuan PPJT. - Contohnya akses jalan tol Summarecon Sentul. Jika ada kebijakan atau permintaan dari pemerintah, kompensasi tarif dapat diajukan. - Kenaikan tarif…"
       ],
       [
        "Portofolio konsesi",
@@ -17716,7 +17716,7 @@
       ],
       [
        "Penilaian potensi akuisisi saham",
-       "Beberapa indikator yang dipakai:  - EBITDA Margin > 50%. - Interest Coverage Ratio (ICR) > 1x. - Net Debt to EBITDA < 15x."
+       "Beberapa indikator yang digunakan:  - EBITDA Margin > 50%. - Interest Coverage Ratio (ICR) > 1x. - Net Debt to EBITDA < 15x."
       ],
       [
        "Pendalaman Modul JET 2026 — bisnis konsesi",
@@ -17906,7 +17906,7 @@
     {
      "heading": "Ringkasan singkat",
      "type": "p",
-     "text": "- TPD berfokus pada pengembangan jalan tol baru (Greenfield).\n- Memiliki market share terbesar dalam kegiatan pengembangan proyek jalan tol.\n- Pengembangan bisnis tidak hanya mencakup pembangunan jalan tol, tapi juga potensi bisnis yang ada di dalam maupun di sekitar jalan tol.\n- Pengembangan proyek mempertimbangkan aspek teknis, ekonomi, komersial, hukum, lingkungan, dan investasi."
+     "text": "- TPD berfokus pada pengembangan jalan tol baru (Greenfield).\n- Memiliki market share terbesar dalam kegiatan pengembangan proyek jalan tol.\n- Pengembangan bisnis tidak hanya mencakup pembangunan jalan tol, tetapi juga potensi bisnis yang ada di dalam maupun di sekitar jalan tol.\n- Pengembangan proyek mempertimbangkan aspek teknis, ekonomi, komersial, hukum, lingkungan, dan investasi."
     },
     {
      "heading": "Yang harus dipahami",
@@ -17928,7 +17928,7 @@
      "rows": [
       [
        "Fokus dan lingkup bisnis",
-       "- TPD berfokus pada pengembangan jalan tol baru (Greenfield). - Memiliki market share terbesar dalam kegiatan pengembangan proyek jalan tol. - Pengembangan bisnis tidak hanya mencakup pembangunan jalan tol, tapi juga pot…"
+       "- TPD berfokus pada pengembangan jalan tol baru (Greenfield). - Memiliki market share terbesar dalam kegiatan pengembangan proyek jalan tol. - Pengembangan bisnis tidak hanya mencakup pembangunan jalan tol, tetapi juga p…"
       ],
       [
        "Skema kerja sama dan investasi",
@@ -17944,7 +17944,7 @@
       ],
       [
        "Studi kelayakan (Feasibility Study)",
-       "Studi kelayakan adalah kajian lebih mendalam untuk memastikan proyek bisa dilaksanakan dari berbagai aspek.  Tahapannya:  - Pendahuluan. - Kajian hukum dan kelembagaan. - Kajian teknis (Document-Based Design). - Kajian e…"
+       "Studi kelayakan adalah kajian lebih mendalam untuk memastikan proyek dapat dilaksanakan dari berbagai aspek.  Tahapannya:  - Pendahuluan. - Kajian hukum dan kelembagaan. - Kajian teknis (Document-Based Design). - Kajian …"
       ],
       [
        "Penyusunan dan evaluasi dokumen perencanaan dan perancangan teknis",
@@ -17952,7 +17952,7 @@
       ],
       [
        "Pengelolaan dampak lingkungan",
-       "Pengelolaan lingkungan jadi aspek penting dalam pengembangan jalan tol, mulai dari perencanaan, pembangunan, sampai operasional.  1. Tahap perencanaan  Pada tahap ini disusun AMDAL (Analisis Mengenai Dampak Lingkungan Hi…"
+       "Pengelolaan lingkungan menjadi aspek penting dalam pengembangan jalan tol, mulai dari perencanaan, pembangunan, sampai operasional.  1. Tahap perencanaan  Pada tahap ini disusun AMDAL (Analisis Mengenai Dampak Lingkungan…"
       ],
       [
        "Pengadaan dan pembebasan lahan",
@@ -18038,7 +18038,7 @@
     {
      "heading": "Ringkasan singkat",
      "type": "p",
-     "text": "- JMRB merupakan penggerak pendapatan non-tol di lingkungan Jasa Marga Group.\n- Kepemilikan saham JMRB sebesar 99,94% dimiliki Jasa Marga.\n- Total aset JMRB mencapai sekitar Rp2,4 triliun.\n- Mengelola 26 rest area.\n- Memiliki tiga lini bisnis utama.\n- JMRB didirikan untuk memaksimalkan peluang bisnis di luar bisnis utama jalan tol.\n- Posisinya strategis karena menjadi salah satu entitas di Jasa Marga Group yang berinteraksi langsung dengan pengguna jalan tol lewat layanan dan fasilitas rest area."
+     "text": "- JMRB merupakan penggerak pendapatan non-tol di lingkungan Jasa Marga Group.\n- Kepemilikan saham JMRB sebesar 99,94% dimiliki Jasa Marga.\n- Total aset JMRB mencapai sekitar Rp2,4 triliun.\n- Mengelola 26 rest area.\n- Memiliki tiga lini bisnis utama.\n- JMRB didirikan untuk memaksimalkan peluang bisnis di luar bisnis utama jalan tol.\n- Posisinya strategis karena menjadi salah satu entitas di Jasa Marga Group yang berinteraksi langsung dengan pengguna jalan tol melalui layanan dan fasilitas rest area."
     },
     {
      "heading": "Yang harus dipahami",
@@ -18068,27 +18068,27 @@
       ],
       [
        "Pengelolaan rest area",
-       "- JMRB mengelola total 26 rest area. - 25 rest area dikelola sepenuhnya oleh JMRB. - Satu rest area dikelola lewat kerja sama antara JMRB dan mitra."
+       "- JMRB mengelola total 26 rest area. - 25 rest area dikelola sepenuhnya oleh JMRB. - Satu rest area dikelola melalui kerja sama antara JMRB dan mitra."
       ],
       [
        "Klasifikasi rest area berdasarkan standar PU",
-       "Ada tiga tipe tempat istirahat dan pelayanan (TIP) berdasarkan klasifikasi yang dipakai dalam penyelenggaraan jalan tol:  - Tipe A: rest area dengan fasilitas paling lengkap, termasuk SPBU, fasilitas umum, tempat makan, …"
+       "Ada tiga tipe tempat istirahat dan pelayanan (TIP) berdasarkan klasifikasi yang digunakan dalam penyelenggaraan jalan tol:  - Tipe A: rest area dengan fasilitas paling lengkap, termasuk SPBU, fasilitas umum, tempat makan…"
       ],
       [
        "Pengembangan bisnis dan sumber pendapatan",
-       "JMRB mengembangkan berbagai peluang bisnis untuk meningkatkan pendapatan non-tol, salah satunya lewat optimalisasi rest area.  Pengembangan bisnis lewat Travoy Rest:  - Tenant Food and Beverage (F&B): kerja sama dengan t…"
+       "JMRB mengembangkan berbagai peluang bisnis untuk meningkatkan pendapatan non-tol, salah satunya melalui optimalisasi rest area.  Pengembangan bisnis melalui Travoy Rest:  - Tenant Food and Beverage (F&B): kerja sama deng…"
       ],
       [
        "Standar operasional dan dukungan UMKM",
-       "- JMRB menerapkan standar operasional untuk menjaga kualitas layanan dan fasilitas rest area. - Mendukung pengembangan UMKM lewat penyediaan ruang usaha bagi pelaku usaha kecil dan menengah. - Lebih dari 30% alokasi laha…"
+       "- JMRB menerapkan standar operasional untuk menjaga kualitas layanan dan fasilitas rest area. - Mendukung pengembangan UMKM melalui penyediaan ruang usaha bagi pelaku usaha kecil dan menengah. - Lebih dari 30% alokasi la…"
       ],
       [
        "Peta jalan investasi portofolio",
-       "JMRB punya peluang pengembangan investasi dan diversifikasi bisnis lewat beberapa sektor:  - Wisata tematik: mengembangkan kawasan wisata dengan tema dan daya tarik tertentu. - Industrial Hub: pengembangan kawasan indust…"
+       "JMRB memiliki peluang pengembangan investasi dan diversifikasi bisnis melalui beberapa sektor:  - Wisata tematik: mengembangkan kawasan wisata dengan tema dan daya tarik tertentu. - Industrial Hub: pengembangan kawasan i…"
       ],
       [
        "Transformasi rest area",
-       "Salah satu arah pengembangan JMRB adalah mengubah konsep rest area dari sekadar tempat singgah menjadi kawasan yang punya nilai ekonomi dan daya tarik tersendiri.  - Transit Area: rest area berfungsi sebagai tempat istir…"
+       "Salah satu arah pengembangan JMRB adalah mengubah konsep rest area dari sekadar tempat singgah menjadi kawasan yang memiliki nilai ekonomi dan daya tarik tersendiri.  - Transit Area: rest area berfungsi sebagai tempat is…"
       ],
       [
        "Pendalaman Modul JET 2026 — JMRB",
@@ -18160,7 +18160,7 @@
     {
      "heading": "Ringkasan singkat",
      "type": "p",
-     "text": "- NCB (Non-Concession Business Management and Investment Group) berfokus pada pengelolaan bisnis non-konsesi dan investasi di lingkungan Jasa Marga Group.\n- Berperan dalam pembinaan service provider, khususnya PT JMTM dan PT JMTO.\n- Jalan tol adalah bisnis yang terikat masa konsesi. Tapi selama masih beroperasi, selalu dibutuhkan aktivitas pendukung supaya operasional, pemeliharaan, dan pelayanan tetap berjalan.\n- NCB berperan mengendalikan lini bisnis prospektif, pengoperasian, serta preservasi jalan tol Jasa Marga.\n- Tupoksi adalah singkatan dari Tugas Pokok dan Fungsi, yaitu uraian tanggung jawab dan ruang lingkup pekerjaan suatu unit organisasi."
+     "text": "- NCB (Non-Concession Business Management and Investment Group) berfokus pada pengelolaan bisnis non-konsesi dan investasi di lingkungan Jasa Marga Group.\n- Berperan dalam pembinaan service provider, khususnya PT JMTM dan PT JMTO.\n- Jalan tol adalah bisnis yang terikat masa konsesi. Namun, selama masih beroperasi, selalu dibutuhkan aktivitas pendukung agar operasional, pemeliharaan, dan pelayanan tetap berjalan.\n- NCB berperan mengendalikan lini bisnis prospektif, pengoperasian, serta preservasi jalan tol Jasa Marga.\n- Tupoksi adalah singkatan dari Tugas Pokok dan Fungsi, yaitu uraian tanggung jawab dan ruang lingkup pekerjaan suatu unit organisasi."
     },
     {
      "heading": "Yang harus dipahami",
@@ -18298,7 +18298,7 @@
       ],
       [
        "IT Development Department",
-       "Bertanggung jawab atas pengembangan aplikasi dan sistem informasi perusahaan, mulai dari perancangan sampai aplikasi siap dipakai.  Tahapan pengembangan:  - Desain dan dokumentasi: menyusun desain sistem, kebutuhan fungs…"
+       "Bertanggung jawab atas pengembangan aplikasi dan sistem informasi perusahaan, mulai dari perancangan sampai aplikasi siap digunakan.  Tahapan pengembangan:  - Desain dan dokumentasi: menyusun desain sistem, kebutuhan fun…"
       ],
       [
        "IT Support and Services Department",
@@ -18314,7 +18314,7 @@
       ],
       [
        "Layanan Bantuan TI (Help Desk)",
-       "Kalau karyawan butuh bantuan terkait teknologi informasi, bisa menghubungi layanan Help Desk.  Contoh kebutuhan yang bisa disampaikan:  - Permintaan instalasi aplikasi. - Kendala pada laptop atau perangkat kerja. - Perma…"
+       "Jika karyawan memerlukan bantuan terkait teknologi informasi, dapat menghubungi layanan Help Desk.  Contoh kebutuhan yang dapat disampaikan:  - Permintaan instalasi aplikasi. - Kendala pada laptop atau perangkat kerja. -…"
       ],
       [
        "Pendalaman Modul JET 2026 — IT",
@@ -21209,8 +21209,8 @@
   {
    "file": "Sesi 1 Day 2 - Concession Business Planning (Pak Fahmi).txt",
    "sessionId": "d2-1",
-   "bytes": 1550,
-   "modified": "2026-12-07 21:49"
+   "bytes": 1516,
+   "modified": "2026-12-09 00:00"
   },
   {
    "file": "Sesi 1 Day 3 - Jasa Marga Learning Institute (JMLI).txt",
@@ -21233,8 +21233,8 @@
   {
    "file": "Sesi 2 Day 2 - Trans Jawa Toll (JTT) (Pak Deri).txt",
    "sessionId": "d2-2",
-   "bytes": 1594,
-   "modified": "2026-12-02 20:55"
+   "bytes": 1638,
+   "modified": "2026-12-09 00:00"
   },
   {
    "file": "Sesi 2 Day 3 - Direktorat Operasi (Pak Yoga Tri Anggora).txt",
@@ -21257,8 +21257,8 @@
   {
    "file": "Sesi 3 Day 2 Tollroad Project Development (TPD).txt",
    "sessionId": "d2-3",
-   "bytes": 6248,
-   "modified": "2026-12-02 21:10"
+   "bytes": 6394,
+   "modified": "2026-12-09 00:00"
   },
   {
    "file": "Sesi 3 Day 3 - Accounting & Tax Group (ATA).txt",
@@ -21281,8 +21281,8 @@
   {
    "file": "Sesi 4 Day 2 - Jasa Marga Related Business (JMRB) (Mba Ria Allo).txt",
    "sessionId": "d2-4",
-   "bytes": 4355,
-   "modified": "2026-12-02 21:19"
+   "bytes": 4464,
+   "modified": "2026-12-09 00:00"
   },
   {
    "file": "Sesi 4 Day 3 - Operation & Maintenance Management Group (OMM) (Pak I Ketut Adiputra Karang).txt",
@@ -21305,8 +21305,8 @@
   {
    "file": "Sesi 5 Day 2 - Non-Concession Business Management and Investment Group (NCB) (Syafira).txt",
    "sessionId": "d2-5",
-   "bytes": 3285,
-   "modified": "2026-12-02 21:27"
+   "bytes": 3339,
+   "modified": "2026-12-09 00:00"
   },
   {
    "file": "Sesi 5 Day 3 - JMTO - Edukasi Command Center dan Travoy (Pak Sendi).txt",
@@ -21323,8 +21323,8 @@
   {
    "file": "Sesi 6 Day 2 - IT Group (Dept Head Bu Ayu).txt",
    "sessionId": "d2-6",
-   "bytes": 5281,
-   "modified": "2026-12-02 21:34"
+   "bytes": 5410,
+   "modified": "2026-12-09 00:00"
   },
   {
    "file": "Sesi 6 Day 3 - JMTM (Jasa Marga Tollroad Maintenance) (Cindo Riswina).txt",

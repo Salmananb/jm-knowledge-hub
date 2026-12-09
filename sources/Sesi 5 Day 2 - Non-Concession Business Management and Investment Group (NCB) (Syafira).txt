@@ -4,7 +4,7 @@ Profil dan lingkup NCB
 
 - NCB (Non-Concession Business Management and Investment Group) berfokus pada pengelolaan bisnis non-konsesi dan investasi di lingkungan Jasa Marga Group.
 - Berperan dalam pembinaan service provider, khususnya PT JMTM dan PT JMTO.
-- Jalan tol adalah bisnis yang terikat masa konsesi. Tapi selama masih beroperasi, selalu dibutuhkan aktivitas pendukung supaya operasional, pemeliharaan, dan pelayanan tetap berjalan.
+- Jalan tol adalah bisnis yang terikat masa konsesi. Namun, selama masih beroperasi, selalu dibutuhkan aktivitas pendukung agar operasional, pemeliharaan, dan pelayanan tetap berjalan.
 - NCB berperan mengendalikan lini bisnis prospektif, pengoperasian, serta preservasi jalan tol Jasa Marga.
 - Tupoksi adalah singkatan dari Tugas Pokok dan Fungsi, yaitu uraian tanggung jawab dan ruang lingkup pekerjaan suatu unit organisasi.
 
@@ -22,7 +22,7 @@ Ada tiga entitas utama dalam ekosistem pengelolaan jalan tol Jasa Marga:
 
 3. Service Provider
 - Terdiri dari PT JMTO dan PT JMTM.
-- Menyediakan layanan pendukung supaya operasional dan pemeliharaan jalan tol berjalan dengan baik.
+- Menyediakan layanan pendukung agar operasional dan pemeliharaan jalan tol berjalan dengan baik.
 
 Ekosistem digital PT JMTO
 
@@ -32,7 +32,7 @@ PT JMTO mengembangkan ekosistem layanan digital untuk mendukung operasional jala
 - Call Center 14080: layanan informasi dan pengaduan pengguna jalan tol. Catatan: nomor 133 perlu dikonfirmasi kembali karena belum jelas apakah perubahan nomor atau layanan yang berbeda.
 - Travoy Apps: aplikasi layanan digital untuk pengguna jalan tol, menyediakan informasi perjalanan dan berbagai layanan pendukung.
 - Resi Digital: digitalisasi bukti transaksi atau pembayaran jalan tol.
-- Derek Online: layanan pemesanan bantuan derek kendaraan lewat kanal digital.
+- Derek Online: layanan pemesanan bantuan derek kendaraan melalui kanal digital.
 
 JM Tollroad Maintenance (JMTM)
 

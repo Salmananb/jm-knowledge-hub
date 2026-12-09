@@ -10,14 +10,14 @@ Alur kerja:
 - Program dan investasi: menentukan program kerja serta kebutuhan investasi TI.
 - Kebutuhan dan desain: mengidentifikasi kebutuhan teknologi dan menyusun rancangan solusi.
 - Pendanaan dan proyek: mengelola perencanaan pendanaan serta pelaksanaan proyek TI.
-- Layanan TI: memastikan solusi teknologi yang dikembangkan bisa mendukung kebutuhan perusahaan.
+- Layanan TI: memastikan solusi teknologi yang dikembangkan dapat mendukung kebutuhan perusahaan.
 
 RSTI (Rencana Strategis Teknologi Informasi)
 
-- RSTI adalah dokumen perencanaan strategis TI yang jadi pedoman pengembangan teknologi informasi perusahaan.
+- RSTI adalah dokumen perencanaan strategis TI yang menjadi pedoman pengembangan teknologi informasi perusahaan.
 - RSTI diturunkan dari RJPP (Rencana Jangka Panjang Perusahaan).
-- Rencana strategis itu lalu diterjemahkan jadi RKAP TI (Rencana Kerja dan Anggaran Perusahaan bidang Teknologi Informasi).
-- Perubahan pada RJPP bisa berdampak pada arah dan prioritas RSTI maupun RKAP TI.
+- Rencana strategis itu lalu diterjemahkan menjadi RKAP TI (Rencana Kerja dan Anggaran Perusahaan bidang Teknologi Informasi).
+- Perubahan pada RJPP dapat berdampak pada arah dan prioritas RSTI maupun RKAP TI.
 
 Alur perencanaan:
 
@@ -25,7 +25,7 @@ RJPP -> RSTI -> RKAP TI
 
 2. IT Development Department
 
-Bertanggung jawab atas pengembangan aplikasi dan sistem informasi perusahaan, mulai dari perancangan sampai aplikasi siap dipakai.
+Bertanggung jawab atas pengembangan aplikasi dan sistem informasi perusahaan, mulai dari perancangan sampai aplikasi siap digunakan.
 
 Tahapan pengembangan:
 
@@ -33,14 +33,14 @@ Tahapan pengembangan:
 - Implementasi proyek: melaksanakan pengembangan dan implementasi solusi TI.
 - Pengujian dan QA: memastikan aplikasi berjalan sesuai kebutuhan dan standar kualitas.
 - Persiapan dan sosialisasi: mempersiapkan implementasi serta memberi sosialisasi ke pengguna.
-- Rilis aplikasi: meluncurkan aplikasi supaya bisa dipakai pengguna.
+- Rilis aplikasi: meluncurkan aplikasi agar dapat digunakan pengguna.
 
 Metode pengembangan:
 
 - Waterfall: metode pengembangan yang dilakukan bertahap dan berurutan, mulai dari analisis kebutuhan, desain, implementasi, pengujian, sampai rilis.
 - Agile: metode pengembangan iteratif dan inkremental, dengan pembagian pekerjaan ke beberapa sprint serta evaluasi berkala.
 
-Saat ini IT Development memakai pendekatan Waterfall dan Agile sesuai kebutuhan proyek.
+Saat ini IT Development menggunakan pendekatan Waterfall dan Agile sesuai kebutuhan proyek.
 
 3. IT Support and Services Department
 
@@ -49,7 +49,7 @@ Bertanggung jawab atas layanan dukungan teknologi informasi bagi karyawan dan un
 Lingkup pekerjaan:
 
 - Kebutuhan dan perubahan: menerima serta mengelola permintaan layanan dan perubahan kebutuhan TI.
-- Service Desk: jadi pusat penerimaan laporan kendala dan permintaan bantuan TI.
+- Service Desk: menjadi pusat penerimaan laporan kendala dan permintaan bantuan TI.
 - Pemantauan SLA (Service Level Agreement): memantau pemenuhan standar waktu dan kualitas layanan TI.
 - Dukungan dan pemeliharaan: memberi dukungan teknis serta pemeliharaan perangkat dan sistem.
 - Keamanan TI, Backup, dan DRC: mendukung keamanan sistem, pencadangan data, serta kesiapan pemulihan layanan saat terjadi gangguan atau bencana.
@@ -76,9 +76,9 @@ Catatan: detail tupoksi departemen ini belum tercatat lengkap dalam materi sesi.
 
 6. Layanan Bantuan TI (Help Desk)
 
-Kalau karyawan butuh bantuan terkait teknologi informasi, bisa menghubungi layanan Help Desk.
+Jika karyawan memerlukan bantuan terkait teknologi informasi, dapat menghubungi layanan Help Desk.
 
-Contoh kebutuhan yang bisa disampaikan:
+Contoh kebutuhan yang dapat disampaikan:
 
 - Permintaan instalasi aplikasi.
 - Kendala pada laptop atau perangkat kerja.
