@@ -2418,7 +2418,7 @@ async function authInit(){
   if(state.auth){state.remote.token=state.auth.access_token;await loadProfile();await registerDevice();if(hubOK()&&!lockedSession())await sbPull(false)}
   updateAuthUI();updateRoleUI();
 }
-function logoutAuth(){state.auth=null;state.remote.token="";state.data=clone(EMBEDDED);state.appChosen=false;state.relock=false;try{localStorage.removeItem("jmhub.auth");localStorage.removeItem(DATA_KEY);sessionStorage.removeItem("jmhub.app");sessionStorage.removeItem("jmhub.locked")}catch(e){}showLockForm("");updateAuthUI();updateRoleUI();try{route()}catch(e){}toast("Sudah keluar")}
+function logoutAuth(){state.auth=null;state.remote.token="";state.remote.rev=null;state.remote.pending=false;state.data=clone(EMBEDDED);state.appChosen=false;state.relock=false;try{localStorage.removeItem("jmhub.auth");localStorage.removeItem(DATA_KEY);sessionStorage.removeItem("jmhub.app");sessionStorage.removeItem("jmhub.locked")}catch(e){}showLockForm("");updateAuthUI();updateRoleUI();try{route()}catch(e){}toast("Sudah keluar")}
 function requireAuth(){if(state.auth)return true;openAuthModal();toast("Login dulu untuk mengedit");return false}
 
 /* ---------- Supabase shared sync (publishable key + authenticated editor) ---------- */
@@ -2442,7 +2442,7 @@ async function sbPull(explicit){
     const row=rows[0];const err=validData(row.data);
     if(err){sbStatus("Data remote tidak valid",false);if(explicit)alert("Data remote tidak valid: "+err);return}
     if(!explicit&&state.dirty){sbStatus("Remote lebih baru, tapi ada perubahan lokal",false);return}
-    if(!explicit&&state.remote.rev&&new Date(row.updated_at)<=new Date(state.remote.rev)){sbStatus("Tersinkron",true);return}
+    if(!explicit&&state.data.sessions.length&&state.remote.rev&&new Date(row.updated_at)<=new Date(state.remote.rev)){sbStatus("Tersinkron",true);return}
     if(explicit&&!confirm("Tarik data remote dan ganti data di browser ini?"))return;
     state.remote.suspendPush=true;state.data=row.data;mergeOrgImages(state.data);state.remote.rev=row.updated_at;state.indexPath=null;initTerms();saveNow();state.remote.suspendPush=false;route();
     sbStatus("Tersinkron · "+new Date(row.updated_at).toLocaleTimeString("id-ID"),true);toast("Data remote diterapkan");
@@ -2723,6 +2723,7 @@ async function tryUnlock(e){
     const r=await fetch(cfg.url.replace(/\/+$/,"")+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:cfg.key,"Content-Type":"application/json"},body:JSON.stringify({email,password:pass})});
     const j=await r.json();if(!r.ok)throw new Error(j.error_description||j.msg||"Email atau password salah.");
     authSave(j,email,j.user?.id,true);
+    state.remote.rev=null;
     state.auth.status="";state.auth.role="";
     await loadProfile();await registerDevice();updateAuthUI();updateRoleUI();
     if(!hubOK()){showPending(state.auth.status==="approved"?"disabled":(state.auth.status||"pending"));return}
