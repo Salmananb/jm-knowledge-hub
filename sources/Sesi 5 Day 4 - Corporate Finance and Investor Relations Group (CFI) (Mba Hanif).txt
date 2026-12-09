@@ -4,11 +4,11 @@ Narasumber: Mba Hanif.
 
 1. Lini bisnis Jasa Marga
 
-JSMR punya tiga lini bisnis utama:
+JSMR memiliki tiga lini bisnis utama:
 
-1. Lini Bisnis Konsesi Jalan Tol: kelola hak konsesi atas pembangunan dan pengusahaan jalan tol
-2. Lini Bisnis Operasi: kelola operasional jalan tol, termasuk pelayanan dan pemeliharaan infrastruktur
-3. Lini Bisnis Prospektif: kembangkan peluang bisnis baru dan potensi usaha buat dukung pertumbuhan perusahaan ke depan
+1. Lini Bisnis Konsesi Jalan Tol: mengelola hak konsesi atas pembangunan dan pengusahaan jalan tol
+2. Lini Bisnis Operasi: mengelola operasional jalan tol, termasuk pelayanan dan pemeliharaan infrastruktur
+3. Lini Bisnis Prospektif: mengembangkan peluang bisnis baru dan potensi usaha untuk mendukung pertumbuhan perusahaan ke depan
 
 2. Proyek jalan tol
 
@@ -22,11 +22,11 @@ Probolinggo–Banyuwangi          49,68 km     Rp10,837 T
 Akses Patimban                  37,05 km     Rp5,941 T
 Total                           321,12 km    Rp95,994 T
 
-Proyek-proyek ini bagian dari pengembangan infrastruktur jalan tol yang butuh perencanaan pendanaan dan investasi jangka panjang.
+Proyek-proyek ini bagian dari pengembangan infrastruktur jalan tol yang memerlukan perencanaan pendanaan dan investasi jangka panjang.
 
 3. Funding (pendanaan)
 
-Sumber pendanaan buat kebutuhan pembiayaan perusahaan dan anak usaha:
+Sumber pendanaan untuk kebutuhan pembiayaan perusahaan dan anak usaha:
 
 Sumber Pendanaan        Induk        Anak Perusahaan
 Perbankan               Rp3,130 T    Rp86,252 T
@@ -38,7 +38,7 @@ Total dari catatan:
 - Pasar modal: Rp5,378 T
 - Total: Rp94,760 T
 
-Pendanaan lewat perbankan maupun pasar modal kasih fleksibilitas buat penuhi kebutuhan investasi dan operasional.
+Pendanaan melalui perbankan maupun pasar modal memberikan fleksibilitas untuk memenuhi kebutuhan investasi dan operasional.
 
 4. Peran Corporate Finance and Investor Relations Group
 
@@ -48,22 +48,22 @@ Tiga departemen utama:
 2. Corporate Banking Department
 3. Investor Relations Department
 
-Grup ini kelola strategi keuangan, cari pendanaan, jaga hubungan dengan lembaga perbankan, dan bangun komunikasi dengan investor serta pemangku kepentingan pasar modal.
+Grup ini mengelola strategi keuangan, mencari pendanaan, menjaga hubungan dengan lembaga perbankan, dan membangun komunikasi dengan investor serta pemangku kepentingan pasar modal.
 
 5. Strategic Finance and Capital Market Department
 
-Menangani strategi pendanaan lewat beberapa instrumen, di level korporasi maupun proyek.
+Menangani strategi pendanaan melalui beberapa instrumen, di level korporasi maupun proyek.
 
 A. Level korporasi
 
-- Obligasi: surat utang yang diterbitkan perusahaan buat dapet pendanaan dari investor
+- Obligasi: surat utang yang diterbitkan perusahaan untuk mendapat pendanaan dari investor
 - Sukuk: instrumen pendanaan berbasis prinsip syariah
-- Medium Term Notes (MTN): surat utang jangka menengah buat penuhi kebutuhan pendanaan
+- Medium Term Notes (MTN): surat utang jangka menengah untuk memenuhi kebutuhan pendanaan
 
 B. Level proyek
 
-- Obligasi Proyek / MTN: pendanaan lewat penerbitan instrumen utang yang terkait kebutuhan pembiayaan proyek
-- Sekuritisasi (KIK-EBA): ubah aset atau arus kas masa depan jadi instrumen investasi yang bisa ditawarkan ke investor
+- Obligasi Proyek / MTN: pendanaan melalui penerbitan instrumen utang yang terkait kebutuhan pembiayaan proyek
+- Sekuritisasi (KIK-EBA): mengubah aset atau arus kas masa depan menjadi instrumen investasi yang dapat ditawarkan ke investor
 
 KIK-EBA = Kontrak Investasi Kolektif Efek Beragun Aset.
 
@@ -73,6 +73,6 @@ Lima faktor utama:
 
 1. Feedback dari investor dan pihak terkait: pahami masukan, kebutuhan, dan ekspektasi investor serta pemangku kepentingan lain
 2. Sesuaikan kebutuhan perusahaan dengan aspirasi investor: strategi pendanaan harus penuhi kebutuhan perusahaan sekaligus perhatikan kepentingan investor
-3. Komitmen kuat dari Jasa Marga sebagai induk (holding): dukungan dan komitmen perusahaan induk penting buat bangun kepercayaan terhadap pendanaan perusahaan maupun anak usaha
-4. Timing yang tepat: pilih waktu cari pendanaan dengan perhatikan kondisi pasar dan situasi ekonomi
+3. Komitmen kuat dari Jasa Marga sebagai induk (holding): dukungan dan komitmen perusahaan induk penting untuk membangun kepercayaan terhadap pendanaan perusahaan maupun anak usaha
+4. Timing yang tepat: memilih waktu mencari pendanaan dengan memperhatikan kondisi pasar dan situasi ekonomi
 5. Dukungan regulator dan pihak terkait: pastikan proses pendanaan dapat dukungan regulator serta pihak-pihak yang berkepentingan

@@ -4,11 +4,11 @@ Narasumber: Pak Ari.
 
 1. Fungsi utama
 
-Customer Experience Management Group punya tiga fungsi utama:
+Customer Experience Management Group memiliki tiga fungsi utama:
 
-1. Pengelolaan Pengalaman Pengguna Jalan Tol (Customer Experience): kelola dan naikin pengalaman pengguna jalan tol saat pakai layanan Jasa Marga
-2. Pengelolaan Inovasi (Innovation Management): dorong pengembangan inovasi buat naikin kualitas layanan, efektivitas operasional, dan daya saing perusahaan
-3. Pengelolaan Marketing Komersial (Commercial Marketing Management): kelola strategi pemasaran komersial dan optimalkan potensi aset serta layanan komersial Jasa Marga Group
+1. Pengelolaan Pengalaman Pengguna Jalan Tol (Customer Experience): mengelola dan meningkatkan pengalaman pengguna jalan tol saat menggunakan layanan Jasa Marga
+2. Pengelolaan Inovasi (Innovation Management): mendorong pengembangan inovasi untuk meningkatkan kualitas layanan, efektivitas operasional, dan daya saing perusahaan
+3. Pengelolaan Marketing Komersial (Commercial Marketing Management): mengelola strategi pemasaran komersial dan mengoptimalkan potensi aset serta layanan komersial Jasa Marga Group
 
 2. Strategi transformasi layanan dan mitigasi
 
@@ -16,26 +16,26 @@ Konsep utamanya:
 
 Melayani Sepenuh Hati
 
-Transformasi pengalaman lewat tahapan:
+Transformasi pengalaman melalui tahapan:
 
 EX -> CX -> BX -> MX -> TX
 
-- EX (Employee Experience): pengalaman karyawan bekerja dan kasih pelayanan
+- EX (Employee Experience): pengalaman karyawan bekerja dan memberikan pelayanan
 - CX (Customer Experience): pengalaman pelanggan atau pengguna jalan tol
 - BX (Business Experience): pengalaman dalam proses dan layanan bisnis
-- MX (Multiple Experience): integrasi pengalaman lewat berbagai ekosistem dan interaksi
+- MX (Multiple Experience): integrasi pengalaman melalui berbagai ekosistem dan interaksi
 - TX (Total Experience): pengalaman menyeluruh yang mengintegrasikan semuanya
 
 3. Strategi Total Excellence
 
-Fokusnya naikin kualitas pengalaman secara menyeluruh lewat empat pendekatan:
+Fokusnya meningkatkan kualitas pengalaman secara menyeluruh melalui empat pendekatan:
 
-1. EX – Employee Experience: peningkatan Human Capital Department secara end-to-end biar pengalaman karyawan lebih baik
-2. CX – Customer Experience: naikin pengalaman dan keterlibatan pelanggan pakai layanan perusahaan
-3. BX – Business Experience: naikin kualitas layanan dan pengalaman dalam proses bisnis
-4. MX – Multiple Experience: integrasi pengalaman lewat kolaborasi lintas ekosistem (cross ecosystem)
+1. EX – Employee Experience: peningkatan Human Capital Department secara end-to-end agar pengalaman karyawan lebih baik
+2. CX – Customer Experience: meningkatkan pengalaman dan keterlibatan pelanggan menggunakan layanan perusahaan
+3. BX – Business Experience: meningkatkan kualitas layanan dan pengalaman dalam proses bisnis
+4. MX – Multiple Experience: integrasi pengalaman melalui kolaborasi lintas ekosistem (cross ecosystem)
 
-Keempatnya jadi fondasi buat wujudkan Total Experience (TX).
+Keempatnya menjadi fondasi untuk mewujudkan Total Experience (TX).
 
 4. Rangkuman program kerja
 
@@ -48,7 +48,7 @@ Program kerja Customer Experience Management Group:
 
 5. Customer Journey Map
 
-Dipakai buat paham seluruh tahapan perjalanan pengguna jalan tol, dari sebelum masuk tol sampai habis perjalanan.
+Digunakan untuk memahami seluruh tahapan perjalanan pengguna jalan tol, dari sebelum masuk tol sampai setelah perjalanan.
 
 Alur perjalannya:
 
@@ -56,26 +56,26 @@ Alur perjalannya:
 2. Masuk Jalan Tol: pengguna mulai masuk ruas tol
 3. Tap In Gerbang Tol: transaksi masuk di gerbang
 4. Perjalanan Dimulai: pengguna lanjut jalan di tol
-5. Istirahat di Rest Area: pakai fasilitas tempat istirahat
+5. Istirahat di Rest Area: menggunakan fasilitas tempat istirahat
 6. Meminta Bantuan Petugas: pengguna hubungi atau minta bantuan pas kena kendala
-7. Mendapatkan Bantuan Petugas: petugas kasih bantuan sesuai kebutuhan
+7. Mendapatkan Bantuan Petugas: petugas memberikan bantuan sesuai kebutuhan
 8. Tap Out Gerbang Tol: transaksi keluar
 9. Keluar Jalan Tol: pengguna selesaikan perjalanan di ruas tol
 10. Post-Journey: tahap setelah perjalanan selesai, termasuk evaluasi pengalaman pengguna
 
 6. CX100
 
-Indikator buat ukur pengalaman pelanggan lewat tiga aspek:
+Indikator untuk mengukur pengalaman pelanggan melalui tiga aspek:
 
-- Ease: kemudahan pengguna akses dan pakai layanan
+- Ease: kemudahan pengguna mengakses dan menggunakan layanan
 - Emotion: perasaan dan respons emosional pengguna selama dapat layanan
 - Effectiveness: efektivitas layanan dalam penuhi kebutuhan dan selesaikan masalah pengguna
 
-Ketiganya bantu evaluasi kualitas pengalaman pengguna lebih menyeluruh.
+Ketiganya membantu mengevaluasi kualitas pengalaman pengguna lebih menyeluruh.
 
 7. Innovation Management Department
 
-Berperan dorong pengembangan inovasi lewat kompetisi dan kolaborasi di berbagai tingkatan.
+Berperan mendorong pengembangan inovasi melalui kompetisi dan kolaborasi di berbagai tingkatan.
 
 Wadah kompetisi inovasi:
 
@@ -84,19 +84,19 @@ Wadah kompetisi inovasi:
 2. TKMPN (Temu Karya Mutu dan Produktivitas Nasional) – Nasional
    Kompetisi inovasi tingkat nasional. Pencapaian yang dicatat: Diamond sampai tingkat internasional
 3. Internasional (Global)
-   Pengembangan inovasi lewat inkubasi. Replikasi inovasi biar bisa diterapkan lebih luas
+   Pengembangan inovasi melalui inkubasi. Replikasi inovasi agar dapat diterapkan lebih luas
 4. I2RI (Indonesia Infrastructure Research and Innovation Institute)
    Wadah riset dan inovasi di bidang infrastruktur Indonesia
 
 8. Overview Commercial Management
 
-Fokusnya kembangkan potensi komersial dan optimalkan aset perusahaan, terutama di rest area dan layanan digital.
+Fokusnya mengembangkan potensi komersial dan mengoptimalkan aset perusahaan, terutama di rest area dan layanan digital.
 
 Ruang lingkup kerja:
 
 1. Pedoman Standardisasi Pelayanan dan Desain Rest Area JM Group
-   Susun pedoman standardisasi pelayanan dan desain rest area di lingkungan JM Group. Jaga konsistensi kualitas fasilitas dan pelayanan
+   Menyusun pedoman standardisasi pelayanan dan desain rest area di lingkungan JM Group. Menjaga konsistensi kualitas fasilitas dan pelayanan
 2. Kajian Strategi dan Optimalisasi Aset Komersial pada Rest Area
-   Kaji potensi aset komersial. Optimalkan pemanfaatan aset buat naikin nilai bisnis perusahaan
+   Mengkaji potensi aset komersial dan mengoptimalkan pemanfaatan aset untuk meningkatkan nilai bisnis perusahaan
 3. Pengembangan Marketing Komersial Travoy Apps
-   Kembangkan strategi pemasaran komersial lewat aplikasi Travoy. Manfaatkan ekosistem digital buat dukung layanan dan potensi komersial
+   Mengembangkan strategi pemasaran komersial melalui aplikasi Travoy. Memanfaatkan ekosistem digital untuk mendukung layanan dan potensi komersial
