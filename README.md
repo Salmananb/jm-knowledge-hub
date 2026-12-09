@@ -35,6 +35,27 @@ row, and every quiz/analytics RPC starts with `assert_hub_member()` or
 The owner account is `pepsimanps4@gmail.com` (change it in
 `migration/13_roles_signup.sql` if needed).
 
+## Admin app (`admin.html`)
+
+Admin functions live in a separate app, not inside every menu. It is the
+**Admin** card in the app picker and uses the same `jmhub.auth` Supabase session
+as the Knowledge Hub.
+
+Tabs:
+
+- **Ringkasan** — active users now and visit totals.
+- **Pengguna** — approve/reject, roles, activate/deactivate, send password
+  reset, and **Tambah akun** (name/email/temporary password/role).
+- **Modul berubah** — recent content edits with editor name.
+- **Analitik** — account, name, role, page, device, and masked IP history.
+- **Data** — export a JSON backup.
+
+Only `owner`/`admin` can open it; maintainers keep contextual edit controls in
+the Knowledge Hub, and viewers have neither. `admin.html` is statically public
+like every GitHub Pages file, but every RPC and RLS policy re-checks the role
+server-side. The main Knowledge Hub nav no longer carries the old `Data &
+pengaturan` and `Kelola pengguna` menus.
+
 ## Public signup and approval
 
 1. A user opens the site and clicks **Daftar akun**.
@@ -160,9 +181,10 @@ KnowledgeHub/
 ├─ app.css / app.js        UI and application logic
 ├─ build.py                shell builder (fails without Supabase config)
 ├─ jh.html                 Jetro Hub shell + shared Supabase session
+├─ admin.html / admin.css / admin.js   separate Admin app (owner/admin only)
 ├─ robots.txt              disallow indexing
 ├─ assets/                 logo and QR helper
-├─ migration/              1..13 SQL migrations
+├─ migration/              1..17 SQL migrations
 ├─ scripts/
 │  ├─ apply_migrations.py  applies pending SQL once
 │  └─ create_admin.mjs     local owner-account creator (service key stays local)

@@ -33,9 +33,13 @@ jobs:
           test -f jh.html
           grep -q "Jasa Marga Knowledge Hub" index.html
           grep -q "Jetro Hub" jh.html
+          grep -q "Admin Module" admin.html
           mkdir -p dist
           cp index.html dist/
           cp jh.html dist/
+          cp admin.html dist/
+          cp admin.css dist/
+          cp admin.js dist/
           cp robots.txt dist/
           cp -r assets dist/
       - uses: actions/upload-pages-artifact@v3
