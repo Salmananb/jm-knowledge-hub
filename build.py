@@ -624,10 +624,39 @@ def modul_chapters(text):
                                 "sections": sections}
     return chapters
 
+# Indicator tables per chapter. The .txt source loses the cell boundaries, so the
+# cells are kept in their own file, copied from the module PDF.
+INDIKATOR_FILE = "modul_indikator.json"
+INDIKATOR_HEADERS = ["Indikator", "Definisi / cara membaca", "Sumber bukti"]
+
+def as_indicator_table(blocks, rows):
+    """Replace the flattened table paragraphs of section F with one table block.
+
+    Only replaces when the paragraphs hold exactly the same words as the table,
+    so a changed source never loses text.
+    """
+    texts = [b.get("text", "") for b in blocks]
+    start = next((i for i, t in enumerate(texts) if t.startswith("Indikator Definisi")), None)
+    end = next((i for i, t in enumerate(texts) if t.startswith("Simulasi / permasalahan")), None)
+    if start is None or end is None or not rows:
+        return blocks
+    table = " ".join(INDIKATOR_HEADERS + [c for r in rows for c in r])
+    if " ".join(texts[start:end]).split() != table.split():
+        print("modul: tabel indikator tidak cocok dengan teks sumber:", table[:80])
+        return blocks
+    return blocks[:start] + [{"type": "table", "headers": INDIKATOR_HEADERS, "rows": rows}] + blocks[end:]
+
+def split_inline_steps(blocks):
+    """"A. 2. B. 3. C." written on one line becomes separate list items."""
+    return [dict(b, items=[x for item in b["items"] for x in re.split(r"(?<=\.)\s+\d+\.\s+", item)])
+            if b["type"] == "ol" else b for b in blocks]
+
 def enrich_with_modul(sessions, path):
     """Attach the module's deepening sections (B-G) to the matching session."""
     text = open(path, encoding="utf-8").read()
     chapters = modul_chapters(text)
+    with open(os.path.join(os.path.dirname(path), INDIKATOR_FILE), encoding="utf-8") as f:
+        indicators = json.load(f)
     by_id = {s["id"]: s for s in sessions}
     added = 0
     for num, (sid, topic_title) in MODUL_MAP.items():
@@ -641,6 +670,8 @@ def enrich_with_modul(sessions, path):
             if not ctext:
                 continue
             cblocks = classify_visual(ctext) if letter == "E" else classify(ctext)
+            if letter == "F":
+                cblocks = as_indicator_table(cblocks, indicators.get(num))
             if letter == "G":
                 cblocks = [dict(c) for c in MODUL_CHARTS.get(num, [])] + cblocks
             children.append({
@@ -658,7 +689,7 @@ def enrich_with_modul(sessions, path):
                 "id": f"{sid}-modul{num}",
                 "title": topic_title,
                 "content": body,
-                "blocks": classify(body),
+                "blocks": split_inline_steps(classify(body)),
                 "children": [],
             })
             added += 1

@@ -1,0 +1,127 @@
+{
+ "01": [
+  ["Volume dan pendapatan", "Jumlah transaksi valid × tarif rata-rata tertimbang; kelompokkan menurut golongan dan asal-tujuan.", "Laporan transaksi dan settlement"],
+  ["Kinerja perjalanan", "Waktu tempuh aktual dibanding kondisi referensi; pisahkan jam puncak, kejadian, dan arah.", "Data GPS agregat atau sensor"],
+  ["Pemanfaatan aset", "Bandingkan pendapatan tambahan dengan biaya operasi serta investasi terkait; jangan menyamakan pendapatan dengan laba.", "Laporan usaha dan aset"]
+ ],
+ "02": [
+  ["Output", "Jumlah peserta yang memenuhi kriteria dan benar-benar menyelesaikan kegiatan; pisahkan pendaftar dan peserta lulus.", "Daftar hadir dan hasil pelatihan"],
+  ["Outcome", "Perubahan pendapatan atau kemampuan setelah intervensi, dibanding baseline dan kelompok pembanding bila layak.", "Survei dan bukti usaha"],
+  ["SROI", "Nilai kini manfaat sosial bersih dibagi investasi program; perhatikan asumsi atribusi, durasi dan duplikasi manfaat.", "Kertas kerja valuasi dampak"]
+ ],
+ "03": [
+  ["Lead time", "Waktu dari permintaan lengkap sampai keputusan; gunakan median dan persentil tinggi untuk melihat kasus lambat.", "Log proses"],
+  ["First-pass yield", "Proporsi permintaan selesai tanpa pengembalian akibat kesalahan/kelengkapan.", "Riwayat workflow"],
+  ["Benefit realization", "Manfaat nyata dibanding target yang disepakati; dokumentasikan juga risiko dan biaya perubahan.", "Baseline dan laporan evaluasi"]
+ ],
+ "04": [
+  ["Average toll yield", "Pendapatan tol valid dibagi jumlah transaksi valid dengan cakupan sama.", "Settlement dan tarif"],
+  ["Traffic conversion", "Perjalanan tol dibagi total perjalanan yang relevan; bukan semua kendaraan di wilayah tersebut.", "Survei asal-tujuan"],
+  ["DSCR", "Arus kas tersedia untuk pembayaran utang dibagi pokok dan bunga jatuh tempo, mengikuti definisi kredit.", "Model keuangan"]
+ ],
+ "05": [
+  ["Traffic per ruas", "Volume transaksi valid menurut segmen, golongan, hari dan periode.", "Laporan ruas/BUJT"],
+  ["Cash available", "Kas yang dapat digunakan setelah kewajiban, belanja modal dan batasan perjanjian terkait.", "Proyeksi kas"],
+  ["Kontribusi portofolio", "Pendapatan, EBITDA dan dividen harus dibedakan; hindari penjumlahan antarentitas yang belum dieliminasi.", "Laporan konsolidasi"]
+ ],
+ "06": [
+  ["SPI", "Earned value dibagi planned value; di bawah 1 menunjukkan progres nilai tertinggal terhadap rencana.", "Baseline proyek"],
+  ["CPI", "Earned value dibagi actual cost; di bawah 1 mengindikasikan efisiensi biaya di bawah rencana.", "Data biaya dan progres"],
+  ["Readiness", "Jumlah persyaratan kesiapan yang telah ditutup dibanding daftar yang berlaku; pisahkan temuan kritis.", "Checklist serah terima"]
+ ],
+ "07": [
+  ["Okupansi", "Ruang atau luas yang disewa dibagi ruang atau luas tersedia; pilih satu basis yang konsisten.", "Register tenant"],
+  ["Kualitas fasilitas", "Temuan fasilitas tidak berfungsi, waktu perbaikan dan keluhan per jumlah pengunjung.", "Inspeksi dan tiket layanan"],
+  ["NOI sederhana", "Pendapatan sewa dan layanan dikurangi biaya operasi langsung; definisi resmi dapat berbeda.", "Laporan pengelola"]
+ ],
+ "08": [
+  ["Cost-to-serve", "Biaya layanan dibagi unit layanan yang relevan, misalnya transaksi atau kilometer dengan klasifikasi setara.", "Laporan biaya dan volume"],
+  ["SLA achievement", "Jumlah layanan yang memenuhi SLA dibagi seluruh layanan yang memenuhi kriteria pengukuran.", "Log layanan"],
+  ["Adopsi produk", "Pengguna aktif dibagi pengguna yang dapat memakai produk; definisikan aktif dan periode.", "Data penggunaan"]
+ ],
+ "09": [
+  ["Availability", "Waktu layanan tersedia dibagi waktu layanan terjadwal; tetapkan pengecualian maintenance.", "Monitoring layanan"],
+  ["Defect leakage", "Defect yang baru ditemukan di produksi dibanding seluruh defect yang relevan pada rilis.", "Defect register"],
+  ["Data reconciliation", "Jumlah atau nilai transaksi yang cocok dengan sumber pembanding; selisih ditelusuri.", "Log integrasi dan settlement"]
+ ],
+ "10": [
+  ["Learning transfer", "Bukti penerapan materi pada pekerjaan, misalnya perbaikan dokumen atau analisis yang disetujui.", "Portofolio tugas"],
+  ["Kompetensi", "Selisih penilaian terhadap kriteria perilaku yang jelas sebelum dan sesudah belajar.", "Rubrik dan review mentor"],
+  ["Rotasi", "Capaian sasaran tiap penugasan, bukan hanya jumlah hari hadir.", "Log dan evaluasi rotasi"]
+ ],
+ "11": [
+  ["Throughput", "Kendaraan yang berhasil dilayani per lajur per jam; sesuaikan dengan kondisi aktual.", "Log transaksi dan observasi"],
+  ["Fatalitas", "Jumlah korban meninggal menurut definisi resmi, dapat dinormalisasi terhadap paparan kendaraan-km.", "Data kejadian tervalidasi"],
+  ["Exception rate", "Transaksi gagal atau butuh penanganan dibagi seluruh transaksi relevan.", "Log dan rekonsiliasi"]
+ ],
+ "12": [
+  ["Amortisasi berbasis volume", "Nilai yang dialokasikan × proporsi volume aktual terhadap estimasi volume relevan sesuai kebijakan; estimasi perlu diperbarui.", "Model traffic dan aset"],
+  ["Unreconciled items", "Jumlah/nilai selisih yang belum selesai menurut umur, penyebab dan materialitas.", "Reconciliation log"],
+  ["Cut-off", "Transaksi tercatat pada periode yang benar; uji sampel sekitar akhir periode.", "Timestamp dan dokumen"]
+ ],
+ "13": [
+  ["Forecast error", "Selisih proyeksi dengan aktual; gunakan persentase dengan hati-hati bila aktual kecil.", "Model dan traffic count"],
+  ["Coverage survei", "Panjang segmen yang disurvei valid dibagi total panjang yang dijadwalkan.", "Log alat dan GIS"],
+  ["Produktivitas alat", "Kilometer atau area pekerjaan per jam efektif; lengkapi dengan mutu, keselamatan dan biaya.", "Work order dan inspeksi"]
+ ],
+ "14": [
+  ["Detection-to-dispatch", "Waktu sejak kejadian tercatat sampai penugasan petugas; definisikan titik mulai/akhir.", "Incident log"],
+  ["Response time", "Waktu dari penugasan sampai petugas tiba menurut definisi dan SLA yang berlaku.", "GPS dan tiket"],
+  ["Incident duration", "Waktu dari kejadian terverifikasi hingga kondisi dinyatakan pulih; pisahkan jenis kejadian.", "Log command center"]
+ ],
+ "15": [
+  ["IRI", "Indeks ketidakrataan longitudinal perkerasan; satuan lazim m/km. Ambang mengacu ketentuan yang berlaku.", "Survei profil jalan"],
+  ["Backlog", "Jumlah atau panjang pekerjaan belum selesai menurut prioritas dan umur.", "Asset/work order register"],
+  ["Repeat defect", "Kerusakan berulang pada lokasi yang sama dalam periode yang didefinisikan.", "Riwayat inspeksi"]
+ ],
+ "16": [
+  ["Action closure", "Tindakan yang selesai dan terbukti efektif dibanding tindakan jatuh tempo.", "Decision/action log"],
+  ["Decision lead time", "Waktu sejak isu lengkap sampai keputusan sesuai kewenangan.", "Log keputusan"],
+  ["Outcome", "Ukuran manfaat yang disepakati, tidak hanya jumlah rapat atau pekerjaan selesai.", "Laporan hasil"]
+ ],
+ "17": [
+  ["KRI", "Indikator perubahan eksposur, misalnya jumlah akun berhak akses konflik atau overdue temuan kritis.", "Log akses dan risk register"],
+  ["Control effectiveness", "Hasil uji kontrol berdasarkan sampel, bukti, pengecualian dan kriteria.", "Kertas kerja uji kontrol"],
+  ["Near miss", "Kejadian nyaris celaka yang dilaporkan; peningkatan laporan dapat mencerminkan perbaikan budaya pelaporan.", "Register keselamatan"]
+ ],
+ "18": [
+  ["Kualitas komitmen", "Tugas yang dipenuhi sesuai kesepakatan dan bukti hasil.", "Action log"],
+  ["Feedback loop", "Masukan yang diterima, ditindaklanjuti dan ditinjau bersama.", "Catatan coaching"],
+  ["Waktu fokus", "Waktu untuk pekerjaan prioritas dibanding kegiatan reaktif; bukan ukuran tunggal kinerja.", "Rencana mingguan"]
+ ],
+ "19": [
+  ["First contact resolution", "Keluhan yang selesai pada kontak awal dibagi keluhan yang memenuhi kriteria.", "Tiket layanan"],
+  ["Repeat contact", "Pengguna menghubungi lagi untuk masalah sama dalam periode yang ditentukan.", "Riwayat tiket"],
+  ["Benefit pilot", "Selisih hasil terhadap baseline/kontrol dengan memperhatikan perubahan traffic dan musim.", "Data pilot"]
+ ],
+ "20": [
+  ["DSCR", "Cash flow available for debt service dibagi debt service; definisi perjanjian dapat berbeda.", "Model kredit dan treasury"],
+  ["ICR", "EBIT atau EBITDA dibagi beban bunga sesuai definisi yang digunakan; jangan mencampur keduanya.", "Laporan laba rugi"],
+  ["Net debt/EBITDA", "Utang berbunga dikurangi kas yang memenuhi definisi, dibagi EBITDA periode relevan.", "Laporan keuangan"]
+ ],
+ "21": [
+  ["Goal attainment", "Realisasi sasaran terhadap target yang disepakati dengan definisi dan bobot yang sah.", "PMS"],
+  ["Competency gap", "Perbedaan kemampuan teramati terhadap kriteria peran; gunakan bukti dan review.", "Asesmen/feedback"],
+  ["Engagement", "Hasil survei dengan metode, partisipasi dan kerahasiaan yang jelas; tidak menilai individu dari jawaban anonim.", "Survei agregat"]
+ ],
+ "22": [
+  ["Claim status", "Status klaim, kelengkapan, nilai yang disetujui dan alasan koreksi.", "Bukti klaim pribadi"],
+  ["Installment", "Pokok/cicilan menurut perjanjian, potongan dan saldo; konfirmasi biaya tambahan jika ada.", "Perjanjian dan slip"],
+  ["Leave balance", "Hak cuti, pemakaian dan masa berlaku berdasarkan status serta aturan.", "Sistem HC"]
+ ],
+ "23": [
+  ["Procurement lead time", "Waktu dari pengajuan lengkap sampai kontrak/PO, sesuai jenis pengadaan.", "Log e-Procurement"],
+  ["On-time delivery", "Pengiriman sesuai tenggat dibanding kontrak yang jatuh tempo.", "Kontrak dan berita acara"],
+  ["Three-way match", "Kesesuaian PO, penerimaan dan tagihan; selisih memerlukan penyelesaian sebelum pembayaran.", "PO, BAST, invoice"]
+ ],
+ "24": [
+  ["Obligation closure", "Kewajiban yang telah dipenuhi dengan bukti dibanding kewajiban jatuh tempo.", "Compliance register"],
+  ["Overdue actions", "Tindakan koreksi melewati tenggat, dipisahkan menurut materialitas.", "Action tracker"],
+  ["Policy coverage", "Proses yang telah memiliki kebijakan terkini dan disosialisasikan dibanding lingkup terdampak.", "Register kebijakan"]
+ ],
+ "25": [
+  ["Study progress", "Capaian kredit/milestone akademik terhadap rencana; identifikasi hambatan.", "Transkrip/laporan resmi"],
+  ["Budget variance", "Realisasi biaya terhadap komponen yang disetujui; pisahkan tanggungan peserta.", "Rencana dan bukti biaya"],
+  ["Knowledge transfer", "Hasil riset, presentasi atau perbaikan kerja yang dinilai bermanfaat dan sesuai izin.", "Rencana pascastudi"]
+ ]
+}
