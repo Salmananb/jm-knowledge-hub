@@ -601,6 +601,20 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
     if(!r.ok)return null;
     const rows=await r.json();return Array.isArray(rows)?rows[0]:null;
   }
+  function showDenied(message){
+    $("#jhLoginCard").hidden=true;$("#jhPendingCard").hidden=false;
+    const t=$("#jhPendingTitle"),p=$("#jhPendingText");
+    if(t)t.textContent="Akses terbatas";
+    if(p)p.textContent=message||"Jetro Hub belum dibuka untuk role kamu.";
+    setAppLocked(true);
+  }
+  async function appFlags(sess){
+    try{
+      const r=await api("/rest/v1/rpc/get_app_flags",{method:"POST",body:"{}"},sess.access_token);
+      if(!r.ok)return {};
+      return await r.json();
+    }catch(e){return {}}
+  }
   async function unlockWithSession(sess){
     if(!sess||!sess.access_token)return false;
     let r=await api("/auth/v1/user",{},sess.access_token);
@@ -617,6 +631,12 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
     saveAuth(sess);
     if(profile.status!=="approved"||profile.active===false){
       showPending(profile.status==="rejected"?"rejected":(profile.active===false?"disabled":"pending"));
+      return false;
+    }
+    const flags=await appFlags(sess);
+    const jh=flags?.jetro_hub||{wip:true,roles:["owner","admin"]};
+    if(jh.wip&&!(Array.isArray(jh.roles)&&jh.roles.includes(profile.role))){
+      showDenied(`Jetro Hub masih WIP. Akses dibuka untuk: ${(jh.roles||[]).map(roleLabel).join(", ")||"belum ada role"}.`);
       return false;
     }
     setAppLocked(false);

@@ -15,7 +15,7 @@
 
   const state = {
     sess: null, profile: null,
-    stats: null, live: [], recent: [], users: [], hub: null, hubUpdated: null,
+    stats: null, live: [], recent: [], users: [], hub: null, hubUpdated: null, flags: null,
     tab: "overview", loading: true
   };
 
@@ -173,17 +173,19 @@
   async function loadAll() {
     state.loading = true;
     try {
-      const [stats, live, recent, users, hubRes] = await Promise.all([
+      const [stats, live, recent, users, flags, hubRes] = await Promise.all([
         rpc("get_hub_stats", {}).catch(() => null),
         rpc("get_hub_live_users", {}).catch(() => []),
         rpc("get_hub_recent_users", {}).catch(() => []),
         rpc("admin_list_users", {}).catch(() => []),
+        rpc("get_app_flags", {}).catch(() => null),
         authFetch("/rest/v1/hub_state?id=eq.main&select=data,updated_at").catch(() => null)
       ]);
       state.stats = stats;
       state.live = Array.isArray(live) ? live : [];
       state.recent = Array.isArray(recent) ? recent : [];
       state.users = Array.isArray(users) ? users : [];
+      state.flags = flags || {};
       if (hubRes && hubRes.ok) {
         const rows = await hubRes.json();
         state.hub = rows[0]?.data || null;
@@ -200,6 +202,7 @@
     renderChanges();
     renderAnalytics();
     renderData();
+    renderApps();
     switchTab(state.tab, false);
   }
 
@@ -207,7 +210,7 @@
     state.tab = tab;
     $$("#adminNav button").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
     $$(".tab-panel").forEach((p) => { p.hidden = p.id !== "tab-" + tab; });
-    const titles = { overview: "Ringkasan", users: "Pengguna", changes: "Modul berubah", analytics: "Analitik", data: "Data" };
+    const titles = { overview: "Ringkasan", users: "Pengguna", changes: "Modul berubah", analytics: "Analitik", data: "Data", apps: "Apps" };
     $("#pageTitle").textContent = titles[tab] || "Admin";
     if (render) renderAll();
   }
@@ -315,6 +318,38 @@
     </div>`;
   }
 
+  function renderApps() {
+    const jh = state.flags?.jetro_hub || { wip: true, roles: ["owner", "admin"] };
+    const roles = ["owner", "admin", "maintainer", "viewer"];
+    const selected = Array.isArray(jh.roles) ? jh.roles : [];
+    const all = roles.every((r) => selected.includes(r));
+    $("#tab-apps").innerHTML = `<div class="card"><h2>Jetro Hub</h2>
+      <p class="small muted">Atur status WIP dan role yang boleh membuka Jetro Hub. Pengaturan ini dibaca oleh app picker dan Jetro Hub.</p>
+      <label style="display:flex;align-items:center;gap:8px;padding:8px 0;font-weight:700"><input type="checkbox" id="jhWip" ${jh.wip ? "checked" : ""}> Tandai Jetro Hub sebagai WIP</label>
+      <div style="border-top:1px solid var(--line);margin:10px 0 12px"></div>
+      <label style="display:flex;align-items:center;gap:8px;font-weight:700"><input type="checkbox" id="jhAll" ${all ? "checked" : ""}> Semua role</label>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 14px">
+        ${roles.map((r) => `<label style="display:flex;align-items:center;gap:7px"><input type="checkbox" data-jh-role="${r}" ${selected.includes(r) ? "checked" : ""}> ${roleLabel(r)}</label>`).join("")}
+      </div>
+      <div class="actions"><button class="btn primary" data-act="save-app-flags">Simpan pengaturan</button><button class="btn ghost" data-act="refresh">Refresh</button></div>
+      <p class="small muted" style="margin-top:10px">Jika WIP aktif, hanya role yang dicentang yang bisa membuka. Jika WIP mati, semua role approved bisa membuka. Minimal satu role harus dipilih.</p>
+    </div>`;
+  }
+
+  async function saveAppFlags() {
+    const wip = !!$("#jhWip")?.checked;
+    let roles = $$("input[data-jh-role]:checked").map((x) => x.dataset.jhRole);
+    if ($("#jhAll")?.checked) roles = ["owner", "admin", "maintainer", "viewer"];
+    roles = [...new Set(roles)];
+    if (!roles.length) { notice("Pilih minimal satu role.", "danger"); return; }
+    try {
+      await rpc("set_app_flag", { p_key: "jetro_hub", p_value: { wip, roles } });
+      notice("Pengaturan Jetro Hub disimpan.", "ok");
+      await loadAll();
+      renderAll();
+    } catch (e) { notice("Gagal: " + e.message, "danger"); }
+  }
+
   async function updateUser(uid, changes) {
     try {
       await rpc("admin_update_user", { p_user_id: uid, ...changes });
@@ -385,9 +420,14 @@
     if (a === "user-reset") { sendReset(b.dataset.email); return; }
     if (a === "create-user") { createUser(); return; }
     if (a === "export") { exportData(); return; }
+    if (a === "save-app-flags") { saveAppFlags(); return; }
   });
 
   document.addEventListener("change", (e) => {
+    if (e.target.id === "jhAll") {
+      $$("input[data-jh-role]").forEach((x) => { x.checked = e.target.checked; });
+      return;
+    }
     const s = e.target.closest("select[data-user-role]");
     if (s) updateUser(s.dataset.uid, { p_role: s.value });
   });

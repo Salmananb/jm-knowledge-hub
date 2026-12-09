@@ -61,6 +61,7 @@ const state={
   contribSort:getStore("jmhub.contribSort","lines"),
   users:null,
   userLoading:false,
+  flags:null,
   appChosen:false,
   relock:false,
   recovery:false,
@@ -2318,6 +2319,29 @@ function updateRoleUI(){
   const out=$("#logoutBtn");if(out)out.hidden=!state.auth;
   applyEditMode();
 }
+async function loadFlags(){
+  try{const f=await hubRpc("get_app_flags",{});state.flags=f||{}}
+  catch(e){state.flags={}}
+  updateAppPickerFlags();
+}
+function updateAppPickerFlags(){
+  const card=$("#chooseJetro");if(!card)return;
+  const cfg=state.flags?.jetro_hub||{wip:true,roles:["owner","admin"]};
+  const role=authRole();
+  const allowed=!cfg.wip||(Array.isArray(cfg.roles)&&cfg.roles.includes(role));
+  const badge=$("#jhBadge"),note=$("#jhNote");
+  card.classList.toggle("disabled",!allowed);
+  card.setAttribute("aria-disabled",String(!allowed));
+  if(allowed){
+    card.setAttribute("href","jh.html");
+    if(badge)badge.textContent=cfg.wip?"WIP":"Login";
+    if(note)note.textContent=cfg.wip?`Pengenalan angkatan · WIP (${(cfg.roles||[]).map(userRoleLabel).join(", ")})`:"Pengenalan angkatan, struktur & games";
+  }else{
+    card.removeAttribute("href");
+    if(badge)badge.textContent="WIP";
+    if(note)note.textContent="Belum dibuka untuk role kamu";
+  }
+}
 function openAuthModal(){
   openModal(`<div class="field"><label>Email</label><input id="authEmail" type="email" value="${esc(authEmail())}" placeholder="nama@email.com" autocomplete="username"></div>
   <div class="field"><label>Password</label><input id="authPass" type="password" placeholder="••••••••" autocomplete="current-password"></div>
@@ -2398,7 +2422,7 @@ async function loginPassword(){
     const j=await r.json();if(!r.ok)throw new Error(j.error_description||j.msg||"Login gagal");
     authSave(j,email,j.user?.id,true);state.auth.status="";state.auth.role="";await loadProfile();await registerDevice();updateAuthUI();updateRoleUI();closeModal();
     if(!hubOK()){showPending(state.auth.status==="approved"?"disabled":(state.auth.status||"pending"));return}
-    await sbPull(false);showAppPicker();toast("Login berhasil");
+    await sbPull(false);await loadFlags();showAppPicker();toast("Login berhasil");
   }catch(e){if(st)st.textContent=e.message}
 }
 async function authInit(){
@@ -2418,6 +2442,7 @@ async function authInit(){
   if(state.auth&&sessionExpired()){state.auth=null;state.remote.token="";try{localStorage.removeItem("jmhub.auth")}catch(e){}}
   await authRefreshIfNeeded();
   if(state.auth){state.remote.token=state.auth.access_token;await loadProfile();await registerDevice();if(hubOK()&&!lockedSession())await sbPull(false)}
+  if(hubOK())await loadFlags();
   updateAuthUI();updateRoleUI();
 }
 function logoutAuth(){state.auth=null;state.remote.token="";state.remote.rev=null;state.remote.pending=false;state.data=clone(EMBEDDED);state.appChosen=false;state.relock=false;try{localStorage.removeItem("jmhub.auth");localStorage.removeItem(DATA_KEY);sessionStorage.removeItem("jmhub.app");sessionStorage.removeItem("jmhub.locked")}catch(e){}showLockForm("");updateAuthUI();updateRoleUI();try{route()}catch(e){}toast("Sudah keluar")}
@@ -2695,6 +2720,7 @@ function showAppPicker(){
   state.appChosen=false;
   const who=$("#pickerUser");
   if(who)who.textContent=state.auth?`Masuk sebagai ${authDisplay()} · ${userRoleLabel(authRole())}`:"";
+  updateAppPickerFlags();
   setAppLocked(true);
 }
 function showLockForm(msg){
@@ -2773,6 +2799,7 @@ async function tryUnlock(e){
     const relock=state.relock;
     if(relock){state.relock=false;try{sessionStorage.removeItem("jmhub.locked")}catch(e){}}
     await sbPull(false);
+    await loadFlags();
     if(relock){
       state.appChosen=true;
       $("#lockScreen")?.setAttribute("hidden","");
