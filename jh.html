@@ -341,7 +341,7 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
       <button class="nav-item active" type="button" data-goto="angkatanTop"><span class="ico">▤</span><span>Angkatan</span></button>
       <button class="nav-item" type="button" data-goto="mapSection"><span class="ico">⌘</span><span>Struktur Organisasi</span></button>
       <button class="nav-item" type="button" data-goto="membersSection"><span class="ico">◉</span><span>Peserta</span></button>
-      <button class="nav-item" type="button" data-goto="gamesSection"><span class="ico">✦</span><span>Games</span><span class="soon">Preview</span></button>
+      <button class="nav-item" type="button" data-goto="gamesSection"><span class="ico">✦</span><span>Games</span><span class="soon">Play</span></button>
       <button class="nav-item" type="button" data-soon="Agenda"><span class="ico">▦</span><span>Agenda</span><span class="soon">Soon</span></button>
       <button class="nav-item" type="button" data-soon="Arsip"><span class="ico">▣</span><span>Arsip</span><span class="soon">Soon</span></button>
       <button class="nav-item" type="button" data-soon="Pengaturan"><span class="ico">⚙</span><span>Pengaturan</span><span class="soon">Soon</span></button>
@@ -511,11 +511,11 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
         <article class="card">
           <div class="card-head">
             <div><div class="eyebrow">Games</div><h2>Games perkenalan</h2></div>
-            <span class="pill">Scaffold · belum aktif</span>
+            <span class="pill">Bingo · playable</span>
           </div>
-          <p class="card-note">Rencana game untuk saling mengenal lintas angkatan dan organisasi. Belum ada gameplay — hanya kartu rencana.</p>
+          <p class="card-note">Tebak nama peserta dari fotonya. Jawaban benar mengisi kotak; dapatkan satu garis penuh untuk Bingo.</p>
           <div class="game-grid">
-            <div class="game-card"><span class="game-icon">▦</span><b>Bingo Perkenalan</b><small>Cari orang dengan kriteria unik di kartu.</small><em>Segera</em></div>
+            <div class="game-card"><span class="game-icon">▦</span><b>Bingo Perkenalan</b><small>Kenali peserta dari foto dan pilihan nama.</small><button class="ice-btn bingo-start" type="button" id="bingoStart">Mulai Bingo</button><small id="bingoStatus" role="status">Data foto memakai Angkatan aktif.</small></div>
             <div class="game-card"><span class="game-icon">◈</span><b>Tebak Angkatan</b><small>Tebak asal angkatan dari petunjuk singkat.</small><em>Segera</em></div>
             <div class="game-card"><span class="game-icon">⌘</span><b>Siapa Pengurusnya?</b><small>Cocokkan pengurus dengan bidangnya.</small><em>Segera</em></div>
             <div class="game-card"><span class="game-icon">↗</span><b>Cross-Batch Trivia</b><small>Kuis ringan lintas angkatan dan organisasi.</small><em>Segera</em></div>
@@ -643,7 +643,6 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
   const $=(s,r=document)=>r.querySelector(s);
   const SB_URL="https://dqeldbwpvbujrpqnecws.supabase.co";
   const SB_KEY="sb_publishable_J6aSq9sZY0QHA70VVY9IgA_ZKMmENgi";
-  const BINGO_BUCKET="jetro-participant-photos";
   const AUTH_KEY="jmhub.auth";
   const roleLabel=r=>r==="owner"?"Owner":r==="admin"?"Admin":r==="maintainer"?"Maintainer":r==="viewer"?"Viewer":"Akses terbatas";
   function api(path,opts={},token){
@@ -838,6 +837,165 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
     const bar=$("#progressBar");if(bar)bar.style.width=b.progress+"%";
     renderAgenda(b);
   }
+
+  const bingo={participants:[],board:[],correct:new Set(),selected:-1,won:false};
+  const bingoPanel=$("#bingoPanel"),bingoBoard=$("#bingoBoard"),bingoQuestion=$("#bingoQuestion");
+  function shuffle(items){
+    const result=items.slice();
+    for(let i=result.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [result[i],result[j]]=[result[j],result[i]];
+    }
+    return result;
+  }
+  function hasBingo(marks){
+    for(let i=0;i<5;i++){
+      if(Array.from({length:5},(_,j)=>i*5+j).every(index=>marks.has(index)))return true;
+      if(Array.from({length:5},(_,j)=>j*5+i).every(index=>marks.has(index)))return true;
+    }
+    return [0,6,12,18,24].every(index=>marks.has(index))||
+      [4,8,12,16,20].every(index=>marks.has(index));
+  }
+  function updateBingoScore(){
+    const score=$("#bingoScore");
+    if(score)score.textContent=`${bingo.correct.size} / 25 kotak benar`;
+    const start=$("#bingoStart");
+    if(start)start.textContent=bingo.participants.length?"Acak & mulai lagi":"Mulai Bingo";
+  }
+  async function loadBingoParticipants(){
+    const angkatan=window.JetroAngkatan;
+    if(!angkatan)throw new Error("Data Angkatan belum siap. Muat ulang halaman lalu coba lagi.");
+    await angkatan.ensureReady();
+    await angkatan.activate();
+    await angkatan.hydrateMedia();
+    const cohort=angkatan.cohort;
+    const scope=cohort&&angkatan.activityScope(cohort);
+    if(!scope||!cohort.available)throw new Error("Data anggota Angkatan aktif tidak tersedia.");
+    const byRoadster=new Map(cohort.members.map(member=>[
+      String(member.idJetro||"").toUpperCase(),member
+    ]));
+    const participants=scope.members.map(scoped=>{
+      const roadster=String(scoped.roadsterNumber||"").toUpperCase();
+      const member=byRoadster.get(roadster);
+      if(!member||!member.photoUrl)return null;
+      const name=String(scoped.fullName||member.name||"").trim().replace(/\s+/g," ");
+      const jetId=roadster.replace(/^JET/,"Jet");
+      if(!/^Jet\d{5}$/.test(jetId)||!name)return null;
+      return {
+        id:jetId,
+        name,
+        answer:`${jetId}_${name.split(" ").slice(0,2).join(" ")}`,
+        image:member.photoUrl
+      };
+    }).filter(Boolean);
+    if(participants.length<25)throw new Error(`Hanya ${participants.length} foto anggota tersedia; Bingo perlu minimal 25.`);
+    return participants;
+  }
+  function renderBingoQuestion(index){
+    const person=bingo.board[index];
+    bingoQuestion.replaceChildren();
+    const prompt=document.createElement("p");
+    prompt.textContent="Siapa nama orang di foto ini?";
+    const image=document.createElement("img");
+    image.src=person.image;
+    image.alt="Foto peserta yang sedang ditebak";
+    const choices=document.createElement("div");
+    choices.className="bingo-choices";
+    const distractors=shuffle(bingo.participants.filter(candidate=>candidate.id!==person.id)).slice(0,3);
+    shuffle([person,...distractors]).forEach(option=>{
+      const choice=document.createElement("button");
+      choice.type="button";
+      choice.className="bingo-choice";
+      choice.dataset.answerId=option.id;
+      choice.textContent=option.answer;
+      choices.append(choice);
+    });
+    const feedback=document.createElement("div");
+    feedback.className="bingo-feedback";
+    feedback.id="bingoFeedback";
+    bingoQuestion.append(prompt,image,choices,feedback);
+  }
+  function renderBingoBoard(){
+    bingoBoard.replaceChildren();
+    bingo.board.forEach((person,index)=>{
+      const square=document.createElement("button");
+      square.type="button";
+      square.className="bingo-square";
+      square.dataset.squareIndex=String(index);
+      square.setAttribute("aria-label",`Foto peserta, kotak ${index+1}`);
+      const image=document.createElement("img");
+      image.src=person.image;
+      image.alt="";
+      square.append(image);
+      bingoBoard.append(square);
+    });
+  }
+  $("#bingoStart")?.addEventListener("click",async()=>{
+    const button=$("#bingoStart"),status=$("#bingoStatus");
+    button.disabled=true;
+    status.textContent="Memuat foto peserta dari Supabase…";
+    try{
+      bingo.participants=await loadBingoParticipants();
+      bingo.board=shuffle(bingo.participants).slice(0,25);
+      bingo.correct=new Set();
+      bingo.selected=-1;
+      bingo.won=false;
+      bingoPanel.hidden=false;
+      renderBingoBoard();
+      bingoQuestion.replaceChildren();
+      const prompt=document.createElement("p");
+      prompt.textContent="Pilih foto pada papan untuk mulai menebak namanya.";
+      bingoQuestion.append(prompt);
+      updateBingoScore();
+      status.textContent=`Papan siap · ${bingo.participants.length} foto dari Angkatan aktif.`;
+    }catch(error){
+      console.error("Bingo Perkenalan gagal dimulai:",error);
+      status.textContent=error.message||"Foto gagal dimuat dari Supabase. Coba lagi.";
+    }finally{
+      button.disabled=false;
+    }
+  });
+  bingoBoard?.addEventListener("click",event=>{
+    const square=event.target.closest("[data-square-index]");
+    if(!square||bingo.won)return;
+    const index=Number(square.dataset.squareIndex);
+    if(bingo.correct.has(index))return;
+    bingo.selected=index;
+    bingoBoard.querySelectorAll(".bingo-square").forEach(item=>{
+      item.classList.toggle("is-active",item===square);
+      item.setAttribute("aria-pressed",String(item===square));
+    });
+    renderBingoQuestion(index);
+  });
+  bingoQuestion?.addEventListener("click",event=>{
+    const choice=event.target.closest("[data-answer-id]");
+    if(!choice||choice.disabled||bingo.selected<0||bingo.won)return;
+    const person=bingo.board[bingo.selected];
+    const feedback=$("#bingoFeedback");
+    if(choice.dataset.answerId!==person.id){
+      choice.disabled=true;
+      feedback.textContent="Belum tepat — coba pilihan lain.";
+      feedback.classList.add("wrong");
+      return;
+    }
+    bingo.correct.add(bingo.selected);
+    const square=bingoBoard.querySelector(`[data-square-index="${bingo.selected}"]`);
+    square.classList.add("is-correct");
+    square.classList.remove("is-active");
+    square.disabled=true;
+    square.setAttribute("aria-label",`Tebakan benar, kotak ${bingo.selected+1}`);
+    bingoQuestion.querySelectorAll(".bingo-choice").forEach(option=>{option.disabled=true});
+    feedback.textContent=`Benar! ${person.answer}`;
+    feedback.classList.remove("wrong");
+    feedback.classList.add("correct");
+    updateBingoScore();
+    if(hasBingo(bingo.correct)){
+      bingo.won=true;
+      feedback.textContent=`BINGO! Benar: ${person.answer}`;
+      $("#bingoStatus").textContent="Bingo! Klik “Acak & mulai lagi” untuk bermain lagi.";
+      bingoBoard.querySelectorAll(".bingo-square").forEach(item=>{item.disabled=true});
+    }
+  });
 
   document.querySelectorAll(".batch-card").forEach(card=>{
     card.addEventListener("click",()=>{

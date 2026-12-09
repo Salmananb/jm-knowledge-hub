@@ -199,21 +199,14 @@ backups outside Git.
 
 ## Jetro Hub Bingo photos
 
-- Migration `20_private_game_photos.sql` creates the private
-  `jetro-participant-photos` Storage bucket and an RLS-protected participant
-  roster. Only approved, active hub members can read either.
-- Keep source images in `assets/games/participants/`, named
-  `Jet<ID>_<Full Name>.<ext>` (for example
-  `Jet00251_Grace Mutiara Nauli.jpeg`). The image directory and generated roster
-  manifest are ignored by Git and excluded from the Pages deployment. The
-  tracked `assets/games/participants.json` static roster is removed.
-- Run `node scripts/build_game_roster.mjs`, then
-  `node scripts/upload_game_photos.mjs` after migration 20 has been applied.
-  The uploader needs `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in the
-  local environment; never put the service-role key in the browser, source
-  control, or chat. Answer labels use the Jet ID and first two name tokens.
-- The game reads roster rows through authenticated PostgREST and loads images
-  using short-lived signed URLs. Do not make the bucket public.
+- Bingo uses the current Angkatan roster and photos from the private
+  `jetro-angkatan` bucket created by `migration/20_angkatan_storage.sql`.
+  The existing Angkatan media loader requests short-lived signed URLs for
+  approved users; no second bucket, photo upload, or roster table is needed.
+- The game uses each member's Roadster ID and first two name tokens for answer
+  choices, for example `Jet00251_Grace Mutiara`.
+- Source photos under `assets/games/participants/` are local-only and ignored
+  by Git; Bingo does not read or deploy that folder.
 
 ## Security rules
 
