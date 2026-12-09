@@ -893,8 +893,18 @@ function viewVerify(code){
   if(!d||!d.valid)return `<div class="breadcrumb">Knowledge Hub / Verifikasi</div><div class="verify-wrap"><div class="verify-card invalid"><div class="verify-icon">✕</div><h1>${d&&d.status==="revoked"?"Sertifikat dicabut":"Tidak valid"}</h1><p>Kode <code>${esc(c)}</code> tidak ditemukan atau sudah tidak berlaku.</p><a class="btn" href="#/verify">Coba kode lain</a></div></div>`;
   return `<div class="breadcrumb">Knowledge Hub / Verifikasi</div><div class="verify-wrap"><div class="verify-card valid"><div class="verify-icon">✓</div><div class="eyebrow">Sertifikat terverifikasi</div><h1>Valid</h1><p>Sertifikat ini tercatat di Jasa Marga Knowledge Hub.</p><div class="verify-details"><div><span>Nama</span><b>${esc(d.participant_name)}</b></div><div><span>NK</span><b>${esc(d.employee_number_masked||"****")}</b></div><div><span>Bidang</span><b>${esc(d.bidang||"-")}</b></div><div><span>Ujian</span><b>${esc(d.exam_name)}</b></div><div><span>Nilai</span><b>${esc(d.score_percent)} / 100 · ${esc(d.predicate)}</b></div><div><span>Terbit</span><b>${esc(fmtDate(d.issued_at))}</b></div><div class="wide"><span>Nomor</span><b>${esc(d.certificate_no)}</b></div></div><a class="btn primary" href="#/certificate/${encodeURIComponent(c)}">Lihat sertifikat</a></div></div>`;
 }
+function certBest(rows){
+  const map=new Map();
+  (Array.isArray(rows)?rows:[]).forEach(r=>{
+    const key=String(r.exam_name||r.session_id||r.certificate_no||"").trim().toLowerCase();
+    const old=map.get(key);
+    if(!old||Number(r.score_percent||0)>Number(old.score_percent||0))map.set(key,r);
+  });
+  return [...map.values()];
+}
 function viewCertificates(){
-  const st=state.certList,rows=st&&st.rows,cands=st&&st.candidates;
+  const st=state.certList;
+  const rows=certBest(st&&st.rows),cands=certBest(st&&st.candidates);
   const ident=(st&&st.identity&&st.identity.fullName)?st.identity:getStore("jmhub.cert.identity",{});
   return `<div class="breadcrumb">Knowledge Hub / Sertifikat</div><h1>Sertifikat</h1>
   <section class="card quiz-start cert-lookup"><p>Masukkan nomor JET dan password riwayat. Sertifikat hanya diterbitkan untuk <b>mode Ujian</b> dengan nilai minimal <b>75</b>.</p>
@@ -921,8 +931,8 @@ async function loadCertificates(jetNumber,password,identity){
       quizRpc("get_quiz_certificate_candidates",{p_jet_number:jetNumber,p_password:password}),
     ]);
     if(!state.certList||state.certList.token!==token)return;
-    state.certList.rows=Array.isArray(rows)?rows:[];
-    state.certList.candidates=Array.isArray(cands)?cands:[];
+    state.certList.rows=certBest(rows);
+    state.certList.candidates=certBest(cands);
   }catch(e){
     if(state.certList&&state.certList.token===token)state.certList.error=e.message||"Gagal memuat sertifikat";
   }finally{
@@ -945,8 +955,8 @@ async function issueCertificateFromList(sessionId){
     });
     if(!cert||typeof cert.verify_code!=="string"||typeof cert.certificate_no!=="string")throw new Error("Respons sertifikat tidak lengkap.");
     state.certLookup=cert;
-    st.rows=[cert,...(st.rows||[])];
-    st.candidates=(st.candidates||[]).filter(c=>(c.session_id||null)!==(sessionId||null));
+    st.rows=certBest([cert,...(st.rows||[])]);
+    st.candidates=certBest((st.candidates||[]).filter(c=>(c.session_id||null)!==(sessionId||null)));
     st.loading=false;st.identity={fullName,employeeNumber,bidang};
     go("#/certificate/"+encodeURIComponent(cert.verify_code));
   }catch(e){

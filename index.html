@@ -543,7 +543,7 @@ body:not(.locked) .lock-screen{display:none}
 .cert-meta span{color:#647084}
 .cert-meta strong{font-size:20px;font-family:Georgia,serif;color:#0b2a5b}
 .cert-meta.score strong{font-size:24px}
-.cert-bottom{display:flex;align-items:flex-start;justify-content:center;gap:clamp(90px,16%,230px);margin-top:10px;position:relative;z-index:2}
+.cert-bottom{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-top:10px;padding:0 4%;position:relative;z-index:2}
 .cert-seal{width:130px;height:130px;border-radius:50%;border:2px solid #c8a24a;display:grid;place-items:center;text-align:center;color:#0b2a5b;background:radial-gradient(circle,#fff9e7,#fdf4dc);box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 6px #d9c48b;font-size:7.5px;letter-spacing:1px;line-height:1.5;font-weight:700;flex:0 0 auto}
 .cert-seal span{display:block;font-family:Georgia,serif;font-size:16px;margin:1px 0}
 .cert-qr{text-align:center;font-size:11px;color:#647084;line-height:1.5;max-width:260px}
@@ -604,6 +604,7 @@ body:not(.locked) .lock-screen{display:none}
   .toast,.lock-screen{display:none!important}
   .certificate-sheet{width:297mm!important;height:210mm!important;max-width:none!important;margin:0!important;aspect-ratio:auto!important;border:2.5mm solid #0b2a5b!important;padding:8mm 10mm 6mm!important;box-shadow:none!important;break-inside:avoid!important;page-break-inside:avoid!important;justify-content:space-between!important}
   .certificate-sheet:before{inset:1.8mm!important;border-width:.5mm!important}
+  .cert-bottom{padding:0 2.5%!important}
   .cert-brand img{width:30mm!important;height:auto!important}
   .cert-hero h1{font-size:56px!important}
   .cert-hero h2{font-size:22px!important}
@@ -699,7 +700,7 @@ body:not(.locked) .lock-screen{display:none}
   </form>
 </div>
 <div id="toast" class="toast"></div>
-<script>window.KNOWLEDGE_DATA={"meta": {"title": "Jasa Marga Knowledge Hub", "subtitle": "Corporate Learning Knowledge Platform", "version": "1.0.0", "builtAt": "2026-12-09T09:32:31.954007", "description": "Knowledge hub dari 24 catatan sesi Kejasamargaan Day 1–Day 5.", "sourceCount": 24, "supabase": {"url": "https://dqeldbwpvbujrpqnecws.supabase.co", "key": "sb_publishable_J6aSq9sZY0QHA70VVY9IgA_ZKMmENgi"}, "orgImages": [{"sid": "d1-4", "tkey": "Sharing Session Ricky Ricardo", "block": {"type": "image", "src": "assets/org/org_cpp.png", "label": "Struktur Organisasi — Corporate Planning & Portfolio Management Group (CPP)", "caption": "Sumber: Paparan Kejasamargaan MT Jetroadster 2026 (CPP)"}}, {"sid": "d2-1", "tkey": "Fungsi dan lingkup tugas", "block": {"type": "image", "src": "assets/org/org_cbp.png", "label": "Struktur Organisasi — Concession Business Planning Group (CBP)", "caption": "Sumber: Paparan Kejasamargaan MT Jetroadster 2026 (CBP)"}}, {"sid": "d2-3", "tkey": "Fokus dan lingkup bisnis", "block": {"type": "image", "src": "assets/org/org_tpd.png", "label": "Struktur Organisasi — Toll Project Development Group (TPD)", "caption": "Sumber: Paparan Kejasamargaan MT Jetroadster 2026 (TPD)"}}]}, "categories": [], "sessions": [], "paths": [], "glossary": [], "cheatsheets": [], "sources": []};</script>
+<script>window.KNOWLEDGE_DATA={"meta": {"title": "Jasa Marga Knowledge Hub", "subtitle": "Corporate Learning Knowledge Platform", "version": "1.0.0", "builtAt": "2026-12-09T09:36:55.765777", "description": "Knowledge hub dari 24 catatan sesi Kejasamargaan Day 1–Day 5.", "sourceCount": 24, "supabase": {"url": "https://dqeldbwpvbujrpqnecws.supabase.co", "key": "sb_publishable_J6aSq9sZY0QHA70VVY9IgA_ZKMmENgi"}, "orgImages": [{"sid": "d1-4", "tkey": "Sharing Session Ricky Ricardo", "block": {"type": "image", "src": "assets/org/org_cpp.png", "label": "Struktur Organisasi — Corporate Planning & Portfolio Management Group (CPP)", "caption": "Sumber: Paparan Kejasamargaan MT Jetroadster 2026 (CPP)"}}, {"sid": "d2-1", "tkey": "Fungsi dan lingkup tugas", "block": {"type": "image", "src": "assets/org/org_cbp.png", "label": "Struktur Organisasi — Concession Business Planning Group (CBP)", "caption": "Sumber: Paparan Kejasamargaan MT Jetroadster 2026 (CBP)"}}, {"sid": "d2-3", "tkey": "Fokus dan lingkup bisnis", "block": {"type": "image", "src": "assets/org/org_tpd.png", "label": "Struktur Organisasi — Toll Project Development Group (TPD)", "caption": "Sumber: Paparan Kejasamargaan MT Jetroadster 2026 (TPD)"}}]}, "categories": [], "sessions": [], "paths": [], "glossary": [], "cheatsheets": [], "sources": []};</script>
 <script src="assets/qrcode.js"></script>
 <script>(function(){
 "use strict";
@@ -1596,8 +1597,18 @@ function viewVerify(code){
   if(!d||!d.valid)return `<div class="breadcrumb">Knowledge Hub / Verifikasi</div><div class="verify-wrap"><div class="verify-card invalid"><div class="verify-icon">✕</div><h1>${d&&d.status==="revoked"?"Sertifikat dicabut":"Tidak valid"}</h1><p>Kode <code>${esc(c)}</code> tidak ditemukan atau sudah tidak berlaku.</p><a class="btn" href="#/verify">Coba kode lain</a></div></div>`;
   return `<div class="breadcrumb">Knowledge Hub / Verifikasi</div><div class="verify-wrap"><div class="verify-card valid"><div class="verify-icon">✓</div><div class="eyebrow">Sertifikat terverifikasi</div><h1>Valid</h1><p>Sertifikat ini tercatat di Jasa Marga Knowledge Hub.</p><div class="verify-details"><div><span>Nama</span><b>${esc(d.participant_name)}</b></div><div><span>NK</span><b>${esc(d.employee_number_masked||"****")}</b></div><div><span>Bidang</span><b>${esc(d.bidang||"-")}</b></div><div><span>Ujian</span><b>${esc(d.exam_name)}</b></div><div><span>Nilai</span><b>${esc(d.score_percent)} / 100 · ${esc(d.predicate)}</b></div><div><span>Terbit</span><b>${esc(fmtDate(d.issued_at))}</b></div><div class="wide"><span>Nomor</span><b>${esc(d.certificate_no)}</b></div></div><a class="btn primary" href="#/certificate/${encodeURIComponent(c)}">Lihat sertifikat</a></div></div>`;
 }
+function certBest(rows){
+  const map=new Map();
+  (Array.isArray(rows)?rows:[]).forEach(r=>{
+    const key=String(r.exam_name||r.session_id||r.certificate_no||"").trim().toLowerCase();
+    const old=map.get(key);
+    if(!old||Number(r.score_percent||0)>Number(old.score_percent||0))map.set(key,r);
+  });
+  return [...map.values()];
+}
 function viewCertificates(){
-  const st=state.certList,rows=st&&st.rows,cands=st&&st.candidates;
+  const st=state.certList;
+  const rows=certBest(st&&st.rows),cands=certBest(st&&st.candidates);
   const ident=(st&&st.identity&&st.identity.fullName)?st.identity:getStore("jmhub.cert.identity",{});
   return `<div class="breadcrumb">Knowledge Hub / Sertifikat</div><h1>Sertifikat</h1>
   <section class="card quiz-start cert-lookup"><p>Masukkan nomor JET dan password riwayat. Sertifikat hanya diterbitkan untuk <b>mode Ujian</b> dengan nilai minimal <b>75</b>.</p>
@@ -1624,8 +1635,8 @@ async function loadCertificates(jetNumber,password,identity){
       quizRpc("get_quiz_certificate_candidates",{p_jet_number:jetNumber,p_password:password}),
     ]);
     if(!state.certList||state.certList.token!==token)return;
-    state.certList.rows=Array.isArray(rows)?rows:[];
-    state.certList.candidates=Array.isArray(cands)?cands:[];
+    state.certList.rows=certBest(rows);
+    state.certList.candidates=certBest(cands);
   }catch(e){
     if(state.certList&&state.certList.token===token)state.certList.error=e.message||"Gagal memuat sertifikat";
   }finally{
@@ -1648,8 +1659,8 @@ async function issueCertificateFromList(sessionId){
     });
     if(!cert||typeof cert.verify_code!=="string"||typeof cert.certificate_no!=="string")throw new Error("Respons sertifikat tidak lengkap.");
     state.certLookup=cert;
-    st.rows=[cert,...(st.rows||[])];
-    st.candidates=(st.candidates||[]).filter(c=>(c.session_id||null)!==(sessionId||null));
+    st.rows=certBest([cert,...(st.rows||[])]);
+    st.candidates=certBest((st.candidates||[]).filter(c=>(c.session_id||null)!==(sessionId||null)));
     st.loading=false;st.identity={fullName,employeeNumber,bidang};
     go("#/certificate/"+encodeURIComponent(cert.verify_code));
   }catch(e){
