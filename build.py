@@ -400,6 +400,7 @@ DAY1 = [
  dict(meta=dict(
    id="d1-1", day=1, number=1, title="Sesi 1 Day 1 - STO Group (Pak Yusuf)",
    speaker="Pak Yusuf", role="Strategic Transformation Office (STO)", date=None, category="Strategi & Transformasi",
+   overview="STO Group memimpin, merencanakan, dan mengimplementasikan transformasi Jasa Marga di bawah Direktur Utama. Sesi ini membahas core value MOVE, standarisasi proses bisnis, dan tiga arah bisnis perusahaan.",
    objectives=["Memahami peran STO di bawah Direktur Utama.",
                "Mengenali core value MOVE dan standarisasi proses bisnis.",
                "Memahami arah bisnis konsesi, pendukung, dan prospektif."],
@@ -408,46 +409,49 @@ DAY1 = [
               "Standarisasi proses bisnis memakai daftar induk proses, BPMN, RCM, dan RASCI.",
               "Infrastruktur bergeser ke infraculture: layanan dan pengalaman jadi bagian nilai."],
    related=["d1-2","d1-4","d2-1"]),
-   headings=["Penjelasan oleh STO Group (Pak Yusuf)","Core Value JM (MOVE)","Standarisasi Proses Bisnis","Bisnis Konsesi"],
+   headings=["Penjelasan oleh STO Group (Pak Yusuf)","Core Value JM (MOVE)","Standarisasi Proses Bisnis","Tiga arah bisnis Jasa Marga"],
    start="Penjelasan oleh STO Group (Pak Yusuf)", end="Sharing Session Dirut (Pak Rivan)"),
  dict(meta=dict(
    id="d1-2", day=1, number=2, title="Sesi 2 Day 1 - Sharing Session Dirut (Pak Rivan)",
    speaker="Pak Rivan", role="Direktur Utama", date=None, category="Strategi & Transformasi",
+   overview="Direktur Utama memaparkan skala layanan Jasa Marga (hak konsesi 36 ruas dan 3,6 juta kendaraan per hari), tantangan perilaku pengguna jalan tol, dan arah transformasi menuju tol cerdas.",
    objectives=["Memahami portofolio dan tantangan utama JM.",
                "Mengenali empat lensa, ekosistem tol cerdas, dan visi ke depan.",
                "Memahami peran JMTC, TROOPS, dan empat janji layanan."],
-   takeaways=["36 ruas / 1.736 km hak konsesi; 13 mature; 3,6 juta kendaraan per hari.",
-             "Tantangan utama: mengelola asimetri perilaku pengguna jalan tol.",
-             "Visi: customer centric, data driven, connected ecosystem.",
-             "Perubahan paradigma: awareness → kapabilitas → implementasi; dari monitoring ke predicting."],
+   takeaways=["Hak konsesi mencakup 36 ruas (1.736 km); 13 sudah mature. Jalan tol dilalui 3,6 juta kendaraan per hari.",
+             "Tantangan utama JM adalah mengelola asimetri perilaku pengguna jalan tol.",
+             "Visi ke depan: customer centric, data driven, dan connected ecosystem.",
+             "Perubahan paradigma berjalan dari awareness ke kapabilitas lalu implementasi, dan dari monitoring ke predicting."],
    related=["d1-1","d1-4","d3-2"]),
    headings=["Sharing Session Dirut (Pak Rivan)","Empat lensa","Smart Toll Road Ecosystem Concept","Visi JM ke depan","Transformasi melalui shifting paradigm","JMTC","TROOPS","Yang harus dijaga"],
-   start="Sharing Session Dirut (Pak Rivan)", end="Sharing session dari Pengelolaan Sustainability"),
+   start="Sharing Session Dirut (Pak Rivan)", end="Peran CCO"),
  dict(meta=dict(
    id="d1-3", day=1, number=3, title="Sesi 3 Day 1 - Sustainability, Communication & Corporate Affairs (CCO)",
    speaker="CCO", role="Corporate Communication & Sustainability", date=None, category="Strategi & Transformasi",
+   overview="CCO memaparkan empat fungsinya: ESG dan TJSL, corporate branding, corporate communication, serta corporate affairs dan protocol. Dibahas juga alur media relation dan mitigasi gesekan akibat pembukaan lahan jalan tol.",
    objectives=["Memahami peran ESG/TJSL, corporate branding, corporate communication, dan corporate affairs.",
                "Mengenali alur media relation.",
                "Memahami mitigasi gesekan sosial akibat pembukaan lahan."],
-   takeaways=["Empat fungsi CCO: ESG/TJSL, corporate branding, corporate communication, corporate affairs & protocol.",
-             "Branding menjawab positioning dan diferensiasi; communication mengendalikan narasi dan kepercayaan.",
-             "Media relation berjalan: planning → execution → amplifying → monitoring & evaluation.",
-             "Mitigasi gesekan sosial penting dalam pembukaan lahan jalan tol."],
+   takeaways=["CCO punya empat fungsi: ESG/TJSL, corporate branding, corporate communication, serta corporate affairs & protocol.",
+             "Branding mengurus positioning dan diferensiasi; communication mengendalikan narasi dan menjaga kepercayaan.",
+             "Alur media relation: planning → execution → amplifying → monitoring & evaluation.",
+             "Gesekan sosial akibat pembukaan lahan jalan tol perlu dimitigasi."],
    related=["d1-1","d4-4","d1-4"]),
-   headings=["Sharing session dari Pengelolaan Sustainability, Communication, Continuity Development (CCO)","Corporate Branding","Corporate Communication","Media Relation"],
-   start="Sharing session dari Pengelolaan Sustainability", end="Sharing Session Ricky Ricardo"),
+   headings=["Peran CCO: Sustainability, Communication, Continuity Development","Corporate Branding","Corporate Communication","Media Relation"],
+   start="Peran CCO", end="Sharing Session Ricky Ricardo"),
  dict(meta=dict(
    id="d1-4", day=1, number=4, title="Sesi 4 Day 1 - Corporate Planning (CPP) (Ricky Ricardo)",
    speaker="Ricky Ricardo", role="Group Head Corporate Planning", date=None, category="Strategi & Transformasi",
+   overview="Corporate Planning memaparkan bisnis, portofolio, dan arah masa depan Jasa Marga: sebaran jaringan, struktur portofolio, RJPP, roadmap tiga fase, dan tugas CPP.",
    objectives=["Memahami bisnis, portofolio, dan arah strategis JM.",
                "Mengenali struktur portofolio dan RJPP.",
                "Memahami roadmap dan peran Corporate Planning."],
-   takeaways=["Jaringan JM tersebar dari Medan, Balikpapan, Manado, sampai Bali; ±1.736 km hak konsesi.",
+   takeaways=["Jaringan JM membentang dari Medan, Balikpapan, Manado, sampai Bali, dengan hak konsesi ±1.736 km.",
              "Lima ruas belum selesai: Jogja–Solo, Jogja–Bawen, Japek II Selatan, Prosiwangi, Patimban.",
-             "Roadmap: perkuat portofolio (2026–2030), perluas layanan/pasar, lalu Infrastructure as a Service global.",
-             "CPP menjaga strategi tetap terhubung dengan eksekusi lewat planning, portfolio, dan performance review."],
+             "Roadmap tiga fase: memperkuat portofolio (2026–2030), memperluas layanan dan pasar, lalu Infrastructure as a Service global.",
+             "CPP menjaga strategi tetap terhubung dengan eksekusi lewat planning, portfolio management, dan performance review."],
    related=["d1-1","d1-2","d2-1","d2-5"]),
-   headings=["Sharing Session Ricky Ricardo (Group Head Corporate Planning) CPP","Bisnis konsesi","RJPP = Rencana jangka panjang perusahaan","Roadmap JM","Tugas CPP","Greenfield = Bangun tol dari 0","Pahami konteks"],
+   headings=["Sharing Session Ricky Ricardo (Group Head Corporate Planning) CPP","Struktur portofolio","RJPP dan visi perusahaan","Roadmap JM","Tugas CPP","Greenfield dan brownfield","Tiga pesan"],
    start="Sharing Session Ricky Ricardo", end=None),
 ]
 
@@ -902,8 +906,10 @@ def finalize_session(meta, topics, intro, fn, path, meta_lines):
                 blocks.insert(0,{"type":"image","src":img["src"],"label":img["label"],"caption":img["caption"]})
         clean_topics.append({"id":f'{meta["id"]}-t{i+1}',"title":t["title"],
                              "content":content,"blocks":blocks,"children":ch})
-    overview=""
-    if intro:
+    overview=meta.get("overview","")
+    if overview:
+        pass
+    elif intro:
         overview=join_blocks(intro)
     elif clean_topics:
         overview=join_blocks(clean_topics[0]["content"].split("\n\n")[:2])

@@ -66,6 +66,7 @@
    "role": "Strategic Transformation Office (STO)",
    "date": null,
    "category": "Strategi & Transformasi",
+   "overview": "STO Group memimpin, merencanakan, dan mengimplementasikan transformasi Jasa Marga di bawah Direktur Utama. Sesi ini membahas core value MOVE, standarisasi proses bisnis, dan tiga arah bisnis perusahaan.",
    "objectives": [
     "Memahami peran STO di bawah Direktur Utama.",
     "Mengenali core value MOVE dan standarisasi proses bisnis.",
@@ -84,15 +85,10 @@
    ],
    "sourceFile": "Day 1 - Kejasamargaan.txt",
    "sourceLabel": "Day 1 - Kejasamargaan",
-   "overview": "- Tugasnya memimpin, merencanakan, dan implementasi transformasi di JM\n- Sama seperti di atas, evaluasi proses bisnis perusahaan di level strategis\n- Sama seperti di atas, pada budaya perusahaan",
    "overviewBlocks": [
     {
-     "type": "ul",
-     "items": [
-      "Tugasnya memimpin, merencanakan, dan implementasi transformasi di JM",
-      "Sama seperti di atas, evaluasi proses bisnis perusahaan di level strategis",
-      "Sama seperti di atas, pada budaya perusahaan"
-     ]
+     "type": "p",
+     "text": "STO Group memimpin, merencanakan, dan mengimplementasikan transformasi Jasa Marga di bawah Direktur Utama. Sesi ini membahas core value MOVE, standarisasi proses bisnis, dan tiga arah bisnis perusahaan."
     }
    ],
    "metaLines": [
@@ -102,7 +98,7 @@
     {
      "id": "d1-1-t1",
      "title": "Penjelasan oleh STO Group (Pak Yusuf)",
-     "content": "- Tugasnya memimpin, merencanakan, dan implementasi transformasi di JM\n- Sama seperti di atas, evaluasi proses bisnis perusahaan di level strategis\n- Sama seperti di atas, pada budaya perusahaan",
+     "content": "STO Group memimpin transformasi Jasa Marga di bawah Direktur Utama. Tugasnya mencakup tiga hal.\n\n- Memimpin, merencanakan, dan mengimplementasikan transformasi di JM.\n- Hal yang sama untuk evaluasi proses bisnis perusahaan di level strategis.\n- Hal yang sama pada budaya perusahaan.",
      "blocks": [
       {
        "type": "org",
@@ -147,11 +143,15 @@
        ]
       },
       {
+       "type": "p",
+       "text": "STO Group memimpin transformasi Jasa Marga di bawah Direktur Utama. Tugasnya mencakup tiga hal."
+      },
+      {
        "type": "ul",
        "items": [
-        "Tugasnya memimpin, merencanakan, dan implementasi transformasi di JM",
-        "Sama seperti di atas, evaluasi proses bisnis perusahaan di level strategis",
-        "Sama seperti di atas, pada budaya perusahaan"
+        "Memimpin, merencanakan, dan mengimplementasikan transformasi di JM.",
+        "Hal yang sama untuk evaluasi proses bisnis perusahaan di level strategis.",
+        "Hal yang sama pada budaya perusahaan."
        ]
       }
      ],
@@ -160,130 +160,45 @@
     {
      "id": "d1-1-t2",
      "title": "Core Value JM (MOVE)",
-     "content": "Modern: Terbuka terhadap perubahan zaman\n\nDo:\n\n- Inovatif\n- Gercep\n- Terus Belajar\n\nDon't\n\n- Lamban\n- Enggan Berubah\n- Malas\n\nOptimis\n\nSikap positif dalam memandang tantangan dan perubahan\n\nDo:\n\n- Antusias\n- Tangguh\n- Percaya Diri\n\nDon't\n\n- Pesimis\n- Skeptis\n- Mudah Menyerah\n\nValuable\n\nKemampuan untuk menciptakan nilai yang berkemajuan\n\nDo\n\n- Bermanfaat\n- Kontributif\n- Solutif\n\nDon't\n\n- Pasif\n- Egois\n- Sia-sia\n\nExcellence\n\nKomitmen terhadap standar tertinggi\n\nDo\n\n- Standar tinggi\n- Peduli\n- Cermat\n\nDon't\n\n- Ceroboh\n- Asal-asalan\n- Apatis",
+     "content": "MOVE adalah empat nilai inti Jasa Marga: Modern, Optimis, Valuable, dan Excellence. Tiap nilai punya perilaku yang dianjurkan (Do) dan yang dihindari (Don't).\n\nNilai       Arti                                                  Do                                   Don't\nModern      Terbuka terhadap perubahan zaman                      Inovatif, gercep, terus belajar      Lamban, enggan berubah, malas\nOptimis     Sikap positif dalam memandang tantangan dan perubahan  Antusias, tangguh, percaya diri      Pesimis, skeptis, mudah menyerah\nValuable    Kemampuan menciptakan nilai yang berkemajuan          Bermanfaat, kontributif, solutif     Pasif, egois, sia-sia\nExcellence  Komitmen terhadap standar tertinggi                   Standar tinggi, peduli, cermat       Ceroboh, asal-asalan, apatis",
      "blocks": [
       {
        "type": "p",
-       "text": "Modern: Terbuka terhadap perubahan zaman"
+       "text": "MOVE adalah empat nilai inti Jasa Marga: Modern, Optimis, Valuable, dan Excellence. Tiap nilai punya perilaku yang dianjurkan (Do) dan yang dihindari (Don't)."
       },
       {
-       "type": "p",
-       "text": "Do:"
-      },
-      {
-       "type": "ul",
-       "items": [
-        "Inovatif",
-        "Gercep",
-        "Terus Belajar"
-       ]
-      },
-      {
-       "type": "p",
-       "text": "Don't"
-      },
-      {
-       "type": "ul",
-       "items": [
-        "Lamban",
-        "Enggan Berubah",
-        "Malas"
-       ]
-      },
-      {
-       "type": "p",
-       "text": "Optimis"
-      },
-      {
-       "type": "p",
-       "text": "Sikap positif dalam memandang tantangan dan perubahan"
-      },
-      {
-       "type": "p",
-       "text": "Do:"
-      },
-      {
-       "type": "ul",
-       "items": [
-        "Antusias",
-        "Tangguh",
-        "Percaya Diri"
-       ]
-      },
-      {
-       "type": "p",
-       "text": "Don't"
-      },
-      {
-       "type": "ul",
-       "items": [
-        "Pesimis",
-        "Skeptis",
-        "Mudah Menyerah"
-       ]
-      },
-      {
-       "type": "p",
-       "text": "Valuable"
-      },
-      {
-       "type": "p",
-       "text": "Kemampuan untuk menciptakan nilai yang berkemajuan"
-      },
-      {
-       "type": "p",
-       "text": "Do"
-      },
-      {
-       "type": "ul",
-       "items": [
-        "Bermanfaat",
-        "Kontributif",
-        "Solutif"
-       ]
-      },
-      {
-       "type": "p",
-       "text": "Don't"
-      },
-      {
-       "type": "ul",
-       "items": [
-        "Pasif",
-        "Egois",
-        "Sia-sia"
-       ]
-      },
-      {
-       "type": "p",
-       "text": "Excellence"
-      },
-      {
-       "type": "p",
-       "text": "Komitmen terhadap standar tertinggi"
-      },
-      {
-       "type": "p",
-       "text": "Do"
-      },
-      {
-       "type": "ul",
-       "items": [
-        "Standar tinggi",
-        "Peduli",
-        "Cermat"
-       ]
-      },
-      {
-       "type": "p",
-       "text": "Don't"
-      },
-      {
-       "type": "ul",
-       "items": [
-        "Ceroboh",
-        "Asal-asalan",
-        "Apatis"
+       "type": "table",
+       "headers": [
+        "Nilai",
+        "Arti",
+        "Do",
+        "Don't"
+       ],
+       "rows": [
+        [
+         "Modern",
+         "Terbuka terhadap perubahan zaman",
+         "Inovatif, gercep, terus belajar",
+         "Lamban, enggan berubah, malas"
+        ],
+        [
+         "Optimis",
+         "Sikap positif dalam memandang tantangan dan perubahan",
+         "Antusias, tangguh, percaya diri",
+         "Pesimis, skeptis, mudah menyerah"
+        ],
+        [
+         "Valuable",
+         "Kemampuan menciptakan nilai yang berkemajuan",
+         "Bermanfaat, kontributif, solutif",
+         "Pasif, egois, sia-sia"
+        ],
+        [
+         "Excellence",
+         "Komitmen terhadap standar tertinggi",
+         "Standar tinggi, peduli, cermat",
+         "Ceroboh, asal-asalan, apatis"
+        ]
        ]
       }
      ],
@@ -292,40 +207,53 @@
     {
      "id": "d1-1-t3",
      "title": "Standarisasi Proses Bisnis",
-     "content": "- Daftar Induk proses bisnis (Level 0 - level 3)\n- Flowchart (BPMN) (Level 4)\n- Risk control matrix (RCM)\n- RASCI Matrix\n\nInfrastruktur diubah menjadi Infraculture oleh Pak Rivan dengan niat bahwa lebih dari infrastruktur saja, misalnya melayani sepenuh hati",
+     "content": "Standarisasi proses bisnis memakai empat perangkat.\n\n- Daftar induk proses bisnis (level 0 sampai level 3).\n- Flowchart BPMN (level 4).\n- Risk control matrix (RCM).\n- RASCI matrix.\n\nPak Rivan mengubah istilah infrastruktur menjadi Infraculture. Maksudnya, Jasa Marga memberi lebih dari sekadar infrastruktur, misalnya melayani sepenuh hati.",
      "blocks": [
+      {
+       "type": "p",
+       "text": "Standarisasi proses bisnis memakai empat perangkat."
+      },
       {
        "type": "ul",
        "items": [
-        "Daftar Induk proses bisnis (Level 0 - level 3)",
-        "Flowchart (BPMN) (Level 4)",
-        "Risk control matrix (RCM)",
-        "RASCI Matrix"
+        "Daftar induk proses bisnis (level 0 sampai level 3).",
+        "Flowchart BPMN (level 4).",
+        "Risk control matrix (RCM).",
+        "RASCI matrix."
        ]
       },
       {
        "type": "p",
-       "text": "Infrastruktur diubah menjadi Infraculture oleh Pak Rivan dengan niat bahwa lebih dari infrastruktur saja, misalnya melayani sepenuh hati"
+       "text": "Pak Rivan mengubah istilah infrastruktur menjadi Infraculture. Maksudnya, Jasa Marga memberi lebih dari sekadar infrastruktur, misalnya melayani sepenuh hati."
       }
      ],
      "children": []
     },
     {
      "id": "d1-1-t4",
-     "title": "Bisnis Konsesi",
-     "content": ": Optimalisasi kinerja portofolio konsesi jalan tol\n\nBisnis Pendukung jalan tol: Ekspansi pasar melalui pemanfaatan unique selling point dari service provider\n\nBisnis Prospektif: Meningkatkan utilisasi aset non tol untuk peningkatan pendapatan non tol",
+     "title": "Tiga arah bisnis Jasa Marga",
+     "content": "Jenis bisnis                  Arah\nBisnis Konsesi                Optimalisasi kinerja portofolio konsesi jalan tol\nBisnis Pendukung jalan tol    Ekspansi pasar dengan memanfaatkan unique selling point dari service provider\nBisnis Prospektif             Meningkatkan utilisasi aset non-tol untuk menaikkan pendapatan non-tol",
      "blocks": [
       {
-       "type": "p",
-       "text": ": Optimalisasi kinerja portofolio konsesi jalan tol"
-      },
-      {
-       "type": "p",
-       "text": "Bisnis Pendukung jalan tol: Ekspansi pasar melalui pemanfaatan unique selling point dari service provider"
-      },
-      {
-       "type": "p",
-       "text": "Bisnis Prospektif: Meningkatkan utilisasi aset non tol untuk peningkatan pendapatan non tol"
+       "type": "table",
+       "headers": [
+        "Jenis bisnis",
+        "Arah"
+       ],
+       "rows": [
+        [
+         "Bisnis Konsesi",
+         "Optimalisasi kinerja portofolio konsesi jalan tol"
+        ],
+        [
+         "Bisnis Pendukung jalan tol",
+         "Ekspansi pasar dengan memanfaatkan unique selling point dari service provider"
+        ],
+        [
+         "Bisnis Prospektif",
+         "Meningkatkan utilisasi aset non-tol untuk menaikkan pendapatan non-tol"
+        ]
+       ]
       }
      ],
      "children": []
@@ -548,7 +476,7 @@
      ]
     }
    ],
-   "updatedAt": "2026-12-01T21:18:43.191551"
+   "updatedAt": "2026-12-09T00:00:00"
   },
   {
    "id": "d1-2",
@@ -559,16 +487,17 @@
    "role": "Direktur Utama",
    "date": null,
    "category": "Strategi & Transformasi",
+   "overview": "Direktur Utama memaparkan skala layanan Jasa Marga (hak konsesi 36 ruas dan 3,6 juta kendaraan per hari), tantangan perilaku pengguna jalan tol, dan arah transformasi menuju tol cerdas.",
    "objectives": [
     "Memahami portofolio dan tantangan utama JM.",
     "Mengenali empat lensa, ekosistem tol cerdas, dan visi ke depan.",
     "Memahami peran JMTC, TROOPS, dan empat janji layanan."
    ],
    "takeaways": [
-    "36 ruas / 1.736 km hak konsesi; 13 mature; 3,6 juta kendaraan per hari.",
-    "Tantangan utama: mengelola asimetri perilaku pengguna jalan tol.",
-    "Visi: customer centric, data driven, connected ecosystem.",
-    "Perubahan paradigma: awareness → kapabilitas → implementasi; dari monitoring ke predicting."
+    "Hak konsesi mencakup 36 ruas (1.736 km); 13 sudah mature. Jalan tol dilalui 3,6 juta kendaraan per hari.",
+    "Tantangan utama JM adalah mengelola asimetri perilaku pengguna jalan tol.",
+    "Visi ke depan: customer centric, data driven, dan connected ecosystem.",
+    "Perubahan paradigma berjalan dari awareness ke kapabilitas lalu implementasi, dan dari monitoring ke predicting."
    ],
    "related": [
     "d1-1",
@@ -577,15 +506,10 @@
    ],
    "sourceFile": "Day 1 - Kejasamargaan.txt",
    "sourceLabel": "Day 1 - Kejasamargaan",
-   "overview": "Tanggal IPO JM 12 Nov 2007\n\n36 ruas jalan tol (1736 KM) hak konsesi",
    "overviewBlocks": [
     {
      "type": "p",
-     "text": "Tanggal IPO JM 12 Nov 2007"
-    },
-    {
-     "type": "p",
-     "text": "36 ruas jalan tol (1736 KM) hak konsesi"
+     "text": "Direktur Utama memaparkan skala layanan Jasa Marga (hak konsesi 36 ruas dan 3,6 juta kendaraan per hari), tantangan perilaku pengguna jalan tol, dan arah transformasi menuju tol cerdas."
     }
    ],
    "metaLines": [
@@ -595,55 +519,40 @@
     {
      "id": "d1-2-t1",
      "title": "Sharing Session Dirut (Pak Rivan)",
-     "content": "Tanggal IPO JM 12 Nov 2007\n\n36 ruas jalan tol (1736 KM) hak konsesi\n\nKenaikan harga tol:\n\n- Inflasi\n- SPM (Standar Pelayanan Minimum)\n- Ada konsesi yang panjang, dilihat dari willing to pay di suatu daerah, dan tidak dibebankan semua saat tol baru dibuat\n\n36 ruas, 13 mature, sisanya belum mature\n\n3,6 jt kendaraan / hari (kepercayaan yang harus dijaga)\n\n1,3 m kendaraan per tahun yang lewat\n\nEkosistem, pelayanan harus tetap dijaga\n\n3,6 juta data\n\n3,6 juta peluang nilai yang bisa digunakan / dimanfaatkan\n\nTantangan utama JM = Mengelola asimetri perilaku pengguna jalan tol",
+     "content": "Jasa Marga melaksanakan IPO pada 12 Nov 2007. Perusahaan memegang hak konsesi atas 36 ruas jalan tol sepanjang 1736 km. Dari 36 ruas itu, 13 sudah mature dan sisanya belum.\n\nKenaikan tarif tol mempertimbangkan:\n\n- Inflasi.\n- Pemenuhan SPM (Standar Pelayanan Minimum).\n- Panjang masa konsesi: pada konsesi yang panjang, tarif melihat willingness to pay di daerah tersebut dan tidak dibebankan seluruhnya saat tol baru dibuat.\n\nSkala layanan:\n\n- 3,6 juta kendaraan per hari. Ini kepercayaan yang harus dijaga.\n- 1,3 m kendaraan melintas per tahun (satuan sesuai catatan, perlu konfirmasi).\n- 3,6 juta data.\n- 3,6 juta peluang nilai yang bisa dimanfaatkan.\n\nEkosistem dan pelayanan harus tetap dijaga. Tantangan utama JM adalah mengelola asimetri perilaku pengguna jalan tol.",
      "blocks": [
       {
        "type": "p",
-       "text": "Tanggal IPO JM 12 Nov 2007"
+       "text": "Jasa Marga melaksanakan IPO pada 12 Nov 2007. Perusahaan memegang hak konsesi atas 36 ruas jalan tol sepanjang 1736 km. Dari 36 ruas itu, 13 sudah mature dan sisanya belum."
       },
       {
        "type": "p",
-       "text": "36 ruas jalan tol (1736 KM) hak konsesi"
-      },
-      {
-       "type": "p",
-       "text": "Kenaikan harga tol:"
+       "text": "Kenaikan tarif tol mempertimbangkan:"
       },
       {
        "type": "ul",
        "items": [
-        "Inflasi",
-        "SPM (Standar Pelayanan Minimum)",
-        "Ada konsesi yang panjang, dilihat dari willing to pay di suatu daerah, dan tidak dibebankan semua saat tol baru dibuat"
+        "Inflasi.",
+        "Pemenuhan SPM (Standar Pelayanan Minimum).",
+        "Panjang masa konsesi: pada konsesi yang panjang, tarif melihat willingness to pay di daerah tersebut dan tidak dibebankan seluruhnya saat tol baru dibuat."
        ]
       },
       {
        "type": "p",
-       "text": "36 ruas, 13 mature, sisanya belum mature"
+       "text": "Skala layanan:"
+      },
+      {
+       "type": "ul",
+       "items": [
+        "3,6 juta kendaraan per hari. Ini kepercayaan yang harus dijaga.",
+        "1,3 m kendaraan melintas per tahun (satuan sesuai catatan, perlu konfirmasi).",
+        "3,6 juta data.",
+        "3,6 juta peluang nilai yang bisa dimanfaatkan."
+       ]
       },
       {
        "type": "p",
-       "text": "3,6 jt kendaraan / hari (kepercayaan yang harus dijaga)"
-      },
-      {
-       "type": "p",
-       "text": "1,3 m kendaraan per tahun yang lewat"
-      },
-      {
-       "type": "p",
-       "text": "Ekosistem, pelayanan harus tetap dijaga"
-      },
-      {
-       "type": "p",
-       "text": "3,6 juta data"
-      },
-      {
-       "type": "p",
-       "text": "3,6 juta peluang nilai yang bisa digunakan / dimanfaatkan"
-      },
-      {
-       "type": "p",
-       "text": "Tantangan utama JM = Mengelola asimetri perilaku pengguna jalan tol"
+       "text": "Ekosistem dan pelayanan harus tetap dijaga. Tantangan utama JM adalah mengelola asimetri perilaku pengguna jalan tol."
       }
      ],
      "children": []
@@ -651,8 +560,12 @@
     {
      "id": "d1-2-t2",
      "title": "Empat lensa",
-     "content": "Spasial dan konektivitas:\n\n- Ring (Ring dalam kota, JORR, Ring luar kota)\n- Spasial (Bogor, Bandung)\n\nPerilaku pengguna\n\n- Commuter\n- Logistik",
+     "content": "Catatan sesi merinci dua lensa berikut.\n\nSpasial dan konektivitas:\n\n- Ring: ring dalam kota, JORR, dan ring luar kota.\n- Spasial: Bogor dan Bandung.\n\nPerilaku pengguna:\n\n- Commuter.\n- Logistik.",
      "blocks": [
+      {
+       "type": "p",
+       "text": "Catatan sesi merinci dua lensa berikut."
+      },
       {
        "type": "p",
        "text": "Spasial dan konektivitas:"
@@ -660,19 +573,19 @@
       {
        "type": "ul",
        "items": [
-        "Ring (Ring dalam kota, JORR, Ring luar kota)",
-        "Spasial (Bogor, Bandung)"
+        "Ring: ring dalam kota, JORR, dan ring luar kota.",
+        "Spasial: Bogor dan Bandung."
        ]
       },
       {
        "type": "p",
-       "text": "Perilaku pengguna"
+       "text": "Perilaku pengguna:"
       },
       {
        "type": "ul",
        "items": [
-        "Commuter",
-        "Logistik"
+        "Commuter.",
+        "Logistik."
        ]
       }
      ],
@@ -681,17 +594,14 @@
     {
      "id": "d1-2-t3",
      "title": "Smart Toll Road Ecosystem Concept",
-     "content": "- Smart digital system\n  - Sensor, kamera, AI, Weigh In Motion, Big data, ITS, Real Time melalui Travoy\n- Green Ecosystem\n  - Kalkulasi jejak karbon realtime, EV tracking untuk SPKLU\n- Social economic multiplier\n  - Data operasional",
+     "content": "- Smart digital system: sensor, kamera, AI, Weigh In Motion, big data, ITS, dan informasi real time melalui Travoy.\n- Green Ecosystem: kalkulasi jejak karbon secara realtime dan EV tracking untuk SPKLU.\n- Social economic multiplier: pemanfaatan data operasional.",
      "blocks": [
       {
        "type": "ul",
        "items": [
-        "Smart digital system",
-        "Sensor, kamera, AI, Weigh In Motion, Big data, ITS, Real Time melalui Travoy",
-        "Green Ecosystem",
-        "Kalkulasi jejak karbon realtime, EV tracking untuk SPKLU",
-        "Social economic multiplier",
-        "Data operasional"
+        "Smart digital system: sensor, kamera, AI, Weigh In Motion, big data, ITS, dan informasi real time melalui Travoy.",
+        "Green Ecosystem: kalkulasi jejak karbon secara realtime dan EV tracking untuk SPKLU.",
+        "Social economic multiplier: pemanfaatan data operasional."
        ]
       }
      ],
@@ -700,14 +610,14 @@
     {
      "id": "d1-2-t4",
      "title": "Visi JM ke depan",
-     "content": "- Customer Centric\n- Data Driven\n- Connected Ecosystem",
+     "content": "- Customer Centric.\n- Data Driven.\n- Connected Ecosystem.",
      "blocks": [
       {
        "type": "ul",
        "items": [
-        "Customer Centric",
-        "Data Driven",
-        "Connected Ecosystem"
+        "Customer Centric.",
+        "Data Driven.",
+        "Connected Ecosystem."
        ]
       }
      ],
@@ -716,22 +626,15 @@
     {
      "id": "d1-2-t5",
      "title": "Transformasi melalui shifting paradigm",
-     "content": "Infrastructure -> infraculture\n\nPhysical, Critical Trust, Experience, Value\n\nAsset Services",
+     "content": "Paradigma bergeser dari infrastructure ke infraculture.\n\nIstilah yang muncul dalam pergeseran ini: Physical, Critical Trust, Experience, Value, dan Asset Services.",
      "blocks": [
       {
-       "type": "flow",
-       "steps": [
-        "Infrastructure",
-        "infraculture"
-       ]
+       "type": "p",
+       "text": "Paradigma bergeser dari infrastructure ke infraculture."
       },
       {
        "type": "p",
-       "text": "Physical, Critical Trust, Experience, Value"
-      },
-      {
-       "type": "p",
-       "text": "Asset Services"
+       "text": "Istilah yang muncul dalam pergeseran ini: Physical, Critical Trust, Experience, Value, dan Asset Services."
       }
      ],
      "children": []
@@ -739,63 +642,49 @@
     {
      "id": "d1-2-t6",
      "title": "JMTC",
-     "content": "3500+ CCTV\n\n341 DMS\n\n509 GPS\n\n7 WIM\n\nSemua itu lalu lintas\n\n28 Speed Cam\n\n117 ITA\n\n246 Radar\n\n114 IMS\n\nSemua itu smart CCTV\n\n- Sumber data lapangan\n- Suara pelanggan\n- Proses data dan analisis\n\nFrom monitoring to predicting what happens next\n\nTravoy merupakan produk dari Jet Roadster 2016",
+     "content": "Perangkat pemantauan lalu lintas:\n\n- Lebih dari 3500 CCTV.\n- 341 DMS.\n- 509 GPS.\n- 7 WIM.\n\nPerangkat smart CCTV:\n\n- 28 Speed Cam.\n- 117 ITA.\n- 246 Radar.\n- 114 IMS.\n\nFungsi yang didukung:\n\n- Sumber data lapangan.\n- Suara pelanggan.\n- Pemrosesan data dan analisis.\n\nArahnya bergeser dari monitoring menjadi memprediksi apa yang terjadi berikutnya (from monitoring to predicting what happens next). Travoy merupakan produk dari Jet Roadster 2016.",
      "blocks": [
       {
        "type": "p",
-       "text": "3500+ CCTV"
-      },
-      {
-       "type": "p",
-       "text": "341 DMS"
-      },
-      {
-       "type": "p",
-       "text": "509 GPS"
-      },
-      {
-       "type": "p",
-       "text": "7 WIM"
-      },
-      {
-       "type": "p",
-       "text": "Semua itu lalu lintas"
-      },
-      {
-       "type": "p",
-       "text": "28 Speed Cam"
-      },
-      {
-       "type": "p",
-       "text": "117 ITA"
-      },
-      {
-       "type": "p",
-       "text": "246 Radar"
-      },
-      {
-       "type": "p",
-       "text": "114 IMS"
-      },
-      {
-       "type": "p",
-       "text": "Semua itu smart CCTV"
+       "text": "Perangkat pemantauan lalu lintas:"
       },
       {
        "type": "ul",
        "items": [
-        "Sumber data lapangan",
-        "Suara pelanggan",
-        "Proses data dan analisis"
+        "Lebih dari 3500 CCTV.",
+        "341 DMS.",
+        "509 GPS.",
+        "7 WIM."
        ]
       },
       {
        "type": "p",
-       "text": "From monitoring to predicting what happens next"
+       "text": "Perangkat smart CCTV:"
+      },
+      {
+       "type": "ul",
+       "items": [
+        "28 Speed Cam.",
+        "117 ITA.",
+        "246 Radar.",
+        "114 IMS."
+       ]
       },
       {
        "type": "p",
-       "text": "Travoy merupakan produk dari Jet Roadster 2016"
+       "text": "Fungsi yang didukung:"
+      },
+      {
+       "type": "ul",
+       "items": [
+        "Sumber data lapangan.",
+        "Suara pelanggan.",
+        "Pemrosesan data dan analisis."
+       ]
+      },
+      {
+       "type": "p",
+       "text": "Arahnya bergeser dari monitoring menjadi memprediksi apa yang terjadi berikutnya (from monitoring to predicting what happens next). Travoy merupakan produk dari Jet Roadster 2016."
       }
      ],
      "children": []
@@ -803,11 +692,11 @@
     {
      "id": "d1-2-t7",
      "title": "TROOPS",
-     "content": "(Toll Road Real-time Operation Oversight Performance System)",
+     "content": "Kepanjangannya Toll Road Real-time Operation Oversight Performance System.",
      "blocks": [
       {
        "type": "p",
-       "text": "(Toll Road Real-time Operation Oversight Performance System)"
+       "text": "Kepanjangannya Toll Road Real-time Operation Oversight Performance System."
       }
      ],
      "children": []
@@ -815,15 +704,15 @@
     {
      "id": "d1-2-t8",
      "title": "Yang harus dijaga",
-     "content": "- Safer Journey\n- Seamless Service\n- Predictable Travel\n- Comfort Travel\n\nPlan -> Act -> Evaluate -> Improve\n\nPerubahan paradigma dimulai dari awareness, lalu ke peningkatan kapabilitas, dan implementasi",
+     "content": "- Safer Journey.\n- Seamless Service.\n- Predictable Travel.\n- Comfort Travel.\n\nPlan -> Act -> Evaluate -> Improve\n\nPerubahan paradigma dimulai dari awareness, lalu peningkatan kapabilitas, kemudian implementasi.",
      "blocks": [
       {
        "type": "ul",
        "items": [
-        "Safer Journey",
-        "Seamless Service",
-        "Predictable Travel",
-        "Comfort Travel"
+        "Safer Journey.",
+        "Seamless Service.",
+        "Predictable Travel.",
+        "Comfort Travel."
        ]
       },
       {
@@ -837,13 +726,13 @@
       },
       {
        "type": "p",
-       "text": "Perubahan paradigma dimulai dari awareness, lalu ke peningkatan kapabilitas, dan implementasi"
+       "text": "Perubahan paradigma dimulai dari awareness, lalu peningkatan kapabilitas, kemudian implementasi."
       }
      ],
      "children": []
     }
    ],
-   "updatedAt": "2026-12-01T21:18:43.191551"
+   "updatedAt": "2026-12-09T00:00:00"
   },
   {
    "id": "d1-3",
@@ -854,16 +743,17 @@
    "role": "Corporate Communication & Sustainability",
    "date": null,
    "category": "Strategi & Transformasi",
+   "overview": "CCO memaparkan empat fungsinya: ESG dan TJSL, corporate branding, corporate communication, serta corporate affairs dan protocol. Dibahas juga alur media relation dan mitigasi gesekan akibat pembukaan lahan jalan tol.",
    "objectives": [
     "Memahami peran ESG/TJSL, corporate branding, corporate communication, dan corporate affairs.",
     "Mengenali alur media relation.",
     "Memahami mitigasi gesekan sosial akibat pembukaan lahan."
    ],
    "takeaways": [
-    "Empat fungsi CCO: ESG/TJSL, corporate branding, corporate communication, corporate affairs & protocol.",
-    "Branding menjawab positioning dan diferensiasi; communication mengendalikan narasi dan kepercayaan.",
-    "Media relation berjalan: planning → execution → amplifying → monitoring & evaluation.",
-    "Mitigasi gesekan sosial penting dalam pembukaan lahan jalan tol."
+    "CCO punya empat fungsi: ESG/TJSL, corporate branding, corporate communication, serta corporate affairs & protocol.",
+    "Branding mengurus positioning dan diferensiasi; communication mengendalikan narasi dan menjaga kepercayaan.",
+    "Alur media relation: planning → execution → amplifying → monitoring & evaluation.",
+    "Gesekan sosial akibat pembukaan lahan jalan tol perlu dimitigasi."
    ],
    "related": [
     "d1-1",
@@ -872,18 +762,10 @@
    ],
    "sourceFile": "Day 1 - Kejasamargaan.txt",
    "sourceLabel": "Day 1 - Kejasamargaan",
-   "overview": "Dept 01\n\n- ESG dan TJSL\n  - Substansi dan pondasi keberlanjutan",
    "overviewBlocks": [
     {
      "type": "p",
-     "text": "Dept 01"
-    },
-    {
-     "type": "ul",
-     "items": [
-      "ESG dan TJSL",
-      "Substansi dan pondasi keberlanjutan"
-     ]
+     "text": "CCO memaparkan empat fungsinya: ESG dan TJSL, corporate branding, corporate communication, serta corporate affairs dan protocol. Dibahas juga alur media relation dan mitigasi gesekan akibat pembukaan lahan jalan tol."
     }
    ],
    "metaLines": [
@@ -892,56 +774,46 @@
    "topics": [
     {
      "id": "d1-3-t1",
-     "title": "Sharing session dari Pengelolaan Sustainability, Communication, Continuity Development (CCO)",
-     "content": "Dept 01\n\n- ESG dan TJSL\n  - Substansi dan pondasi keberlanjutan\n\nDept 02\n\n- Corporate Branding\n  - Diferensiasi dan persepsi publik\n\nDept 03\n\n- Corporate Communication\n  - Pengendali narasi dan pelindung kepercayaan\n\nDept 04\n\n- Corporate Affairs dan Protocol\n  - Pembangun dukungan dan legitimasi formal\n\nMitigasi kemungkinan gesekan akibat pembukaan lahan karena jalan tol, dan mitigasi masalah yang akan timbul",
+     "title": "Peran CCO: Sustainability, Communication, Continuity Development",
+     "content": "CCO mengelola empat fungsi yang dibagi ke empat departemen.\n\nDepartemen  Fungsi                          Peran\nDept 01     ESG dan TJSL                    Substansi dan fondasi keberlanjutan\nDept 02     Corporate Branding              Diferensiasi dan persepsi publik\nDept 03     Corporate Communication         Pengendali narasi dan pelindung kepercayaan\nDept 04     Corporate Affairs dan Protocol  Pembangun dukungan dan legitimasi formal\n\nPembukaan lahan untuk jalan tol berpotensi menimbulkan gesekan. Gesekan itu dan masalah lain yang mungkin timbul perlu dimitigasi.",
      "blocks": [
       {
        "type": "p",
-       "text": "Dept 01"
+       "text": "CCO mengelola empat fungsi yang dibagi ke empat departemen."
       },
       {
-       "type": "ul",
-       "items": [
-        "ESG dan TJSL",
-        "Substansi dan pondasi keberlanjutan"
+       "type": "table",
+       "headers": [
+        "Departemen",
+        "Fungsi",
+        "Peran"
+       ],
+       "rows": [
+        [
+         "Dept 01",
+         "ESG dan TJSL",
+         "Substansi dan fondasi keberlanjutan"
+        ],
+        [
+         "Dept 02",
+         "Corporate Branding",
+         "Diferensiasi dan persepsi publik"
+        ],
+        [
+         "Dept 03",
+         "Corporate Communication",
+         "Pengendali narasi dan pelindung kepercayaan"
+        ],
+        [
+         "Dept 04",
+         "Corporate Affairs dan Protocol",
+         "Pembangun dukungan dan legitimasi formal"
+        ]
        ]
       },
       {
        "type": "p",
-       "text": "Dept 02"
-      },
-      {
-       "type": "ul",
-       "items": [
-        "Corporate Branding",
-        "Diferensiasi dan persepsi publik"
-       ]
-      },
-      {
-       "type": "p",
-       "text": "Dept 03"
-      },
-      {
-       "type": "ul",
-       "items": [
-        "Corporate Communication",
-        "Pengendali narasi dan pelindung kepercayaan"
-       ]
-      },
-      {
-       "type": "p",
-       "text": "Dept 04"
-      },
-      {
-       "type": "ul",
-       "items": [
-        "Corporate Affairs dan Protocol",
-        "Pembangun dukungan dan legitimasi formal"
-       ]
-      },
-      {
-       "type": "p",
-       "text": "Mitigasi kemungkinan gesekan akibat pembukaan lahan karena jalan tol, dan mitigasi masalah yang akan timbul"
+       "text": "Pembukaan lahan untuk jalan tol berpotensi menimbulkan gesekan. Gesekan itu dan masalah lain yang mungkin timbul perlu dimitigasi."
       }
      ],
      "children": []
@@ -949,11 +821,19 @@
     {
      "id": "d1-3-t2",
      "title": "Corporate Branding",
-     "content": "Kita ingin dilihat seperti apa, positioning-nya di mana dan seperti apa, perbedaan kita dengan kompetitor",
+     "content": "Corporate branding menjawab tiga pertanyaan:\n\n- Kita ingin dilihat seperti apa?\n- Di mana dan seperti apa positioning kita?\n- Apa bedanya kita dengan kompetitor?",
      "blocks": [
       {
        "type": "p",
-       "text": "Kita ingin dilihat seperti apa, positioning-nya di mana dan seperti apa, perbedaan kita dengan kompetitor"
+       "text": "Corporate branding menjawab tiga pertanyaan:"
+      },
+      {
+       "type": "ul",
+       "items": [
+        "Kita ingin dilihat seperti apa?",
+        "Di mana dan seperti apa positioning kita?",
+        "Apa bedanya kita dengan kompetitor?"
+       ]
       }
      ],
      "children": []
@@ -961,14 +841,14 @@
     {
      "id": "d1-3-t3",
      "title": "Corporate Communication",
-     "content": "- Management Narasi\n- Media relation (kanal digital dan internal)\n- Crisis Communication",
+     "content": "- Manajemen narasi.\n- Media relation (kanal digital dan internal).\n- Crisis communication.",
      "blocks": [
       {
        "type": "ul",
        "items": [
-        "Management Narasi",
-        "Media relation (kanal digital dan internal)",
-        "Crisis Communication"
+        "Manajemen narasi.",
+        "Media relation (kanal digital dan internal).",
+        "Crisis communication."
        ]
       }
      ],
@@ -977,7 +857,7 @@
     {
      "id": "d1-3-t4",
      "title": "Media Relation",
-     "content": "Planning -> Execution -> Amplifying -> Monitoring and Evaluation\n\n- Press release\n- Press conference\n- Media briefing\n- Media placement\n- Media interceptor\n- Media gathering\n- Media visit",
+     "content": "Planning -> Execution -> Amplifying -> Monitoring and Evaluation\n\nBentuk kegiatan media relation:\n\n- Press release.\n- Press conference.\n- Media briefing.\n- Media placement.\n- Media interceptor.\n- Media gathering.\n- Media visit.",
      "blocks": [
       {
        "type": "flow",
@@ -989,15 +869,19 @@
        ]
       },
       {
+       "type": "p",
+       "text": "Bentuk kegiatan media relation:"
+      },
+      {
        "type": "ul",
        "items": [
-        "Press release",
-        "Press conference",
-        "Media briefing",
-        "Media placement",
-        "Media interceptor",
-        "Media gathering",
-        "Media visit"
+        "Press release.",
+        "Press conference.",
+        "Media briefing.",
+        "Media placement.",
+        "Media interceptor.",
+        "Media gathering.",
+        "Media visit."
        ]
       }
      ],
@@ -1317,7 +1201,7 @@
      ]
     }
    ],
-   "updatedAt": "2026-12-01T21:18:43.191551"
+   "updatedAt": "2026-12-09T00:00:00"
   },
   {
    "id": "d1-4",
@@ -1328,16 +1212,17 @@
    "role": "Group Head Corporate Planning",
    "date": null,
    "category": "Strategi & Transformasi",
+   "overview": "Corporate Planning memaparkan bisnis, portofolio, dan arah masa depan Jasa Marga: sebaran jaringan, struktur portofolio, RJPP, roadmap tiga fase, dan tugas CPP.",
    "objectives": [
     "Memahami bisnis, portofolio, dan arah strategis JM.",
     "Mengenali struktur portofolio dan RJPP.",
     "Memahami roadmap dan peran Corporate Planning."
    ],
    "takeaways": [
-    "Jaringan JM tersebar dari Medan, Balikpapan, Manado, sampai Bali; ±1.736 km hak konsesi.",
+    "Jaringan JM membentang dari Medan, Balikpapan, Manado, sampai Bali, dengan hak konsesi ±1.736 km.",
     "Lima ruas belum selesai: Jogja–Solo, Jogja–Bawen, Japek II Selatan, Prosiwangi, Patimban.",
-    "Roadmap: perkuat portofolio (2026–2030), perluas layanan/pasar, lalu Infrastructure as a Service global.",
-    "CPP menjaga strategi tetap terhubung dengan eksekusi lewat planning, portfolio, dan performance review."
+    "Roadmap tiga fase: memperkuat portofolio (2026–2030), memperluas layanan dan pasar, lalu Infrastructure as a Service global.",
+    "CPP menjaga strategi tetap terhubung dengan eksekusi lewat planning, portfolio management, dan performance review."
    ],
    "related": [
     "d1-1",
@@ -1347,15 +1232,10 @@
    ],
    "sourceFile": "Day 1 - Kejasamargaan.txt",
    "sourceLabel": "Day 1 - Kejasamargaan",
-   "overview": "Mengenal bisnis dan arah masa depan JM\n\nBisnis dan portofolio",
    "overviewBlocks": [
     {
      "type": "p",
-     "text": "Mengenal bisnis dan arah masa depan JM"
-    },
-    {
-     "type": "p",
-     "text": "Bisnis dan portofolio"
+     "text": "Corporate Planning memaparkan bisnis, portofolio, dan arah masa depan Jasa Marga: sebaran jaringan, struktur portofolio, RJPP, roadmap tiga fase, dan tugas CPP."
     }
    ],
    "metaLines": [
@@ -1365,7 +1245,7 @@
     {
      "id": "d1-4-t1",
      "title": "Sharing Session Ricky Ricardo (Group Head Corporate Planning) CPP",
-     "content": "Mengenal bisnis dan arah masa depan JM\n\nBisnis dan portofolio\n\nArah strategis\n\nOutlook\n\nSkala jaringan Indonesia: ujung barat (Medan), Kalimantan (Balikpapan), Sulawesi (Manado), Bali\n\n+- 1736 KM hak konsesi (hak untuk memelihara jalan tol), total 36 ruas\n\n5 yang belum jadi\n\n- Jogja-Solo\n- Jogja-Bawen\n- Japek II Selatan\n- Prosiwangi\n- Patimban\n\nSatu ekosistem\n\nKonsesi\n\nOperasi dan preservasi\n\nBisnis prospektif\n\nInvest hari ini\n\nKajian -> konstruksi -> Operasi -> Optimisasi",
+     "content": "Sesi ini mengenalkan bisnis dan arah masa depan JM melalui tiga bahasan: bisnis dan portofolio, arah strategis, serta outlook.\n\nJaringan Jasa Marga di Indonesia membentang dari ujung barat (Medan), Kalimantan (Balikpapan), Sulawesi (Manado), hingga Bali. Total ada 36 ruas dengan hak konsesi +- 1736 km. Hak konsesi adalah hak untuk memelihara jalan tol.\n\nLima ruas yang belum jadi:\n\n- Jogja-Solo.\n- Jogja-Bawen.\n- Japek II Selatan.\n- Prosiwangi.\n- Patimban.\n\nTiga bagian dalam satu ekosistem:\n\n- Konsesi.\n- Operasi dan preservasi.\n- Bisnis prospektif.\n\nTahapan investasi hari ini:\n\nKajian -> Konstruksi -> Operasi -> Optimisasi",
      "blocks": [
       {
        "type": "image",
@@ -1375,67 +1255,47 @@
       },
       {
        "type": "p",
-       "text": "Mengenal bisnis dan arah masa depan JM"
+       "text": "Sesi ini mengenalkan bisnis dan arah masa depan JM melalui tiga bahasan: bisnis dan portofolio, arah strategis, serta outlook."
       },
       {
        "type": "p",
-       "text": "Bisnis dan portofolio"
+       "text": "Jaringan Jasa Marga di Indonesia membentang dari ujung barat (Medan), Kalimantan (Balikpapan), Sulawesi (Manado), hingga Bali. Total ada 36 ruas dengan hak konsesi +- 1736 km. Hak konsesi adalah hak untuk memelihara jalan tol."
       },
       {
        "type": "p",
-       "text": "Arah strategis"
-      },
-      {
-       "type": "p",
-       "text": "Outlook"
-      },
-      {
-       "type": "p",
-       "text": "Skala jaringan Indonesia: ujung barat (Medan), Kalimantan (Balikpapan), Sulawesi (Manado), Bali"
-      },
-      {
-       "type": "p",
-       "text": "+- 1736 KM hak konsesi (hak untuk memelihara jalan tol), total 36 ruas"
-      },
-      {
-       "type": "p",
-       "text": "5 yang belum jadi"
+       "text": "Lima ruas yang belum jadi:"
       },
       {
        "type": "ul",
        "items": [
-        "Jogja-Solo",
-        "Jogja-Bawen",
-        "Japek II Selatan",
-        "Prosiwangi",
-        "Patimban"
+        "Jogja-Solo.",
+        "Jogja-Bawen.",
+        "Japek II Selatan.",
+        "Prosiwangi.",
+        "Patimban."
        ]
       },
       {
        "type": "p",
-       "text": "Satu ekosistem"
+       "text": "Tiga bagian dalam satu ekosistem:"
+      },
+      {
+       "type": "ul",
+       "items": [
+        "Konsesi.",
+        "Operasi dan preservasi.",
+        "Bisnis prospektif."
+       ]
       },
       {
        "type": "p",
-       "text": "Konsesi"
-      },
-      {
-       "type": "p",
-       "text": "Operasi dan preservasi"
-      },
-      {
-       "type": "p",
-       "text": "Bisnis prospektif"
-      },
-      {
-       "type": "p",
-       "text": "Invest hari ini"
+       "text": "Tahapan investasi hari ini:"
       },
       {
        "type": "flow",
        "steps": [
         "Kajian",
-        "konstruksi",
+        "Konstruksi",
         "Operasi",
         "Optimisasi"
        ]
@@ -1445,68 +1305,58 @@
     },
     {
      "id": "d1-4-t2",
-     "title": "Bisnis konsesi",
-     "content": "14 anak perusahaan\n\n4 asosiasi\n\n5 aset keuangan\n\n8 anak perusahaan PT JTT\n\n3 asosiasi di bawah PT JTT\n\nBisnis pengoperasian, preservasi, prospektif\n\n3 anak perusahaan\n\n3 aset keuangan\n\n2 anak perusahaan PT JMRB\n\n2 asosiasi di bawah PT JMRB\n\nAsosiasi saham < 50%\n\nAset keuangan < 25%",
+     "title": "Struktur portofolio",
+     "content": "Portofolio bisnis konsesi:\n\n- 14 anak perusahaan.\n- 4 asosiasi.\n- 5 aset keuangan.\n- 8 anak perusahaan PT JTT.\n- 3 asosiasi di bawah PT JTT.\n\nPortofolio bisnis pengoperasian, preservasi, dan prospektif:\n\n- 3 anak perusahaan.\n- 3 aset keuangan.\n- 2 anak perusahaan PT JMRB.\n- 2 asosiasi di bawah PT JMRB.\n\nBatas kepemilikan saham:\n\n- Asosiasi: saham < 50%.\n- Aset keuangan: saham < 25%.",
      "blocks": [
       {
        "type": "p",
-       "text": "14 anak perusahaan"
+       "text": "Portofolio bisnis konsesi:"
+      },
+      {
+       "type": "ul",
+       "items": [
+        "14 anak perusahaan.",
+        "4 asosiasi.",
+        "5 aset keuangan.",
+        "8 anak perusahaan PT JTT.",
+        "3 asosiasi di bawah PT JTT."
+       ]
       },
       {
        "type": "p",
-       "text": "4 asosiasi"
+       "text": "Portofolio bisnis pengoperasian, preservasi, dan prospektif:"
+      },
+      {
+       "type": "ul",
+       "items": [
+        "3 anak perusahaan.",
+        "3 aset keuangan.",
+        "2 anak perusahaan PT JMRB.",
+        "2 asosiasi di bawah PT JMRB."
+       ]
       },
       {
        "type": "p",
-       "text": "5 aset keuangan"
+       "text": "Batas kepemilikan saham:"
       },
       {
-       "type": "p",
-       "text": "8 anak perusahaan PT JTT"
-      },
-      {
-       "type": "p",
-       "text": "3 asosiasi di bawah PT JTT"
-      },
-      {
-       "type": "p",
-       "text": "Bisnis pengoperasian, preservasi, prospektif"
-      },
-      {
-       "type": "p",
-       "text": "3 anak perusahaan"
-      },
-      {
-       "type": "p",
-       "text": "3 aset keuangan"
-      },
-      {
-       "type": "p",
-       "text": "2 anak perusahaan PT JMRB"
-      },
-      {
-       "type": "p",
-       "text": "2 asosiasi di bawah PT JMRB"
-      },
-      {
-       "type": "p",
-       "text": "Asosiasi saham < 50%"
-      },
-      {
-       "type": "p",
-       "text": "Aset keuangan < 25%"
+       "type": "ul",
+       "items": [
+        "Asosiasi: saham < 50%.",
+        "Aset keuangan: saham < 25%."
+       ]
       }
      ],
      "children": []
     },
     {
      "id": "d1-4-t3",
-     "title": "RJPP = Rencana jangka panjang perusahaan",
-     "content": "Visi = Inovasi menuju peningkatan nilai yang berkelanjutan",
+     "title": "RJPP dan visi perusahaan",
+     "content": "RJPP adalah Rencana Jangka Panjang Perusahaan. Visinya: inovasi menuju peningkatan nilai yang berkelanjutan.",
      "blocks": [
       {
        "type": "p",
-       "text": "Visi = Inovasi menuju peningkatan nilai yang berkelanjutan"
+       "text": "RJPP adalah Rencana Jangka Panjang Perusahaan. Visinya: inovasi menuju peningkatan nilai yang berkelanjutan."
       }
      ],
      "children": []
@@ -1514,14 +1364,14 @@
     {
      "id": "d1-4-t4",
      "title": "Roadmap JM",
-     "content": "- Fase 1 (2026-2030) Perkuat portofolio dan layanan\n- Fase 2 Perluas layanan serta pasar\n- Fase 3 Infrastructure as a Service global",
+     "content": "- Fase 1 (2026-2030): memperkuat portofolio dan layanan.\n- Fase 2: memperluas layanan serta pasar.\n- Fase 3: Infrastructure as a Service global.",
      "blocks": [
       {
        "type": "ul",
        "items": [
-        "Fase 1 (2026-2030) Perkuat portofolio dan layanan",
-        "Fase 2 Perluas layanan serta pasar",
-        "Fase 3 Infrastructure as a Service global"
+        "Fase 1 (2026-2030): memperkuat portofolio dan layanan.",
+        "Fase 2: memperluas layanan serta pasar.",
+        "Fase 3: Infrastructure as a Service global."
        ]
       }
      ],
@@ -1530,18 +1380,18 @@
     {
      "id": "d1-4-t5",
      "title": "Tugas CPP",
-     "content": "Menjaga strategi tetap terhubung dengan eksekusi\n\n- Strategic Planning\n- Portfolio Management\n- Corporate Performance Review",
+     "content": "CPP menjaga strategi tetap terhubung dengan eksekusi melalui:\n\n- Strategic Planning.\n- Portfolio Management.\n- Corporate Performance Review.",
      "blocks": [
       {
        "type": "p",
-       "text": "Menjaga strategi tetap terhubung dengan eksekusi"
+       "text": "CPP menjaga strategi tetap terhubung dengan eksekusi melalui:"
       },
       {
        "type": "ul",
        "items": [
-        "Strategic Planning",
-        "Portfolio Management",
-        "Corporate Performance Review"
+        "Strategic Planning.",
+        "Portfolio Management.",
+        "Corporate Performance Review."
        ]
       }
      ],
@@ -1549,28 +1399,31 @@
     },
     {
      "id": "d1-4-t6",
-     "title": "Greenfield = Bangun tol dari 0",
-     "content": "Brownfield = Akuisisi punya orang",
+     "title": "Greenfield dan brownfield",
+     "content": "- Greenfield: membangun jalan tol dari 0 (nol).\n- Brownfield: mengakuisisi jalan tol milik pihak lain.",
      "blocks": [
       {
-       "type": "p",
-       "text": "Brownfield = Akuisisi punya orang"
+       "type": "ul",
+       "items": [
+        "Greenfield: membangun jalan tol dari 0 (nol).",
+        "Brownfield: mengakuisisi jalan tol milik pihak lain."
+       ]
       }
      ],
      "children": []
     },
     {
      "id": "d1-4-t7",
-     "title": "Pahami konteks",
-     "content": "Gunakan data\n\nPikirkan dampak",
+     "title": "Tiga pesan",
+     "content": "- Pahami konteks.\n- Gunakan data.\n- Pikirkan dampak.",
      "blocks": [
       {
-       "type": "p",
-       "text": "Gunakan data"
-      },
-      {
-       "type": "p",
-       "text": "Pikirkan dampak"
+       "type": "ul",
+       "items": [
+        "Pahami konteks.",
+        "Gunakan data.",
+        "Pikirkan dampak."
+       ]
       }
      ],
      "children": []
@@ -1911,7 +1764,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-01T21:18:43.191551"
+   "updatedAt": "2026-12-09T00:00:00"
   },
   {
    "id": "d2-1",
@@ -17355,7 +17208,7 @@
     {
      "heading": "Ringkasan singkat",
      "type": "p",
-     "text": "- Tugasnya memimpin, merencanakan, dan implementasi transformasi di JM\n- Sama seperti di atas, evaluasi proses bisnis perusahaan di level strategis\n- Sama seperti di atas, pada budaya perusahaan"
+     "text": "STO Group memimpin, merencanakan, dan mengimplementasikan transformasi Jasa Marga di bawah Direktur Utama. Sesi ini membahas core value MOVE, standarisasi proses bisnis, dan tiga arah bisnis perusahaan."
     },
     {
      "heading": "Yang harus dipahami",
@@ -17377,19 +17230,19 @@
      "rows": [
       [
        "Penjelasan oleh STO Group (Pak Yusuf)",
-       "- Tugasnya memimpin, merencanakan, dan implementasi transformasi di JM - Sama seperti di atas, evaluasi proses bisnis perusahaan di level strategis - Sama seperti di atas, pada budaya perusahaan"
+       "STO Group memimpin transformasi Jasa Marga di bawah Direktur Utama. Tugasnya mencakup tiga hal.  - Memimpin, merencanakan, dan mengimplementasikan transformasi di JM. - Hal yang sama untuk evaluasi proses bisnis perusaha…"
       ],
       [
        "Core Value JM (MOVE)",
-       "Modern: Terbuka terhadap perubahan zaman  Do:  - Inovatif - Gercep - Terus Belajar  Don't  - Lamban - Enggan Berubah - Malas  Optimis  Sikap positif dalam memandang tantangan dan perubahan  Do:  - Antusias - Tangguh - Pe…"
+       "MOVE adalah empat nilai inti Jasa Marga: Modern, Optimis, Valuable, dan Excellence. Tiap nilai punya perilaku yang dianjurkan (Do) dan yang dihindari (Don't).  Nilai       Arti                                            …"
       ],
       [
        "Standarisasi Proses Bisnis",
-       "- Daftar Induk proses bisnis (Level 0 - level 3) - Flowchart (BPMN) (Level 4) - Risk control matrix (RCM) - RASCI Matrix  Infrastruktur diubah menjadi Infraculture oleh Pak Rivan dengan niat bahwa lebih dari infrastruktu…"
+       "Standarisasi proses bisnis memakai empat perangkat.  - Daftar induk proses bisnis (level 0 sampai level 3). - Flowchart BPMN (level 4). - Risk control matrix (RCM). - RASCI matrix.  Pak Rivan mengubah istilah infrastrukt…"
       ],
       [
-       "Bisnis Konsesi",
-       ": Optimalisasi kinerja portofolio konsesi jalan tol  Bisnis Pendukung jalan tol: Ekspansi pasar melalui pemanfaatan unique selling point dari service provider  Bisnis Prospektif: Meningkatkan utilisasi aset non tol untuk…"
+       "Tiga arah bisnis Jasa Marga",
+       "Jenis bisnis                  Arah Bisnis Konsesi                Optimalisasi kinerja portofolio konsesi jalan tol Bisnis Pendukung jalan tol    Ekspansi pasar dengan memanfaatkan unique selling point dari service provid…"
       ],
       [
        "Pendalaman Modul JET 2026 — STO",
@@ -17440,7 +17293,7 @@
       "Jelaskan inti topik: Penjelasan oleh STO Group (Pak Yusuf)",
       "Jelaskan inti topik: Core Value JM (MOVE)",
       "Jelaskan inti topik: Standarisasi Proses Bisnis",
-      "Jelaskan inti topik: Bisnis Konsesi",
+      "Jelaskan inti topik: Tiga arah bisnis Jasa Marga",
       "Jelaskan inti topik: Pendalaman Modul JET 2026 — STO"
      ]
     },
@@ -17462,16 +17315,16 @@
     {
      "heading": "Ringkasan singkat",
      "type": "p",
-     "text": "Tanggal IPO JM 12 Nov 2007\n\n36 ruas jalan tol (1736 KM) hak konsesi"
+     "text": "Direktur Utama memaparkan skala layanan Jasa Marga (hak konsesi 36 ruas dan 3,6 juta kendaraan per hari), tantangan perilaku pengguna jalan tol, dan arah transformasi menuju tol cerdas."
     },
     {
      "heading": "Yang harus dipahami",
      "type": "ul",
      "items": [
-      "36 ruas / 1.736 km hak konsesi; 13 mature; 3,6 juta kendaraan per hari.",
-      "Tantangan utama: mengelola asimetri perilaku pengguna jalan tol.",
-      "Visi: customer centric, data driven, connected ecosystem.",
-      "Perubahan paradigma: awareness → kapabilitas → implementasi; dari monitoring ke predicting."
+      "Hak konsesi mencakup 36 ruas (1.736 km); 13 sudah mature. Jalan tol dilalui 3,6 juta kendaraan per hari.",
+      "Tantangan utama JM adalah mengelola asimetri perilaku pengguna jalan tol.",
+      "Visi ke depan: customer centric, data driven, dan connected ecosystem.",
+      "Perubahan paradigma berjalan dari awareness ke kapabilitas lalu implementasi, dan dari monitoring ke predicting."
      ]
     },
     {
@@ -17484,35 +17337,35 @@
      "rows": [
       [
        "Sharing Session Dirut (Pak Rivan)",
-       "Tanggal IPO JM 12 Nov 2007  36 ruas jalan tol (1736 KM) hak konsesi  Kenaikan harga tol:  - Inflasi - SPM (Standar Pelayanan Minimum) - Ada konsesi yang panjang, dilihat dari willing to pay di suatu daerah, dan tidak dib…"
+       "Jasa Marga melaksanakan IPO pada 12 Nov 2007. Perusahaan memegang hak konsesi atas 36 ruas jalan tol sepanjang 1736 km. Dari 36 ruas itu, 13 sudah mature dan sisanya belum.  Kenaikan tarif tol mempertimbangkan:  - Inflas…"
       ],
       [
        "Empat lensa",
-       "Spasial dan konektivitas:  - Ring (Ring dalam kota, JORR, Ring luar kota) - Spasial (Bogor, Bandung)  Perilaku pengguna  - Commuter - Logistik"
+       "Catatan sesi merinci dua lensa berikut.  Spasial dan konektivitas:  - Ring: ring dalam kota, JORR, dan ring luar kota. - Spasial: Bogor dan Bandung.  Perilaku pengguna:  - Commuter. - Logistik."
       ],
       [
        "Smart Toll Road Ecosystem Concept",
-       "- Smart digital system   - Sensor, kamera, AI, Weigh In Motion, Big data, ITS, Real Time melalui Travoy - Green Ecosystem   - Kalkulasi jejak karbon realtime, EV tracking untuk SPKLU - Social economic multiplier   - Data…"
+       "- Smart digital system: sensor, kamera, AI, Weigh In Motion, big data, ITS, dan informasi real time melalui Travoy. - Green Ecosystem: kalkulasi jejak karbon secara realtime dan EV tracking untuk SPKLU. - Social economic…"
       ],
       [
        "Visi JM ke depan",
-       "- Customer Centric - Data Driven - Connected Ecosystem"
+       "- Customer Centric. - Data Driven. - Connected Ecosystem."
       ],
       [
        "Transformasi melalui shifting paradigm",
-       "Infrastructure -> infraculture  Physical, Critical Trust, Experience, Value  Asset Services"
+       "Paradigma bergeser dari infrastructure ke infraculture.  Istilah yang muncul dalam pergeseran ini: Physical, Critical Trust, Experience, Value, dan Asset Services."
       ],
       [
        "JMTC",
-       "3500+ CCTV  341 DMS  509 GPS  7 WIM  Semua itu lalu lintas  28 Speed Cam  117 ITA  246 Radar  114 IMS  Semua itu smart CCTV  - Sumber data lapangan - Suara pelanggan - Proses data dan analisis  From monitoring to predict…"
+       "Perangkat pemantauan lalu lintas:  - Lebih dari 3500 CCTV. - 341 DMS. - 509 GPS. - 7 WIM.  Perangkat smart CCTV:  - 28 Speed Cam. - 117 ITA. - 246 Radar. - 114 IMS.  Fungsi yang didukung:  - Sumber data lapangan. - Suara…"
       ],
       [
        "TROOPS",
-       "(Toll Road Real-time Operation Oversight Performance System)"
+       "Kepanjangannya Toll Road Real-time Operation Oversight Performance System."
       ],
       [
        "Yang harus dijaga",
-       "- Safer Journey - Seamless Service - Predictable Travel - Comfort Travel  Plan -> Act -> Evaluate -> Improve  Perubahan paradigma dimulai dari awareness, lalu ke peningkatan kapabilitas, dan implementasi"
+       "- Safer Journey. - Seamless Service. - Predictable Travel. - Comfort Travel.  Plan -> Act -> Evaluate -> Improve  Perubahan paradigma dimulai dari awareness, lalu peningkatan kapabilitas, kemudian implementasi."
       ]
      ]
     },
@@ -17520,7 +17373,6 @@
      "heading": "Alur / proses",
      "type": "ol",
      "items": [
-      "Infrastructure → infraculture",
       "Plan → Act → Evaluate → Improve"
      ]
     },
@@ -17570,16 +17422,16 @@
     {
      "heading": "Ringkasan singkat",
      "type": "p",
-     "text": "Dept 01\n\n- ESG dan TJSL\n  - Substansi dan pondasi keberlanjutan"
+     "text": "CCO memaparkan empat fungsinya: ESG dan TJSL, corporate branding, corporate communication, serta corporate affairs dan protocol. Dibahas juga alur media relation dan mitigasi gesekan akibat pembukaan lahan jalan tol."
     },
     {
      "heading": "Yang harus dipahami",
      "type": "ul",
      "items": [
-      "Empat fungsi CCO: ESG/TJSL, corporate branding, corporate communication, corporate affairs & protocol.",
-      "Branding menjawab positioning dan diferensiasi; communication mengendalikan narasi dan kepercayaan.",
-      "Media relation berjalan: planning → execution → amplifying → monitoring & evaluation.",
-      "Mitigasi gesekan sosial penting dalam pembukaan lahan jalan tol."
+      "CCO punya empat fungsi: ESG/TJSL, corporate branding, corporate communication, serta corporate affairs & protocol.",
+      "Branding mengurus positioning dan diferensiasi; communication mengendalikan narasi dan menjaga kepercayaan.",
+      "Alur media relation: planning → execution → amplifying → monitoring & evaluation.",
+      "Gesekan sosial akibat pembukaan lahan jalan tol perlu dimitigasi."
      ]
     },
     {
@@ -17591,20 +17443,20 @@
      ],
      "rows": [
       [
-       "Sharing session dari Pengelolaan Sustainability, Communication, Continuity Development (CCO)",
-       "Dept 01  - ESG dan TJSL   - Substansi dan pondasi keberlanjutan  Dept 02  - Corporate Branding   - Diferensiasi dan persepsi publik  Dept 03  - Corporate Communication   - Pengendali narasi dan pelindung kepercayaan  Dep…"
+       "Peran CCO: Sustainability, Communication, Continuity Development",
+       "CCO mengelola empat fungsi yang dibagi ke empat departemen.  Departemen  Fungsi                          Peran Dept 01     ESG dan TJSL                    Substansi dan fondasi keberlanjutan Dept 02     Corporate Brandin…"
       ],
       [
        "Corporate Branding",
-       "Kita ingin dilihat seperti apa, positioning-nya di mana dan seperti apa, perbedaan kita dengan kompetitor"
+       "Corporate branding menjawab tiga pertanyaan:  - Kita ingin dilihat seperti apa? - Di mana dan seperti apa positioning kita? - Apa bedanya kita dengan kompetitor?"
       ],
       [
        "Corporate Communication",
-       "- Management Narasi - Media relation (kanal digital dan internal) - Crisis Communication"
+       "- Manajemen narasi. - Media relation (kanal digital dan internal). - Crisis communication."
       ],
       [
        "Media Relation",
-       "Planning -> Execution -> Amplifying -> Monitoring and Evaluation  - Press release - Press conference - Media briefing - Media placement - Media interceptor - Media gathering - Media visit"
+       "Planning -> Execution -> Amplifying -> Monitoring and Evaluation  Bentuk kegiatan media relation:  - Press release. - Press conference. - Media briefing. - Media placement. - Media interceptor. - Media gathering. - Media…"
       ],
       [
        "Pendalaman Modul JET 2026 — Corporate Communication, ESG & TJSL",
@@ -17663,7 +17515,7 @@
      "heading": "Cek pemahaman",
      "type": "ul",
      "items": [
-      "Jelaskan inti topik: Sharing session dari Pengelolaan Sustainability, Communication, Continuity Development (CCO)",
+      "Jelaskan inti topik: Peran CCO: Sustainability, Communication, Continuity Development",
       "Jelaskan inti topik: Corporate Branding",
       "Jelaskan inti topik: Corporate Communication",
       "Jelaskan inti topik: Media Relation",
@@ -17688,16 +17540,16 @@
     {
      "heading": "Ringkasan singkat",
      "type": "p",
-     "text": "Mengenal bisnis dan arah masa depan JM\n\nBisnis dan portofolio"
+     "text": "Corporate Planning memaparkan bisnis, portofolio, dan arah masa depan Jasa Marga: sebaran jaringan, struktur portofolio, RJPP, roadmap tiga fase, dan tugas CPP."
     },
     {
      "heading": "Yang harus dipahami",
      "type": "ul",
      "items": [
-      "Jaringan JM tersebar dari Medan, Balikpapan, Manado, sampai Bali; ±1.736 km hak konsesi.",
+      "Jaringan JM membentang dari Medan, Balikpapan, Manado, sampai Bali, dengan hak konsesi ±1.736 km.",
       "Lima ruas belum selesai: Jogja–Solo, Jogja–Bawen, Japek II Selatan, Prosiwangi, Patimban.",
-      "Roadmap: perkuat portofolio (2026–2030), perluas layanan/pasar, lalu Infrastructure as a Service global.",
-      "CPP menjaga strategi tetap terhubung dengan eksekusi lewat planning, portfolio, dan performance review."
+      "Roadmap tiga fase: memperkuat portofolio (2026–2030), memperluas layanan dan pasar, lalu Infrastructure as a Service global.",
+      "CPP menjaga strategi tetap terhubung dengan eksekusi lewat planning, portfolio management, dan performance review."
      ]
     },
     {
@@ -17710,31 +17562,31 @@
      "rows": [
       [
        "Sharing Session Ricky Ricardo (Group Head Corporate Planning) CPP",
-       "Mengenal bisnis dan arah masa depan JM  Bisnis dan portofolio  Arah strategis  Outlook  Skala jaringan Indonesia: ujung barat (Medan), Kalimantan (Balikpapan), Sulawesi (Manado), Bali  +- 1736 KM hak konsesi (hak untuk m…"
+       "Sesi ini mengenalkan bisnis dan arah masa depan JM melalui tiga bahasan: bisnis dan portofolio, arah strategis, serta outlook.  Jaringan Jasa Marga di Indonesia membentang dari ujung barat (Medan), Kalimantan (Balikpapan…"
       ],
       [
-       "Bisnis konsesi",
-       "14 anak perusahaan  4 asosiasi  5 aset keuangan  8 anak perusahaan PT JTT  3 asosiasi di bawah PT JTT  Bisnis pengoperasian, preservasi, prospektif  3 anak perusahaan  3 aset keuangan  2 anak perusahaan PT JMRB  2 asosia…"
+       "Struktur portofolio",
+       "Portofolio bisnis konsesi:  - 14 anak perusahaan. - 4 asosiasi. - 5 aset keuangan. - 8 anak perusahaan PT JTT. - 3 asosiasi di bawah PT JTT.  Portofolio bisnis pengoperasian, preservasi, dan prospektif:  - 3 anak perusah…"
       ],
       [
-       "RJPP = Rencana jangka panjang perusahaan",
-       "Visi = Inovasi menuju peningkatan nilai yang berkelanjutan"
+       "RJPP dan visi perusahaan",
+       "RJPP adalah Rencana Jangka Panjang Perusahaan. Visinya: inovasi menuju peningkatan nilai yang berkelanjutan."
       ],
       [
        "Roadmap JM",
-       "- Fase 1 (2026-2030) Perkuat portofolio dan layanan - Fase 2 Perluas layanan serta pasar - Fase 3 Infrastructure as a Service global"
+       "- Fase 1 (2026-2030): memperkuat portofolio dan layanan. - Fase 2: memperluas layanan serta pasar. - Fase 3: Infrastructure as a Service global."
       ],
       [
        "Tugas CPP",
-       "Menjaga strategi tetap terhubung dengan eksekusi  - Strategic Planning - Portfolio Management - Corporate Performance Review"
+       "CPP menjaga strategi tetap terhubung dengan eksekusi melalui:  - Strategic Planning. - Portfolio Management. - Corporate Performance Review."
       ],
       [
-       "Greenfield = Bangun tol dari 0",
-       "Brownfield = Akuisisi punya orang"
+       "Greenfield dan brownfield",
+       "- Greenfield: membangun jalan tol dari 0 (nol). - Brownfield: mengakuisisi jalan tol milik pihak lain."
       ],
       [
-       "Pahami konteks",
-       "Gunakan data  Pikirkan dampak"
+       "Tiga pesan",
+       "- Pahami konteks. - Gunakan data. - Pikirkan dampak."
       ],
       [
        "Pendalaman Modul JET 2026 — gambaran umum & arah bisnis",
@@ -17774,7 +17626,7 @@
      "heading": "Alur / proses",
      "type": "ol",
      "items": [
-      "Kajian → konstruksi → Operasi → Optimisasi"
+      "Kajian → Konstruksi → Operasi → Optimisasi"
      ]
     },
     {
@@ -17798,11 +17650,11 @@
      "type": "ul",
      "items": [
       "Jelaskan inti topik: Sharing Session Ricky Ricardo (Group Head Corporate Planning) CPP",
-      "Jelaskan inti topik: Bisnis konsesi",
-      "Jelaskan inti topik: RJPP = Rencana jangka panjang perusahaan",
+      "Jelaskan inti topik: Struktur portofolio",
+      "Jelaskan inti topik: RJPP dan visi perusahaan",
       "Jelaskan inti topik: Roadmap JM",
       "Jelaskan inti topik: Tugas CPP",
-      "Jelaskan inti topik: Greenfield = Bangun tol dari 0"
+      "Jelaskan inti topik: Greenfield dan brownfield"
      ]
     },
     {
@@ -21345,8 +21197,8 @@
   {
    "file": "Day 1 - Kejasamargaan.txt",
    "sessionId": "d1-1",
-   "bytes": 5710,
-   "modified": "2026-12-01 21:18"
+   "bytes": 7383,
+   "modified": "2026-12-09 00:00"
   },
   {
    "file": "Pelatihan Microsoft Office Intermediate.txt",

@@ -4,9 +4,11 @@ Penjelasan oleh STO Group (Pak Yusuf)
 
 Di bawah Dirut
 
-- Tugasnya memimpin, merencanakan, dan implementasi transformasi di JM
-- Sama seperti di atas, evaluasi proses bisnis perusahaan di level strategis
-- Sama seperti di atas, pada budaya perusahaan
+STO Group memimpin transformasi Jasa Marga di bawah Direktur Utama. Tugasnya mencakup tiga hal.
+
+- Memimpin, merencanakan, dan mengimplementasikan transformasi di JM.
+- Hal yang sama untuk evaluasi proses bisnis perusahaan di level strategis.
+- Hal yang sama pada budaya perusahaan.
 
 Strukturnya
 
@@ -30,317 +32,233 @@ BOD-2:
 
 Core Value JM (MOVE)
 
-Modern: Terbuka terhadap perubahan zaman
+MOVE adalah empat nilai inti Jasa Marga: Modern, Optimis, Valuable, dan Excellence. Tiap nilai punya perilaku yang dianjurkan (Do) dan yang dihindari (Don't).
 
-Do:
-
-- Inovatif
-- Gercep
-- Terus Belajar
-
-Don't
-
-- Lamban
-- Enggan Berubah
-- Malas
-
-Optimis
-
-Sikap positif dalam memandang tantangan dan perubahan
-
-Do:
-
-- Antusias
-- Tangguh
-- Percaya Diri
-
-Don't
-
-- Pesimis
-- Skeptis
-- Mudah Menyerah
-
-Valuable
-
-Kemampuan untuk menciptakan nilai yang berkemajuan
-
-Do
-
-- Bermanfaat
-- Kontributif
-- Solutif
-
-Don't
-
-- Pasif
-- Egois
-- Sia-sia
-
-Excellence
-
-Komitmen terhadap standar tertinggi
-
-Do
-
-- Standar tinggi
-- Peduli
-- Cermat
-
-Don't
-
-- Ceroboh
-- Asal-asalan
-- Apatis
+Nilai       Arti                                                  Do                                   Don't
+Modern      Terbuka terhadap perubahan zaman                      Inovatif, gercep, terus belajar      Lamban, enggan berubah, malas
+Optimis     Sikap positif dalam memandang tantangan dan perubahan  Antusias, tangguh, percaya diri      Pesimis, skeptis, mudah menyerah
+Valuable    Kemampuan menciptakan nilai yang berkemajuan          Bermanfaat, kontributif, solutif     Pasif, egois, sia-sia
+Excellence  Komitmen terhadap standar tertinggi                   Standar tinggi, peduli, cermat       Ceroboh, asal-asalan, apatis
 
 Standarisasi Proses Bisnis
 
-- Daftar Induk proses bisnis (Level 0 - level 3)
-- Flowchart (BPMN) (Level 4)
-- Risk control matrix (RCM)
-- RASCI Matrix
+Standarisasi proses bisnis memakai empat perangkat.
 
-Infrastruktur diubah menjadi Infraculture oleh Pak Rivan dengan niat bahwa lebih dari infrastruktur saja, misalnya melayani sepenuh hati
+- Daftar induk proses bisnis (level 0 sampai level 3).
+- Flowchart BPMN (level 4).
+- Risk control matrix (RCM).
+- RASCI matrix.
 
-Bisnis Konsesi: Optimalisasi kinerja portofolio konsesi jalan tol
+Pak Rivan mengubah istilah infrastruktur menjadi Infraculture. Maksudnya, Jasa Marga memberi lebih dari sekadar infrastruktur, misalnya melayani sepenuh hati.
 
-Bisnis Pendukung jalan tol: Ekspansi pasar melalui pemanfaatan unique selling point dari service provider
+Tiga arah bisnis Jasa Marga
 
-Bisnis Prospektif: Meningkatkan utilisasi aset non tol untuk peningkatan pendapatan non tol
+Jenis bisnis                  Arah
+Bisnis Konsesi                Optimalisasi kinerja portofolio konsesi jalan tol
+Bisnis Pendukung jalan tol    Ekspansi pasar dengan memanfaatkan unique selling point dari service provider
+Bisnis Prospektif             Meningkatkan utilisasi aset non-tol untuk menaikkan pendapatan non-tol
 
 Sharing Session Dirut (Pak Rivan)
 
-Tanggal IPO JM 12 Nov 2007
+Jasa Marga melaksanakan IPO pada 12 Nov 2007. Perusahaan memegang hak konsesi atas 36 ruas jalan tol sepanjang 1736 km. Dari 36 ruas itu, 13 sudah mature dan sisanya belum.
 
-36 ruas jalan tol (1736 KM) hak konsesi
+Kenaikan tarif tol mempertimbangkan:
 
-Kenaikan harga tol:
+- Inflasi.
+- Pemenuhan SPM (Standar Pelayanan Minimum).
+- Panjang masa konsesi: pada konsesi yang panjang, tarif melihat willingness to pay di daerah tersebut dan tidak dibebankan seluruhnya saat tol baru dibuat.
 
-- Inflasi
-- SPM (Standar Pelayanan Minimum)
-- Ada konsesi yang panjang, dilihat dari willing to pay di suatu daerah, dan tidak dibebankan semua saat tol baru dibuat
+Skala layanan:
 
-36 ruas, 13 mature, sisanya belum mature
+- 3,6 juta kendaraan per hari. Ini kepercayaan yang harus dijaga.
+- 1,3 m kendaraan melintas per tahun (satuan sesuai catatan, perlu konfirmasi).
+- 3,6 juta data.
+- 3,6 juta peluang nilai yang bisa dimanfaatkan.
 
-3,6 jt kendaraan / hari (kepercayaan yang harus dijaga)
-
-1,3 m kendaraan per tahun yang lewat
-
-Ekosistem, pelayanan harus tetap dijaga
-
-3,6 juta data
-
-3,6 juta peluang nilai yang bisa digunakan / dimanfaatkan
-
-Tantangan utama JM = Mengelola asimetri perilaku pengguna jalan tol
+Ekosistem dan pelayanan harus tetap dijaga. Tantangan utama JM adalah mengelola asimetri perilaku pengguna jalan tol.
 
 Empat lensa
 
+Catatan sesi merinci dua lensa berikut.
+
 Spasial dan konektivitas:
 
-- Ring (Ring dalam kota, JORR, Ring luar kota)
-- Spasial (Bogor, Bandung)
+- Ring: ring dalam kota, JORR, dan ring luar kota.
+- Spasial: Bogor dan Bandung.
 
-Perilaku pengguna
+Perilaku pengguna:
 
-- Commuter
-- Logistik
+- Commuter.
+- Logistik.
 
 Smart Toll Road Ecosystem Concept
 
-- Smart digital system
-  - Sensor, kamera, AI, Weigh In Motion, Big data, ITS, Real Time melalui Travoy
-- Green Ecosystem
-  - Kalkulasi jejak karbon realtime, EV tracking untuk SPKLU
-- Social economic multiplier
-  - Data operasional
+- Smart digital system: sensor, kamera, AI, Weigh In Motion, big data, ITS, dan informasi real time melalui Travoy.
+- Green Ecosystem: kalkulasi jejak karbon secara realtime dan EV tracking untuk SPKLU.
+- Social economic multiplier: pemanfaatan data operasional.
 
 Visi JM ke depan
 
-- Customer Centric
-- Data Driven
-- Connected Ecosystem
+- Customer Centric.
+- Data Driven.
+- Connected Ecosystem.
 
 Transformasi melalui shifting paradigm
 
-Infrastructure -> infraculture
+Paradigma bergeser dari infrastructure ke infraculture.
 
-Physical, Critical Trust, Experience, Value
-
-Asset Services
+Istilah yang muncul dalam pergeseran ini: Physical, Critical Trust, Experience, Value, dan Asset Services.
 
 JMTC
 
-3500+ CCTV
+Perangkat pemantauan lalu lintas:
 
-341 DMS
+- Lebih dari 3500 CCTV.
+- 341 DMS.
+- 509 GPS.
+- 7 WIM.
 
-509 GPS
+Perangkat smart CCTV:
 
-7 WIM
+- 28 Speed Cam.
+- 117 ITA.
+- 246 Radar.
+- 114 IMS.
 
-Semua itu lalu lintas
+Fungsi yang didukung:
 
-28 Speed Cam
+- Sumber data lapangan.
+- Suara pelanggan.
+- Pemrosesan data dan analisis.
 
-117 ITA
+Arahnya bergeser dari monitoring menjadi memprediksi apa yang terjadi berikutnya (from monitoring to predicting what happens next). Travoy merupakan produk dari Jet Roadster 2016.
 
-246 Radar
+TROOPS
 
-114 IMS
-
-Semua itu smart CCTV
-
-- Sumber data lapangan
-- Suara pelanggan
-- Proses data dan analisis
-
-From monitoring to predicting what happens next
-
-Travoy merupakan produk dari Jet Roadster 2016
-
-TROOPS (Toll Road Real-time Operation Oversight Performance System)
+Kepanjangannya Toll Road Real-time Operation Oversight Performance System.
 
 Yang harus dijaga
 
-- Safer Journey
-- Seamless Service
-- Predictable Travel
-- Comfort Travel
+- Safer Journey.
+- Seamless Service.
+- Predictable Travel.
+- Comfort Travel.
 
 Plan -> Act -> Evaluate -> Improve
 
-Perubahan paradigma dimulai dari awareness, lalu ke peningkatan kapabilitas, dan implementasi
+Perubahan paradigma dimulai dari awareness, lalu peningkatan kapabilitas, kemudian implementasi.
 
-Sharing session dari Pengelolaan Sustainability, Communication, Continuity Development (CCO)
+Peran CCO: Sustainability, Communication, Continuity Development
 
-Dept 01
+CCO mengelola empat fungsi yang dibagi ke empat departemen.
 
-- ESG dan TJSL
-  - Substansi dan pondasi keberlanjutan
+Departemen  Fungsi                          Peran
+Dept 01     ESG dan TJSL                    Substansi dan fondasi keberlanjutan
+Dept 02     Corporate Branding              Diferensiasi dan persepsi publik
+Dept 03     Corporate Communication         Pengendali narasi dan pelindung kepercayaan
+Dept 04     Corporate Affairs dan Protocol  Pembangun dukungan dan legitimasi formal
 
-Dept 02
-
-- Corporate Branding
-  - Diferensiasi dan persepsi publik
-
-Dept 03
-
-- Corporate Communication
-  - Pengendali narasi dan pelindung kepercayaan
-
-Dept 04
-
-- Corporate Affairs dan Protocol
-  - Pembangun dukungan dan legitimasi formal
-
-Mitigasi kemungkinan gesekan akibat pembukaan lahan karena jalan tol, dan mitigasi masalah yang akan timbul
+Pembukaan lahan untuk jalan tol berpotensi menimbulkan gesekan. Gesekan itu dan masalah lain yang mungkin timbul perlu dimitigasi.
 
 Corporate Branding
 
-Kita ingin dilihat seperti apa, positioning-nya di mana dan seperti apa, perbedaan kita dengan kompetitor
+Corporate branding menjawab tiga pertanyaan:
+
+- Kita ingin dilihat seperti apa?
+- Di mana dan seperti apa positioning kita?
+- Apa bedanya kita dengan kompetitor?
 
 Corporate Communication
 
-- Management Narasi
-- Media relation (kanal digital dan internal)
-- Crisis Communication
+- Manajemen narasi.
+- Media relation (kanal digital dan internal).
+- Crisis communication.
 
 Media Relation
 
 Planning -> Execution -> Amplifying -> Monitoring and Evaluation
 
-- Press release
-- Press conference
-- Media briefing
-- Media placement
-- Media interceptor
-- Media gathering
-- Media visit
+Bentuk kegiatan media relation:
+
+- Press release.
+- Press conference.
+- Media briefing.
+- Media placement.
+- Media interceptor.
+- Media gathering.
+- Media visit.
 
 Sharing Session Ricky Ricardo (Group Head Corporate Planning) CPP
 
-Mengenal bisnis dan arah masa depan JM
+Sesi ini mengenalkan bisnis dan arah masa depan JM melalui tiga bahasan: bisnis dan portofolio, arah strategis, serta outlook.
 
-Bisnis dan portofolio
+Jaringan Jasa Marga di Indonesia membentang dari ujung barat (Medan), Kalimantan (Balikpapan), Sulawesi (Manado), hingga Bali. Total ada 36 ruas dengan hak konsesi +- 1736 km. Hak konsesi adalah hak untuk memelihara jalan tol.
 
-Arah strategis
+Lima ruas yang belum jadi:
 
-Outlook
+- Jogja-Solo.
+- Jogja-Bawen.
+- Japek II Selatan.
+- Prosiwangi.
+- Patimban.
 
-Skala jaringan Indonesia: ujung barat (Medan), Kalimantan (Balikpapan), Sulawesi (Manado), Bali
+Tiga bagian dalam satu ekosistem:
 
-+- 1736 KM hak konsesi (hak untuk memelihara jalan tol), total 36 ruas
+- Konsesi.
+- Operasi dan preservasi.
+- Bisnis prospektif.
 
-5 yang belum jadi
+Tahapan investasi hari ini:
 
-- Jogja-Solo
-- Jogja-Bawen
-- Japek II Selatan
-- Prosiwangi
-- Patimban
+Kajian -> Konstruksi -> Operasi -> Optimisasi
 
-Satu ekosistem
+Struktur portofolio
 
-Konsesi
+Portofolio bisnis konsesi:
 
-Operasi dan preservasi
+- 14 anak perusahaan.
+- 4 asosiasi.
+- 5 aset keuangan.
+- 8 anak perusahaan PT JTT.
+- 3 asosiasi di bawah PT JTT.
 
-Bisnis prospektif
+Portofolio bisnis pengoperasian, preservasi, dan prospektif:
 
-Invest hari ini
+- 3 anak perusahaan.
+- 3 aset keuangan.
+- 2 anak perusahaan PT JMRB.
+- 2 asosiasi di bawah PT JMRB.
 
-Kajian -> konstruksi -> Operasi -> Optimisasi
+Batas kepemilikan saham:
 
-Bisnis konsesi
+- Asosiasi: saham < 50%.
+- Aset keuangan: saham < 25%.
 
-14 anak perusahaan
+RJPP dan visi perusahaan
 
-4 asosiasi
-
-5 aset keuangan
-
-8 anak perusahaan PT JTT
-
-3 asosiasi di bawah PT JTT
-
-Bisnis pengoperasian, preservasi, prospektif
-
-3 anak perusahaan
-
-3 aset keuangan
-
-2 anak perusahaan PT JMRB
-
-2 asosiasi di bawah PT JMRB
-
-Asosiasi saham < 50%
-
-Aset keuangan < 25%
-
-RJPP = Rencana jangka panjang perusahaan
-
-Visi = Inovasi menuju peningkatan nilai yang berkelanjutan
+RJPP adalah Rencana Jangka Panjang Perusahaan. Visinya: inovasi menuju peningkatan nilai yang berkelanjutan.
 
 Roadmap JM
 
-- Fase 1 (2026-2030) Perkuat portofolio dan layanan
-- Fase 2 Perluas layanan serta pasar
-- Fase 3 Infrastructure as a Service global
+- Fase 1 (2026-2030): memperkuat portofolio dan layanan.
+- Fase 2: memperluas layanan serta pasar.
+- Fase 3: Infrastructure as a Service global.
 
 Tugas CPP
 
-Menjaga strategi tetap terhubung dengan eksekusi
+CPP menjaga strategi tetap terhubung dengan eksekusi melalui:
 
-- Strategic Planning
-- Portfolio Management
-- Corporate Performance Review
+- Strategic Planning.
+- Portfolio Management.
+- Corporate Performance Review.
 
-Greenfield = Bangun tol dari 0
+Greenfield dan brownfield
 
-Brownfield = Akuisisi punya orang
+- Greenfield: membangun jalan tol dari 0 (nol).
+- Brownfield: mengakuisisi jalan tol milik pihak lain.
 
-Pahami konteks
+Tiga pesan
 
-Gunakan data
-
-Pikirkan dampak
+- Pahami konteks.
+- Gunakan data.
+- Pikirkan dampak.
