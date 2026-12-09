@@ -2473,7 +2473,7 @@ function sbHeaders(auth){
 }
 function sbStatus(txt,ok){state.remote.status=txt;const el=$("#sbStatus");if(el){el.textContent=txt;el.dataset.ok=ok?"1":"0"}updateSyncPill()}
 async function sbPull(explicit){
-  if(lockedSession())return;
+  if(lockedSession()||!appAllowed("knowledge_hub"))return;
   if(!sbBase()||!state.remote.cfg.key){if(explicit)toast("Isi URL dan publishable key dulu");return}
   try{
     sbStatus("Menarik data…");
@@ -2491,6 +2491,7 @@ async function sbPull(explicit){
   }catch(e){sbStatus("Gagal menarik: "+e.message,false);if(explicit)alert(e.message)}
 }
 async function sbPush(silent){
+  if(!appAllowed("knowledge_hub"))return false;
   if(!sbBase()||!state.remote.cfg.key){if(!silent)toast("Supabase belum dikonfigurasi");return false}
   try{
     sbStatus("Mengirim…");
@@ -2518,7 +2519,7 @@ async function sbLogin(){
 function sbLogout(){state.remote.token="";sessionStorage.removeItem("jmhub.sb.token");sbStatus("Belum terhubung");route()}
 function startRemote(){
   const cfg=state.remote.cfg||{};
-  if(!cfg.url||!cfg.key||!hubOK()||lockedSession())return;
+  if(!cfg.url||!cfg.key||!hubOK()||lockedSession()||!appAllowed("knowledge_hub"))return;
   clearInterval(state.remote.timer);
   state.remote.timer=setInterval(()=>{if(!state.dirty)sbPull(false)},8000);
   sbPull(false);
