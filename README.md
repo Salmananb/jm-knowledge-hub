@@ -122,8 +122,7 @@ confirmation emails use the same Site URL.
 ## Setup
 
 1. Create a Supabase project.
-2. Run the SQL migrations in order: `migration/1_schema.sql` through
-   `migration/13_roles_signup.sql`. The included
+2. Run the SQL migrations in order. The included
    `.github/workflows/migrate.yml` applies new/changed files on `main` when the
    `SUPABASE_DB_URL` secret is configured.
 3. Set the GitHub repository variables `SUPABASE_URL` and
@@ -150,14 +149,21 @@ backups outside Git.
 
 ## Jetro Hub Bingo photos
 
-- Bingo Perkenalan loads participant photos from
-  `assets/games/participants/`. Name each image `Jet<ID>_<Full Name>.<ext>`,
-  for example `Jet00251_Grace Mutiara Nauli.jpeg`.
-- After adding or renaming photos, run `node scripts/build_game_roster.mjs` to
-  regenerate `assets/games/participants.json`. Answer labels use the Jet ID and
-  the first two name tokens, such as `Jet00251_Grace Mutiara`.
-- These are static assets on GitHub Pages: image URLs are publicly fetchable
-  even though access to the Jetro Hub interface requires login.
+- Migration `20_private_game_photos.sql` creates the private
+  `jetro-participant-photos` Storage bucket and an RLS-protected participant
+  roster. Only approved, active hub members can read either.
+- Keep source images in `assets/games/participants/`, named
+  `Jet<ID>_<Full Name>.<ext>` (for example
+  `Jet00251_Grace Mutiara Nauli.jpeg`). The image directory and generated roster
+  manifest are ignored by Git and excluded from the Pages deployment. The
+  tracked `assets/games/participants.json` static roster is removed.
+- Run `node scripts/build_game_roster.mjs`, then
+  `node scripts/upload_game_photos.mjs` after migration 20 has been applied.
+  The uploader needs `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in the
+  local environment; never put the service-role key in the browser, source
+  control, or chat. Answer labels use the Jet ID and first two name tokens.
+- The game reads roster rows through authenticated PostgREST and loads images
+  using short-lived signed URLs. Do not make the bucket public.
 
 ## Security rules
 

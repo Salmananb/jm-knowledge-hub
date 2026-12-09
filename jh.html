@@ -590,6 +590,7 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
   const $=(s,r=document)=>r.querySelector(s);
   const SB_URL="https://dqeldbwpvbujrpqnecws.supabase.co";
   const SB_KEY="sb_publishable_J6aSq9sZY0QHA70VVY9IgA_ZKMmENgi";
+  const BINGO_BUCKET="jetro-participant-photos";
   const AUTH_KEY="jmhub.auth";
   const roleLabel=r=>r==="owner"?"Owner":r==="admin"?"Admin":r==="maintainer"?"Maintainer":r==="viewer"?"Viewer":"Akses terbatas";
   function api(path,opts={},token){
@@ -633,6 +634,19 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
     sess.access_token=j.access_token;sess.refresh_token=j.refresh_token||sess.refresh_token;
     sess.expires_at=Date.now()+(Number(j.expires_in)||3600)*1000;
     saveAuth(sess);return true;
+  }
+  async function memberApi(path,opts={}){
+    const sess=readAuth();
+    if(!sess||!sess.access_token)throw new Error("Sign in to play Bingo.");
+    if(Number(sess.expires_at||0)<=Date.now()+30000&&!await refreshAuth(sess)){
+      throw new Error("Your session expired. Sign in again to play Bingo.");
+    }
+    let response=await api(path,opts,sess.access_token);
+    if(response.status===401){
+      if(!sess.refresh_token||!await refreshAuth(sess))throw new Error("Your session expired. Sign in again to play Bingo.");
+      response=await api(path,opts,sess.access_token);
+    }
+    return response;
   }
   async function loadProfile(sess){
     const r=await api("/rest/v1/profiles?id=eq."+encodeURIComponent(sess.uid)+"&select=email,role,status,active,display_name",{},sess.access_token);
@@ -795,6 +809,47 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
     const start=$("#bingoStart");
     if(start)start.textContent=bingo.roster.length?"Acak & mulai lagi":"Mulai Bingo";
   }
+  async function loadBingoRoster(){
+    const response=await memberApi("/rest/v1/jetro_game_participants?select=jet_id,full_name,answer_label,photo_path&order=jet_id.asc");
+    if(!response.ok)throw new Error(`Daftar peserta gagal dimuat (${response.status}). Pastikan migrasi 20 dan upload roster sudah selesai.`);
+    const rows=await response.json(),ids=new Set();
+    if(!Array.isArray(rows)||rows.length<25)throw new Error("Roster private harus berisi minimal 25 peserta.");
+    return rows.map(row=>{
+      if(!row||!/^Jet\d+$/.test(row.jet_id)||ids.has(row.jet_id)||
+        typeof row.full_name!=="string"||typeof row.answer_label!=="string"||
+        typeof row.photo_path!=="string"||!/^Jet\d+_.+\.(jpe?g|png|webp)$/i.test(row.photo_path)){
+        throw new Error("Format data roster peserta tidak valid.");
+      }
+      ids.add(row.jet_id);
+      return {id:row.jet_id,name:row.full_name,answer:row.answer_label,storagePath:row.photo_path};
+    });
+  }
+  async function signBingoPhotos(people){
+    const response=await memberApi(`/storage/v1/object/sign/${BINGO_BUCKET}`,{
+      method:"POST",
+      body:JSON.stringify({expiresIn:3600,paths:people.map(person=>person.storagePath)})
+    });
+    if(!response.ok)throw new Error(`Foto private gagal dimuat (${response.status}). Pastikan bucket dan policy Storage sudah diterapkan.`);
+    const payload=await response.json();
+    const entries=Array.isArray(payload)?payload:payload?.data;
+    if(!Array.isArray(entries))throw new Error("Respons signed URL dari Supabase tidak valid.");
+    const urls=new Map();
+    entries.forEach(entry=>{
+      if(!entry||entry.error)throw new Error(entry?.error?.message||"Supabase gagal menandatangani salah satu foto.");
+      const signed=entry.signedURL||entry.signedUrl;
+      if(typeof entry.path!=="string"||typeof signed!=="string")throw new Error("Supabase tidak mengembalikan signed URL foto.");
+      const relative=signed.startsWith("/storage/v1/")?signed:
+        `/storage/v1${signed.startsWith("/")?signed:`/${signed}`}`;
+      const url=new URL(/^https?:\/\//i.test(signed)?signed:relative,SB_URL);
+      if(url.origin!==new URL(SB_URL).origin)throw new Error("Signed URL foto memiliki origin yang tidak valid.");
+      urls.set(entry.path,url.href);
+    });
+    return people.map(person=>{
+      const image=urls.get(person.storagePath);
+      if(!image)throw new Error(`Signed URL tidak ditemukan untuk ${person.id}.`);
+      return {...person,image};
+    });
+  }
   function renderBingoQuestion(index){
     const person=bingo.board[index];
     bingoQuestion.replaceChildren();
@@ -839,23 +894,9 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
     button.disabled=true;
     status.textContent="Memuat foto peserta…";
     try{
-      if(!bingo.roster.length){
-        const response=await fetch("assets/games/participants.json");
-        if(!response.ok)throw new Error(`Daftar peserta gagal dimuat (${response.status}).`);
-        const roster=await response.json();
-        const ids=new Set();
-        if(!Array.isArray(roster)||roster.length<25)throw new Error("Daftar peserta harus berisi minimal 25 foto.");
-        roster.forEach(person=>{
-          if(!person||!/^Jet\d+$/.test(person.id)||ids.has(person.id)||
-            typeof person.name!=="string"||typeof person.answer!=="string"||
-            typeof person.image!=="string"||!person.image.startsWith("assets/games/participants/")){
-            throw new Error("Format data foto peserta tidak valid.");
-          }
-          ids.add(person.id);
-        });
-        bingo.roster=roster;
-      }
-      bingo.board=shuffle(bingo.roster).slice(0,25);
+      if(!bingo.roster.length)bingo.roster=await loadBingoRoster();
+      const board=await signBingoPhotos(shuffle(bingo.roster).slice(0,25));
+      bingo.board=board;
       bingo.correct=new Set();
       bingo.selected=-1;
       bingo.won=false;

@@ -2,7 +2,11 @@ const fs = require("fs");
 const path = require("path");
 
 const projectDir = path.join(__dirname, "..");
-const rosterPath = path.join(projectDir, "assets", "games", "participants.json");
+const rosterPath = path.join(projectDir, "assets", "games", "participants.local.json");
+if (!fs.existsSync(rosterPath)) {
+  console.log("SKIP: private participant photos and roster are local-only.");
+  process.exit(0);
+}
 const participants = JSON.parse(fs.readFileSync(rosterPath, "utf8"));
 
 if (!Array.isArray(participants) || participants.length < 25) {
@@ -21,9 +25,12 @@ for (const participant of participants) {
     throw new Error(`Unexpected answer format for ${participant.id}: ${participant.answer}`);
   }
 
-  const imagePath = path.join(projectDir, participant.image);
+  if (path.basename(participant.storagePath) !== participant.storagePath) {
+    throw new Error(`Photo path must be a filename: ${participant.storagePath}`);
+  }
+  const imagePath = path.join(projectDir, "assets", "games", "participants", participant.storagePath);
   if (!fs.existsSync(imagePath)) {
-    throw new Error(`Missing participant photo: ${participant.image}`);
+    throw new Error(`Missing participant photo: ${participant.storagePath}`);
   }
 }
 

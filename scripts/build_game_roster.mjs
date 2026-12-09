@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const projectDir = path.dirname(scriptDir);
 const photoDir = path.join(projectDir, "assets", "games", "participants");
-const outputPath = path.join(projectDir, "assets", "games", "participants.json");
+const outputPath = path.join(projectDir, "assets", "games", "participants.local.json");
 const filenamePattern = /^(Jet\d+)_([^.]*)\.(jpe?g|png|webp)$/i;
 
 const files = fs.readdirSync(photoDir, { withFileTypes: true })
@@ -27,7 +27,7 @@ const participants = files.map((filename) => {
     id,
     name,
     answer: `${id}_${firstNames}`,
-    image: `assets/games/participants/${filename}`,
+    storagePath: filename,
   };
 });
 
