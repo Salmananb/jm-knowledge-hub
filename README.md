@@ -49,6 +49,9 @@ Tabs:
 - **Modul berubah** — recent content edits with editor name.
 - **Analitik** — account, name, role, page, device, and masked IP history.
 - **Data** — export a JSON backup.
+- **Apps** — Jetro Hub **WIP** toggle and role access list. If WIP is on, only
+  the selected roles can open Jetro Hub; if off, all approved roles can. The
+  picker card shows **WIP** and is disabled for roles without access.
 
 Only `owner`/`admin` can open it; maintainers keep contextual edit controls in
 the Knowledge Hub, and viewers have neither. `admin.html` is statically public
