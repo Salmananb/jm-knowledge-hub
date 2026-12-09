@@ -26,7 +26,3 @@ knowledge.json
 data.js
 index.html
 sources/
-
-# private participant photos and generated upload manifest
-assets/games/participants/
-assets/games/participants.local.json
