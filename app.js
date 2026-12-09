@@ -428,7 +428,7 @@ function render(view,parts,q){
   const path=s?pathFor(s.id,q.get("path")):null;
   if(s&&!same)state.resume=parts[2]?null:(state.pos[s.id]||null);
   if(view==="dashboard")c.innerHTML=viewDashboard();
-  else if(view==="sessions")c.innerHTML=viewSessions(q);
+  else if(view==="sessions"){c.innerHTML=viewSessions(q);mountShelf(q)}
   else if(view==="session")c.innerHTML=s?viewSession(s,path):emptyView("Sesi tidak ditemukan","Kembali ke daftar sesi",`#/sessions`);
   else if(view==="map")c.innerHTML=viewMap();
   else if(view==="visuals")c.innerHTML=viewVisuals();
@@ -1147,26 +1147,341 @@ function pathCard(p){
 function short(s,n){s=String(s||"");return s.length>n?s.slice(0,n-1)+"…":s}
 function emptyView(title,sub,href){return `<div class="empty"><b>${esc(title)}</b><div>${esc(sub||"")}</div>${href?`<p style="margin-top:12px"><a class="btn" href="${href}">Kembali</a></p>`:""}</div>`}
 
-/* ---------- sessions list ---------- */
+/* ---------- sessions list: rak kaset ---------- */
+// Peta organisasi untuk warna rak. Koreksi struktur cukup di tiga konstanta ini.
+// Sesi direksi: {dir}. Group di bawah direksi: {dir,group}. Anak perusahaan: {anak}. Pihak luar: {ext:true}.
+const ORG_DIREKSI={
+  dirut:{label:"Direktur Utama",short:"DIRUT",color:"#12306B"},
+  bisnis:{label:"Bisnis dan Layanan",short:"BISLAY",color:"#8A6A0E"},
+  ops:{label:"Operasi",short:"OPS",color:"#B5531B"},
+  teknik:{label:"Teknik",short:"TEK",color:"#3E5568"},
+  keu:{label:"Keuangan & Manajemen Risiko",short:"KEU",color:"#1F6F4A"},
+  sdm:{label:"SDM dan Transformasi",short:"SDM",color:"#6E2A63"}
+};
+const ORG_ANAK={
+  jtt:{label:"PT Jasamarga Transjawa Tol",short:"JTT",color:"#8CC3D1"},
+  jmrb:{label:"PT Jasamarga Related Business",short:"JMRB",color:"#EDB297"},
+  jmto:{label:"PT Jasamarga Tollroad Operator",short:"JMTO",color:"#EDD27A"},
+  jmtm:{label:"PT Jasamarga Tollroad Maintenance",short:"JMTM",color:"#B4D195"}
+};
+// Sumber: JM Macro Organization Structure pasca RUPSLB 25 Nov 2026 (transisi).
+const SESSION_ORG={
+  "d1-2":{dir:"dirut"},"d1-1":{dir:"dirut",group:"STO"},"d1-3":{dir:"dirut",group:"CCO"},"d5-4":{dir:"dirut",group:"LEGAL"},"d5-3":{dir:"dirut",group:"PFA"},
+  "d2-1":{dir:"bisnis",group:"CBP"},"d4-4":{dir:"bisnis",group:"CX"},
+  "d3-2":{dir:"ops"},"d3-4":{dir:"ops",group:"OMM"},"d2-6":{dir:"ops",group:"IT"},
+  "d2-3":{dir:"teknik",group:"TPD"},"d2-5":{dir:"teknik",group:"NCB"},
+  "d4-1":{dir:"keu"},"d4-5":{dir:"keu",group:"CFI"},"d1-4":{dir:"keu",group:"CPP"},"d3-3":{dir:"keu",group:"ATA"},"d4-2":{dir:"keu",group:"RQHSE"},
+  "d4-3":{dir:"sdm"},"d5-1":{dir:"sdm",group:"HCD"},"d5-2":{dir:"sdm",group:"HCS"},"d3-1":{dir:"sdm",group:"JMLI"},
+  "d2-2":{anak:"jtt"},"d2-4":{anak:"jmrb"},"d3-5":{anak:"jmto"},"d3-6":{anak:"jmtm"},
+  "d6-1":{ext:true}
+};
+const ORG_EXT={label:"Pelatihan eksternal",short:"EXT",color:"#D8C9A8"};
+const ORG_OTHER={label:"Lainnya",short:"LAIN",color:"#6B7280"};
+const PAPER="#EFE9DC";
+const hexRgb=h=>{h=String(h).replace("#","");return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)||0)};
+const rgbHex=a=>"#"+a.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,"0")).join("");
+const mixHex=(a,b,t)=>{const x=hexRgb(a),y=hexRgb(b);return rgbHex(x.map((v,i)=>v+(y[i]-v)*t))};
+const lumHex=h=>{const c=hexRgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const contrastHex=(a,b)=>{const x=lumHex(a),y=lumHex(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+// Gelapkan warna sampai teksnya terbaca (≥4.5:1) di atas latar.
+function deepen(c,bg){let t=0,out=c;while(contrastHex(out,bg)<4.5&&t<1){t+=.08;out=mixHex(c,"#141414",t)}return out}
+const PAINT={};
+function orgPaint(sid){
+  if(PAINT[sid])return PAINT[sid];
+  const m=Object.prototype.hasOwnProperty.call(SESSION_ORG,sid)?SESSION_ORG[sid]:null;
+  let p;
+  if(m&&m.dir&&ORG_DIREKSI[m.dir]){
+    const d=ORG_DIREKSI[m.dir];
+    p={key:m.dir,label:d.label,short:d.short,color:d.color,bg:d.color,side:d.color,ink:"#fff",code:m.group||"DIR",kind:m.group?"group":"dir",group:m.group||""};
+    if(m.group){
+      // Group: gradasi dari warna direksi ke varian yang lebih terang (atau lebih gelap bila teks putih jadi tidak terbaca).
+      const gs=[...new Set(Object.values(SESSION_ORG).filter(x=>x.dir===m.dir&&x.group).map(x=>x.group))];
+      const i=gs.indexOf(m.group),off=gs.length>1?.12+i*(.28/(gs.length-1)):.26;
+      let v=mixHex(d.color,"#ffffff",off);
+      if(Math.min(contrastHex("#ffffff",d.color),contrastHex("#ffffff",v))<4.5)v=mixHex(d.color,"#000000",off*.8);
+      p.bg=`linear-gradient(180deg,${d.color},${v})`;p.side=v;
+    }
+  }else if(m&&m.anak&&ORG_ANAK[m.anak]){
+    const a=ORG_ANAK[m.anak];
+    p={key:m.anak,label:a.label,short:a.short,color:a.color,bg:a.color,side:a.color,ink:"#141414",code:a.short,kind:"anak",group:""};
+  }else if(m&&m.ext){
+    p={key:"ext",label:ORG_EXT.label,short:ORG_EXT.short,color:ORG_EXT.color,bg:ORG_EXT.color,side:ORG_EXT.color,ink:"#141414",code:"EXT",kind:"ext",group:""};
+  }else{
+    p={key:"other",label:ORG_OTHER.label,short:ORG_OTHER.short,color:ORG_OTHER.color,bg:ORG_OTHER.color,side:ORG_OTHER.color,ink:"#fff",code:"—",kind:"other",group:""};
+  }
+  p.cink=deepen(p.color,PAPER);p.tint=mixHex(p.color,PAPER,.55);
+  return PAINT[sid]=p;
+}
+const orgLine=p=>p.label+(p.group?" · "+p.group:"");
+const spineTitle=s=>shortTitle(s).replace(/\s*\([^()]*\)\s*$/,"")||shortTitle(s);
+const sessCode=s=>`${s.day===6?"PEL":"D"+(s.day??"")}${s.number?"·S"+s.number:""}`;
+function seedOf(id){let h=2166136261;for(const ch of String(id)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+// Ilustrasi sampul duotone, deterministik per sesi (tanpa gambar eksternal).
+function coverArt(s,p){
+  const h=seedOf(s.id),k=h%3,sx=30+(h>>3)%40,ink=esc(p.cink),tint=esc(p.tint),paper=PAPER;
+  const hatch=Array.from({length:9},(_,i)=>`<line x1="0" y1="${4+i*4.6}" x2="100" y2="${4+i*4.6+((h>>(i%8))&3)-1.5}" stroke="${ink}" stroke-width=".35" opacity=".35"/>`).join("");
+  let body="";
+  if(k===0){
+    body=`<circle cx="${sx}" cy="34" r="17" fill="${tint}" stroke="${ink}" stroke-width=".8"/>
+    <rect x="0" y="44" width="100" height="36" fill="${paper}"/><line x1="0" y1="44" x2="100" y2="44" stroke="${ink}" stroke-width="1"/>
+    <polygon points="45,44 55,44 92,80 8,80" fill="${ink}"/>
+    ${[0,1,2,3].map(i=>`<line x1="50" y1="${48+i*8}" x2="50" y2="${52+i*8.6}" stroke="${paper}" stroke-width="${1+i*.5}"/>`).join("")}
+    <rect x="16" y="30" width="68" height="3" fill="${ink}"/><rect x="18" y="33" width="2.4" height="11" fill="${ink}"/><rect x="79.6" y="33" width="2.4" height="11" fill="${ink}"/>`;
+  }else if(k===1){
+    body=`<circle cx="${sx}" cy="40" r="24" fill="${tint}"/>
+    ${[30,22,14].map(r=>`<circle cx="${sx}" cy="40" r="${r}" fill="none" stroke="${ink}" stroke-width=".9"/>`).join("")}
+    <rect x="0" y="37" width="100" height="6" fill="${ink}"/><rect x="${sx-3}" y="0" width="6" height="80" fill="${ink}"/>
+    <line x1="0" y1="40" x2="100" y2="40" stroke="${paper}" stroke-width=".7" stroke-dasharray="3 3"/>`;
+  }else{
+    body=`<circle cx="${sx}" cy="26" r="13" fill="${tint}" stroke="${ink}" stroke-width=".8"/>
+    <rect x="0" y="44" width="100" height="4" fill="${ink}"/>
+    ${[0,1,2,3].map(i=>`<path d="M${4+i*24} 80 V58 Q${16+i*24} 46 ${28+i*24} 58 V80" fill="none" stroke="${ink}" stroke-width="2.4"/>`).join("")}
+    ${[62,68,74].map(y=>`<line x1="0" y1="${y}" x2="100" y2="${y}" stroke="${ink}" stroke-width=".45" stroke-dasharray="6 4" opacity=".7"/>`).join("")}`;
+  }
+  return `<svg class="cv-art" viewBox="0 0 100 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="100" height="80" fill="${paper}"/>${hatch}${body}</svg>`;
+}
+// Ukuran judul sampul menurut kata terpanjang, agar kata tidak terpotong di tengah.
+const coverFit=t=>{const w=Math.max(0,...String(t).split(/\s+/).map(x=>x.length));return w<=10&&t.length<=34?"l":w<=13&&t.length<=52?"m":"s"};
+function tapeHTML(s,v,copy){
+  const p=orgPaint(s.id),st=statusOf(s.id),t=spineTitle(s),len2=t.length;
+  const fit=len2<=14?"l":len2<=22?"m":"s";
+  const hid=copy!==1;
+  return `<button type="button" class="tape" data-v="${v}" data-sid="${esc(s.id)}" tabindex="-1"${hid?' aria-hidden="true"':""} aria-label="${esc(`Sesi ${s.number||"-"} ${s.day===6?"Pelatihan":"Day "+s.day}: ${shortTitle(s)}`)}" style="--bg:${esc(p.bg)};--side:${esc(p.side)};--ink:${esc(p.ink)};--cink:${esc(p.cink)};--tint:${esc(p.tint)}">
+  <span class="sp"><span class="sp-em ${esc(p.kind)}">${esc(p.code)}</span><span class="sp-tt ${fit}">${esc(t)}</span><span class="sp-dy">${esc(sessCode(s))}</span><span class="sp-bd">${esc(p.short)}</span>${st==="selesai"?`<span class="sp-ck" title="Selesai">✓</span>`:""}</span>
+  <span class="sd"></span>
+  <span class="cv"><span class="cv-top"><b>${esc(s.day===6?"PELATIHAN":`SESI ${s.number||"-"} · DAY ${s.day}`)}</b><span>${esc(orgLine(p))}</span></span>
+    <span class="cv-tt ${coverFit(shortTitle(s))}">${esc(shortTitle(s))}</span><span class="cv-sp">${esc(s.speaker||"Narasumber tidak dicatat")}</span>
+    ${coverArt(s,p)}
+    <span class="cv-ft"><span>${allTopics(s)} topik · ${esc(STATUS[st])}<br><i>${esc(s.category||"")}</i></span><span class="cv-bd">${esc(p.short)}</span></span></span>
+</button>`;
+}
+const DAY_TABS=[[1,"Day 1"],[2,"Day 2"],[3,"Day 3"],[4,"Day 4"],[5,"Day 5"],[6,"Pelatihan"]];
+function shelfIndexHTML(list){
+  const groups=[];
+  Object.entries(ORG_DIREKSI).forEach(([k,d])=>groups.push({title:d.label,color:d.color,items:list.filter(s=>orgPaint(s.id).kind!=="anak"&&orgPaint(s.id).key===k)}));
+  groups.push({title:"Anak perusahaan",color:ORG_ANAK.jtt.color,items:list.filter(s=>orgPaint(s.id).kind==="anak")});
+  groups.push({title:"Eksternal",color:ORG_EXT.color,items:list.filter(s=>orgPaint(s.id).kind==="ext")});
+  groups.push({title:"Lainnya",color:ORG_OTHER.color,items:list.filter(s=>orgPaint(s.id).kind==="other")});
+  const legend=[...Object.values(ORG_DIREKSI).map(d=>[d.color,d.short,d.label]),...Object.values(ORG_ANAK).map(a=>[a.color,a.short,a.label]),[ORG_EXT.color,ORG_EXT.short,ORG_EXT.label]];
+  return `<section class="shelf-index" aria-labelledby="shelfIndexTitle">
+  <div class="si-head"><h2 id="shelfIndexTitle">Indeks sesi</h2><input type="search" id="shelfFind" placeholder="Cari judul, narasumber, group, direksi…" aria-label="Cari di indeks sesi" autocomplete="off"></div>
+  <ul class="si-legend" aria-label="Legenda warna">${legend.map(([c,sh,l])=>`<li title="${esc(l)}"><i style="background:${esc(c)}"></i>${esc(sh)}</li>`).join("")}<li title="Group di bawah direksi"><i class="grad"></i>Group</li></ul>
+  <div class="si-groups">${groups.filter(g=>g.items.length).map(g=>`<div class="si-group"><h3><i style="background:${esc(g.color)}"></i>${esc(g.title)} <span>${g.items.length}</span></h3><ul>${g.items.map(s=>{const p=orgPaint(s.id),st=statusOf(s.id);
+    return `<li data-q="${esc([shortTitle(s),s.speaker,p.label,p.group,p.short,s.category,sessCode(s)].join(" ").toLowerCase())}"><button type="button" class="si-go" data-shelf-go="${esc(s.id)}"><i style="background:${esc(p.bg)}"></i><span class="si-code">${esc(sessCode(s))}</span><span class="si-tt">${esc(shortTitle(s))}</span><span class="si-sp">${esc(s.speaker||"")}${p.group?" · "+esc(p.group):""}</span>${st==="selesai"?`<span class="si-ck" aria-label="Selesai">✓</span>`:""}</button><a class="si-open" href="${sessionHref(s.id)}">Buka</a></li>`}).join("")}</ul></div>`).join("")}</div>
+  <p class="si-empty muted" hidden>Tidak ada sesi yang cocok.</p>
+</section>`;
+}
 function viewSessions(q){
   const filter=Object.prototype.hasOwnProperty.call(STATUS,q.get("status"))?q.get("status"):"";
   const count=k=>sessions().filter(s=>statusOf(s.id)===k).length;
-  const shown=sessions().filter(s=>!filter||statusOf(s.id)===filter);
-  const days=[...new Set(shown.map(s=>s.day))].sort((a,b)=>a-b);
+  const shown=learningOrder().map(sessionById).filter(s=>s&&(!filter||statusOf(s.id)===filter));
   const tab=(k,label,n)=>`<a class="chip ${filter===k?"cat":""}" ${filter===k?'aria-current="true"':""} href="#/sessions${k?"?status="+k:""}">${label} <b>${n}</b></a>`;
+  const days=new Set(shown.map(s=>s.day));
+  const copies=shown.length>=8?3:1;
+  let tapes="";for(let c=0;c<copies;c++)shown.forEach((s,i)=>{tapes+=tapeHTML(s,c*shown.length+i,copies===1?1:c)});
   return `<div class="breadcrumb">Knowledge Hub / Semua sesi</div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h1 style="margin:0">Semua sesi</h1><button class="btn primary" data-act="new-session">+ Sesi baru</button></div>
-  <p class="muted">${sessions().length} sesi dari Day 1 sampai Day 5 plus Pelatihan Microsoft Office, diperkaya pendalaman Modul JET Roadster 2026. Klik untuk membuka materi lengkap.</p>
+  <p class="muted">${sessions().length} sesi dari Day 1 sampai Day 5 plus Pelatihan Microsoft Office, diperkaya pendalaman Modul JET Roadster 2026. Geser rak atau pakai indeks di bawah, lalu buka sampul untuk materi lengkap.</p>
   <nav class="chips filters" aria-label="Filter status">${tab("","Semua",sessions().length)}${Object.entries(STATUS).map(([k,l])=>tab(k,l,count(k))).join("")}</nav>
-  ${shown.length?"":`<div class="empty"><b>Tidak ada sesi berstatus ${STATUS[filter]}</b><div><a href="#/sessions">Tampilkan semua sesi</a></div></div>`}
-  ${days.map(d=>{
-    const ss=shown.filter(s=>s.day===d).sort((a,b)=>(a.number||0)-(b.number||0));
-    return `<div class="day-head"><span class="badge">${esc(dayLabel(d))}</span><h2>${ss.length} sesi</h2></div>
-    <div class="sessions">${ss.map(s=>{const st=statusOf(s.id);return `<a class="scard" href="${sessionHref(s.id)}">${st==="selesai"?`<span class="done">✓</span>`:""}
-      <div class="top"><span class="chip day">${esc(dayShort(s.day))}${s.number?" · S"+esc(s.number):""}</span><span class="chip cat">${esc(s.category)}</span></div>
-      <h3>${esc(shortTitle(s))}</h3>
-      <div class="meta"><span>${esc(s.speaker||"Narasumber tidak dicatat")}</span><span>${allTopics(s)} topik</span></div>
-      <div class="foot"><span class="small muted">${fmtDate(s.updatedAt)}</span><span class="chip ${st==="selesai"?"ok":st==="dibaca"?"warn":""}">${STATUS[st]}</span></div></a>`}).join("")}</div>`;
-  }).join("")}`;
+  ${shown.length?`<div class="shelf" id="shelf" data-n="${shown.length}" data-copies="${copies}">
+    <nav class="rak-days" aria-label="Pilih day"><span class="rak-ind" aria-hidden="true"></span>${DAY_TABS.map(([d,l])=>`<button type="button" data-day="${d}"${days.has(d)?"":" disabled"}>${l}</button>`).join("")}</nav>
+    <section class="rak" aria-label="Rak sesi" aria-roledescription="carousel" tabindex="0" aria-describedby="rakHelp">
+      <span class="rak-probe" aria-hidden="true"></span>
+      <div class="rak-rail">${tapes}</div>
+      <button type="button" class="rak-arrow prev" aria-label="Sesi sebelumnya">←</button>
+      <button type="button" class="rak-arrow next" aria-label="Sesi berikutnya">→</button>
+      <button type="button" class="rak-play" aria-label="Buka sesi" tabindex="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5l8 5-8 5z"/></svg></button>
+      <span class="rak-cursor" aria-hidden="true"><b>BUKA</b></span>
+    </section>
+    <span id="rakHelp" hidden>Panah kiri dan kanan untuk berpindah sesi, Enter untuk membuka.</span>
+    <div class="rak-cap" aria-live="polite"><span class="cap-l t"></span><span class="cap-l m"></span><span class="cap-l d"></span></div>
+  </div>
+  ${shelfIndexHTML(shown)}`:`<div class="empty"><b>Tidak ada sesi berstatus ${STATUS[filter]}</b><div><a href="#/sessions">Tampilkan semua sesi</a></div></div>`}`;
+}
+// Posisi rak bertahan selama tab terbuka, jadi kembali dari halaman sesi tidak mengulang dari awal.
+const shelfMem={id:null};
+let shelfLive=null;
+function mountShelf(q){
+  if(shelfLive){shelfLive.destroy();shelfLive=null}
+  const root=document.getElementById("shelf");
+  if(!root||!root.querySelector)return;
+  const rak=root.querySelector(".rak"),rail=root.querySelector(".rak-rail"),probe=root.querySelector(".rak-probe");
+  const cap=root.querySelector(".rak-cap"),tabsNav=root.querySelector(".rak-days"),ind=root.querySelector(".rak-ind");
+  const play=root.querySelector(".rak-play"),cursor=root.querySelector(".rak-cursor");
+  const els=[...rail.querySelectorAll(".tape")];
+  const N=Number(root.dataset.n)||0,copies=Number(root.dataset.copies)||1,M=N*copies,wrap=copies>1;
+  const list=els.slice(0,N).map(e=>sessionById(e.dataset.sid));
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine=matchMedia("(pointer: fine)").matches;
+  let H=0,ws=0,d=0,gap=0,W=0;
+  function measure(){
+    H=probe.getBoundingClientRect().height||300;ws=H*142/840;d=H*474/900;gap=H*.03;W=rak.clientWidth;
+    rak.style.setProperty("--H",H+"px");rak.style.setProperty("--ws",ws+"px");rak.style.setProperty("--d",d+"px");
+    els.forEach(e=>{e._t=null});
+  }
+  measure();
+  const want=q.get("s")||shelfMem.id||(continueTarget()||{}).id;
+  let start=list.findIndex(s=>s.id===want);if(start<0)start=0;
+  const base=wrap?N:0;
+  let T=base+start,s=T,last=0,raf=0,active=-1,day=null,dragging=null,suppress=false,wheelTimer=0,opening=false;
+  let hover=null,ptr=null,cx=0,cy=0,cxs=0,cys=0,overCover=false,rest=false;
+  const tapes=els.map((e,v)=>({e,v,sp:e.querySelector(".sp"),cv:e.querySelector(".cv"),lift:0,tx:0,ty:0,_vis:true}));
+  const idxOf=x=>((Math.round(x)%N)+N)%N;
+  const rOf=v=>{let r=v-s;if(wrap){r=((r+M/2)%M+M)%M-M/2}return r};
+  const B=r=>Math.abs(r)<1?(r+Math.sin(Math.PI*r)/Math.PI)/2:Math.sign(r)*.5;
+  const sm=x=>x*x*(3-2*x);
+  const clampT=x=>wrap?x:Math.max(0,Math.min(N-1,x));
+  function goTo(i){ // jalur terpendek di loop
+    const cur=idxOf(T);let dlt=i-cur;
+    if(wrap){if(dlt>N/2)dlt-=N;if(dlt<-N/2)dlt+=N}
+    T=clampT(Math.round(T)+dlt);
+  }
+  function setLine(el,html,dir){
+    const old=el._cur;
+    if(old&&old.dataset.v===html)return;
+    const nu=document.createElement("span");nu.dataset.v=html;nu.innerHTML=html;
+    el.appendChild(nu);el._cur=nu;
+    if(!old||reduce){if(old)old.remove();return}
+    const ease="cubic-bezier(.2,.8,.2,1)";
+    nu.animate([{transform:`translateY(${dir*105}%)`},{transform:"translateY(0)"}],{duration:650,easing:ease});
+    old.classList.add("out");
+    old.animate([{transform:"translateY(0)"},{transform:`translateY(${-dir*105}%)`}],{duration:650,easing:ease,fill:"forwards"}).onfinish=()=>old.remove();
+  }
+  function setActive(i,dir){
+    const x=list[i];if(!x)return;
+    const p=orgPaint(x.id);shelfMem.id=x.id;
+    const [t,m,dl]=cap.children;
+    setLine(t,esc(shortTitle(x)),dir);
+    setLine(m,esc((x.speaker||"Narasumber tidak dicatat")+" · "+orgLine(p)),dir);
+    setLine(dl,esc(dayLabel(x)+(x.date?" · "+x.date:"")+" · "+STATUS[statusOf(x.id)]),dir);
+    rak.style.setProperty("--org",p.color);rak.style.setProperty("--orgink",p.ink);
+    if(day!==x.day){const first=day===null;day=x.day;moveInd(!first)}
+  }
+  function moveInd(anim){
+    const b=tabsNav.querySelector(`button[data-day="${day}"]`);
+    tabsNav.querySelectorAll("button").forEach(x=>x.toggleAttribute("aria-current",x===b));
+    if(!b){ind.style.width="0";return}
+    // Penempatan awal tanpa transisi, agar label tab aktif langsung putih.
+    if(!anim||reduce){ind.style.transition="none";tabsNav.classList.add("instant")}
+    ind.style.transform=`translateX(${b.offsetLeft}px)`;ind.style.width=b.offsetWidth+"px";
+    if(!anim||reduce){void ind.offsetWidth;ind.style.transition="";tabsNav.classList.remove("instant")}
+  }
+  // Sampul yang diputar 90° tidak ikut hit-test di Chrome, jadi klik dicek terhadap kotak sampul.
+  function coverHit(x,y){const c=centerTape();if(!c||Math.abs(rOf(c.v))>.5)return null;const r=c.cv.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom?c:null}
+  function centerTape(){let best=null,br=1e9;tapes.forEach(t=>{const r=Math.abs(rOf(t.v));if(r<br){br=r;best=t}});return best}
+  function frame(now){
+    if(!root.isConnected){destroy();return}
+    const dt=Math.min(.05,last?(now-last)/1000:.016);last=now;
+    if(!dragging){s=reduce?T:s+(T-s)*(1-Math.exp(-dt*7));if(Math.abs(T-s)<1e-3)s=T}
+    const k=1-Math.exp(-dt*12);
+    const i=idxOf(s);
+    if(i!==active){const dir=active<0?1:((i-active+N)%N<N/2?1:-1);active=i;setActive(i,dir)}
+    for(const t of tapes){
+      const r=rOf(t.v),x=r*(ws+gap)+(d-ws+1.6*gap)*B(r);
+      const vis=Math.abs(x)<W/2+d;
+      if(vis!==t._vis){t.e.style.visibility=vis?"":"hidden";t._vis=vis}
+      if(!vis)continue;
+      const o=sm(Math.max(0,1-Math.abs(r)));
+      const lt=(t===hover&&o<.5&&!dragging)?1:0;t.lift+=(lt-t.lift)*(reduce?1:k);
+      const tilt=(o>.5&&overCover&&ptr)?ptr:null;
+      t.tx+=((tilt?tilt.y:0)-t.tx)*(reduce?1:k);t.ty+=((tilt?tilt.x:0)-t.ty)*(reduce?1:k);
+      const tf=`translate3d(${x.toFixed(2)}px,${(-o*.025*H-t.lift*.045*H).toFixed(2)}px,${(o*.2*H).toFixed(2)}px) rotateZ(${(-4.5*o).toFixed(3)}deg) rotateX(${(t.tx*o).toFixed(3)}deg) rotateY(${(-90*o+t.ty*o).toFixed(3)}deg)`;
+      if(tf!==t._t){t._t=tf;t.e.style.transform=tf;t.e.style.zIndex=String(Math.round(100-Math.abs(r)*4));
+        t.sp.style.setProperty("--shade",(o*.55).toFixed(3));t.cv.style.setProperty("--shade",((1-o)*.5).toFixed(3));
+        t.e.classList.toggle("on",o>.5)}
+    }
+    const still=!dragging&&Math.abs(T-s)<.002;
+    if(still!==rest){rest=still;play.classList.toggle("show",rest);if(rest)placePlay()}
+    if(fine&&ptr){cxs+=(cx-cxs)*(reduce?1:1-Math.exp(-dt*20));cys+=(cy-cys)*(reduce?1:1-Math.exp(-dt*20));cursor.style.transform=`translate3d(${cxs.toFixed(1)}px,${cys.toFixed(1)}px,0)`}
+    raf=requestAnimationFrame(frame);
+  }
+  function placePlay(){
+    const c=centerTape();if(!c)return;
+    const rr=c.cv.getBoundingClientRect(),rb=rak.getBoundingClientRect();
+    play.style.left=(rr.left-rb.left+rr.width*.1)+"px";play.style.top=(rr.bottom-rb.top-rr.height*.2)+"px";
+  }
+  function open(){
+    if(opening)return;const c=centerTape();if(!c)return;
+    const sid=c.e.dataset.sid;opening=true;
+    const target="#/session/"+sid;
+    if(reduce){location.hash=target;return}
+    const r=c.cv.getBoundingClientRect(),vw=innerWidth,vh=innerHeight;
+    const sh=document.createElement("div");sh.className="rak-sheet";sh.setAttribute("aria-hidden","true");
+    sh.style.transformOrigin=`${r.left+r.width/2}px ${r.top+r.height/2}px`;
+    document.body.appendChild(sh);
+    const from=`inset(${r.top}px ${vw-r.right}px ${vh-r.bottom}px ${r.left}px round 4px)`;
+    sh.animate([{clipPath:from,transform:"rotate(-4.5deg)"},{clipPath:"inset(0px 0px 0px 0px round 0px)",transform:"rotate(0deg)"}],{duration:1050,easing:"cubic-bezier(.76,0,.18,1)",fill:"forwards"}).onfinish=()=>{
+      const drop=()=>{requestAnimationFrame(()=>{sh.animate([{clipPath:"inset(0px 0px 0px 0px)"},{clipPath:"inset(0px 0px 100% 0px)"}],{duration:420,easing:"cubic-bezier(.76,0,.18,1)",fill:"forwards"}).onfinish=()=>sh.remove()})};
+      addEventListener("hashchange",drop,{once:true});
+      location.hash=target;
+      setTimeout(()=>{if(sh.isConnected&&location.hash!==target)sh.remove()},2500);
+    };
+  }
+  // Interaksi
+  rak.addEventListener("click",e=>{
+    if(suppress){suppress=false;e.preventDefault();e.stopPropagation();return}
+    if(e.target.closest(".rak-arrow")){T=clampT(Math.round(T)+(e.target.closest(".next")?1:-1));return}
+    if(e.target.closest(".rak-play")){open();return}
+    if(coverHit(e.clientX,e.clientY)){if(Math.abs(T-s)<.3)open();return}
+    const t=e.target.closest(".tape");if(!t)return;
+    const r=rOf(Number(t.dataset.v));
+    if(Math.abs(r)<.5&&Math.abs(T-s)<.3)open();else T=clampT(Math.round(T)+Math.round(r));
+  },true);
+  rak.addEventListener("keydown",e=>{
+    if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();T=clampT(Math.round(T)+(e.key==="ArrowRight"?1:-1))}
+    else if(e.key==="Enter"&&e.target===rak){e.preventDefault();open()}
+  });
+  rak.addEventListener("pointerdown",e=>{
+    if(e.button!==0||e.target.closest(".rak-arrow,.rak-play"))return;
+    dragging=null;suppress=false;
+    const x0=e.clientX,s0=s,id=e.pointerId;
+    const mv=ev=>{if(ev.pointerId!==id)return;const dx=ev.clientX-x0;
+      if(!dragging&&Math.abs(dx)>5){dragging=true;try{rak.setPointerCapture(id)}catch(_){}}
+      if(dragging){s=s0-dx/(ws+gap);if(!wrap)s=Math.max(-.4,Math.min(N-.6,s));T=s}};
+    const up=ev=>{if(ev.pointerId!==id)return;rak.removeEventListener("pointermove",mv);rak.removeEventListener("pointerup",up);rak.removeEventListener("pointercancel",up);
+      if(dragging){suppress=true;T=clampT(Math.round(s));setTimeout(()=>{suppress=false},0)}dragging=null};
+    rak.addEventListener("pointermove",mv);rak.addEventListener("pointerup",up);rak.addEventListener("pointercancel",up);
+  });
+  rak.addEventListener("wheel",e=>{
+    const dx=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.shiftKey?e.deltaY:0;
+    if(!dx)return;e.preventDefault();
+    T=clampT(T+dx/(ws+gap));clearTimeout(wheelTimer);wheelTimer=setTimeout(()=>{T=clampT(Math.round(T))},160);
+  },{passive:false});
+  rak.addEventListener("pointermove",e=>{
+    const rb=rak.getBoundingClientRect();cx=e.clientX-rb.left;cy=e.clientY-rb.top;
+    if(!ptr){cxs=cx;cys=cy}
+    const t=e.target.closest(".tape");hover=t?tapes[Number(t.dataset.v)]:null;
+    const c=Math.abs(T-s)<.3?coverHit(e.clientX,e.clientY):null;overCover=!!c;
+    if(c){const cr=c.cv.getBoundingClientRect();ptr={x:((e.clientX-cr.left)/cr.width-.5)*18,y:-((e.clientY-cr.top)/cr.height-.5)*12}}
+    else ptr={x:0,y:0};
+    cursor.classList.toggle("spine",!!t&&!overCover);cursor.classList.toggle("open",overCover);
+  });
+  rak.addEventListener("pointerleave",()=>{hover=null;overCover=false;ptr=null;cursor.classList.remove("spine","open");cursor.style.transform="translate3d(-200px,-200px,0)"});
+  if(fine)rak.classList.add("custom-cursor");
+  tabsNav.addEventListener("click",e=>{
+    const b=e.target.closest("button[data-day]");if(!b)return;
+    const i=list.findIndex(x=>String(x.day)===b.dataset.day);if(i>=0)goTo(i);
+  });
+  const idx=root.parentNode.querySelector(".shelf-index");
+  if(idx){
+    const find=idx.querySelector("#shelfFind"),empty=idx.querySelector(".si-empty");
+    find.addEventListener("input",()=>{
+      const v=find.value.trim().toLowerCase();let any=false;
+      idx.querySelectorAll(".si-group").forEach(g=>{let n=0;g.querySelectorAll("li[data-q]").forEach(li=>{const ok=!v||li.dataset.q.includes(v);li.hidden=!ok;if(ok)n++});g.hidden=!n;if(n)any=true});
+      empty.hidden=any;
+    });
+    idx.addEventListener("click",e=>{
+      const b=e.target.closest("[data-shelf-go]");if(!b)return;
+      const i=list.findIndex(x=>x.id===b.dataset.shelfGo);if(i<0)return;
+      goTo(i);root.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+      setTimeout(()=>rak.focus({preventScroll:true}),reduce?0:500);
+    });
+  }
+  const onResize=()=>{measure();moveInd(false);if(rest)placePlay()};
+  addEventListener("resize",onResize);
+  function destroy(){cancelAnimationFrame(raf);removeEventListener("resize",onResize);clearTimeout(wheelTimer);if(shelfLive&&shelfLive.root===root)shelfLive=null}
+  shelfLive={root,destroy};
+  moveInd(false);
+  raf=requestAnimationFrame(frame);
 }
 
 /* ---------- session view ---------- */
