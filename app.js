@@ -892,15 +892,15 @@ function viewVerify(code){
 }
 function viewCertificates(){
   const st=state.certList,rows=st&&st.rows,cands=st&&st.candidates;
-  const ident=(st&&st.identity)||getStore("jmhub.cert.identity",{});
+  const ident=(st&&st.identity&&st.identity.fullName)?st.identity:getStore("jmhub.cert.identity",{});
   return `<div class="breadcrumb">Knowledge Hub / Sertifikat</div><h1>Sertifikat</h1>
   <section class="card quiz-start cert-lookup"><p>Masukkan nomor JET dan password riwayat. Sertifikat hanya diterbitkan untuk <b>mode Ujian</b> dengan nilai minimal <b>75</b>.</p>
     <div class="quiz-credentials"><div><label for="certJet">Nomor JET</label><input id="certJet" type="text" maxlength="32" value="${esc(st?st.jetNumber:"")}" placeholder="Contoh: JET-12345" autocomplete="off"></div><div><label for="certPassword">Password riwayat</label><input id="certPassword" type="password" maxlength="72" placeholder="Password saat ujian" autocomplete="current-password"></div></div>
-    <div class="quiz-cert-identity">
+    ${Array.isArray(cands)&&cands.length?`<div class="cert-identity-block"><p class="small muted">Ujianmu sudah lulus KKM 75 tetapi belum punya sertifikat. Lengkapi data berikut untuk menerbitkannya.</p><div class="quiz-cert-identity">
       <div><label for="certName">Nama lengkap</label><input id="certName" type="text" maxlength="120" value="${esc(ident.fullName||"")}" placeholder="Nama sesuai sertifikat"></div>
       <div><label for="certNK">NK (Nomor Karyawan)</label><input id="certNK" type="text" maxlength="32" value="${esc(ident.employeeNumber||"")}" placeholder="Contoh: NK-2026-001"></div>
       <div><label for="certBidang">Bidang</label><input id="certBidang" type="text" maxlength="100" value="${esc(ident.bidang||"")}" placeholder="Contoh: Bidang Operasi"></div>
-    </div>
+    </div></div>`:""}
     ${st&&st.error?`<div class="banner"><span>⚠️</span><span>${esc(st.error)}</span></div>`:""}
     <div class="quiz-actions"><button class="btn primary" data-act="cert-load">Tampilkan sertifikat</button><a class="btn" href="#/quiz/records">Riwayat ujian</a></div>
   </section>
@@ -1881,7 +1881,12 @@ function handleAction(el){
     const jet=$("#certJet")?.value.trim().toUpperCase()||"",password=$("#certPassword")?.value||"";
     if(!/^[a-z0-9-]{3,32}$/i.test(jet)){toast("Masukkan nomor JET yang valid");return}
     if(password.length<10||password.length>72){toast("Password riwayat harus 10–72 karakter");return}
-    const identity={fullName:$("#certName")?.value.trim()||"",employeeNumber:$("#certNK")?.value.trim()||"",bidang:$("#certBidang")?.value.trim()||""};
+    const saved=getStore("jmhub.cert.identity",{});
+    const identity={
+      fullName:$("#certName")?.value.trim()||saved.fullName||"",
+      employeeNumber:$("#certNK")?.value.trim()||saved.employeeNumber||"",
+      bidang:$("#certBidang")?.value.trim()||saved.bidang||"",
+    };
     setStore("jmhub.cert.identity",identity);
     loadCertificates(jet,password,identity);return;
   }
