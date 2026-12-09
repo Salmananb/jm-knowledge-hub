@@ -508,7 +508,7 @@ body:not(.locked) .lock-screen{display:none}
 .certificate-sheet.is-revoked{opacity:.72}
 .cert-revoked{position:absolute;inset:0;display:grid;place-items:center;font:800 64px/1 Arial,sans-serif;letter-spacing:8px;color:rgba(185,28,28,.18);transform:rotate(-22deg);pointer-events:none;z-index:3}
 .cert-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;position:relative;z-index:2}
-.cert-brand{display:flex;align-items:center;gap:12px}.cert-brand img{width:52px;height:auto;display:block}
+.cert-brand{display:flex;align-items:center;gap:12px}.cert-brand img{width:90px;height:auto;display:block}
 .cert-brand b{display:block;font-size:12px;letter-spacing:2.4px;color:#0b2a5b}.cert-brand span{display:block;font-size:9px;letter-spacing:1px;color:#647084;margin-top:2px}
 .cert-id{text-align:right;font-size:9px;color:#647084;line-height:1.6}.cert-id b{display:block;color:#0b2a5b;font-size:10px;letter-spacing:.3px}
 .cert-hero{text-align:center;margin:10px 0 4px;position:relative;z-index:2}
@@ -574,3 +574,30 @@ body:not(.locked) .lock-screen{display:none}
   .certificate-sheet{box-shadow:none!important;border-width:8px!important;margin:0!important;width:100%!important;max-width:none!important;page-break-inside:avoid}
   @page{size:A4 landscape;margin:0}
 }
+
+/* Final print layout: one full A4 landscape page, no blank space below. */
+@media print{
+  @page{size:A4 landscape;margin:0}
+  html,body{width:297mm;height:210mm;margin:0!important;padding:0!important;overflow:hidden!important;background:#fff!important}
+  .app{display:block!important;width:297mm!important;min-height:0!important;background:#fff!important}
+  .main{display:block!important;width:297mm!important;min-height:0!important;margin:0!important;padding:0!important}
+  .content{display:block!important;width:297mm!important;max-width:none!important;margin:0!important;padding:0!important}
+  .certificate-page{display:block!important;width:297mm!important;height:210mm!important;margin:0!important;padding:0!important}
+  .certificate-page>*:not(.certificate-sheet){display:none!important}
+  .toast,.lock-screen{display:none!important}
+  .certificate-sheet{width:297mm!important;height:210mm!important;max-width:none!important;margin:0!important;aspect-ratio:auto!important;border:2.5mm solid #0b2a5b!important;padding:8mm 10mm 6mm!important;box-shadow:none!important;break-inside:avoid!important;page-break-inside:avoid!important;justify-content:space-between!important}
+  .certificate-sheet:before{inset:1.8mm!important;border-width:.5mm!important}
+  .cert-brand img{width:28mm!important;height:auto!important}
+  .cert-hero h1{font-size:56px!important}
+  .cert-hero h2{font-size:21px!important}
+  .cert-name{font-size:38px!important}
+  .cert-details{font-size:13px!important;gap:6px 30px!important}
+  .cert-body{font-size:13px!important;line-height:1.7!important}
+  .cert-seal{width:116px!important;height:116px!important}
+  .cert-qr #certQr{width:92px!important;height:92px!important}
+  .cert-footer{font-size:9px!important;margin-top:0!important}
+}
+
+@page{size:A4 landscape;margin:0}
+
+.certificate-view #toast{display:none!important}

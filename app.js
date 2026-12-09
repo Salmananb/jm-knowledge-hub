@@ -410,6 +410,7 @@ function render(view,parts,q){
   const c=$("#content"),toc=$("#toc");
   const publicView=view==="certificate"||view==="verify";
   document.body.classList.toggle("verify-only",publicView);
+  document.body.classList.toggle("certificate-view",view==="certificate");
   if(publicView)document.body.classList.remove("locked");
   else if(!passOK())document.body.classList.add("locked");
   // Render ulang halaman yang sama (tandai selesai, simpan edit, sinkron) tidak menggeser posisi baca.
@@ -440,6 +441,14 @@ function render(view,parts,q){
   else if(view==="data")c.innerHTML=viewData();
   openIds.forEach(id=>{const d=document.getElementById(id);if(d)d.open=true});
   if(view==="certificate")drawCertificateQr();
+  if(view==="certificate"){
+    const data=state.certLookup||(state.certVerify&&state.certVerify.data)||(state.quiz&&state.quiz.certificate)||null;
+    if(data||$(".cert-id b"))setCertificateDocumentTitle(data||{});
+  }else if(view==="verify"){
+    document.title="Verifikasi Sertifikat - Jasa Marga Knowledge Hub";
+  }else if(document.title!=="Jasa Marga Knowledge Hub"){
+    document.title="Jasa Marga Knowledge Hub";
+  }
   window.scrollTo({top:y});
   if(s){
     renderTOC(s,path);recordRecent(s.id,parts[2],path);
@@ -776,6 +785,20 @@ function renderQuizRecord(row,index){
   </details>`;
 }
 function certCode(code){return String(code||"").trim().toUpperCase()}
+function certFilename(c){
+  const no=String(c&&c.certificate_no||"Sertifikat").replace(/[\\/:*?"<>|]+/g,"-").replace(/\s+/g," ").trim();
+  const name=String(c&&c.participant_name||"").replace(/[\\/:*?"<>|]+/g,"-").replace(/\s+/g," ").trim();
+  return "Sertifikat "+no+(name?" - "+name:"");
+}
+function setCertificateDocumentTitle(c){
+  document.title=certFilename(c||{certificate_no:document.querySelector(".cert-id b")?.textContent,participant_name:document.querySelector(".cert-name")?.textContent});
+}
+function printCertificate(){
+  const data=state.certLookup||(state.certVerify&&state.certVerify.data)||(state.quiz&&state.quiz.certificate)||null;
+  setCertificateDocumentTitle(data||{});
+  window.print();
+}
+window.addEventListener("afterprint",()=>{document.title="Jasa Marga Knowledge Hub"});
 function certVerifyUrl(code){return location.origin+location.pathname+"#/verify/"+encodeURIComponent(certCode(code))}
 function drawCertificateQr(){
   const el=$("#certQr");if(!el||el.dataset.done)return;
@@ -823,11 +846,11 @@ function certificateSheet(c){
   </div>`;
 }
 function certificatePage(c,opts){
-  return `<div class="breadcrumb">Knowledge Hub / Sertifikat</div>
+  return `<div class="certificate-page"><div class="breadcrumb">Knowledge Hub / Sertifikat</div>
   <div class="certificate-actions"><button class="btn primary" data-act="cert-print">Cetak / simpan PDF</button><a class="btn" target="_blank" rel="noopener" href="#/verify/${encodeURIComponent(certCode(c.verify_code))}">Verifikasi publik</a><a class="btn ghost" href="#/certificates">Daftar sertifikat</a></div>
   ${c.status==="revoked"?`<div class="banner"><span>⚠️</span><span>Sertifikat ini berstatus <b>DICABUT</b> dan tidak berlaku.</span></div>`:""}
   ${certificateSheet(c)}
-  <p class="small muted" style="text-align:center;margin-top:10px">${opts&&opts.masked?"NK ditampilkan dalam bentuk disamarkan pada halaman publik. Buka dari menu Sertifikat setelah login untuk data lengkap.":"Status: "+(c.status==="revoked"?"dicabut":"valid")+"."}</p>`;
+  <p class="small muted" style="text-align:center;margin-top:10px">${opts&&opts.masked?"NK ditampilkan dalam bentuk disamarkan pada halaman publik. Buka dari menu Sertifikat setelah login untuk data lengkap.":"Status: "+(c.status==="revoked"?"dicabut":"valid")+"."}</p></div>`;
 }
 async function loadCertificateVerify(code){
   const c=certCode(code);
@@ -1868,7 +1891,7 @@ function handleAction(el){
     if(row)state.certLookup=row;
     go("#/certificate/"+encodeURIComponent(code));return;
   }
-  if(a==="cert-print"){window.print();return}
+  if(a==="cert-print"){printCertificate();return}
   if(a==="verify-open"){
     const code=$("#verifyCode")?.value.trim()||"";
     if(!code){toast("Masukkan kode sertifikat");return}

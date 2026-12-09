@@ -516,7 +516,7 @@ body:not(.locked) .lock-screen{display:none}
 .certificate-sheet.is-revoked{opacity:.72}
 .cert-revoked{position:absolute;inset:0;display:grid;place-items:center;font:800 64px/1 Arial,sans-serif;letter-spacing:8px;color:rgba(185,28,28,.18);transform:rotate(-22deg);pointer-events:none;z-index:3}
 .cert-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;position:relative;z-index:2}
-.cert-brand{display:flex;align-items:center;gap:12px}.cert-brand img{width:52px;height:auto;display:block}
+.cert-brand{display:flex;align-items:center;gap:12px}.cert-brand img{width:90px;height:auto;display:block}
 .cert-brand b{display:block;font-size:12px;letter-spacing:2.4px;color:#0b2a5b}.cert-brand span{display:block;font-size:9px;letter-spacing:1px;color:#647084;margin-top:2px}
 .cert-id{text-align:right;font-size:9px;color:#647084;line-height:1.6}.cert-id b{display:block;color:#0b2a5b;font-size:10px;letter-spacing:.3px}
 .cert-hero{text-align:center;margin:10px 0 4px;position:relative;z-index:2}
@@ -582,6 +582,33 @@ body:not(.locked) .lock-screen{display:none}
   .certificate-sheet{box-shadow:none!important;border-width:8px!important;margin:0!important;width:100%!important;max-width:none!important;page-break-inside:avoid}
   @page{size:A4 landscape;margin:0}
 }
+
+/* Final print layout: one full A4 landscape page, no blank space below. */
+@media print{
+  @page{size:A4 landscape;margin:0}
+  html,body{width:297mm;height:210mm;margin:0!important;padding:0!important;overflow:hidden!important;background:#fff!important}
+  .app{display:block!important;width:297mm!important;min-height:0!important;background:#fff!important}
+  .main{display:block!important;width:297mm!important;min-height:0!important;margin:0!important;padding:0!important}
+  .content{display:block!important;width:297mm!important;max-width:none!important;margin:0!important;padding:0!important}
+  .certificate-page{display:block!important;width:297mm!important;height:210mm!important;margin:0!important;padding:0!important}
+  .certificate-page>*:not(.certificate-sheet){display:none!important}
+  .toast,.lock-screen{display:none!important}
+  .certificate-sheet{width:297mm!important;height:210mm!important;max-width:none!important;margin:0!important;aspect-ratio:auto!important;border:2.5mm solid #0b2a5b!important;padding:8mm 10mm 6mm!important;box-shadow:none!important;break-inside:avoid!important;page-break-inside:avoid!important;justify-content:space-between!important}
+  .certificate-sheet:before{inset:1.8mm!important;border-width:.5mm!important}
+  .cert-brand img{width:28mm!important;height:auto!important}
+  .cert-hero h1{font-size:56px!important}
+  .cert-hero h2{font-size:21px!important}
+  .cert-name{font-size:38px!important}
+  .cert-details{font-size:13px!important;gap:6px 30px!important}
+  .cert-body{font-size:13px!important;line-height:1.7!important}
+  .cert-seal{width:116px!important;height:116px!important}
+  .cert-qr #certQr{width:92px!important;height:92px!important}
+  .cert-footer{font-size:9px!important;margin-top:0!important}
+}
+
+@page{size:A4 landscape;margin:0}
+
+.certificate-view #toast{display:none!important}
 </style>
 </head>
 <body class="locked">
@@ -661,7 +688,7 @@ body:not(.locked) .lock-screen{display:none}
   </form>
 </div>
 <div id="toast" class="toast"></div>
-<script>window.KNOWLEDGE_DATA={"meta": {"title": "Jasa Marga Knowledge Hub", "subtitle": "Corporate Learning Knowledge Platform", "version": "1.0.0", "builtAt": "2026-12-09T08:58:58.196710", "description": "Knowledge hub dari 24 catatan sesi Kejasamargaan Day 1–Day 5.", "sourceCount": 24, "supabase": {"url": "https://dqeldbwpvbujrpqnecws.supabase.co", "key": "sb_publishable_J6aSq9sZY0QHA70VVY9IgA_ZKMmENgi"}, "orgImages": [{"sid": "d1-4", "tkey": "Sharing Session Ricky Ricardo", "block": {"type": "image", "src": "assets/org/org_cpp.png", "label": "Struktur Organisasi — Corporate Planning & Portfolio Management Group (CPP)", "caption": "Sumber: Paparan Kejasamargaan MT Jetroadster 2026 (CPP)"}}, {"sid": "d2-1", "tkey": "Fungsi dan lingkup tugas", "block": {"type": "image", "src": "assets/org/org_cbp.png", "label": "Struktur Organisasi — Concession Business Planning Group (CBP)", "caption": "Sumber: Paparan Kejasamargaan MT Jetroadster 2026 (CBP)"}}, {"sid": "d2-3", "tkey": "Fokus dan lingkup bisnis", "block": {"type": "image", "src": "assets/org/org_tpd.png", "label": "Struktur Organisasi — Toll Project Development Group (TPD)", "caption": "Sumber: Paparan Kejasamargaan MT Jetroadster 2026 (TPD)"}}]}, "categories": [], "sessions": [], "paths": [], "glossary": [], "cheatsheets": [], "sources": []};</script>
+<script>window.KNOWLEDGE_DATA={"meta": {"title": "Jasa Marga Knowledge Hub", "subtitle": "Corporate Learning Knowledge Platform", "version": "1.0.0", "builtAt": "2026-12-09T09:08:43.702925", "description": "Knowledge hub dari 24 catatan sesi Kejasamargaan Day 1–Day 5.", "sourceCount": 24, "supabase": {"url": "https://dqeldbwpvbujrpqnecws.supabase.co", "key": "sb_publishable_J6aSq9sZY0QHA70VVY9IgA_ZKMmENgi"}, "orgImages": [{"sid": "d1-4", "tkey": "Sharing Session Ricky Ricardo", "block": {"type": "image", "src": "assets/org/org_cpp.png", "label": "Struktur Organisasi — Corporate Planning & Portfolio Management Group (CPP)", "caption": "Sumber: Paparan Kejasamargaan MT Jetroadster 2026 (CPP)"}}, {"sid": "d2-1", "tkey": "Fungsi dan lingkup tugas", "block": {"type": "image", "src": "assets/org/org_cbp.png", "label": "Struktur Organisasi — Concession Business Planning Group (CBP)", "caption": "Sumber: Paparan Kejasamargaan MT Jetroadster 2026 (CBP)"}}, {"sid": "d2-3", "tkey": "Fokus dan lingkup bisnis", "block": {"type": "image", "src": "assets/org/org_tpd.png", "label": "Struktur Organisasi — Toll Project Development Group (TPD)", "caption": "Sumber: Paparan Kejasamargaan MT Jetroadster 2026 (TPD)"}}]}, "categories": [], "sessions": [], "paths": [], "glossary": [], "cheatsheets": [], "sources": []};</script>
 <script src="assets/qrcode.js"></script>
 <script>(function(){
 "use strict";
@@ -1075,6 +1102,7 @@ function render(view,parts,q){
   const c=$("#content"),toc=$("#toc");
   const publicView=view==="certificate"||view==="verify";
   document.body.classList.toggle("verify-only",publicView);
+  document.body.classList.toggle("certificate-view",view==="certificate");
   if(publicView)document.body.classList.remove("locked");
   else if(!passOK())document.body.classList.add("locked");
   // Render ulang halaman yang sama (tandai selesai, simpan edit, sinkron) tidak menggeser posisi baca.
@@ -1105,6 +1133,14 @@ function render(view,parts,q){
   else if(view==="data")c.innerHTML=viewData();
   openIds.forEach(id=>{const d=document.getElementById(id);if(d)d.open=true});
   if(view==="certificate")drawCertificateQr();
+  if(view==="certificate"){
+    const data=state.certLookup||(state.certVerify&&state.certVerify.data)||(state.quiz&&state.quiz.certificate)||null;
+    if(data||$(".cert-id b"))setCertificateDocumentTitle(data||{});
+  }else if(view==="verify"){
+    document.title="Verifikasi Sertifikat - Jasa Marga Knowledge Hub";
+  }else if(document.title!=="Jasa Marga Knowledge Hub"){
+    document.title="Jasa Marga Knowledge Hub";
+  }
   window.scrollTo({top:y});
   if(s){
     renderTOC(s,path);recordRecent(s.id,parts[2],path);
@@ -1441,6 +1477,20 @@ function renderQuizRecord(row,index){
   </details>`;
 }
 function certCode(code){return String(code||"").trim().toUpperCase()}
+function certFilename(c){
+  const no=String(c&&c.certificate_no||"Sertifikat").replace(/[\\/:*?"<>|]+/g,"-").replace(/\s+/g," ").trim();
+  const name=String(c&&c.participant_name||"").replace(/[\\/:*?"<>|]+/g,"-").replace(/\s+/g," ").trim();
+  return "Sertifikat "+no+(name?" - "+name:"");
+}
+function setCertificateDocumentTitle(c){
+  document.title=certFilename(c||{certificate_no:document.querySelector(".cert-id b")?.textContent,participant_name:document.querySelector(".cert-name")?.textContent});
+}
+function printCertificate(){
+  const data=state.certLookup||(state.certVerify&&state.certVerify.data)||(state.quiz&&state.quiz.certificate)||null;
+  setCertificateDocumentTitle(data||{});
+  window.print();
+}
+window.addEventListener("afterprint",()=>{document.title="Jasa Marga Knowledge Hub"});
 function certVerifyUrl(code){return location.origin+location.pathname+"#/verify/"+encodeURIComponent(certCode(code))}
 function drawCertificateQr(){
   const el=$("#certQr");if(!el||el.dataset.done)return;
@@ -1488,11 +1538,11 @@ function certificateSheet(c){
   </div>`;
 }
 function certificatePage(c,opts){
-  return `<div class="breadcrumb">Knowledge Hub / Sertifikat</div>
+  return `<div class="certificate-page"><div class="breadcrumb">Knowledge Hub / Sertifikat</div>
   <div class="certificate-actions"><button class="btn primary" data-act="cert-print">Cetak / simpan PDF</button><a class="btn" target="_blank" rel="noopener" href="#/verify/${encodeURIComponent(certCode(c.verify_code))}">Verifikasi publik</a><a class="btn ghost" href="#/certificates">Daftar sertifikat</a></div>
   ${c.status==="revoked"?`<div class="banner"><span>⚠️</span><span>Sertifikat ini berstatus <b>DICABUT</b> dan tidak berlaku.</span></div>`:""}
   ${certificateSheet(c)}
-  <p class="small muted" style="text-align:center;margin-top:10px">${opts&&opts.masked?"NK ditampilkan dalam bentuk disamarkan pada halaman publik. Buka dari menu Sertifikat setelah login untuk data lengkap.":"Status: "+(c.status==="revoked"?"dicabut":"valid")+"."}</p>`;
+  <p class="small muted" style="text-align:center;margin-top:10px">${opts&&opts.masked?"NK ditampilkan dalam bentuk disamarkan pada halaman publik. Buka dari menu Sertifikat setelah login untuk data lengkap.":"Status: "+(c.status==="revoked"?"dicabut":"valid")+"."}</p></div>`;
 }
 async function loadCertificateVerify(code){
   const c=certCode(code);
@@ -2533,7 +2583,7 @@ function handleAction(el){
     if(row)state.certLookup=row;
     go("#/certificate/"+encodeURIComponent(code));return;
   }
-  if(a==="cert-print"){window.print();return}
+  if(a==="cert-print"){printCertificate();return}
   if(a==="verify-open"){
     const code=$("#verifyCode")?.value.trim()||"";
     if(!code){toast("Masukkan kode sertifikat");return}
