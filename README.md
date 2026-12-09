@@ -58,11 +58,32 @@ The owner account must exist in Supabase Auth. Either:
   password is typed locally and is never written to disk. The service-role key
   is used only by this local script, never by the website.
 
-### Disable public registration?
+### Signup confirmation and admin-created accounts
 
-Do **not** disable it if you want the approval flow. Keep email signup enabled
-and use the pending state + admin approval. Optionally enable Supabase CAPTCHA
-or email confirmation to reduce spam.
+- Keep **email signup enabled**; the approval gate is `profiles.status='pending'`.
+- To make signup instant (no confirmation email), turn off
+  **Confirm email** in Supabase → Authentication → Sign In / Providers → Email.
+  New accounts then receive a session immediately, still show the pending
+  screen, and cannot read data until an admin approves them.
+- If confirmation stays on, the user must confirm before logging in; Supabase's
+  built-in mailer has strict rate limits. Configure custom SMTP for volume.
+- **Admin add account:** open the **Kelola pengguna** page and use
+  **Tambah akun baru di Supabase Auth**. Creating Auth users requires the
+  service-role/Admin API, so it must happen in the Supabase dashboard (or a
+  server-side Edge Function), never in the static browser app. Add the user,
+  then approve/set their role on the same admin page.
+
+### Profile, lock, and live users
+
+- Users edit **Nama lengkap**, **Nama panggilan**, and **Bidang** from the
+  account dialog (top-right name). The name is shown in the top bar, the app
+  picker, and the admin list.
+- The **🔒 Kunci** button locks the tab and clears rendered content; reopening
+  requires the account password. The separate **⎋ Keluar** button logs out and
+  clears the Supabase session.
+- Admins see **Aktif sekarang** and **Riwayat kunjungan** with the account,
+  name, nickname, role, path, and masked IP. This is admin-only via
+  `get_hub_live_users()` / `get_hub_recent_users()`.
 
 ### Password reset
 
@@ -115,6 +136,14 @@ backups outside Git.
 - Public HTML cannot be made secret on GitHub Pages. `robots.txt` and the
   `noindex` meta tag discourage search engines, but a determined person can still
   fetch the HTML. Confidential data is protected by RLS, not by hiding the file.
+- **Direct API calls:** a static SPA cannot prevent someone from calling the
+  Supabase URL directly. What it *can* do, and does, is make the anonymous key
+  useless for data: RLS returns 401/0 rows, pending accounts are blocked by
+  `can_access_hub()`, viewers cannot write, and quiz/analytics RPCs start with
+  `assert_hub_member()`/`assert_hub_editor()`. An **approved** user can still
+  call APIs that their role allows; that is inherent to a browser app. To stop
+  even that, you would need a server-side proxy/BFF and rate limiting, which is a
+  different architecture.
 - Search engines may already have cached the old public site. After deploying,
   use Google Search Console → Removals if you need to request removal.
 - Revoke access by setting `profiles.active=false` or deleting the Auth user.
