@@ -836,13 +836,16 @@ function certificateSheet(c){
       <div><span>Bidang</span><b>${bidang}</b></div>
       <div class="wide"><span>Nama Ujian</span><b>${exam}</b></div>
     </div>
-    <div class="cert-body">Telah dinyatakan <b>LULUS</b> dan berhasil menyelesaikan ujian tersebut di atas dengan predikat <b>${predicate}</b>.</div>
-    <div class="cert-score">Nilai akhir <strong>${score}</strong> / 100</div>
+    <div class="cert-body">Telah dinyatakan <b>LULUS</b> dan berhasil menyelesaikan ujian tersebut di atas.</div>
+    <div class="cert-meta-row">
+      <div class="cert-meta"><span>Predikat</span><strong>${predicate}</strong></div>
+      <div class="cert-meta"><span>Nilai akhir</span><strong>${score}</strong><span>/ 100</span></div>
+    </div>
     <div class="cert-bottom">
       <div class="cert-seal">JASA MARGA<span>★</span>KNOWLEDGE HUB<br>OFFICIAL CERTIFICATE</div>
       <div class="cert-qr"><div id="certQr" data-code="${esc(code)}"></div><div>Pindai untuk verifikasi</div><b>${esc(certVerifyUrl(code))}</b></div>
     </div>
-    <div class="cert-footer">Dokumen ini diterbitkan secara elektronik oleh Jasa Marga Knowledge Hub. Keaslian dapat diverifikasi melalui nomor sertifikat dan QR code. Sertifikat ini merupakan bukti kelulusan ujian internal, bukan pengganti dokumen resmi perusahaan.</div>
+    <div class="cert-footer">Diterbitkan secara elektronik oleh Jasa Marga Knowledge Hub — kontribusi dari IT JMK Jetro 2026 Batch 2. Keaslian dapat diverifikasi melalui nomor sertifikat dan QR code. Sertifikat ini merupakan bukti kelulusan ujian internal, bukan pengganti dokumen resmi perusahaan.</div>
   </div>`;
 }
 function certificatePage(c,opts){
