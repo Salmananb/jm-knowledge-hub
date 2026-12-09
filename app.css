@@ -175,6 +175,21 @@ blockquote{margin:12px 0;padding:10px 16px;border-left:4px solid var(--yellow);b
 .formula-cell{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;max-width:100%}
 .formula-cell code{padding:2px 6px;border-radius:5px;background:var(--panel-2);border:1px solid var(--line);font:400 12px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
 .copy-btn{flex:0 0 auto;font-size:10.5px;padding:2px 7px}
+.contrib-avatars{display:flex;flex-wrap:wrap;gap:14px}
+.contrib-avatars a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--text);background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px}
+.contrib-avatars a:hover{border-color:var(--line-2)}
+.contrib-avatars img{width:32px;height:32px;border-radius:50%;display:block}
+.contrib-avatars span{font-size:12px;font-weight:600}
+.contrib-row{display:grid;grid-template-columns:28px 36px minmax(140px,1.1fr) 1.4fr 92px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.contrib-row:last-child{border-bottom:0}
+.contrib-rank{font-size:12px;font-weight:700;color:var(--muted);text-align:center}
+.contrib-avatar{width:34px;height:34px;border-radius:50%;display:block;border:1px solid var(--line)}
+.contrib-person a{font-weight:600;font-size:13px;text-decoration:none}
+.contrib-person span{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+.contrib-bar{height:9px;background:var(--panel-2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.contrib-bar i{display:block;height:100%;background:var(--navy);border-radius:999px}
+.contrib-value{text-align:right;font-size:11.5px;white-space:nowrap}
+@media(max-width:720px){.contrib-row{grid-template-columns:24px 32px 1fr;grid-auto-rows:auto}.contrib-bar,.contrib-value{grid-column:2/4}}
 .table-wrap{overflow:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px}
 table{border-collapse:collapse;width:100%;font-size:13px;background:var(--panel)}
 th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}

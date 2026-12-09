@@ -3,6 +3,17 @@
 const EMBEDDED = window.KNOWLEDGE_DATA;
 const LOCK_HASH="e89b49685f3364ec27cd51c1771dd671b7b066256b4d3d9dbaa2c3bb95f6aed7";
 const DATA_KEY="jmhub.data.v1", PROG_KEY="jmhub.progress.v1", RECENT_KEY="jmhub.recent.v1", THEME_KEY="jmhub.theme", SAVED_KEY="jmhub.savedAt", POS_KEY="jmhub.pos.v1", EDIT_KEY="jmhub.editMode";
+const CONTRIB_REPO="mobs3288/jm-knowledge-hub", CONTRIB_CACHE="jmhub.contributors.v1";
+const AI_LOGIN_RE=/(^|[-_])(claude|claude-ai|gemini|opencode|open-code|openai|chatgpt|copilot|github-copilot|codex|cursor|windsurf|devin|aider|continue|sourcery|dependabot|renovate|github-actions|gitlab-bot)([-_]|$)/i;
+const CONTRIB_FALLBACK={
+  source:"snapshot", updatedAt:"2026-12-09T00:00:00Z",
+  contributors:[
+    {login:"mobs3288", avatar_url:"https://avatars.githubusercontent.com/u/49852465?v=4", html_url:"https://github.com/mobs3288", contributions:47, commits:41, additions:37851, deletions:3076, weeks:[]},
+    {login:"karuqii9704", avatar_url:"https://avatars.githubusercontent.com/u/85748410?v=4", html_url:"https://github.com/karuqii9704", contributions:14, commits:13, additions:3751, deletions:1580, weeks:[]},
+    {login:"Salmananb", avatar_url:"https://avatars.githubusercontent.com/u/100526318?v=4", html_url:"https://github.com/Salmananb", contributions:2, commits:2, additions:1816, deletions:114, weeks:[]},
+    {login:"rafikamil7", avatar_url:"https://avatars.githubusercontent.com/u/145270656?v=4", html_url:"https://github.com/rafikamil7", contributions:2, commits:2, additions:197, deletions:84, weeks:[]},
+  ]
+};
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const clone=o=>JSON.parse(JSON.stringify(o));
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -42,6 +53,9 @@ const state={
   quiz:null,
   quizRecords:null,
   quizEditor:null,
+  contributors:null,
+  contribLoading:false,
+  contribSort:getStore("jmhub.contribSort","lines"),
   remote:{cfg:getStore("jmhub.remote",{url:"",key:""}),token:"",email:"",status:"off",rev:null,timer:null},
   auth:getStore("jmhub.auth",null),
   tracked:false
@@ -372,6 +386,7 @@ function route(){
   else if(p[0]==="cheatsheet")view="cheatsheet";
   else if(p[0]==="quiz")view="quiz";
   else if(p[0]==="resources")view="resources";
+  else if(p[0]==="contributors")view="contributors";
   else if(p[0]==="data")view="data";
   render(view,p,r.q);
 }
@@ -408,6 +423,7 @@ function render(view,parts,q){
   else if(view==="cheatsheet")c.innerHTML=parts[1]?viewCheatsheet(parts[1]):viewCheatsheets();
   else if(view==="quiz")c.innerHTML=viewQuiz(parts,q);
   else if(view==="resources")c.innerHTML=viewResources();
+  else if(view==="contributors"){c.innerHTML=viewContributors();if(!state.contributors)loadContributors(false);}
   else if(view==="data")c.innerHTML=viewData();
   openIds.forEach(id=>{const d=document.getElementById(id);if(d)d.open=true});
   window.scrollTo({top:y});
@@ -810,6 +826,7 @@ function viewDashboard(){
       <a class="btn ghost" href="#/sessions">Semua sesi</a>
       <a class="btn ghost" href="#/map">Mind map</a>
       <a class="btn ghost" href="#/visuals">Grafik &amp; diagram</a>
+      <a class="btn ghost" href="#/contributors">Kontributor</a>
     </div>
   </section>
   ${storageOK?"":banner}
@@ -1315,6 +1332,113 @@ function viewVisuals(){
   </div>`).join(""):`<div class="empty"><b>Belum ada diagram alur</b><div>Tambahkan blok “Alur” lewat Mode edit.</div></div>`}`;
 }
 
+/* ---------- contributors ---------- */
+function isAiContributor(login,type){
+  const l=String(login||"").toLowerCase();
+  if(String(type||"").toLowerCase()==="bot"||l.endsWith("[bot]"))return true;
+  return AI_LOGIN_RE.test(l);
+}
+function contribLines(x){return (Number(x.additions)||0)+(Number(x.deletions)||0)}
+function contribMetric(x){return state.contribSort==="commits"?(Number(x.contributions)||0):contribLines(x)}
+const numFmt=n=>Number(n||0).toLocaleString("id-ID");
+async function loadContributors(force){
+  const cached=getStore(CONTRIB_CACHE,null);
+  if(!force&&cached&&cached.data&&Date.now()-cached.ts<15*60*1000){
+    state.contributors={...cached.data,source:"cache"};
+    if(location.hash.startsWith("#/contributors"))route();
+    return;
+  }
+  if(state.contribLoading)return;
+  state.contribLoading=true;
+  try{
+    const headers={Accept:"application/vnd.github+json"};
+    const [cr,sr]=await Promise.all([
+      fetch(`https://api.github.com/repos/${CONTRIB_REPO}/contributors?per_page=100`,{headers}),
+      fetch(`https://api.github.com/repos/${CONTRIB_REPO}/stats/contributors`,{headers}),
+    ]);
+    if(!cr.ok)throw new Error("GitHub contributors API "+cr.status);
+    const cdata=await cr.json();
+    let sdata=[];
+    if(sr.ok){try{const j=await sr.json();if(Array.isArray(j))sdata=j}catch(e){}}
+    const stats={};
+    sdata.forEach(x=>{if(x&&x.author&&x.author.login)stats[x.author.login.toLowerCase()]=x});
+    const map={};
+    (Array.isArray(cdata)?cdata:[]).forEach(c=>{
+      if(!c.login||isAiContributor(c.login,c.type))return;
+      const st=stats[c.login.toLowerCase()]||{};
+      map[c.login.toLowerCase()]={
+        login:c.login,avatar_url:c.avatar_url,html_url:c.html_url,
+        contributions:c.contributions||0,commits:st.total||0,
+        additions:(st.weeks||[]).reduce((n,w)=>n+(w.a||0),0),
+        deletions:(st.weeks||[]).reduce((n,w)=>n+(w.d||0),0),
+        weeks:(st.weeks||[]).slice(-16),
+      };
+    });
+    Object.values(stats).forEach(st=>{
+      const a=st.author||{};
+      if(!a.login||isAiContributor(a.login,a.type))return;
+      const k=a.login.toLowerCase();if(map[k])return;
+      map[k]={
+        login:a.login,avatar_url:a.avatar_url||`https://github.com/${a.login}.png?size=80`,
+        html_url:a.html_url||`https://github.com/${a.login}`,
+        contributions:st.total||0,commits:st.total||0,
+        additions:(st.weeks||[]).reduce((n,w)=>n+(w.a||0),0),
+        deletions:(st.weeks||[]).reduce((n,w)=>n+(w.d||0),0),
+        weeks:(st.weeks||[]).slice(-16),
+      };
+    });
+    const list=Object.values(map).sort((a,b)=>b.contributions-a.contributions);
+    const data={source:"live",updatedAt:new Date().toISOString(),contributors:list};
+    state.contributors=data;
+    setStore(CONTRIB_CACHE,{ts:Date.now(),data});
+  }catch(e){
+    state.contributors={...CONTRIB_FALLBACK,source:"snapshot",error:e.message||"Gagal memuat GitHub"};
+  }finally{
+    state.contribLoading=false;
+    if(location.hash.startsWith("#/contributors"))route();
+  }
+}
+function viewContributors(){
+  const c=state.contributors;
+  if(!c)return `<div class="breadcrumb">Knowledge Hub / Kontributor</div><h1>Kontributor &amp; leaderboard</h1><div class="card"><p class="muted">Memuat data kontributor dari GitHub…</p></div>`;
+  const list=(c.contributors||[]).slice();
+  const byLines=state.contribSort!=="commits";
+  list.sort((a,b)=>contribMetric(b)-contribMetric(a)||(b.contributions||0)-(a.contributions||0));
+  const max=Math.max(1,...list.map(contribMetric));
+  const totalCommits=list.reduce((n,x)=>n+(Number(x.contributions)||0),0);
+  const totalLines=list.reduce((n,x)=>n+contribLines(x),0);
+  const sourceLabel=c.source==="live"?"Live GitHub API":c.source==="cache"?"Cache 15 menit":"Snapshot";
+  const stamp=c.updatedAt?new Date(c.updatedAt).toLocaleString("id-ID"):"-";
+  const stat=(n,l)=>`<div class="card" style="padding:14px"><div style="font-size:24px;font-weight:700;line-height:1.1">${n}</div><div class="small muted">${l}</div></div>`;
+  return `<div class="breadcrumb">Knowledge Hub / Kontributor</div>
+  <div style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px"><div><h1 style="margin:0">Kontributor &amp; leaderboard</h1><p class="muted" style="margin:4px 0 0">Siapa yang paling banyak menulis kode dan materi. Data diambil dari GitHub, akun AI/bot disembunyikan.</p></div>
+    <span style="flex:1"></span>
+    <a class="btn" target="_blank" rel="noopener" href="https://github.com/${esc(CONTRIB_REPO)}/graphs/contributors">Buka graph GitHub</a>
+    <button class="btn ghost" data-act="contrib-refresh">Muat ulang</button>
+  </div>
+  ${c.error?`<div class="banner"><span>⚠️</span><span>Gagal memuat live GitHub: ${esc(c.error)}. Menampilkan snapshot terakhir.</span></div>`:""}
+  <div class="banner info"><span>ℹ️</span><span>Akun AI/bot seperti <b>Claude, Gemini, OpenCode, Copilot</b>, dependabot, dan sejenisnya tidak ditampilkan. Sumber: <b>${esc(sourceLabel)}</b> · ${esc(stamp)}.</span></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px">
+    ${stat(list.length,"kontributor")}${stat(numFmt(totalCommits),"commit")}${stat(numFmt(totalLines),"baris ditambah/dihapus")}${stat("26","sesi di knowledge hub")}
+  </div>
+  <div class="card" style="margin-bottom:14px"><h3 style="margin-top:0">Wajah kontributor</h3>
+    <div class="contrib-avatars">${list.map(x=>`<a href="${esc(x.html_url)}" target="_blank" rel="noopener" title="@${esc(x.login)}"><img src="${esc(x.avatar_url)}" alt="${esc(x.login)}" loading="lazy"><span>@${esc(x.login)}</span></a>`).join("")}</div>
+  </div>
+  <div class="card"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px"><h3 style="margin:0">Leaderboard</h3><span class="chip">${byLines?"urut baris kode":"urut commit"}</span><span style="flex:1"></span>
+    <button class="btn sm ${byLines?"primary":""}" data-act="contrib-sort" data-by="lines">Baris kode</button>
+    <button class="btn sm ${!byLines?"primary":""}" data-act="contrib-sort" data-by="commits">Commit</button>
+  </div>
+  ${list.length?list.map((x,i)=>{const val=contribMetric(x),pct=Math.round(val/max*100);return `<div class="contrib-row">
+    <span class="contrib-rank">${i+1}</span>
+    <img class="contrib-avatar" src="${esc(x.avatar_url)}" alt="${esc(x.login)}" loading="lazy">
+    <div class="contrib-person"><a href="${esc(x.html_url)}" target="_blank" rel="noopener">@${esc(x.login)}</a><span>${numFmt(x.contributions)} commit · +${numFmt(x.additions)} / −${numFmt(x.deletions)} baris</span></div>
+    <div class="contrib-bar"><i style="width:${pct}%"></i></div>
+    <b class="contrib-value">${byLines?numFmt(contribLines(x))+" baris":numFmt(x.contributions)+" commit"}</b>
+  </div>`}).join(""):`<div class="empty"><b>Tidak ada kontributor yang ditampilkan</b><div>Semua akun terdeteksi sebagai AI/bot atau data GitHub kosong.</div></div>`}
+  <p class="small muted" style="margin-top:12px">Cara hitung: <b>commit</b> dari GitHub contributors API; <b>baris</b> = additions + deletions dari GitHub stats. Angka bisa berbeda dengan halaman graph GitHub karena merge commit dan commit yang tidak menyentuh kode. Akun AI/bot difilter dengan daftar nama dan tipe bot.</p>
+  </div>`;
+}
+
 /* ---------- mind map ---------- */
 function mapTree(){
   const ex=state.map.expanded;
@@ -1440,6 +1564,8 @@ function handleAction(el){
   const a=el.dataset.act, sid=el.dataset.sid;
   if(["edit-mode","edit-session","new-session","add-topic","edit-topic","add-subtopic","edit-subtopic","del-subtopic","move-topic"].includes(a)&&!passOK()){lockApp();toast("Masukkan kata kunci dulu");return}
   if(a==="auth-open"){state.auth?openAccountModal():openAuthModal();return}
+  if(a==="contrib-sort"){state.contribSort=el.dataset.by==="commits"?"commits":"lines";setStore("jmhub.contribSort",state.contribSort);route();return}
+  if(a==="contrib-refresh"){state.contributors=null;loadContributors(true);route();return}
   if(a==="auth-login"){loginPassword();return}
   if(a==="auth-magic"){sendMagicLink();return}
   if(a==="auth-logout"){logoutAuth();closeModal();return}

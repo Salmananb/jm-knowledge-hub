@@ -50,6 +50,10 @@ Session pages open in reading mode. Turn on `Mode edit` (remembered per browser)
 
 If browser storage is blocked (private mode / policy), the app still runs but changes last only for the open tab. Export JSON before closing.
 
+## Contributors
+
+The **Kontributor** page (`#/contributors`) reads the GitHub contributors and stats APIs for `mobs3288/jm-knowledge-hub`, shows a dynamic avatar wall and a leaderboard by lines changed or commits, and links to the GitHub contributors graph. AI/bot accounts such as Claude, Gemini, OpenCode, Copilot, and dependabot are filtered out. Data is cached for 15 minutes; if GitHub is unavailable, the last embedded snapshot is shown.
+
 ## Data, backup, and distribution
 
 - `Export JSON` downloads the full knowledge base.
