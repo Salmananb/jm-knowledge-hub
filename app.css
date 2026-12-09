@@ -61,8 +61,10 @@ button{font-family:inherit}
 .sync-pill.err{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 30%,transparent)}
 .sync-pill.err .dot{background:var(--danger)}
 @keyframes pulse{50%{opacity:.35}}
-.icon-btn{background:var(--panel);border:1px solid var(--line);border-radius:9px;width:36px;height:36px;cursor:pointer;color:var(--text);font-size:15px}
+.icon-btn{background:var(--panel);border:1px solid var(--line);border-radius:9px;width:36px;height:36px;cursor:pointer;color:var(--text);font-size:15px;display:grid;place-items:center;text-decoration:none}
 .icon-btn:hover{border-color:var(--line-2);background:var(--panel-2)}
+.side-apps{display:inline-flex;align-items:center;gap:6px;width:max-content;color:#fff;font-size:11.5px;font-weight:700;padding:6px 9px;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:rgba(255,255,255,.06)}
+.side-apps:hover{background:rgba(255,255,255,.14);text-decoration:none}
 .content{grid-column:1;min-width:0;padding:28px 32px 80px;max-width:1180px;overflow-wrap:break-word}
 .toc{grid-column:2;padding:24px 18px 60px 0;position:sticky;top:60px;align-self:start;max-height:calc(100vh - 60px);overflow:auto;display:none}
 .toc.show{display:block}
