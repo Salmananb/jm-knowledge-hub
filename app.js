@@ -1156,7 +1156,7 @@ const ORG_DIREKSI={
   ops:{label:"Operasi",short:"OPS",color:"#B5531B"},
   teknik:{label:"Teknik",short:"TEK",color:"#3E5568"},
   keu:{label:"Keuangan & Manajemen Risiko",short:"KEU",color:"#1F6F4A"},
-  sdm:{label:"SDM & Transformasi",short:"SDM",color:"#6E2A63"}
+  sdm:{label:"SDM dan Transformasi",short:"SDM",color:"#6E2A63"}
 };
 const ORG_ANAK={
   jtt:{label:"PT Jasamarga Transjawa Tol",short:"JTT",color:"#8CC3D1"},
@@ -1164,7 +1164,7 @@ const ORG_ANAK={
   jmto:{label:"PT Jasamarga Tollroad Operator",short:"JMTO",color:"#EDD27A"},
   jmtm:{label:"PT Jasamarga Tollroad Maintenance",short:"JMTM",color:"#B4D195"}
 };
-// Struktur Jasa Marga pasca RUPSLB 25 Nov 2026 (dikonfirmasi 10 Des 2026). CCO, Legal, dan PFA lewat Corsec, tetap keluarga Dirut.
+// Sumber: JM Macro Organization Structure pasca RUPSLB 25 Nov 2026 (transisi).
 const SESSION_ORG={
   "d1-2":{dir:"dirut"},"d1-1":{dir:"dirut",group:"STO"},"d1-3":{dir:"dirut",group:"CCO"},"d5-4":{dir:"dirut",group:"LEGAL"},"d5-3":{dir:"dirut",group:"PFA"},
   "d2-1":{dir:"bisnis",group:"CBP"},"d4-4":{dir:"bisnis",group:"CX"},
@@ -1360,9 +1360,10 @@ function mountShelf(q){
     const b=tabsNav.querySelector(`button[data-day="${day}"]`);
     tabsNav.querySelectorAll("button").forEach(x=>x.toggleAttribute("aria-current",x===b));
     if(!b){ind.style.width="0";return}
-    if(!anim||reduce)ind.style.transition="none";
+    // Penempatan awal tanpa transisi, agar label tab aktif langsung putih.
+    if(!anim||reduce){ind.style.transition="none";tabsNav.classList.add("instant")}
     ind.style.transform=`translateX(${b.offsetLeft}px)`;ind.style.width=b.offsetWidth+"px";
-    if(!anim||reduce){void ind.offsetWidth;ind.style.transition=""}
+    if(!anim||reduce){void ind.offsetWidth;ind.style.transition="";tabsNav.classList.remove("instant")}
   }
   // Sampul yang diputar 90° tidak ikut hit-test di Chrome, jadi klik dicek terhadap kotak sampul.
   function coverHit(x,y){const c=centerTape();if(!c||Math.abs(rOf(c.v))>.5)return null;const r=c.cv.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom?c:null}
