@@ -1439,23 +1439,29 @@
   function handleBulkFiles(fileList) {
     const cohort = currentCohort();
     if (!cohort || !fileList) return;
-    cleanupBulkUrls();
-    state.bulk = Array.from(fileList).map((file) => {
-      const member = API.findMemberByFilename(cohort, file.name);
-      const sizeOk = file.size <= 5 * 1024 * 1024;
-      return {
-        id: `bulk-${bulkSeq++}`,
-        file,
-        name: file.name,
-        size: file.size,
-        memberId: member && sizeOk ? member.id : "",
-        url: URL.createObjectURL(file),
-        status: sizeOk ? "ready" : "error",
-        error: sizeOk ? "" : "lebih dari 5 MB",
-      };
-    });
+    const existingNames = new Set(state.bulk.map((item) => item.name));
+    const additions = Array.from(fileList)
+      .filter((file) => !existingNames.has(file.name))
+      .map((file) => {
+        const member = API.findMemberByFilename(cohort, file.name);
+        const sizeOk = file.size <= 5 * 1024 * 1024;
+        return {
+          id: `bulk-${bulkSeq++}`,
+          file,
+          name: file.name,
+          size: file.size,
+          memberId: member && sizeOk ? member.id : "",
+          url: URL.createObjectURL(file),
+          status: sizeOk ? "ready" : "error",
+          error: sizeOk ? "" : "lebih dari 5 MB",
+        };
+      });
+    state.bulk = [...state.bulk, ...additions];
     renderPhotosTab();
-    setStatus(`${state.bulk.length} file dipilih. Periksa pencocokan sebelum upload.`, "");
+    setStatus(
+      `${additions.length} file ditambahkan · ${state.bulk.length} total. Periksa pencocokan sebelum upload.`,
+      ""
+    );
   }
 
   async function uploadBulk() {
