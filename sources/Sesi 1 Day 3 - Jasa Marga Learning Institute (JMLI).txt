@@ -8,7 +8,7 @@ JMLI menangani pengembangan SDM JM, mulai dari peningkatan kompetensi, jalur kar
 
 Ruang lingkupnya:
 
-- Learning: menjalani program pembelajaran dan pengembangan kompetensi karyawan sesuai kebutuhan perusahaan
+- Learning: menjalankan program pembelajaran dan pengembangan kompetensi karyawan sesuai kebutuhan perusahaan
 - Beasiswa: mengelola program pendidikan lanjutan untuk karyawan, mendukung peningkatan kompetensi dan keahlian
 - Asesmen: penilaian kompetensi, bagian dari evaluasi dan pengembangan karyawan
 - Rekrutmen: membantu pemenuhan kebutuhan SDM melalui proses rekrutmen

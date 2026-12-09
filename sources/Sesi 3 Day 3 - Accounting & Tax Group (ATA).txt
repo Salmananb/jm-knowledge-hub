@@ -8,7 +8,7 @@ ATA mengelola dan mengawasi aktivitas keuangan perusahaan. Ruang lingkupnya:
 
 - Transaksi Keuangan: mengelola transaksi keuangan JM, mulai dari penerimaan dokumen, verifikasi, pencatatan, sampai penyelesaian pembayaran
 - Cash Flow Management: mengelola arus kas agar dana tersedia untuk kebutuhan operasional maupun kewajiban perusahaan
-- Accounting: catat, klasifikasi, olah, dan laporin transaksi keuangan sebagai dasar laporan keuangan perusahaan
+- Accounting: mencatat, mengklasifikasikan, mengolah, dan melaporkan transaksi keuangan sebagai dasar laporan keuangan perusahaan
 - Tax: mengelola kewajiban pajak perusahaan, termasuk menghitung, memotong, memungut, membayar, dan melaporkan sesuai ketentuan
 
 Keempatnya saling terhubung, agar aktivitas keuangan berjalan terstruktur, akuntabel, dan sesuai regulasi.
@@ -120,7 +120,7 @@ Dua fase utama:
 
 9.1 Fase Konstruksi
 
-Badan usaha jalan tol menjalani pembangunan infrastruktur sesuai ketentuan dan perjanjian konsesi.
+Badan usaha jalan tol menjalankan pembangunan infrastruktur sesuai ketentuan dan perjanjian konsesi.
 
 Di materi disebut ada pendapatan konstruksi yang berkaitan dengan aktivitas pembangunan itu.
 

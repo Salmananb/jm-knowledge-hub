@@ -13,9 +13,9 @@ META = {
   objectives=["Memahami peran STO dan arah transformasi Jasa Marga.",
               "Mengenali core value MOVE dan standarisasi proses bisnis.",
               "Memahami portofolio, visi, dan roadmap perusahaan."],
-  takeaways=["Transformasi JM dijalankan lewat STO di bawah Dirut, mencakup proses bisnis dan budaya.",
-             "MOVE = Modern, Optimis, Valuable, Excellence; tiap nilai punya perilaku Do dan Don't.",
-             "Infrastruktur bergeser ke infraculture: layanan dan pengalaman jadi bagian dari nilai.",
+  takeaways=["Transformasi JM dijalankan melalui STO di bawah Dirut, mencakup proses bisnis dan budaya.",
+             "MOVE = Modern, Optimis, Valuable, Excellence; setiap nilai punya perilaku Do dan Don't.",
+             "Infrastruktur bergeser ke infraculture: layanan dan pengalaman menjadi bagian dari nilai.",
              "Portofolio 36 ruas / 1.736 km, 13 mature; tantangan utama adalah mengelola asimetri perilaku pengguna."],
   related=["d2-1","d2-5","d4-3"]),
 "Sesi 1 Day 2 - Concession Business Planning (Pak Fahmi).txt": dict(
@@ -24,9 +24,10 @@ META = {
   objectives=["Memahami arah bisnis konsesi Jasa Marga, termasuk fokus brownfield.",
               "Memahami kompensasi tarif, portofolio konsesi, dan siklus bisnis jalan tol.",
               "Mengenali indikator penilaian akuisisi saham."],
-  takeaways=["JM fokus mengambil alih jalan tol eksisting (brownfield) karena greenfield makin sulit feasible.",
-             "Kenaikan tarif tiap dua tahun harus memenuhi SPM; kompensasi bisa diajukan bila ada kebijakan pemerintah.",
+  takeaways=["JM fokus mengambil alih jalan tol eksisting (brownfield) karena greenfield semakin sulit feasible secara bisnis.",
+             "Kenaikan tarif setiap dua tahun harus memenuhi SPM; kompensasi dapat diajukan bila ada kebijakan pemerintah.",
              "Indikator akuisisi: EBITDA margin > 50%, ICR > 1x, Net Debt/EBITDA < 15x."],
+  overview="Sesi ini menjelaskan arah bisnis konsesi Jasa Marga: fokus mengambil alih jalan tol eksisting (brownfield) sesuai amanah dari Danantara, kompensasi tarif, portofolio konsesi, siklus bisnis jalan tol, dan indikator penilaian akuisisi saham.",
   related=["d2-2","d2-3","d4-5"]),
 "Sesi 2 Day 2 - Trans Jawa Toll (JTT) (Pak Deri).txt": dict(
   id="d2-2", day=2, number=2, title="Sesi 2 Day 2 - Trans Jawa Toll (JTT) (Pak Deri)",
@@ -35,9 +36,10 @@ META = {
               "Memahami penguatan portofolio, service provider, dan spin off.",
               "Memahami fokus JTT pada ruas yang sudah beroperasi."],
   takeaways=["JTT mengelola empat kelompok ruas: Jakarta–Cikampek, Palimanan–Kanci, Semarang A/B/C, Surabaya–Gempol.",
-             "Penguatan portofolio 2024 lewat buyback RDPT MIET dan KIK DINFRA serta akuisisi PT LMJ dan PT TOL.",
+             "Penguatan portofolio 2024 melalui buyback RDPT MIET dan KIK DINFRA serta akuisisi PT LMJ dan PT TOL.",
              "Operasional didukung JMTO, JMTM, dan JMRB dengan SLA sebagai dasar standar layanan.",
              "Fokus JTT adalah ruas operasional, bukan ruas konstruksi seperti Probolinggo–Banyuwangi."],
+  overview="JTT mengelola empat kelompok ruas tol: Jakarta–Cikampek, Palimanan–Kanci, Semarang A/B/C, dan Surabaya–Gempol. Sesi ini membahas profil dan kepemilikan ruas, penguatan portofolio, service provider, spin off, serta fokus JTT pada ruas yang sudah beroperasi.",
   related=["d2-1","d2-4","d3-6"]),
 "Sesi 3 Day 2 Tollroad Project Development (TPD).txt": dict(
   id="d2-3", day=2, number=3, title="Sesi 3 Day 2 - Tollroad Project Development (TPD)",
@@ -46,9 +48,10 @@ META = {
               "Memahami skema KPBU, BUJT, dan cara memperoleh hak pengusahaan.",
               "Mengenali pre-FS, FS, AMDAL, ROW, dan tahapan pengadaan lahan."],
   takeaways=["TPD fokus greenfield dan punya market share terbesar dalam pengembangan proyek jalan tol.",
-             "Hak pengusahaan bisa diperoleh lewat tender, solicited, unsolicited, atau akuisisi korporasi.",
+             "Hak pengusahaan dapat diperoleh melalui tender, solicited, unsolicited, atau akuisisi korporasi.",
              "Pre-FS menilai potensi awal; FS mengkaji hukum, teknis, ekonomi, lingkungan, risiko, dan jaminan pemerintah.",
-             "Pengelolaan lingkungan mengikuti AMDAL (KA-ANDAL, ANDAL, RKL, RPL) dan laporan RKL-RPL tiap enam bulan."],
+             "Pengelolaan lingkungan mengikuti AMDAL (KA-ANDAL, ANDAL, RKL, RPL) dan laporan RKL-RPL setiap enam bulan."],
+  overview="TPD mengembangkan jalan tol baru (greenfield) dan memiliki market share terbesar dalam pengembangan proyek jalan tol. Sesi ini membahas skema KPBU dan BUJT, cara memperoleh hak pengusahaan, pre-FS dan FS, AMDAL, serta pengadaan dan pembebasan lahan.",
   related=["d2-1","d2-2","d4-2"]),
 "Sesi 4 Day 2 - Jasa Marga Related Business (JMRB) (Mba Ria Allo).txt": dict(
   id="d2-4", day=2, number=4, title="Sesi 4 Day 2 - Jasa Marga Related Business (JMRB) (Mba Ria Allo)",
@@ -60,6 +63,7 @@ META = {
              "Tiga poros: rest area, pengembangan area, serta iklan/utilitas/lainnya.",
              "TIP tipe A punya SPBU; tipe B tanpa SPBU; tipe C fasilitas terbatas/sementara.",
              "Lebih dari 30% lahan dialokasikan untuk UMKM; operasional dipantau Smart Monitoring 24/7."],
+  overview="JMRB menjadi penggerak pendapatan non-tol di Jasa Marga Group: 99,94% sahamnya dimiliki Jasa Marga, asetnya sekitar Rp2,4 triliun, dan mengelola 26 rest area. Sesi ini membahas tiga poros bisnis, klasifikasi rest area, dukungan UMKM, dan transformasi rest area dari transit menjadi destination.",
   related=["d2-5","d4-4","d3-6"]),
 "Sesi 5 Day 2 - Non-Concession Business Management and Investment Group (NCB) (Syafira).txt": dict(
   id="d2-5", day=2, number=5, title="Sesi 5 Day 2 - Non-Concession Business Management and Investment Group (NCB) (Syafira)",
@@ -71,6 +75,7 @@ META = {
              "Ekosistem: JM sebagai asset owner, regional/BUJT/anak usaha sebagai asset manager, JMTO/JMTM sebagai service provider.",
              "Layanan digital JMTO: JMTC, Call Center 14080, Travoy, resi digital, dan derek online.",
              "Streamlining menyederhanakan struktur/proses; entitas tercatat AJP dan JRB (perlu konfirmasi nama resmi)."],
+  overview="NCB berfokus pada pengelolaan bisnis non-konsesi dan investasi di Jasa Marga Group, serta membina service provider, khususnya PT JMTM dan PT JMTO. Sesi ini membahas ekosistem asset owner, asset manager, dan service provider, ekosistem digital JMTO, lingkup JMTM, dan streamlining.",
   related=["d2-4","d2-2","d3-5"]),
 "Sesi 6 Day 2 - IT Group (Dept Head Bu Ayu).txt": dict(
   id="d2-6", day=2, number=6, title="Sesi 6 Day 2 - IT Group (Dept Head: Bu Ayu)",
@@ -78,10 +83,11 @@ META = {
   objectives=["Memahami lima departemen IT Group dan perannya.",
               "Memahami alur RJPP → RSTI → RKAP TI.",
               "Mengenali metode Waterfall/Agile dan layanan Help Desk."],
-  takeaways=["IT Planning menurunkan RSTI dari RJPP, lalu menerjemahkannya jadi RKAP TI.",
+  takeaways=["IT Planning menurunkan RSTI dari RJPP, lalu menerjemahkannya menjadi RKAP TI.",
              "IT Development memakai Waterfall dan Agile sesuai kebutuhan proyek.",
              "IT Support menangani Service Desk, SLA, keamanan, backup, dan DRC.",
              "IT Control & Compliance menjaga tata kelola, risiko, akses, audit, dan data."],
+  overview="Sesi ini membahas lima departemen IT Group dan perannya, alur perencanaan RJPP → RSTI → RKAP TI, metode pengembangan Waterfall dan Agile, serta layanan Help Desk.",
   related=["d3-5","d4-4","d3-2"]),
 "Sesi 1 Day 3 - Jasa Marga Learning Institute (JMLI).txt": dict(
   id="d3-1", day=3, number=1, title="Sesi 1 Day 3 - Jasa Marga Learning Institute (JMLI)",
@@ -93,6 +99,7 @@ META = {
              "Program L&D: Primary, Booster, Improvement.",
              "LNA dilakukan di level corporate, unit, dan individual.",
              "Lima Learning Academy: Project, Leadership, Business Support, Technological Innovation, Operational Services."],
+  overview="JMLI menangani pengembangan SDM Jasa Marga, mulai dari peningkatan kompetensi dan jalur karier sampai pemenuhan kebutuhan SDM perusahaan. Sesi ini membahas program L&D, Learning Academy, LNA, job grade, kurikulum berbasis kompetensi, dan beasiswa.",
   related=["d5-1","d5-2","d4-3"]),
 "Sesi 2 Day 3 - Direktorat Operasi (Pak Yoga Tri Anggora).txt": dict(
   id="d3-2", day=3, number=2, title="Sesi 2 Day 3 - Direktorat Operasi (Pak Yoga Tri Anggora)",
@@ -101,9 +108,10 @@ META = {
               "Memahami mekanisme lelang konsesi dan ruang lingkup layanan.",
               "Mengenali teknologi operasional, transaksi, dan keselamatan."],
   takeaways=["Direktorat Operasi menangani pelayanan, data/pemodelan lalu lintas, dan teknologi operasional.",
-             "Masa konsesi ±40 tahun; tarif disesuaikan tiap dua tahun dengan tetap memenuhi SPM.",
+             "Masa konsesi ±40 tahun; tarif disesuaikan setiap dua tahun dengan tetap memenuhi SPM.",
              "Empat segmen pengguna: peak traveler, daily commuter, occasional user, leisure traveler.",
              "Teknologi kunci: JMTC, ITS/JID, DMS, DSC, WIM, iRAP, SLFF, MLFF, RFID, AVC, TROOPS."],
+  overview="Direktorat Operasi memastikan operasional jalan tol berjalan baik: pelayanan kepada pengguna jalan, pengelolaan data dan pemodelan lalu lintas, serta teknologi operasional. Sesi ini juga membahas lelang konsesi, ruang lingkup layanan, transaksi, dan keselamatan.",
   related=["d3-4","d3-5","d4-4","d2-6"]),
 "Sesi 3 Day 3 - Accounting & Tax Group (ATA).txt": dict(
   id="d3-3", day=3, number=3, title="Sesi 3 Day 3 - Accounting & Tax Group (ATA)",
@@ -115,6 +123,7 @@ META = {
              "Tiga jenis transaksi: pembayaran, uang muka, reimbursement.",
              "Tujuh jenis pajak: PPh 21/26, PPh 22, PPh 4(2), PPN, PBB, PPh 25, PPh 29.",
              "Akuntansi konsesi punya dua fase: konstruksi (pendapatan konstruksi) dan operasi (pendapatan tol)."],
+  overview="ATA mengelola dan mengawasi aktivitas keuangan perusahaan: transaksi keuangan, cash flow, accounting, dan tax. Sesi ini membahas jenis transaksi pembayaran, alur verifikasi, pengelolaan kas, jenis pajak, dan akuntansi fase konsesi.",
   related=["d4-1","d4-5","d5-3"]),
 "Sesi 4 Day 3 - Operation & Maintenance Management Group (OMM) (Pak I Ketut Adiputra Karang).txt": dict(
   id="d3-4", day=3, number=4, title="Sesi 4 Day 3 - Operation & Maintenance Management Group (OMM) (Pak I Ketut Adiputra Karang)",
@@ -126,6 +135,7 @@ META = {
              "OMM punya Toll Collection, Traffic System, Maintenance, dan Traffic Data Modelling.",
              "SPM punya delapan aspek: kondisi jalan, kecepatan, aksesibilitas, keselamatan, mobilitas, unit pertolongan, lingkungan, rest area.",
              "OMM mengawasi; JMTM mengeksekusi pemeliharaan di lapangan."],
+  overview="OMM mengawasi operasi dan pemeliharaan jalan tol, sedangkan JMTM mengeksekusi pemeliharaan di lapangan. Sesi ini membahas inisiatif strategis operasi dan preservasi 2025–2040, struktur dan layanan OMM, delapan aspek SPM, sistem transaksi, tantangan lalu lintas, dan teknologi preservasi.",
   related=["d3-2","d3-6","d5-3"]),
 "Sesi 5 Day 3 - JMTO - Edukasi Command Center dan Travoy (Pak Sendi).txt": dict(
   id="d3-5", day=3, number=5, title="Sesi 5 Day 3 - JMTO - Edukasi Command Center dan Travoy (Pak Sendi)",
@@ -137,6 +147,7 @@ META = {
              "AI CCTV mendeteksi insiden, kemacetan, motor, volume, plat nomor, parkir liar, orang, dan lubang.",
              "Alur data: CCTV/Radar/ITA/GPS → JMTC → Travoy.",
              "One Call Center 133 menerapkan service excellent, percakapan terekam, akurasi informasi, dan omnichannel."],
+  overview="JMTO mendukung operasional jalan tol dengan teknologi untuk memantau lalu lintas, mengelola informasi, dan mendukung koordinasi penanganan kondisi di lapangan. Sesi ini membahas JMTC, delapan kemampuan AI CCTV, ATIS, integrasi data, Travoy, dan One Call Center 133.",
   related=["d3-2","d2-6","d4-4","d1-1"]),
 "Sesi 6 Day 3 - JMTM (Jasa Marga Tollroad Maintenance) (Cindo Riswina).txt": dict(
   id="d3-6", day=3, number=6, title="Sesi 6 Day 3 - JMTM (Jasa Marga Tollroad Maintenance) (Cindo Riswina)",
@@ -148,6 +159,7 @@ META = {
              "SPM mencakup kondisi jalan (zero pothole, kekesatan >0,33 mm—perlu konfirmasi satuan), kelancaran, kenyamanan, keselamatan.",
              "Tantangan: ODOL, iklim, window time, usia aset, keterbatasan sumber daya.",
              "Teknologi: iRAP, EWS, Smart PJU, Travoy Patch, ICARO, Bridge Inspection Truck."],
+  overview="JMTM mengelola preservasi dan pemeliharaan jalan tol agar aset tetap laik fungsi, aman, nyaman, dan memenuhi SPM, dengan cakupan ±1.285 km atau ±42% jalan tol Jasa Marga. Sesi ini membahas layanan, SPM, tantangan preservasi, asset management, dan teknologi preservasi.",
   related=["d3-4","d2-2","d2-5","d4-2"]),
 "Sesi 1 Day 4 - Direktur Keuangan dan Manajemen Risiko (Pak Sigit Prastowo).txt": dict(
   id="d4-1", day=4, number=1, title="Sesi 1 Day 4 - Direktur Keuangan dan Manajemen Risiko (Pak Sigit Prastowo)",
@@ -159,6 +171,7 @@ META = {
              "Tiga pesan: terus belajar dan bekerja sama, think like an owner, jaga integritas dan ikuti proses.",
              "Risiko kini bagian dari strategi untuk value creation, bukan sekadar penghambat.",
              "Manajemen risiko membantu menemukan peluang dan meningkatkan nilai bisnis."],
+  overview="Sesi ini memuat perjalanan karier Direktur Keuangan dan Manajemen Risiko, Pak Sigit Prastowo, tantangan di setiap perusahaan tempatnya bekerja, tiga pesan untuk Roadster 2026, dan pergeseran paradigma manajemen risiko.",
   related=["d3-3","d4-5","d4-2"]),
 "Sesi 2 Day 4 - Risk, Quality, Health, Safety and Environment (RQHSE) (Dwi Lusyana).txt": dict(
   id="d4-2", day=4, number=2, title="Sesi 2 Day 4 - Risk, Quality, Health, Safety and Environment (RQHSE) (Dwi Lusyana)",
@@ -167,9 +180,10 @@ META = {
               "Memahami proses manajemen risiko dan balancing risk.",
               "Mengenali ICOFR, disaster management, dan budaya SIAP."],
   takeaways=["RQHSE mencakup Risk Strategy & Business, Risk Planning & Reporting, QHSE Management, dan ICOFR.",
-             "Risiko = uncertainty that matters; dikelola lewat enam pertanyaan berulang.",
+             "Risiko = uncertainty that matters; dikelola melalui enam pertanyaan berulang.",
              "Risk appetite, tolerance, dan capacity harus selaras; risiko milik semua level.",
              "Budaya sadar risiko butuh tone at the top, keputusan berbasis risiko, pencegahan dini, dan komunikasi terbuka."],
+  overview="RQHSE terdiri atas empat departemen: Risk Strategy and Business, Risk Planning and Reporting, QHSE Management, dan ICOFR. Sesi ini membahas proses manajemen risiko, balancing risk, ICOFR, disaster management, dan budaya SIAP.",
   related=["d4-1","d5-4","d3-6"]),
 "Sesi 3 Day 4 - Human Capital dan The 7 Habits of Highly Effective People (Pak Riksa Prakoso).txt": dict(
   id="d4-3", day=4, number=3, title="Sesi 3 Day 4 - Human Capital dan The 7 Habits of Highly Effective People (Pak Riksa Prakoso)",
@@ -177,10 +191,11 @@ META = {
   objectives=["Memahami peran Human Capital dan pengembangan talenta di JM.",
               "Memahami tujuh kebiasaan efektif dan penerapannya.",
               "Menghubungkan budaya perusahaan dengan perilaku sehari-hari."],
-  takeaways=["Human Capital jadi enabler transformasi, bukan hanya fungsi administratif.",
+  takeaways=["Human Capital menjadi enabler transformasi, bukan hanya fungsi administratif.",
              "Tujuh kebiasaan dibagi Private Victory, Public Victory, dan Renewal.",
              "Proaktif berarti memilih respons dan fokus pada circle of influence.",
              "Budaya berhasil bila terlihat dalam perilaku, kerja sama, konsistensi kinerja, dan hasil organisasi."],
+  overview="Sesi ini membahas peran Direktorat Human Capital, kesempatan karier dan pengembangan talenta di JM, transformasi budaya, serta tujuh kebiasaan efektif (The 7 Habits) dan penerapannya di program MT.",
   related=["d5-1","d3-1","d5-2"]),
 "Sesi 4 Day 4 - Customer Experience Management Group (Pak Ari).txt": dict(
   id="d4-4", day=4, number=4, title="Sesi 4 Day 4 - Customer Experience Management Group (Pak Ari)",
@@ -191,7 +206,8 @@ META = {
   takeaways=["Tiga fungsi: customer experience, innovation management, commercial marketing.",
              "Transformasi pengalaman: EX → CX → BX → MX → TX dengan prinsip Melayani Sepenuh Hati.",
              "Customer journey 10 tahap, dari pre-journey sampai post-journey.",
-             "CX100 diukur lewat Ease, Emotion, Effectiveness."],
+             "CX100 diukur melalui Ease, Emotion, Effectiveness."],
+  overview="Customer Experience Management Group memiliki tiga fungsi: pengelolaan pengalaman pengguna jalan tol, pengelolaan inovasi, dan marketing komersial. Sesi ini juga membahas transformasi EX → CX → BX → MX → TX, customer journey, dan CX100.",
   related=["d3-2","d2-4","d4-5","d3-5"]),
 "Sesi 5 Day 4 - Corporate Finance and Investor Relations Group (CFI) (Mba Hanif).txt": dict(
   id="d4-5", day=4, number=5, title="Sesi 5 Day 4 - Corporate Finance and Investor Relations Group (CFI) (Mba Hanif)",
@@ -203,6 +219,7 @@ META = {
              "Lima proyek prioritas total 321,12 km dengan nilai Rp95,994 T.",
              "Pendanaan: perbankan Rp89,382 T dan pasar modal Rp5,378 T; total Rp94,760 T.",
              "Instrumen korporasi: obligasi, sukuk, MTN; proyek: obligasi proyek/MTN dan KIK-EBA."],
+  overview="JSMR memiliki tiga lini bisnis: konsesi jalan tol, operasi, dan prospektif. Sesi ini membahas proyek jalan tol prioritas, sumber dan instrumen pendanaan, serta peran CFI.",
   related=["d3-3","d4-1","d2-1"]),
 "Sesi 1 Day 5 - Human Capital Development (HCD) (Bu April).txt": dict(
   id="d5-1", day=5, number=1, title="Sesi 1 Day 5 - Human Capital Development (HCD) (Bu April)",
@@ -214,6 +231,7 @@ META = {
              "Tiga peran strategis: asset owner, asset manager, service provider.",
              "Empat tantangan HC: agility, future-ready capabilities, talent readiness, performance & culture.",
              "Tujuh sistem HC: arsitektur & EVP, talent, performance, reward, environment, learning, information system."],
+  overview="Sesi ini membahas ekosistem Human Capital (HC) di Jasa Marga, aspirasi pemangku kepentingan, tantangan HC, tiga peran strategis JM (asset owner, asset manager, service provider), dan tujuh komponen HC Management System.",
   related=["d5-2","d4-3","d3-1"]),
 "Sesi 2 Day 5 - Human Capital Services (HCS) (Bu Windharti).txt": dict(
   id="d5-2", day=5, number=2, title="Sesi 2 Day 5 - Human Capital Services (HCS) (Bu Windharti)",
@@ -225,6 +243,7 @@ META = {
              "Payroll maksimal akhir bulan (normal tanggal 25); penyesuaian gaji 1 April.",
              "THR 2x gaji setelah masa kerja minimal 1 tahun; di bawah 1 tahun proporsional.",
              "Benefit mencakup financial, health & welfare, facilities, engagement; ada komunitas E-Sports dan layanan Rosalia."],
+  overview="Sesi ini membahas fasilitas, benefit, kompensasi, dan kesejahteraan karyawan JM, khususnya hak dan fasilitas setelah berstatus Karyawan Tetap (Kartap). Human Capital Services mengelola layanan kepegawaian, administrasi kompensasi, benefit, dan fasilitas penunjang kesejahteraan.",
   related=["d5-1","d4-3","d5-4"]),
 "Sesi 3 Day 5 - Procurement & Fixed Asset Group (PFA).txt": dict(
   id="d5-3", day=5, number=3, title="Sesi 3 Day 5 - Procurement & Fixed Asset Group (PFA)",
@@ -236,6 +255,7 @@ META = {
              "Regulasi: PER-2/MBU/03/2023 (eksternal) dan SK 110/KPTS/2023 (internal).",
              "E2E: identifikasi → perencanaan → persiapan → pemilihan → kontrak → serah terima & pembayaran.",
              "VfM menyeimbangkan biaya, kualitas, manfaat, dan risiko—bukan sekadar harga termurah."],
+  overview="Sesi ini membahas peran PFA dalam pengadaan barang dan jasa serta pengelolaan aset JM: dari identifikasi kebutuhan sampai serah terima, regulasi, e-procurement, DRJM, dan metode pemilihan penyedia.",
   related=["d3-3","d3-4","d4-2"]),
 "Sesi 4 Day 5 - Legal and Compliance Group.txt": dict(
   id="d5-4", day=5, number=4, title="Sesi 4 Day 5 - Legal and Compliance Group",
@@ -246,7 +266,8 @@ META = {
   takeaways=["Empat departemen: Litigation, Corporate Legal, Regulation, Governance & Compliance.",
              "Regulasi jalan tol berkembang dari operator tunggal (1978–1987) ke operator murni (2004–sekarang).",
              "Enam bentuk fraud: korupsi, penipuan/manipulasi, kecurangan laporan, penyalahgunaan aset, pembocoran rahasia, perbuatan setara.",
-             "5 NO's + pelaporan gratifikasi maksimal 30 hari kerja lewat WBS/formulir."],
+             "5 NO's + pelaporan gratifikasi maksimal 30 hari kerja melalui WBS/formulir."],
+  overview="Legal and Compliance Group terdiri atas empat departemen: Litigation, Corporate Legal, Regulation, dan Governance & Compliance. Sesi ini membahas proses bisnis, sejarah regulasi jalan tol, kebijakan anti fraud, prinsip 5 NO's, gratifikasi, dan WBS.",
   related=["d4-2","d5-3","d4-1"]),
 "Pelatihan Microsoft Office Intermediate.txt": dict(
   id="d6-1", day=6, number=1, title="Pelatihan Microsoft Office Intermediate",
@@ -258,6 +279,7 @@ META = {
              "Excel mencakup Data Cleaning, Logical Functions, Lookup/INDEX MATCH, Pivot Table, Forecasting, dan Interactive Dashboard.",
              "Word mencakup formatting, dokumen profesional, daftar/tabel, Mail Merge, Track Changes, OneDrive, dan SharePoint.",
              "Peserta adalah calon karyawan JM melalui Jet Roadster Learning Journey."],
+  overview="Program AI, Data Analytics & Digital Technology Training Series dari GAPC Consulting Company untuk calon karyawan PT Jasa Marga (Persero) Tbk melalui Jet Roadster Learning Journey. Day 1 (Kamis, 10 Desember 2026) membahas Excel Intermediate dan Day 2 (Jumat, 11 Desember 2026) membahas Word Intermediate.",
   related=["d3-1","d2-6"]),
 }
 
@@ -405,9 +427,9 @@ DAY1 = [
                "Mengenali core value MOVE dan standarisasi proses bisnis.",
                "Memahami arah bisnis konsesi, pendukung, dan prospektif."],
    takeaways=["STO memimpin, merencanakan, dan mengimplementasikan transformasi JM di level strategis.",
-              "MOVE = Modern, Optimis, Valuable, Excellence; tiap nilai punya perilaku Do dan Don't.",
+              "MOVE = Modern, Optimis, Valuable, Excellence; setiap nilai punya perilaku Do dan Don't.",
               "Standarisasi proses bisnis memakai daftar induk proses, BPMN, RCM, dan RASCI.",
-              "Infrastruktur bergeser ke infraculture: layanan dan pengalaman jadi bagian nilai."],
+              "Infrastruktur bergeser ke infraculture: layanan dan pengalaman menjadi bagian nilai."],
    related=["d1-2","d1-4","d2-1"]),
    headings=["Penjelasan oleh STO Group (Pak Yusuf)","Core Value JM (MOVE)","Standarisasi Proses Bisnis","Tiga arah bisnis Jasa Marga"],
    start="Penjelasan oleh STO Group (Pak Yusuf)", end="Sharing Session Dirut (Pak Rivan)"),
@@ -449,7 +471,7 @@ DAY1 = [
    takeaways=["Jaringan JM membentang dari Medan, Balikpapan, Manado, sampai Bali, dengan hak konsesi ±1.736 km.",
              "Lima ruas belum selesai: Jogja–Solo, Jogja–Bawen, Japek II Selatan, Prosiwangi, Patimban.",
              "Roadmap tiga fase: memperkuat portofolio (2026–2030), memperluas layanan dan pasar, lalu Infrastructure as a Service global.",
-             "CPP menjaga strategi tetap terhubung dengan eksekusi lewat planning, portfolio management, dan performance review."],
+             "CPP menjaga strategi tetap terhubung dengan eksekusi melalui planning, portfolio management, dan performance review."],
    related=["d1-1","d1-2","d2-1","d2-5"]),
    headings=["Sharing Session Ricky Ricardo (Group Head Corporate Planning) CPP","Struktur portofolio","RJPP dan visi perusahaan","Roadmap JM","Tugas CPP","Greenfield dan brownfield","Tiga pesan"],
    start="Sharing Session Ricky Ricardo", end=None),

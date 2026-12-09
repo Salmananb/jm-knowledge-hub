@@ -74,9 +74,9 @@
    ],
    "takeaways": [
     "STO memimpin, merencanakan, dan mengimplementasikan transformasi JM di level strategis.",
-    "MOVE = Modern, Optimis, Valuable, Excellence; tiap nilai punya perilaku Do dan Don't.",
+    "MOVE = Modern, Optimis, Valuable, Excellence; setiap nilai punya perilaku Do dan Don't.",
     "Standarisasi proses bisnis memakai daftar induk proses, BPMN, RCM, dan RASCI.",
-    "Infrastruktur bergeser ke infraculture: layanan dan pengalaman jadi bagian nilai."
+    "Infrastruktur bergeser ke infraculture: layanan dan pengalaman menjadi bagian nilai."
    ],
    "related": [
     "d1-2",
@@ -519,7 +519,7 @@
     {
      "id": "d1-2-t1",
      "title": "Sharing Session Dirut (Pak Rivan)",
-     "content": "Jasa Marga melaksanakan IPO pada 12 Nov 2007. Perusahaan memegang hak konsesi atas 36 ruas jalan tol sepanjang 1736 km. Dari 36 ruas itu, 13 sudah mature dan sisanya belum.\n\nKenaikan tarif tol mempertimbangkan:\n\n- Inflasi.\n- Pemenuhan SPM (Standar Pelayanan Minimum).\n- Panjang masa konsesi: pada konsesi yang panjang, tarif melihat willingness to pay di daerah tersebut dan tidak dibebankan seluruhnya saat tol baru dibuat.\n\nSkala layanan:\n\n- 3,6 juta kendaraan per hari. Ini kepercayaan yang harus dijaga.\n- 1,3 m kendaraan melintas per tahun (satuan sesuai catatan, perlu konfirmasi).\n- 3,6 juta data.\n- 3,6 juta peluang nilai yang bisa dimanfaatkan.\n\nEkosistem dan pelayanan harus tetap dijaga. Tantangan utama JM adalah mengelola asimetri perilaku pengguna jalan tol.",
+     "content": "Jasa Marga melaksanakan IPO pada 12 Nov 2007. Perusahaan memegang hak konsesi atas 36 ruas jalan tol sepanjang 1736 km. Dari 36 ruas itu, 13 sudah mature dan sisanya belum.\n\nKenaikan tarif tol mempertimbangkan:\n\n- Inflasi.\n- Pemenuhan SPM (Standar Pelayanan Minimum).\n- Panjang masa konsesi: pada konsesi yang panjang, tarif melihat willingness to pay di daerah tersebut dan tidak dibebankan seluruhnya saat tol baru dibuat.\n\nSkala layanan:\n\n- 3,6 juta kendaraan per hari. Ini kepercayaan yang harus dijaga.\n- 1,3 m kendaraan melintas per tahun (satuan sesuai catatan, perlu konfirmasi).\n- 3,6 juta data.\n- 3,6 juta peluang nilai yang dapat dimanfaatkan.\n\nEkosistem dan pelayanan harus tetap dijaga. Tantangan utama JM adalah mengelola asimetri perilaku pengguna jalan tol.",
      "blocks": [
       {
        "type": "p",
@@ -547,7 +547,7 @@
         "3,6 juta kendaraan per hari. Ini kepercayaan yang harus dijaga.",
         "1,3 m kendaraan melintas per tahun (satuan sesuai catatan, perlu konfirmasi).",
         "3,6 juta data.",
-        "3,6 juta peluang nilai yang bisa dimanfaatkan."
+        "3,6 juta peluang nilai yang dapat dimanfaatkan."
        ]
       },
       {
@@ -1222,7 +1222,7 @@
     "Jaringan JM membentang dari Medan, Balikpapan, Manado, sampai Bali, dengan hak konsesi ±1.736 km.",
     "Lima ruas belum selesai: Jogja–Solo, Jogja–Bawen, Japek II Selatan, Prosiwangi, Patimban.",
     "Roadmap tiga fase: memperkuat portofolio (2026–2030), memperluas layanan dan pasar, lalu Infrastructure as a Service global.",
-    "CPP menjaga strategi tetap terhubung dengan eksekusi lewat planning, portfolio management, dan performance review."
+    "CPP menjaga strategi tetap terhubung dengan eksekusi melalui planning, portfolio management, dan performance review."
    ],
    "related": [
     "d1-1",
@@ -1245,7 +1245,7 @@
     {
      "id": "d1-4-t1",
      "title": "Sharing Session Ricky Ricardo (Group Head Corporate Planning) CPP",
-     "content": "Sesi ini mengenalkan bisnis dan arah masa depan JM melalui tiga bahasan: bisnis dan portofolio, arah strategis, serta outlook.\n\nJaringan Jasa Marga di Indonesia membentang dari ujung barat (Medan), Kalimantan (Balikpapan), Sulawesi (Manado), hingga Bali. Total ada 36 ruas dengan hak konsesi +- 1736 km. Hak konsesi adalah hak untuk memelihara jalan tol.\n\nLima ruas yang belum jadi:\n\n- Jogja-Solo.\n- Jogja-Bawen.\n- Japek II Selatan.\n- Prosiwangi.\n- Patimban.\n\nTiga bagian dalam satu ekosistem:\n\n- Konsesi.\n- Operasi dan preservasi.\n- Bisnis prospektif.\n\nTahapan investasi hari ini:\n\nKajian -> Konstruksi -> Operasi -> Optimisasi",
+     "content": "Sesi ini mengenalkan bisnis dan arah masa depan JM melalui tiga bahasan: bisnis dan portofolio, arah strategis, serta outlook.\n\nJaringan Jasa Marga di Indonesia membentang dari ujung barat (Medan), Kalimantan (Balikpapan), Sulawesi (Manado), hingga Bali. Total ada 36 ruas dengan hak konsesi +- 1736 km. Hak konsesi adalah hak untuk memelihara jalan tol.\n\nLima ruas yang belum selesai:\n\n- Jogja-Solo.\n- Jogja-Bawen.\n- Japek II Selatan.\n- Prosiwangi.\n- Patimban.\n\nTiga bagian dalam satu ekosistem:\n\n- Konsesi.\n- Operasi dan preservasi.\n- Bisnis prospektif.\n\nTahapan investasi hari ini:\n\nKajian -> Konstruksi -> Operasi -> Optimisasi",
      "blocks": [
       {
        "type": "image",
@@ -1263,7 +1263,7 @@
       },
       {
        "type": "p",
-       "text": "Lima ruas yang belum jadi:"
+       "text": "Lima ruas yang belum selesai:"
       },
       {
        "type": "ul",
@@ -1781,10 +1781,11 @@
     "Mengenali indikator penilaian akuisisi saham."
    ],
    "takeaways": [
-    "JM fokus mengambil alih jalan tol eksisting (brownfield) karena greenfield makin sulit feasible.",
-    "Kenaikan tarif tiap dua tahun harus memenuhi SPM; kompensasi bisa diajukan bila ada kebijakan pemerintah.",
+    "JM fokus mengambil alih jalan tol eksisting (brownfield) karena greenfield semakin sulit feasible secara bisnis.",
+    "Kenaikan tarif setiap dua tahun harus memenuhi SPM; kompensasi dapat diajukan bila ada kebijakan pemerintah.",
     "Indikator akuisisi: EBITDA margin > 50%, ICR > 1x, Net Debt/EBITDA < 15x."
    ],
+   "overview": "Sesi ini menjelaskan arah bisnis konsesi Jasa Marga: fokus mengambil alih jalan tol eksisting (brownfield) sesuai amanah dari Danantara, kompensasi tarif, portofolio konsesi, siklus bisnis jalan tol, dan indikator penilaian akuisisi saham.",
    "related": [
     "d2-2",
     "d2-3",
@@ -1792,15 +1793,10 @@
    ],
    "sourceFile": "Sesi 1 Day 2 - Concession Business Planning (Pak Fahmi).txt",
    "sourceLabel": "Sesi 1 Day 2 - Concession Business Planning (Pak Fahmi)",
-   "overview": "- Amanah dari Danantara: Jasa Marga fokus mengambil alih jalan tol eksisting, yaitu brownfield.\n- Greenfield semakin sulit karena banyak proyek tidak feasible secara bisnis dalam kondisi ekonomi sekarang.\n- Struktur organisasi Jasa Marga relatif lebih kecil dibanding perusahaan lain. Koordinasi antar divisi dapat lebih intens, dan ini membuka ruang pembelajaran lintas divisi.",
    "overviewBlocks": [
     {
-     "type": "ul",
-     "items": [
-      "Amanah dari Danantara: Jasa Marga fokus mengambil alih jalan tol eksisting, yaitu brownfield.",
-      "Greenfield semakin sulit karena banyak proyek tidak feasible secara bisnis dalam kondisi ekonomi sekarang.",
-      "Struktur organisasi Jasa Marga relatif lebih kecil dibanding perusahaan lain. Koordinasi antar divisi dapat lebih intens, dan ini membuka ruang pembelajaran lintas divisi."
-     ]
+     "type": "p",
+     "text": "Sesi ini menjelaskan arah bisnis konsesi Jasa Marga: fokus mengambil alih jalan tol eksisting (brownfield) sesuai amanah dari Danantara, kompensasi tarif, portofolio konsesi, siklus bisnis jalan tol, dan indikator penilaian akuisisi saham."
     }
    ],
    "metaLines": [
@@ -2241,10 +2237,11 @@
    ],
    "takeaways": [
     "JTT mengelola empat kelompok ruas: Jakarta–Cikampek, Palimanan–Kanci, Semarang A/B/C, Surabaya–Gempol.",
-    "Penguatan portofolio 2024 lewat buyback RDPT MIET dan KIK DINFRA serta akuisisi PT LMJ dan PT TOL.",
+    "Penguatan portofolio 2024 melalui buyback RDPT MIET dan KIK DINFRA serta akuisisi PT LMJ dan PT TOL.",
     "Operasional didukung JMTO, JMTM, dan JMRB dengan SLA sebagai dasar standar layanan.",
     "Fokus JTT adalah ruas operasional, bukan ruas konstruksi seperti Probolinggo–Banyuwangi."
    ],
+   "overview": "JTT mengelola empat kelompok ruas tol: Jakarta–Cikampek, Palimanan–Kanci, Semarang A/B/C, dan Surabaya–Gempol. Sesi ini membahas profil dan kepemilikan ruas, penguatan portofolio, service provider, spin off, serta fokus JTT pada ruas yang sudah beroperasi.",
    "related": [
     "d2-1",
     "d2-4",
@@ -2252,20 +2249,10 @@
    ],
    "sourceFile": "Sesi 2 Day 2 - Trans Jawa Toll (JTT) (Pak Deri).txt",
    "sourceLabel": "Sesi 2 Day 2 - Trans Jawa Toll (JTT) (Pak Deri)",
-   "overview": "JTT memiliki empat kelompok ruas tol:\n\n- Jakarta - Cikampek.\n- Palimanan - Kanci.\n- Semarang A, B, dan C.\n- Surabaya - Gempol.",
    "overviewBlocks": [
     {
      "type": "p",
-     "text": "JTT memiliki empat kelompok ruas tol:"
-    },
-    {
-     "type": "ul",
-     "items": [
-      "Jakarta - Cikampek.",
-      "Palimanan - Kanci.",
-      "Semarang A, B, dan C.",
-      "Surabaya - Gempol."
-     ]
+     "text": "JTT mengelola empat kelompok ruas tol: Jakarta–Cikampek, Palimanan–Kanci, Semarang A/B/C, dan Surabaya–Gempol. Sesi ini membahas profil dan kepemilikan ruas, penguatan portofolio, service provider, spin off, serta fokus JTT pada ruas yang sudah beroperasi."
     }
    ],
    "metaLines": [],
@@ -2604,10 +2591,11 @@
    ],
    "takeaways": [
     "TPD fokus greenfield dan punya market share terbesar dalam pengembangan proyek jalan tol.",
-    "Hak pengusahaan bisa diperoleh lewat tender, solicited, unsolicited, atau akuisisi korporasi.",
+    "Hak pengusahaan dapat diperoleh melalui tender, solicited, unsolicited, atau akuisisi korporasi.",
     "Pre-FS menilai potensi awal; FS mengkaji hukum, teknis, ekonomi, lingkungan, risiko, dan jaminan pemerintah.",
-    "Pengelolaan lingkungan mengikuti AMDAL (KA-ANDAL, ANDAL, RKL, RPL) dan laporan RKL-RPL tiap enam bulan."
+    "Pengelolaan lingkungan mengikuti AMDAL (KA-ANDAL, ANDAL, RKL, RPL) dan laporan RKL-RPL setiap enam bulan."
    ],
+   "overview": "TPD mengembangkan jalan tol baru (greenfield) dan memiliki market share terbesar dalam pengembangan proyek jalan tol. Sesi ini membahas skema KPBU dan BUJT, cara memperoleh hak pengusahaan, pre-FS dan FS, AMDAL, serta pengadaan dan pembebasan lahan.",
    "related": [
     "d2-1",
     "d2-2",
@@ -2615,16 +2603,10 @@
    ],
    "sourceFile": "Sesi 3 Day 2 Tollroad Project Development (TPD).txt",
    "sourceLabel": "Sesi 3 Day 2 Tollroad Project Development (TPD)",
-   "overview": "- TPD berfokus pada pengembangan jalan tol baru (Greenfield).\n- Memiliki market share terbesar dalam kegiatan pengembangan proyek jalan tol.\n- Pengembangan bisnis tidak hanya mencakup pembangunan jalan tol, tetapi juga potensi bisnis yang ada di dalam maupun di sekitar jalan tol.\n- Pengembangan proyek mempertimbangkan aspek teknis, ekonomi, komersial, hukum, lingkungan, dan investasi.",
    "overviewBlocks": [
     {
-     "type": "ul",
-     "items": [
-      "TPD berfokus pada pengembangan jalan tol baru (Greenfield).",
-      "Memiliki market share terbesar dalam kegiatan pengembangan proyek jalan tol.",
-      "Pengembangan bisnis tidak hanya mencakup pembangunan jalan tol, tetapi juga potensi bisnis yang ada di dalam maupun di sekitar jalan tol.",
-      "Pengembangan proyek mempertimbangkan aspek teknis, ekonomi, komersial, hukum, lingkungan, dan investasi."
-     ]
+     "type": "p",
+     "text": "TPD mengembangkan jalan tol baru (greenfield) dan memiliki market share terbesar dalam pengembangan proyek jalan tol. Sesi ini membahas skema KPBU dan BUJT, cara memperoleh hak pengusahaan, pre-FS dan FS, AMDAL, serta pengadaan dan pembebasan lahan."
     }
    ],
    "metaLines": [],
@@ -3216,6 +3198,7 @@
     "TIP tipe A punya SPBU; tipe B tanpa SPBU; tipe C fasilitas terbatas/sementara.",
     "Lebih dari 30% lahan dialokasikan untuk UMKM; operasional dipantau Smart Monitoring 24/7."
    ],
+   "overview": "JMRB menjadi penggerak pendapatan non-tol di Jasa Marga Group: 99,94% sahamnya dimiliki Jasa Marga, asetnya sekitar Rp2,4 triliun, dan mengelola 26 rest area. Sesi ini membahas tiga poros bisnis, klasifikasi rest area, dukungan UMKM, dan transformasi rest area dari transit menjadi destination.",
    "related": [
     "d2-5",
     "d4-4",
@@ -3223,19 +3206,10 @@
    ],
    "sourceFile": "Sesi 4 Day 2 - Jasa Marga Related Business (JMRB) (Mba Ria Allo).txt",
    "sourceLabel": "Sesi 4 Day 2 - Jasa Marga Related Business (JMRB) (Mba Ria Allo)",
-   "overview": "- JMRB merupakan penggerak pendapatan non-tol di lingkungan Jasa Marga Group.\n- Kepemilikan saham JMRB sebesar 99,94% dimiliki Jasa Marga.\n- Total aset JMRB mencapai sekitar Rp2,4 triliun.\n- Mengelola 26 rest area.\n- Memiliki tiga lini bisnis utama.\n- JMRB didirikan untuk memaksimalkan peluang bisnis di luar bisnis utama jalan tol.\n- Posisinya strategis karena menjadi salah satu entitas di Jasa Marga Group yang berinteraksi langsung dengan pengguna jalan tol melalui layanan dan fasilitas rest area.",
    "overviewBlocks": [
     {
-     "type": "ul",
-     "items": [
-      "JMRB merupakan penggerak pendapatan non-tol di lingkungan Jasa Marga Group.",
-      "Kepemilikan saham JMRB sebesar 99,94% dimiliki Jasa Marga.",
-      "Total aset JMRB mencapai sekitar Rp2,4 triliun.",
-      "Mengelola 26 rest area.",
-      "Memiliki tiga lini bisnis utama.",
-      "JMRB didirikan untuk memaksimalkan peluang bisnis di luar bisnis utama jalan tol.",
-      "Posisinya strategis karena menjadi salah satu entitas di Jasa Marga Group yang berinteraksi langsung dengan pengguna jalan tol melalui layanan dan fasilitas rest area."
-     ]
+     "type": "p",
+     "text": "JMRB menjadi penggerak pendapatan non-tol di Jasa Marga Group: 99,94% sahamnya dimiliki Jasa Marga, asetnya sekitar Rp2,4 triliun, dan mengelola 26 rest area. Sesi ini membahas tiga poros bisnis, klasifikasi rest area, dukungan UMKM, dan transformasi rest area dari transit menjadi destination."
     }
    ],
    "metaLines": [
@@ -3643,6 +3617,7 @@
     "Layanan digital JMTO: JMTC, Call Center 14080, Travoy, resi digital, dan derek online.",
     "Streamlining menyederhanakan struktur/proses; entitas tercatat AJP dan JRB (perlu konfirmasi nama resmi)."
    ],
+   "overview": "NCB berfokus pada pengelolaan bisnis non-konsesi dan investasi di Jasa Marga Group, serta membina service provider, khususnya PT JMTM dan PT JMTO. Sesi ini membahas ekosistem asset owner, asset manager, dan service provider, ekosistem digital JMTO, lingkup JMTM, dan streamlining.",
    "related": [
     "d2-4",
     "d2-2",
@@ -3650,17 +3625,10 @@
    ],
    "sourceFile": "Sesi 5 Day 2 - Non-Concession Business Management and Investment Group (NCB) (Syafira).txt",
    "sourceLabel": "Sesi 5 Day 2 - Non-Concession Business Management and Investment Group (NCB) (Syafira)",
-   "overview": "- NCB (Non-Concession Business Management and Investment Group) berfokus pada pengelolaan bisnis non-konsesi dan investasi di lingkungan Jasa Marga Group.\n- Berperan dalam pembinaan service provider, khususnya PT JMTM dan PT JMTO.\n- Jalan tol adalah bisnis yang terikat masa konsesi. Namun, selama masih beroperasi, selalu dibutuhkan aktivitas pendukung agar operasional, pemeliharaan, dan pelayanan tetap berjalan.\n- NCB berperan mengendalikan lini bisnis prospektif, pengoperasian, serta preservasi jalan tol Jasa Marga.\n- Tupoksi adalah singkatan dari Tugas Pokok dan Fungsi, yaitu uraian tanggung jawab dan ruang lingkup pekerjaan suatu unit organisasi.",
    "overviewBlocks": [
     {
-     "type": "ul",
-     "items": [
-      "NCB (Non-Concession Business Management and Investment Group) berfokus pada pengelolaan bisnis non-konsesi dan investasi di lingkungan Jasa Marga Group.",
-      "Berperan dalam pembinaan service provider, khususnya PT JMTM dan PT JMTO.",
-      "Jalan tol adalah bisnis yang terikat masa konsesi. Namun, selama masih beroperasi, selalu dibutuhkan aktivitas pendukung agar operasional, pemeliharaan, dan pelayanan tetap berjalan.",
-      "NCB berperan mengendalikan lini bisnis prospektif, pengoperasian, serta preservasi jalan tol Jasa Marga.",
-      "Tupoksi adalah singkatan dari Tugas Pokok dan Fungsi, yaitu uraian tanggung jawab dan ruang lingkup pekerjaan suatu unit organisasi."
-     ]
+     "type": "p",
+     "text": "NCB berfokus pada pengelolaan bisnis non-konsesi dan investasi di Jasa Marga Group, serta membina service provider, khususnya PT JMTM dan PT JMTO. Sesi ini membahas ekosistem asset owner, asset manager, dan service provider, ekosistem digital JMTO, lingkup JMTM, dan streamlining."
     }
    ],
    "metaLines": [],
@@ -4043,11 +4011,12 @@
     "Mengenali metode Waterfall/Agile dan layanan Help Desk."
    ],
    "takeaways": [
-    "IT Planning menurunkan RSTI dari RJPP, lalu menerjemahkannya jadi RKAP TI.",
+    "IT Planning menurunkan RSTI dari RJPP, lalu menerjemahkannya menjadi RKAP TI.",
     "IT Development memakai Waterfall dan Agile sesuai kebutuhan proyek.",
     "IT Support menangani Service Desk, SLA, keamanan, backup, dan DRC.",
     "IT Control & Compliance menjaga tata kelola, risiko, akses, audit, dan data."
    ],
+   "overview": "Sesi ini membahas lima departemen IT Group dan perannya, alur perencanaan RJPP → RSTI → RKAP TI, metode pengembangan Waterfall dan Agile, serta layanan Help Desk.",
    "related": [
     "d3-5",
     "d4-4",
@@ -4055,15 +4024,14 @@
    ],
    "sourceFile": "Sesi 6 Day 2 - IT Group (Dept Head Bu Ayu).txt",
    "sourceLabel": "Sesi 6 Day 2 - IT Group (Dept Head Bu Ayu)",
-   "overview": "Bertanggung jawab atas perencanaan strategis teknologi informasi, penyusunan arsitektur TI, serta perencanaan program dan investasi TI agar selaras dengan arah bisnis perusahaan.\n\nAlur kerja:",
    "overviewBlocks": [
     {
-     "type": "p",
-     "text": "Bertanggung jawab atas perencanaan strategis teknologi informasi, penyusunan arsitektur TI, serta perencanaan program dan investasi TI agar selaras dengan arah bisnis perusahaan."
-    },
-    {
-     "type": "p",
-     "text": "Alur kerja:"
+     "type": "flow",
+     "steps": [
+      "Sesi ini membahas lima departemen IT Group dan perannya, alur perencanaan RJPP",
+      "RSTI",
+      "RKAP TI, metode pengembangan Waterfall dan Agile, serta layanan Help Desk."
+     ]
     }
    ],
    "metaLines": [
@@ -4648,6 +4616,7 @@
     "LNA dilakukan di level corporate, unit, dan individual.",
     "Lima Learning Academy: Project, Leadership, Business Support, Technological Innovation, Operational Services."
    ],
+   "overview": "JMLI menangani pengembangan SDM Jasa Marga, mulai dari peningkatan kompetensi dan jalur karier sampai pemenuhan kebutuhan SDM perusahaan. Sesi ini membahas program L&D, Learning Academy, LNA, job grade, kurikulum berbasis kompetensi, dan beasiswa.",
    "related": [
     "d5-1",
     "d5-2",
@@ -4655,15 +4624,10 @@
    ],
    "sourceFile": "Sesi 1 Day 3 - Jasa Marga Learning Institute (JMLI).txt",
    "sourceLabel": "Sesi 1 Day 3 - Jasa Marga Learning Institute (JMLI)",
-   "overview": "JMLI menangani pengembangan SDM JM, mulai dari peningkatan kompetensi, jalur karier, sampai pemenuhan kebutuhan SDM perusahaan.\n\nRuang lingkupnya:",
    "overviewBlocks": [
     {
      "type": "p",
-     "text": "JMLI menangani pengembangan SDM JM, mulai dari peningkatan kompetensi, jalur karier, sampai pemenuhan kebutuhan SDM perusahaan."
-    },
-    {
-     "type": "p",
-     "text": "Ruang lingkupnya:"
+     "text": "JMLI menangani pengembangan SDM Jasa Marga, mulai dari peningkatan kompetensi dan jalur karier sampai pemenuhan kebutuhan SDM perusahaan. Sesi ini membahas program L&D, Learning Academy, LNA, job grade, kurikulum berbasis kompetensi, dan beasiswa."
     }
    ],
    "metaLines": [
@@ -4673,7 +4637,7 @@
     {
      "id": "d3-1-t1",
      "title": "Tugas utama JMLI Group",
-     "content": "JMLI menangani pengembangan SDM JM, mulai dari peningkatan kompetensi, jalur karier, sampai pemenuhan kebutuhan SDM perusahaan.\n\nRuang lingkupnya:\n\n- Learning: menjalani program pembelajaran dan pengembangan kompetensi karyawan sesuai kebutuhan perusahaan\n- Beasiswa: mengelola program pendidikan lanjutan untuk karyawan, mendukung peningkatan kompetensi dan keahlian\n- Asesmen: penilaian kompetensi, bagian dari evaluasi dan pengembangan karyawan\n- Rekrutmen: membantu pemenuhan kebutuhan SDM melalui proses rekrutmen\n- Learning Journey Jet Roadster: perjalanan belajar karyawan yang terstruktur melalui program pengembangan\n- JM Click Enhancement: mengembangkan dan meningkatkan platform JM Click untuk kebutuhan learning dan pengembangan SDM\n- Magang: mengelola program magang, sekaligus bentuk pengembangan talenta dan pengenalan lingkungan kerja JM",
+     "content": "JMLI menangani pengembangan SDM JM, mulai dari peningkatan kompetensi, jalur karier, sampai pemenuhan kebutuhan SDM perusahaan.\n\nRuang lingkupnya:\n\n- Learning: menjalankan program pembelajaran dan pengembangan kompetensi karyawan sesuai kebutuhan perusahaan\n- Beasiswa: mengelola program pendidikan lanjutan untuk karyawan, mendukung peningkatan kompetensi dan keahlian\n- Asesmen: penilaian kompetensi, bagian dari evaluasi dan pengembangan karyawan\n- Rekrutmen: membantu pemenuhan kebutuhan SDM melalui proses rekrutmen\n- Learning Journey Jet Roadster: perjalanan belajar karyawan yang terstruktur melalui program pengembangan\n- JM Click Enhancement: mengembangkan dan meningkatkan platform JM Click untuk kebutuhan learning dan pengembangan SDM\n- Magang: mengelola program magang, sekaligus bentuk pengembangan talenta dan pengenalan lingkungan kerja JM",
      "blocks": [
       {
        "type": "org",
@@ -4740,7 +4704,7 @@
       {
        "type": "ul",
        "items": [
-        "Learning: menjalani program pembelajaran dan pengembangan kompetensi karyawan sesuai kebutuhan perusahaan",
+        "Learning: menjalankan program pembelajaran dan pengembangan kompetensi karyawan sesuai kebutuhan perusahaan",
         "Beasiswa: mengelola program pendidikan lanjutan untuk karyawan, mendukung peningkatan kompetensi dan keahlian",
         "Asesmen: penilaian kompetensi, bagian dari evaluasi dan pengembangan karyawan",
         "Rekrutmen: membantu pemenuhan kebutuhan SDM melalui proses rekrutmen",
@@ -5566,10 +5530,11 @@
    ],
    "takeaways": [
     "Direktorat Operasi menangani pelayanan, data/pemodelan lalu lintas, dan teknologi operasional.",
-    "Masa konsesi ±40 tahun; tarif disesuaikan tiap dua tahun dengan tetap memenuhi SPM.",
+    "Masa konsesi ±40 tahun; tarif disesuaikan setiap dua tahun dengan tetap memenuhi SPM.",
     "Empat segmen pengguna: peak traveler, daily commuter, occasional user, leisure traveler.",
     "Teknologi kunci: JMTC, ITS/JID, DMS, DSC, WIM, iRAP, SLFF, MLFF, RFID, AVC, TROOPS."
    ],
+   "overview": "Direktorat Operasi memastikan operasional jalan tol berjalan baik: pelayanan kepada pengguna jalan, pengelolaan data dan pemodelan lalu lintas, serta teknologi operasional. Sesi ini juga membahas lelang konsesi, ruang lingkup layanan, transaksi, dan keselamatan.",
    "related": [
     "d3-4",
     "d3-5",
@@ -5578,15 +5543,10 @@
    ],
    "sourceFile": "Sesi 2 Day 3 - Direktorat Operasi (Pak Yoga Tri Anggora).txt",
    "sourceLabel": "Sesi 2 Day 3 - Direktorat Operasi (Pak Yoga Tri Anggora)",
-   "overview": "Tugasnya memastikan operasional jalan tol berjalan baik: pelayanan kepada pengguna jalan, mengelola informasi lalu lintas, sampai pemanfaatan teknologi untuk mendukung operasional.\n\nTiga fungsi utama:",
    "overviewBlocks": [
     {
      "type": "p",
-     "text": "Tugasnya memastikan operasional jalan tol berjalan baik: pelayanan kepada pengguna jalan, mengelola informasi lalu lintas, sampai pemanfaatan teknologi untuk mendukung operasional."
-    },
-    {
-     "type": "p",
-     "text": "Tiga fungsi utama:"
+     "text": "Direktorat Operasi memastikan operasional jalan tol berjalan baik: pelayanan kepada pengguna jalan, pengelolaan data dan pemodelan lalu lintas, serta teknologi operasional. Sesi ini juga membahas lelang konsesi, ruang lingkup layanan, transaksi, dan keselamatan."
     }
    ],
    "metaLines": [
@@ -6492,6 +6452,7 @@
     "Tujuh jenis pajak: PPh 21/26, PPh 22, PPh 4(2), PPN, PBB, PPh 25, PPh 29.",
     "Akuntansi konsesi punya dua fase: konstruksi (pendapatan konstruksi) dan operasi (pendapatan tol)."
    ],
+   "overview": "ATA mengelola dan mengawasi aktivitas keuangan perusahaan: transaksi keuangan, cash flow, accounting, dan tax. Sesi ini membahas jenis transaksi pembayaran, alur verifikasi, pengelolaan kas, jenis pajak, dan akuntansi fase konsesi.",
    "related": [
     "d4-1",
     "d4-5",
@@ -6499,20 +6460,10 @@
    ],
    "sourceFile": "Sesi 3 Day 3 - Accounting & Tax Group (ATA).txt",
    "sourceLabel": "Sesi 3 Day 3 - Accounting & Tax Group (ATA)",
-   "overview": "ATA mengelola dan mengawasi aktivitas keuangan perusahaan. Ruang lingkupnya:\n\n- Transaksi Keuangan: mengelola transaksi keuangan JM, mulai dari penerimaan dokumen, verifikasi, pencatatan, sampai penyelesaian pembayaran\n- Cash Flow Management: mengelola arus kas agar dana tersedia untuk kebutuhan operasional maupun kewajiban perusahaan\n- Accounting: catat, klasifikasi, olah, dan laporin transaksi keuangan sebagai dasar laporan keuangan perusahaan\n- Tax: mengelola kewajiban pajak perusahaan, termasuk menghitung, memotong, memungut, membayar, dan melaporkan sesuai ketentuan",
    "overviewBlocks": [
     {
      "type": "p",
-     "text": "ATA mengelola dan mengawasi aktivitas keuangan perusahaan. Ruang lingkupnya:"
-    },
-    {
-     "type": "ul",
-     "items": [
-      "Transaksi Keuangan: mengelola transaksi keuangan JM, mulai dari penerimaan dokumen, verifikasi, pencatatan, sampai penyelesaian pembayaran",
-      "Cash Flow Management: mengelola arus kas agar dana tersedia untuk kebutuhan operasional maupun kewajiban perusahaan",
-      "Accounting: catat, klasifikasi, olah, dan laporin transaksi keuangan sebagai dasar laporan keuangan perusahaan",
-      "Tax: mengelola kewajiban pajak perusahaan, termasuk menghitung, memotong, memungut, membayar, dan melaporkan sesuai ketentuan"
-     ]
+     "text": "ATA mengelola dan mengawasi aktivitas keuangan perusahaan: transaksi keuangan, cash flow, accounting, dan tax. Sesi ini membahas jenis transaksi pembayaran, alur verifikasi, pengelolaan kas, jenis pajak, dan akuntansi fase konsesi."
     }
    ],
    "metaLines": [
@@ -6522,7 +6473,7 @@
     {
      "id": "d3-3-t1",
      "title": "Lingkup tugas Accounting & Tax Group",
-     "content": "ATA mengelola dan mengawasi aktivitas keuangan perusahaan. Ruang lingkupnya:\n\n- Transaksi Keuangan: mengelola transaksi keuangan JM, mulai dari penerimaan dokumen, verifikasi, pencatatan, sampai penyelesaian pembayaran\n- Cash Flow Management: mengelola arus kas agar dana tersedia untuk kebutuhan operasional maupun kewajiban perusahaan\n- Accounting: catat, klasifikasi, olah, dan laporin transaksi keuangan sebagai dasar laporan keuangan perusahaan\n- Tax: mengelola kewajiban pajak perusahaan, termasuk menghitung, memotong, memungut, membayar, dan melaporkan sesuai ketentuan\n\nKeempatnya saling terhubung, agar aktivitas keuangan berjalan terstruktur, akuntabel, dan sesuai regulasi.",
+     "content": "ATA mengelola dan mengawasi aktivitas keuangan perusahaan. Ruang lingkupnya:\n\n- Transaksi Keuangan: mengelola transaksi keuangan JM, mulai dari penerimaan dokumen, verifikasi, pencatatan, sampai penyelesaian pembayaran\n- Cash Flow Management: mengelola arus kas agar dana tersedia untuk kebutuhan operasional maupun kewajiban perusahaan\n- Accounting: mencatat, mengklasifikasikan, mengolah, dan melaporkan transaksi keuangan sebagai dasar laporan keuangan perusahaan\n- Tax: mengelola kewajiban pajak perusahaan, termasuk menghitung, memotong, memungut, membayar, dan melaporkan sesuai ketentuan\n\nKeempatnya saling terhubung, agar aktivitas keuangan berjalan terstruktur, akuntabel, dan sesuai regulasi.",
      "blocks": [
       {
        "type": "p",
@@ -6533,7 +6484,7 @@
        "items": [
         "Transaksi Keuangan: mengelola transaksi keuangan JM, mulai dari penerimaan dokumen, verifikasi, pencatatan, sampai penyelesaian pembayaran",
         "Cash Flow Management: mengelola arus kas agar dana tersedia untuk kebutuhan operasional maupun kewajiban perusahaan",
-        "Accounting: catat, klasifikasi, olah, dan laporin transaksi keuangan sebagai dasar laporan keuangan perusahaan",
+        "Accounting: mencatat, mengklasifikasikan, mengolah, dan melaporkan transaksi keuangan sebagai dasar laporan keuangan perusahaan",
         "Tax: mengelola kewajiban pajak perusahaan, termasuk menghitung, memotong, memungut, membayar, dan melaporkan sesuai ketentuan"
        ]
       },
@@ -6799,11 +6750,11 @@
       {
        "id": "d3-3-t9-1",
        "title": "Fase Konstruksi",
-       "content": "Badan usaha jalan tol menjalani pembangunan infrastruktur sesuai ketentuan dan perjanjian konsesi.\n\nDi materi disebut ada pendapatan konstruksi yang berkaitan dengan aktivitas pembangunan itu.\n\nFase ini terhubung dengan aktivitas investasi, pembangunan infrastruktur, dan pencatatan transaksi yang muncul selama konstruksi.",
+       "content": "Badan usaha jalan tol menjalankan pembangunan infrastruktur sesuai ketentuan dan perjanjian konsesi.\n\nDi materi disebut ada pendapatan konstruksi yang berkaitan dengan aktivitas pembangunan itu.\n\nFase ini terhubung dengan aktivitas investasi, pembangunan infrastruktur, dan pencatatan transaksi yang muncul selama konstruksi.",
        "blocks": [
         {
          "type": "p",
-         "text": "Badan usaha jalan tol menjalani pembangunan infrastruktur sesuai ketentuan dan perjanjian konsesi."
+         "text": "Badan usaha jalan tol menjalankan pembangunan infrastruktur sesuai ketentuan dan perjanjian konsesi."
         },
         {
          "type": "p",
@@ -7113,6 +7064,7 @@
     "SPM punya delapan aspek: kondisi jalan, kecepatan, aksesibilitas, keselamatan, mobilitas, unit pertolongan, lingkungan, rest area.",
     "OMM mengawasi; JMTM mengeksekusi pemeliharaan di lapangan."
    ],
+   "overview": "OMM mengawasi operasi dan pemeliharaan jalan tol, sedangkan JMTM mengeksekusi pemeliharaan di lapangan. Sesi ini membahas inisiatif strategis operasi dan preservasi 2025–2040, struktur dan layanan OMM, delapan aspek SPM, sistem transaksi, tantangan lalu lintas, dan teknologi preservasi.",
    "related": [
     "d3-2",
     "d3-6",
@@ -7120,11 +7072,10 @@
    ],
    "sourceFile": "Sesi 4 Day 3 - Operation & Maintenance Management Group (OMM) (Pak I Ketut Adiputra Karang).txt",
    "sourceLabel": "Sesi 4 Day 3 - Operation & Maintenance Management Group (OMM) (Pak I Ketut Adiputra Karang)",
-   "overview": "Arah pengembangan JM dibagi tiga tahap berdasarkan jangka waktu.",
    "overviewBlocks": [
     {
      "type": "p",
-     "text": "Arah pengembangan JM dibagi tiga tahap berdasarkan jangka waktu."
+     "text": "OMM mengawasi operasi dan pemeliharaan jalan tol, sedangkan JMTM mengeksekusi pemeliharaan di lapangan. Sesi ini membahas inisiatif strategis operasi dan preservasi 2025–2040, struktur dan layanan OMM, delapan aspek SPM, sistem transaksi, tantangan lalu lintas, dan teknologi preservasi."
     }
    ],
    "metaLines": [
@@ -8030,6 +7981,7 @@
     "Alur data: CCTV/Radar/ITA/GPS → JMTC → Travoy.",
     "One Call Center 133 menerapkan service excellent, percakapan terekam, akurasi informasi, dan omnichannel."
    ],
+   "overview": "JMTO mendukung operasional jalan tol dengan teknologi untuk memantau lalu lintas, mengelola informasi, dan mendukung koordinasi penanganan kondisi di lapangan. Sesi ini membahas JMTC, delapan kemampuan AI CCTV, ATIS, integrasi data, Travoy, dan One Call Center 133.",
    "related": [
     "d3-2",
     "d2-6",
@@ -8038,15 +7990,10 @@
    ],
    "sourceFile": "Sesi 5 Day 3 - JMTO - Edukasi Command Center dan Travoy (Pak Sendi).txt",
    "sourceLabel": "Sesi 5 Day 3 - JMTO - Edukasi Command Center dan Travoy (Pak Sendi)",
-   "overview": "JMTO adalah bagian dari Jasa Marga Group yang mendukung kegiatan operasional jalan tol.\n\nSalah satu hal pentingnya: menggunakan teknologi untuk memantau lalu lintas, mengelola informasi, dan mendukung koordinasi penanganan kondisi di lapangan.",
    "overviewBlocks": [
     {
      "type": "p",
-     "text": "JMTO adalah bagian dari Jasa Marga Group yang mendukung kegiatan operasional jalan tol."
-    },
-    {
-     "type": "p",
-     "text": "Salah satu hal pentingnya: menggunakan teknologi untuk memantau lalu lintas, mengelola informasi, dan mendukung koordinasi penanganan kondisi di lapangan."
+     "text": "JMTO mendukung operasional jalan tol dengan teknologi untuk memantau lalu lintas, mengelola informasi, dan mendukung koordinasi penanganan kondisi di lapangan. Sesi ini membahas JMTC, delapan kemampuan AI CCTV, ATIS, integrasi data, Travoy, dan One Call Center 133."
     }
    ],
    "metaLines": [
@@ -8560,6 +8507,7 @@
     "Tantangan: ODOL, iklim, window time, usia aset, keterbatasan sumber daya.",
     "Teknologi: iRAP, EWS, Smart PJU, Travoy Patch, ICARO, Bridge Inspection Truck."
    ],
+   "overview": "JMTM mengelola preservasi dan pemeliharaan jalan tol agar aset tetap laik fungsi, aman, nyaman, dan memenuhi SPM, dengan cakupan ±1.285 km atau ±42% jalan tol Jasa Marga. Sesi ini membahas layanan, SPM, tantangan preservasi, asset management, dan teknologi preservasi.",
    "related": [
     "d3-4",
     "d2-2",
@@ -8568,15 +8516,10 @@
    ],
    "sourceFile": "Sesi 6 Day 3 - JMTM (Jasa Marga Tollroad Maintenance) (Cindo Riswina).txt",
    "sourceLabel": "Sesi 6 Day 3 - JMTM (Jasa Marga Tollroad Maintenance) (Cindo Riswina)",
-   "overview": "JMTM adalah bagian dari Jasa Marga Group yang fokus mengelola preservasi dan pemeliharaan jalan tol.\n\nTugasnya memastikan aset infrastruktur tol tetap laik fungsi, aman, nyaman, dan memenuhi SPM.",
    "overviewBlocks": [
     {
      "type": "p",
-     "text": "JMTM adalah bagian dari Jasa Marga Group yang fokus mengelola preservasi dan pemeliharaan jalan tol."
-    },
-    {
-     "type": "p",
-     "text": "Tugasnya memastikan aset infrastruktur tol tetap laik fungsi, aman, nyaman, dan memenuhi SPM."
+     "text": "JMTM mengelola preservasi dan pemeliharaan jalan tol agar aset tetap laik fungsi, aman, nyaman, dan memenuhi SPM, dengan cakupan ±1.285 km atau ±42% jalan tol Jasa Marga. Sesi ini membahas layanan, SPM, tantangan preservasi, asset management, dan teknologi preservasi."
     }
    ],
    "metaLines": [
@@ -9318,6 +9261,7 @@
     "Risiko kini bagian dari strategi untuk value creation, bukan sekadar penghambat.",
     "Manajemen risiko membantu menemukan peluang dan meningkatkan nilai bisnis."
    ],
+   "overview": "Sesi ini memuat perjalanan karier Direktur Keuangan dan Manajemen Risiko, Pak Sigit Prastowo, tantangan di setiap perusahaan tempatnya bekerja, tiga pesan untuk Roadster 2026, dan pergeseran paradigma manajemen risiko.",
    "related": [
     "d3-3",
     "d4-5",
@@ -9325,15 +9269,10 @@
    ],
    "sourceFile": "Sesi 1 Day 4 - Direktur Keuangan dan Manajemen Risiko (Pak Sigit Prastowo).txt",
    "sourceLabel": "Sesi 1 Day 4 - Direktur Keuangan dan Manajemen Risiko (Pak Sigit Prastowo)",
-   "overview": "Pak Sigit bagi perjalanan karier profesionalnya, terutama di perbankan, khususnya BNI periode 1997–2015.\n\nMulai dari level entry sampai duduk di posisi pimpinan (Head), dengan berbagai pengalaman dan tanggung jawab di bidang keuangan, perbankan, dan manajemen.",
    "overviewBlocks": [
     {
      "type": "p",
-     "text": "Pak Sigit bagi perjalanan karier profesionalnya, terutama di perbankan, khususnya BNI periode 1997–2015."
-    },
-    {
-     "type": "p",
-     "text": "Mulai dari level entry sampai duduk di posisi pimpinan (Head), dengan berbagai pengalaman dan tanggung jawab di bidang keuangan, perbankan, dan manajemen."
+     "text": "Sesi ini memuat perjalanan karier Direktur Keuangan dan Manajemen Risiko, Pak Sigit Prastowo, tantangan di setiap perusahaan tempatnya bekerja, tiga pesan untuk Roadster 2026, dan pergeseran paradigma manajemen risiko."
     }
    ],
    "metaLines": [
@@ -9748,10 +9687,11 @@
    ],
    "takeaways": [
     "RQHSE mencakup Risk Strategy & Business, Risk Planning & Reporting, QHSE Management, dan ICOFR.",
-    "Risiko = uncertainty that matters; dikelola lewat enam pertanyaan berulang.",
+    "Risiko = uncertainty that matters; dikelola melalui enam pertanyaan berulang.",
     "Risk appetite, tolerance, dan capacity harus selaras; risiko milik semua level.",
     "Budaya sadar risiko butuh tone at the top, keputusan berbasis risiko, pencegahan dini, dan komunikasi terbuka."
    ],
+   "overview": "RQHSE terdiri atas empat departemen: Risk Strategy and Business, Risk Planning and Reporting, QHSE Management, dan ICOFR. Sesi ini membahas proses manajemen risiko, balancing risk, ICOFR, disaster management, dan budaya SIAP.",
    "related": [
     "d4-1",
     "d5-4",
@@ -9759,20 +9699,10 @@
    ],
    "sourceFile": "Sesi 2 Day 4 - Risk, Quality, Health, Safety and Environment (RQHSE) (Dwi Lusyana).txt",
    "sourceLabel": "Sesi 2 Day 4 - Risk, Quality, Health, Safety and Environment (RQHSE) (Dwi Lusyana)",
-   "overview": "Empat departemen di lingkup fungsi RQHSE:\n\n1. Risk Strategy and Business Department\n2. Risk Planning and Reporting Department\n3. QHSE Management Department\n4. Internal Control over Financial Reporting (ICOFR)",
    "overviewBlocks": [
     {
      "type": "p",
-     "text": "Empat departemen di lingkup fungsi RQHSE:"
-    },
-    {
-     "type": "ol",
-     "items": [
-      "Risk Strategy and Business Department",
-      "Risk Planning and Reporting Department",
-      "QHSE Management Department",
-      "Internal Control over Financial Reporting (ICOFR)"
-     ]
+     "text": "RQHSE terdiri atas empat departemen: Risk Strategy and Business, Risk Planning and Reporting, QHSE Management, dan ICOFR. Sesi ini membahas proses manajemen risiko, balancing risk, ICOFR, disaster management, dan budaya SIAP."
     }
    ],
    "metaLines": [
@@ -10453,11 +10383,12 @@
     "Menghubungkan budaya perusahaan dengan perilaku sehari-hari."
    ],
    "takeaways": [
-    "Human Capital jadi enabler transformasi, bukan hanya fungsi administratif.",
+    "Human Capital menjadi enabler transformasi, bukan hanya fungsi administratif.",
     "Tujuh kebiasaan dibagi Private Victory, Public Victory, dan Renewal.",
     "Proaktif berarti memilih respons dan fokus pada circle of influence.",
     "Budaya berhasil bila terlihat dalam perilaku, kerja sama, konsistensi kinerja, dan hasil organisasi."
    ],
+   "overview": "Sesi ini membahas peran Direktorat Human Capital, kesempatan karier dan pengembangan talenta di JM, transformasi budaya, serta tujuh kebiasaan efektif (The 7 Habits) dan penerapannya di program MT.",
    "related": [
     "d5-1",
     "d3-1",
@@ -10465,15 +10396,10 @@
    ],
    "sourceFile": "Sesi 3 Day 4 - Human Capital dan The 7 Habits of Highly Effective People (Pak Riksa Prakoso).txt",
    "sourceLabel": "Sesi 3 Day 4 - Human Capital dan The 7 Habits of Highly Effective People (Pak Riksa Prakoso)",
-   "overview": "Peserta MT diapresiasi. Harapannya, semua dapat menyelesaikan rangkaian program dan lulus bersama sebagai satu angkatan.\n\nSemua dapat kesempatan belajar, materi, dan proses yang sama. Dengan demikian, usaha tiap orang juga harus sama, agar hasil akhirnya optimal.",
    "overviewBlocks": [
     {
      "type": "p",
-     "text": "Peserta MT diapresiasi. Harapannya, semua dapat menyelesaikan rangkaian program dan lulus bersama sebagai satu angkatan."
-    },
-    {
-     "type": "p",
-     "text": "Semua dapat kesempatan belajar, materi, dan proses yang sama. Dengan demikian, usaha tiap orang juga harus sama, agar hasil akhirnya optimal."
+     "text": "Sesi ini membahas peran Direktorat Human Capital, kesempatan karier dan pengembangan talenta di JM, transformasi budaya, serta tujuh kebiasaan efektif (The 7 Habits) dan penerapannya di program MT."
     }
    ],
    "metaLines": [
@@ -11741,8 +11667,9 @@
     "Tiga fungsi: customer experience, innovation management, commercial marketing.",
     "Transformasi pengalaman: EX → CX → BX → MX → TX dengan prinsip Melayani Sepenuh Hati.",
     "Customer journey 10 tahap, dari pre-journey sampai post-journey.",
-    "CX100 diukur lewat Ease, Emotion, Effectiveness."
+    "CX100 diukur melalui Ease, Emotion, Effectiveness."
    ],
+   "overview": "Customer Experience Management Group memiliki tiga fungsi: pengelolaan pengalaman pengguna jalan tol, pengelolaan inovasi, dan marketing komersial. Sesi ini juga membahas transformasi EX → CX → BX → MX → TX, customer journey, dan CX100.",
    "related": [
     "d3-2",
     "d2-4",
@@ -11751,18 +11678,15 @@
    ],
    "sourceFile": "Sesi 4 Day 4 - Customer Experience Management Group (Pak Ari).txt",
    "sourceLabel": "Sesi 4 Day 4 - Customer Experience Management Group (Pak Ari)",
-   "overview": "Customer Experience Management Group memiliki tiga fungsi utama:\n\n1. Pengelolaan Pengalaman Pengguna Jalan Tol (Customer Experience): mengelola dan meningkatkan pengalaman pengguna jalan tol saat menggunakan layanan Jasa Marga\n2. Pengelolaan Inovasi (Innovation Management): mendorong pengembangan inovasi untuk meningkatkan kualitas layanan, efektivitas operasional, dan daya saing perusahaan\n3. Pengelolaan Marketing Komersial (Commercial Marketing Management): mengelola strategi pemasaran komersial dan mengoptimalkan potensi aset serta layanan komersial Jasa Marga Group",
    "overviewBlocks": [
     {
-     "type": "p",
-     "text": "Customer Experience Management Group memiliki tiga fungsi utama:"
-    },
-    {
-     "type": "ol",
-     "items": [
-      "Pengelolaan Pengalaman Pengguna Jalan Tol (Customer Experience): mengelola dan meningkatkan pengalaman pengguna jalan tol saat menggunakan layanan Jasa Marga",
-      "Pengelolaan Inovasi (Innovation Management): mendorong pengembangan inovasi untuk meningkatkan kualitas layanan, efektivitas operasional, dan daya saing perusahaan",
-      "Pengelolaan Marketing Komersial (Commercial Marketing Management): mengelola strategi pemasaran komersial dan mengoptimalkan potensi aset serta layanan komersial Jasa Marga Group"
+     "type": "flow",
+     "steps": [
+      "Customer Experience Management Group memiliki tiga fungsi: pengelolaan pengalaman pengguna jalan tol, pengelolaan inovasi, dan marketing komersial. Sesi ini juga membahas transformasi EX",
+      "CX",
+      "BX",
+      "MX",
+      "TX, customer journey, dan CX100."
      ]
     }
    ],
@@ -12241,6 +12165,7 @@
     "Pendanaan: perbankan Rp89,382 T dan pasar modal Rp5,378 T; total Rp94,760 T.",
     "Instrumen korporasi: obligasi, sukuk, MTN; proyek: obligasi proyek/MTN dan KIK-EBA."
    ],
+   "overview": "JSMR memiliki tiga lini bisnis: konsesi jalan tol, operasi, dan prospektif. Sesi ini membahas proyek jalan tol prioritas, sumber dan instrumen pendanaan, serta peran CFI.",
    "related": [
     "d3-3",
     "d4-1",
@@ -12248,19 +12173,10 @@
    ],
    "sourceFile": "Sesi 5 Day 4 - Corporate Finance and Investor Relations Group (CFI) (Mba Hanif).txt",
    "sourceLabel": "Sesi 5 Day 4 - Corporate Finance and Investor Relations Group (CFI) (Mba Hanif)",
-   "overview": "JSMR memiliki tiga lini bisnis utama:\n\n1. Lini Bisnis Konsesi Jalan Tol: mengelola hak konsesi atas pembangunan dan pengusahaan jalan tol\n2. Lini Bisnis Operasi: mengelola operasional jalan tol, termasuk pelayanan dan pemeliharaan infrastruktur\n3. Lini Bisnis Prospektif: mengembangkan peluang bisnis baru dan potensi usaha untuk mendukung pertumbuhan perusahaan ke depan",
    "overviewBlocks": [
     {
      "type": "p",
-     "text": "JSMR memiliki tiga lini bisnis utama:"
-    },
-    {
-     "type": "ol",
-     "items": [
-      "Lini Bisnis Konsesi Jalan Tol: mengelola hak konsesi atas pembangunan dan pengusahaan jalan tol",
-      "Lini Bisnis Operasi: mengelola operasional jalan tol, termasuk pelayanan dan pemeliharaan infrastruktur",
-      "Lini Bisnis Prospektif: mengembangkan peluang bisnis baru dan potensi usaha untuk mendukung pertumbuhan perusahaan ke depan"
-     ]
+     "text": "JSMR memiliki tiga lini bisnis: konsesi jalan tol, operasi, dan prospektif. Sesi ini membahas proyek jalan tol prioritas, sumber dan instrumen pendanaan, serta peran CFI."
     }
    ],
    "metaLines": [
@@ -12846,6 +12762,7 @@
     "Empat tantangan HC: agility, future-ready capabilities, talent readiness, performance & culture.",
     "Tujuh sistem HC: arsitektur & EVP, talent, performance, reward, environment, learning, information system."
    ],
+   "overview": "Sesi ini membahas ekosistem Human Capital (HC) di Jasa Marga, aspirasi pemangku kepentingan, tantangan HC, tiga peran strategis JM (asset owner, asset manager, service provider), dan tujuh komponen HC Management System.",
    "related": [
     "d5-2",
     "d4-3",
@@ -12853,8 +12770,12 @@
    ],
    "sourceFile": "Sesi 1 Day 5 - Human Capital Development (HCD) (Bu April).txt",
    "sourceLabel": "Sesi 1 Day 5 - Human Capital Development (HCD) (Bu April)",
-   "overview": "",
-   "overviewBlocks": [],
+   "overviewBlocks": [
+    {
+     "type": "p",
+     "text": "Sesi ini membahas ekosistem Human Capital (HC) di Jasa Marga, aspirasi pemangku kepentingan, tantangan HC, tiga peran strategis JM (asset owner, asset manager, service provider), dan tujuh komponen HC Management System."
+    }
+   ],
    "metaLines": [
     "Narasumber: Bu April."
    ],
@@ -13299,6 +13220,7 @@
     "THR 2x gaji setelah masa kerja minimal 1 tahun; di bawah 1 tahun proporsional.",
     "Benefit mencakup financial, health & welfare, facilities, engagement; ada komunitas E-Sports dan layanan Rosalia."
    ],
+   "overview": "Sesi ini membahas fasilitas, benefit, kompensasi, dan kesejahteraan karyawan JM, khususnya hak dan fasilitas setelah berstatus Karyawan Tetap (Kartap). Human Capital Services mengelola layanan kepegawaian, administrasi kompensasi, benefit, dan fasilitas penunjang kesejahteraan.",
    "related": [
     "d5-1",
     "d4-3",
@@ -13306,15 +13228,10 @@
    ],
    "sourceFile": "Sesi 2 Day 5 - Human Capital Services (HCS) (Bu Windharti).txt",
    "sourceLabel": "Sesi 2 Day 5 - Human Capital Services (HCS) (Bu Windharti)",
-   "overview": "Sesi ini soal fasilitas, benefit, kompensasi, dan kesejahteraan karyawan JM — khususnya hak dan fasilitas yang didapat setelah berstatus Karyawan Tetap (Kartap).\n\nHuman Capital Services mengelola layanan kepegawaian, administrasi kompensasi, benefit, dan fasilitas penunjang kesejahteraan.",
    "overviewBlocks": [
     {
      "type": "p",
-     "text": "Sesi ini soal fasilitas, benefit, kompensasi, dan kesejahteraan karyawan JM — khususnya hak dan fasilitas yang didapat setelah berstatus Karyawan Tetap (Kartap)."
-    },
-    {
-     "type": "p",
-     "text": "Human Capital Services mengelola layanan kepegawaian, administrasi kompensasi, benefit, dan fasilitas penunjang kesejahteraan."
+     "text": "Sesi ini membahas fasilitas, benefit, kompensasi, dan kesejahteraan karyawan JM, khususnya hak dan fasilitas setelah berstatus Karyawan Tetap (Kartap). Human Capital Services mengelola layanan kepegawaian, administrasi kompensasi, benefit, dan fasilitas penunjang kesejahteraan."
     }
    ],
    "metaLines": [
@@ -13869,6 +13786,7 @@
     "E2E: identifikasi → perencanaan → persiapan → pemilihan → kontrak → serah terima & pembayaran.",
     "VfM menyeimbangkan biaya, kualitas, manfaat, dan risiko—bukan sekadar harga termurah."
    ],
+   "overview": "Sesi ini membahas peran PFA dalam pengadaan barang dan jasa serta pengelolaan aset JM: dari identifikasi kebutuhan sampai serah terima, regulasi, e-procurement, DRJM, dan metode pemilihan penyedia.",
    "related": [
     "d3-3",
     "d3-4",
@@ -13876,11 +13794,10 @@
    ],
    "sourceFile": "Sesi 3 Day 5 - Procurement & Fixed Asset Group (PFA).txt",
    "sourceLabel": "Sesi 3 Day 5 - Procurement & Fixed Asset Group (PFA)",
-   "overview": "Sesi ini soal peran PFA dalam pengadaan barang dan jasa serta pengelolaan aset JM. Mulai dari identifikasi kebutuhan sampai serah terima, regulasi, e-procurement, DRJM, dan metode pemilihan penyedia.",
    "overviewBlocks": [
     {
      "type": "p",
-     "text": "Sesi ini soal peran PFA dalam pengadaan barang dan jasa serta pengelolaan aset JM. Mulai dari identifikasi kebutuhan sampai serah terima, regulasi, e-procurement, DRJM, dan metode pemilihan penyedia."
+     "text": "Sesi ini membahas peran PFA dalam pengadaan barang dan jasa serta pengelolaan aset JM: dari identifikasi kebutuhan sampai serah terima, regulasi, e-procurement, DRJM, dan metode pemilihan penyedia."
     }
    ],
    "metaLines": [
@@ -14905,8 +14822,9 @@
     "Empat departemen: Litigation, Corporate Legal, Regulation, Governance & Compliance.",
     "Regulasi jalan tol berkembang dari operator tunggal (1978–1987) ke operator murni (2004–sekarang).",
     "Enam bentuk fraud: korupsi, penipuan/manipulasi, kecurangan laporan, penyalahgunaan aset, pembocoran rahasia, perbuatan setara.",
-    "5 NO's + pelaporan gratifikasi maksimal 30 hari kerja lewat WBS/formulir."
+    "5 NO's + pelaporan gratifikasi maksimal 30 hari kerja melalui WBS/formulir."
    ],
+   "overview": "Legal and Compliance Group terdiri atas empat departemen: Litigation, Corporate Legal, Regulation, dan Governance & Compliance. Sesi ini membahas proses bisnis, sejarah regulasi jalan tol, kebijakan anti fraud, prinsip 5 NO's, gratifikasi, dan WBS.",
    "related": [
     "d4-2",
     "d5-3",
@@ -14914,20 +14832,10 @@
    ],
    "sourceFile": "Sesi 4 Day 5 - Legal and Compliance Group.txt",
    "sourceLabel": "Sesi 4 Day 5 - Legal and Compliance Group",
-   "overview": "Empat departemen di bawah Legal and Compliance:\n\n- Litigation: Wildan Firdaus\n- Regulation: RR Rizky Putri M\n- Governance & Compliance: Ardanty Sista H\n- Corporate Legal: Rezy Remadhani P",
    "overviewBlocks": [
     {
      "type": "p",
-     "text": "Empat departemen di bawah Legal and Compliance:"
-    },
-    {
-     "type": "ul",
-     "items": [
-      "Litigation: Wildan Firdaus",
-      "Regulation: RR Rizky Putri M",
-      "Governance & Compliance: Ardanty Sista H",
-      "Corporate Legal: Rezy Remadhani P"
-     ]
+     "text": "Legal and Compliance Group terdiri atas empat departemen: Litigation, Corporate Legal, Regulation, dan Governance & Compliance. Sesi ini membahas proses bisnis, sejarah regulasi jalan tol, kebijakan anti fraud, prinsip 5 NO's, gratifikasi, dan WBS."
     }
    ],
    "metaLines": [
@@ -15045,14 +14953,31 @@
     {
      "id": "d5-4-t3",
      "title": "Sejarah regulasi jalan tol",
-     "content": "- Periode I (1978–1987): UU No. 13 Tahun 1980 tentang Jalan. Peran JM: operator tunggal jalan tol\n- Periode II (1987–2004): UU No. 13/1980, PP No. 8/1990, PP No. 40/2001. JM menjadi operator dan otorisator jalan tol; pemerintah memberikan kesempatan kepada swasta untuk mengusahakan jalan tol dengan JM\n- Periode III (2004–sekarang): UU No. 38/2004 (diubah UU No. 2/2022), PP No. 23/2024. JM menjadi pengembang dan operator; fungsi otorisator kembali ke pemerintah, JM menjadi operator murni",
+     "content": "Periode                      Dasar hukum                                              Peran JM\nPeriode I (1978–1987)        UU No. 13 Tahun 1980 tentang Jalan                       Operator tunggal jalan tol\nPeriode II (1987–2004)       UU No. 13/1980, PP No. 8/1990, PP No. 40/2001            Operator dan otorisator jalan tol; pemerintah memberikan kesempatan kepada swasta untuk mengusahakan jalan tol dengan JM\nPeriode III (2004–sekarang)  UU No. 38/2004 (diubah UU No. 2/2022), PP No. 23/2024    Pengembang dan operator; fungsi otorisator kembali ke pemerintah, JM menjadi operator murni",
      "blocks": [
       {
-       "type": "ul",
-       "items": [
-        "Periode I (1978–1987): UU No. 13 Tahun 1980 tentang Jalan. Peran JM: operator tunggal jalan tol",
-        "Periode II (1987–2004): UU No. 13/1980, PP No. 8/1990, PP No. 40/2001. JM menjadi operator dan otorisator jalan tol; pemerintah memberikan kesempatan kepada swasta untuk mengusahakan jalan tol dengan JM",
-        "Periode III (2004–sekarang): UU No. 38/2004 (diubah UU No. 2/2022), PP No. 23/2024. JM menjadi pengembang dan operator; fungsi otorisator kembali ke pemerintah, JM menjadi operator murni"
+       "type": "table",
+       "headers": [
+        "Periode",
+        "Dasar hukum",
+        "Peran JM"
+       ],
+       "rows": [
+        [
+         "Periode I (1978–1987)",
+         "UU No. 13 Tahun 1980 tentang Jalan",
+         "Operator tunggal jalan tol"
+        ],
+        [
+         "Periode II (1987–2004)",
+         "UU No. 13/1980, PP No. 8/1990, PP No. 40/2001",
+         "Operator dan otorisator jalan tol; pemerintah memberikan kesempatan kepada swasta untuk mengusahakan jalan tol dengan JM"
+        ],
+        [
+         "Periode III (2004–sekarang)",
+         "UU No. 38/2004 (diubah UU No. 2/2022), PP No. 23/2024",
+         "Pengembang dan operator; fungsi otorisator kembali ke pemerintah, JM menjadi operator murni"
+        ]
        ]
       }
      ],
@@ -15598,18 +15523,17 @@
     "Word mencakup formatting, dokumen profesional, daftar/tabel, Mail Merge, Track Changes, OneDrive, dan SharePoint.",
     "Peserta adalah calon karyawan JM melalui Jet Roadster Learning Journey."
    ],
+   "overview": "Program AI, Data Analytics & Digital Technology Training Series dari GAPC Consulting Company untuk calon karyawan PT Jasa Marga (Persero) Tbk melalui Jet Roadster Learning Journey. Day 1 (Kamis, 10 Desember 2026) membahas Excel Intermediate dan Day 2 (Jumat, 11 Desember 2026) membahas Word Intermediate.",
    "related": [
     "d3-1",
     "d2-6"
    ],
    "sourceFile": "Pelatihan Microsoft Office Intermediate.txt",
    "sourceLabel": "Pelatihan Microsoft Office Intermediate",
-   "overview": "Penyelenggara: GAPC Consulting Company\nProgram: AI, Data Analytics & Digital Technology Training Series\nPeserta: calon karyawan PT Jasa Marga (Persero) Tbk melalui Jet Roadster Learning Journey\nJadwal: Day 1 Kamis, 10 Desember 2026; Day 2 Jumat, 11 Desember 2026",
    "overviewBlocks": [
     {
      "type": "p",
-     "text": "Penyelenggara: GAPC Consulting Company\nProgram: AI, Data Analytics & Digital Technology Training Series\nPeserta: calon karyawan PT Jasa Marga (Persero) Tbk melalui Jet Roadster Learning Journey\nJadwal: Day 1 Kamis, 10 Desember 2026; Day 2 Jumat, 11 Desember 2026",
-     "pre": true
+     "text": "Program AI, Data Analytics & Digital Technology Training Series dari GAPC Consulting Company untuk calon karyawan PT Jasa Marga (Persero) Tbk melalui Jet Roadster Learning Journey. Day 1 (Kamis, 10 Desember 2026) membahas Excel Intermediate dan Day 2 (Jumat, 11 Desember 2026) membahas Word Intermediate."
     }
    ],
    "metaLines": [],
@@ -16771,7 +16695,7 @@
      "children": []
     }
    ],
-   "updatedAt": "2026-12-08T20:09:05.988343"
+   "updatedAt": "2026-12-09T00:00:00"
   }
  ],
  "paths": [
@@ -17219,9 +17143,9 @@
      "type": "ul",
      "items": [
       "STO memimpin, merencanakan, dan mengimplementasikan transformasi JM di level strategis.",
-      "MOVE = Modern, Optimis, Valuable, Excellence; tiap nilai punya perilaku Do dan Don't.",
+      "MOVE = Modern, Optimis, Valuable, Excellence; setiap nilai punya perilaku Do dan Don't.",
       "Standarisasi proses bisnis memakai daftar induk proses, BPMN, RCM, dan RASCI.",
-      "Infrastruktur bergeser ke infraculture: layanan dan pengalaman jadi bagian nilai."
+      "Infrastruktur bergeser ke infraculture: layanan dan pengalaman menjadi bagian nilai."
      ]
     },
     {
@@ -17553,7 +17477,7 @@
       "Jaringan JM membentang dari Medan, Balikpapan, Manado, sampai Bali, dengan hak konsesi ±1.736 km.",
       "Lima ruas belum selesai: Jogja–Solo, Jogja–Bawen, Japek II Selatan, Prosiwangi, Patimban.",
       "Roadmap tiga fase: memperkuat portofolio (2026–2030), memperluas layanan dan pasar, lalu Infrastructure as a Service global.",
-      "CPP menjaga strategi tetap terhubung dengan eksekusi lewat planning, portfolio management, dan performance review."
+      "CPP menjaga strategi tetap terhubung dengan eksekusi melalui planning, portfolio management, dan performance review."
      ]
     },
     {
@@ -17679,14 +17603,14 @@
     {
      "heading": "Ringkasan singkat",
      "type": "p",
-     "text": "- Amanah dari Danantara: Jasa Marga fokus mengambil alih jalan tol eksisting, yaitu brownfield.\n- Greenfield semakin sulit karena banyak proyek tidak feasible secara bisnis dalam kondisi ekonomi sekarang.\n- Struktur organisasi Jasa Marga relatif lebih kecil dibanding perusahaan lain. Koordinasi antar divisi dapat lebih intens, dan ini membuka ruang pembelajaran lintas divisi."
+     "text": "Sesi ini menjelaskan arah bisnis konsesi Jasa Marga: fokus mengambil alih jalan tol eksisting (brownfield) sesuai amanah dari Danantara, kompensasi tarif, portofolio konsesi, siklus bisnis jalan tol, dan indikator penilaian akuisisi saham."
     },
     {
      "heading": "Yang harus dipahami",
      "type": "ul",
      "items": [
-      "JM fokus mengambil alih jalan tol eksisting (brownfield) karena greenfield makin sulit feasible.",
-      "Kenaikan tarif tiap dua tahun harus memenuhi SPM; kompensasi bisa diajukan bila ada kebijakan pemerintah.",
+      "JM fokus mengambil alih jalan tol eksisting (brownfield) karena greenfield semakin sulit feasible secara bisnis.",
+      "Kenaikan tarif setiap dua tahun harus memenuhi SPM; kompensasi dapat diajukan bila ada kebijakan pemerintah.",
       "Indikator akuisisi: EBITDA margin > 50%, ICR > 1x, Net Debt/EBITDA < 15x."
      ]
     },
@@ -17798,14 +17722,14 @@
     {
      "heading": "Ringkasan singkat",
      "type": "p",
-     "text": "JTT memiliki empat kelompok ruas tol:\n\n- Jakarta - Cikampek.\n- Palimanan - Kanci.\n- Semarang A, B, dan C.\n- Surabaya - Gempol."
+     "text": "JTT mengelola empat kelompok ruas tol: Jakarta–Cikampek, Palimanan–Kanci, Semarang A/B/C, dan Surabaya–Gempol. Sesi ini membahas profil dan kepemilikan ruas, penguatan portofolio, service provider, spin off, serta fokus JTT pada ruas yang sudah beroperasi."
     },
     {
      "heading": "Yang harus dipahami",
      "type": "ul",
      "items": [
       "JTT mengelola empat kelompok ruas: Jakarta–Cikampek, Palimanan–Kanci, Semarang A/B/C, Surabaya–Gempol.",
-      "Penguatan portofolio 2024 lewat buyback RDPT MIET dan KIK DINFRA serta akuisisi PT LMJ dan PT TOL.",
+      "Penguatan portofolio 2024 melalui buyback RDPT MIET dan KIK DINFRA serta akuisisi PT LMJ dan PT TOL.",
       "Operasional didukung JMTO, JMTM, dan JMRB dengan SLA sebagai dasar standar layanan.",
       "Fokus JTT adalah ruas operasional, bukan ruas konstruksi seperti Probolinggo–Banyuwangi."
      ]
@@ -17910,16 +17834,16 @@
     {
      "heading": "Ringkasan singkat",
      "type": "p",
-     "text": "- TPD berfokus pada pengembangan jalan tol baru (Greenfield).\n- Memiliki market share terbesar dalam kegiatan pengembangan proyek jalan tol.\n- Pengembangan bisnis tidak hanya mencakup pembangunan jalan tol, tetapi juga potensi bisnis yang ada di dalam maupun di sekitar jalan tol.\n- Pengembangan proyek mempertimbangkan aspek teknis, ekonomi, komersial, hukum, lingkungan, dan investasi."
+     "text": "TPD mengembangkan jalan tol baru (greenfield) dan memiliki market share terbesar dalam pengembangan proyek jalan tol. Sesi ini membahas skema KPBU dan BUJT, cara memperoleh hak pengusahaan, pre-FS dan FS, AMDAL, serta pengadaan dan pembebasan lahan."
     },
     {
      "heading": "Yang harus dipahami",
      "type": "ul",
      "items": [
       "TPD fokus greenfield dan punya market share terbesar dalam pengembangan proyek jalan tol.",
-      "Hak pengusahaan bisa diperoleh lewat tender, solicited, unsolicited, atau akuisisi korporasi.",
+      "Hak pengusahaan dapat diperoleh melalui tender, solicited, unsolicited, atau akuisisi korporasi.",
       "Pre-FS menilai potensi awal; FS mengkaji hukum, teknis, ekonomi, lingkungan, risiko, dan jaminan pemerintah.",
-      "Pengelolaan lingkungan mengikuti AMDAL (KA-ANDAL, ANDAL, RKL, RPL) dan laporan RKL-RPL tiap enam bulan."
+      "Pengelolaan lingkungan mengikuti AMDAL (KA-ANDAL, ANDAL, RKL, RPL) dan laporan RKL-RPL setiap enam bulan."
      ]
     },
     {
@@ -18042,7 +17966,7 @@
     {
      "heading": "Ringkasan singkat",
      "type": "p",
-     "text": "- JMRB merupakan penggerak pendapatan non-tol di lingkungan Jasa Marga Group.\n- Kepemilikan saham JMRB sebesar 99,94% dimiliki Jasa Marga.\n- Total aset JMRB mencapai sekitar Rp2,4 triliun.\n- Mengelola 26 rest area.\n- Memiliki tiga lini bisnis utama.\n- JMRB didirikan untuk memaksimalkan peluang bisnis di luar bisnis utama jalan tol.\n- Posisinya strategis karena menjadi salah satu entitas di Jasa Marga Group yang berinteraksi langsung dengan pengguna jalan tol melalui layanan dan fasilitas rest area."
+     "text": "JMRB menjadi penggerak pendapatan non-tol di Jasa Marga Group: 99,94% sahamnya dimiliki Jasa Marga, asetnya sekitar Rp2,4 triliun, dan mengelola 26 rest area. Sesi ini membahas tiga poros bisnis, klasifikasi rest area, dukungan UMKM, dan transformasi rest area dari transit menjadi destination."
     },
     {
      "heading": "Yang harus dipahami",
@@ -18164,7 +18088,7 @@
     {
      "heading": "Ringkasan singkat",
      "type": "p",
-     "text": "- NCB (Non-Concession Business Management and Investment Group) berfokus pada pengelolaan bisnis non-konsesi dan investasi di lingkungan Jasa Marga Group.\n- Berperan dalam pembinaan service provider, khususnya PT JMTM dan PT JMTO.\n- Jalan tol adalah bisnis yang terikat masa konsesi. Namun, selama masih beroperasi, selalu dibutuhkan aktivitas pendukung agar operasional, pemeliharaan, dan pelayanan tetap berjalan.\n- NCB berperan mengendalikan lini bisnis prospektif, pengoperasian, serta preservasi jalan tol Jasa Marga.\n- Tupoksi adalah singkatan dari Tugas Pokok dan Fungsi, yaitu uraian tanggung jawab dan ruang lingkup pekerjaan suatu unit organisasi."
+     "text": "NCB berfokus pada pengelolaan bisnis non-konsesi dan investasi di Jasa Marga Group, serta membina service provider, khususnya PT JMTM dan PT JMTO. Sesi ini membahas ekosistem asset owner, asset manager, dan service provider, ekosistem digital JMTO, lingkup JMTM, dan streamlining."
     },
     {
      "heading": "Yang harus dipahami",
@@ -18276,13 +18200,13 @@
     {
      "heading": "Ringkasan singkat",
      "type": "p",
-     "text": "Bertanggung jawab atas perencanaan strategis teknologi informasi, penyusunan arsitektur TI, serta perencanaan program dan investasi TI agar selaras dengan arah bisnis perusahaan.\n\nAlur kerja:"
+     "text": "Sesi ini membahas lima departemen IT Group dan perannya, alur perencanaan RJPP → RSTI → RKAP TI, metode pengembangan Waterfall dan Agile, serta layanan Help Desk."
     },
     {
      "heading": "Yang harus dipahami",
      "type": "ul",
      "items": [
-      "IT Planning menurunkan RSTI dari RJPP, lalu menerjemahkannya jadi RKAP TI.",
+      "IT Planning menurunkan RSTI dari RJPP, lalu menerjemahkannya menjadi RKAP TI.",
       "IT Development memakai Waterfall dan Agile sesuai kebutuhan proyek.",
       "IT Support menangani Service Desk, SLA, keamanan, backup, dan DRC.",
       "IT Control & Compliance menjaga tata kelola, risiko, akses, audit, dan data."
@@ -18403,7 +18327,7 @@
     {
      "heading": "Ringkasan singkat",
      "type": "p",
-     "text": "JMLI menangani pengembangan SDM JM, mulai dari peningkatan kompetensi, jalur karier, sampai pemenuhan kebutuhan SDM perusahaan.\n\nRuang lingkupnya:"
+     "text": "JMLI menangani pengembangan SDM Jasa Marga, mulai dari peningkatan kompetensi dan jalur karier sampai pemenuhan kebutuhan SDM perusahaan. Sesi ini membahas program L&D, Learning Academy, LNA, job grade, kurikulum berbasis kompetensi, dan beasiswa."
     },
     {
      "heading": "Yang harus dipahami",
@@ -18425,7 +18349,7 @@
      "rows": [
       [
        "Tugas utama JMLI Group",
-       "JMLI menangani pengembangan SDM JM, mulai dari peningkatan kompetensi, jalur karier, sampai pemenuhan kebutuhan SDM perusahaan.  Ruang lingkupnya:  - Learning: menjalani program pembelajaran dan pengembangan kompetensi k…"
+       "JMLI menangani pengembangan SDM JM, mulai dari peningkatan kompetensi, jalur karier, sampai pemenuhan kebutuhan SDM perusahaan.  Ruang lingkupnya:  - Learning: menjalankan program pembelajaran dan pengembangan kompetensi…"
       ],
       [
        "Learning & Development Program",
@@ -18575,14 +18499,14 @@
     {
      "heading": "Ringkasan singkat",
      "type": "p",
-     "text": "Tugasnya memastikan operasional jalan tol berjalan baik: pelayanan kepada pengguna jalan, mengelola informasi lalu lintas, sampai pemanfaatan teknologi untuk mendukung operasional.\n\nTiga fungsi utama:"
+     "text": "Direktorat Operasi memastikan operasional jalan tol berjalan baik: pelayanan kepada pengguna jalan, pengelolaan data dan pemodelan lalu lintas, serta teknologi operasional. Sesi ini juga membahas lelang konsesi, ruang lingkup layanan, transaksi, dan keselamatan."
     },
     {
      "heading": "Yang harus dipahami",
      "type": "ul",
      "items": [
       "Direktorat Operasi menangani pelayanan, data/pemodelan lalu lintas, dan teknologi operasional.",
-      "Masa konsesi ±40 tahun; tarif disesuaikan tiap dua tahun dengan tetap memenuhi SPM.",
+      "Masa konsesi ±40 tahun; tarif disesuaikan setiap dua tahun dengan tetap memenuhi SPM.",
       "Empat segmen pengguna: peak traveler, daily commuter, occasional user, leisure traveler.",
       "Teknologi kunci: JMTC, ITS/JID, DMS, DSC, WIM, iRAP, SLFF, MLFF, RFID, AVC, TROOPS."
      ]
@@ -18771,7 +18695,7 @@
     {
      "heading": "Ringkasan singkat",
      "type": "p",
-     "text": "ATA mengelola dan mengawasi aktivitas keuangan perusahaan. Ruang lingkupnya:\n\n- Transaksi Keuangan: mengelola transaksi keuangan JM, mulai dari penerimaan dokumen, verifikasi, pencatatan, sampai penyelesaian pembayaran\n- Cash Flow Management: mengelola arus kas agar dana tersedia untuk kebutuhan operasional maupun kewajiban perusahaan\n- Accounting: catat, klasifikasi, olah, dan laporin transaksi keuangan sebagai dasar laporan keuangan perusahaan\n- Tax: mengelola kewajiban pajak perusahaan, termasuk menghitung, memotong, memungut, membayar, dan melaporkan sesuai ketentuan"
+     "text": "ATA mengelola dan mengawasi aktivitas keuangan perusahaan: transaksi keuangan, cash flow, accounting, dan tax. Sesi ini membahas jenis transaksi pembayaran, alur verifikasi, pengelolaan kas, jenis pajak, dan akuntansi fase konsesi."
     },
     {
      "heading": "Yang harus dipahami",
@@ -18833,7 +18757,7 @@
       ],
       [
        "↳ Fase Konstruksi",
-       "Badan usaha jalan tol menjalani pembangunan infrastruktur sesuai ketentuan dan perjanjian konsesi.  Di materi disebut ada pendapatan konstruksi yang berkaitan dengan aktivitas pembangunan itu.  Fase ini terhubung dengan …"
+       "Badan usaha jalan tol menjalankan pembangunan infrastruktur sesuai ketentuan dan perjanjian konsesi.  Di materi disebut ada pendapatan konstruksi yang berkaitan dengan aktivitas pembangunan itu.  Fase ini terhubung denga…"
       ],
       [
        "↳ Fase Operasi",
@@ -18915,7 +18839,7 @@
     {
      "heading": "Ringkasan singkat",
      "type": "p",
-     "text": "Arah pengembangan JM dibagi tiga tahap berdasarkan jangka waktu."
+     "text": "OMM mengawasi operasi dan pemeliharaan jalan tol, sedangkan JMTM mengeksekusi pemeliharaan di lapangan. Sesi ini membahas inisiatif strategis operasi dan preservasi 2025–2040, struktur dan layanan OMM, delapan aspek SPM, sistem transaksi, tantangan lalu lintas, dan teknologi preservasi."
     },
     {
      "heading": "Yang harus dipahami",
@@ -19122,7 +19046,7 @@
     {
      "heading": "Ringkasan singkat",
      "type": "p",
-     "text": "JMTO adalah bagian dari Jasa Marga Group yang mendukung kegiatan operasional jalan tol.\n\nSalah satu hal pentingnya: menggunakan teknologi untuk memantau lalu lintas, mengelola informasi, dan mendukung koordinasi penanganan kondisi di lapangan."
+     "text": "JMTO mendukung operasional jalan tol dengan teknologi untuk memantau lalu lintas, mengelola informasi, dan mendukung koordinasi penanganan kondisi di lapangan. Sesi ini membahas JMTC, delapan kemampuan AI CCTV, ATIS, integrasi data, Travoy, dan One Call Center 133."
     },
     {
      "heading": "Yang harus dipahami",
@@ -19249,7 +19173,7 @@
     {
      "heading": "Ringkasan singkat",
      "type": "p",
-     "text": "JMTM adalah bagian dari Jasa Marga Group yang fokus mengelola preservasi dan pemeliharaan jalan tol.\n\nTugasnya memastikan aset infrastruktur tol tetap laik fungsi, aman, nyaman, dan memenuhi SPM."
+     "text": "JMTM mengelola preservasi dan pemeliharaan jalan tol agar aset tetap laik fungsi, aman, nyaman, dan memenuhi SPM, dengan cakupan ±1.285 km atau ±42% jalan tol Jasa Marga. Sesi ini membahas layanan, SPM, tantangan preservasi, asset management, dan teknologi preservasi."
     },
     {
      "heading": "Yang harus dipahami",
@@ -19409,7 +19333,7 @@
     {
      "heading": "Ringkasan singkat",
      "type": "p",
-     "text": "Pak Sigit bagi perjalanan karier profesionalnya, terutama di perbankan, khususnya BNI periode 1997–2015.\n\nMulai dari level entry sampai duduk di posisi pimpinan (Head), dengan berbagai pengalaman dan tanggung jawab di bidang keuangan, perbankan, dan manajemen."
+     "text": "Sesi ini memuat perjalanan karier Direktur Keuangan dan Manajemen Risiko, Pak Sigit Prastowo, tantangan di setiap perusahaan tempatnya bekerja, tiga pesan untuk Roadster 2026, dan pergeseran paradigma manajemen risiko."
     },
     {
      "heading": "Yang harus dipahami",
@@ -19519,14 +19443,14 @@
     {
      "heading": "Ringkasan singkat",
      "type": "p",
-     "text": "Empat departemen di lingkup fungsi RQHSE:\n\n1. Risk Strategy and Business Department\n2. Risk Planning and Reporting Department\n3. QHSE Management Department\n4. Internal Control over Financial Reporting (ICOFR)"
+     "text": "RQHSE terdiri atas empat departemen: Risk Strategy and Business, Risk Planning and Reporting, QHSE Management, dan ICOFR. Sesi ini membahas proses manajemen risiko, balancing risk, ICOFR, disaster management, dan budaya SIAP."
     },
     {
      "heading": "Yang harus dipahami",
      "type": "ul",
      "items": [
       "RQHSE mencakup Risk Strategy & Business, Risk Planning & Reporting, QHSE Management, dan ICOFR.",
-      "Risiko = uncertainty that matters; dikelola lewat enam pertanyaan berulang.",
+      "Risiko = uncertainty that matters; dikelola melalui enam pertanyaan berulang.",
       "Risk appetite, tolerance, dan capacity harus selaras; risiko milik semua level.",
       "Budaya sadar risiko butuh tone at the top, keputusan berbasis risiko, pencegahan dini, dan komunikasi terbuka."
      ]
@@ -19655,13 +19579,13 @@
     {
      "heading": "Ringkasan singkat",
      "type": "p",
-     "text": "Peserta MT diapresiasi. Harapannya, semua dapat menyelesaikan rangkaian program dan lulus bersama sebagai satu angkatan.\n\nSemua dapat kesempatan belajar, materi, dan proses yang sama. Dengan demikian, usaha tiap orang juga harus sama, agar hasil akhirnya optimal."
+     "text": "Sesi ini membahas peran Direktorat Human Capital, kesempatan karier dan pengembangan talenta di JM, transformasi budaya, serta tujuh kebiasaan efektif (The 7 Habits) dan penerapannya di program MT."
     },
     {
      "heading": "Yang harus dipahami",
      "type": "ul",
      "items": [
-      "Human Capital jadi enabler transformasi, bukan hanya fungsi administratif.",
+      "Human Capital menjadi enabler transformasi, bukan hanya fungsi administratif.",
       "Tujuh kebiasaan dibagi Private Victory, Public Victory, dan Renewal.",
       "Proaktif berarti memilih respons dan fokus pada circle of influence.",
       "Budaya berhasil bila terlihat dalam perilaku, kerja sama, konsistensi kinerja, dan hasil organisasi."
@@ -19891,7 +19815,7 @@
     {
      "heading": "Ringkasan singkat",
      "type": "p",
-     "text": "Customer Experience Management Group memiliki tiga fungsi utama:\n\n1. Pengelolaan Pengalaman Pengguna Jalan Tol (Customer Experience): mengelola dan meningkatkan pengalaman pengguna jalan tol saat menggunakan layanan Jasa Marga\n2. Pengelolaan Inovasi (Innovation Management): mendorong pengembangan inovasi untuk meningkatkan kualitas layanan, efektivitas operasional, dan daya saing perusahaan\n3. Pengelolaan Marketing Komersial (Commercial Marketing Management): mengelola strategi pemasaran komersial dan mengoptimalkan potensi aset serta layanan komersial Jasa Marga Group"
+     "text": "Customer Experience Management Group memiliki tiga fungsi: pengelolaan pengalaman pengguna jalan tol, pengelolaan inovasi, dan marketing komersial. Sesi ini juga membahas transformasi EX → CX → BX → MX → TX, customer journey, dan CX100."
     },
     {
      "heading": "Yang harus dipahami",
@@ -19900,7 +19824,7 @@
       "Tiga fungsi: customer experience, innovation management, commercial marketing.",
       "Transformasi pengalaman: EX → CX → BX → MX → TX dengan prinsip Melayani Sepenuh Hati.",
       "Customer journey 10 tahap, dari pre-journey sampai post-journey.",
-      "CX100 diukur lewat Ease, Emotion, Effectiveness."
+      "CX100 diukur melalui Ease, Emotion, Effectiveness."
      ]
     },
     {
@@ -20022,7 +19946,7 @@
     {
      "heading": "Ringkasan singkat",
      "type": "p",
-     "text": "JSMR memiliki tiga lini bisnis utama:\n\n1. Lini Bisnis Konsesi Jalan Tol: mengelola hak konsesi atas pembangunan dan pengusahaan jalan tol\n2. Lini Bisnis Operasi: mengelola operasional jalan tol, termasuk pelayanan dan pemeliharaan infrastruktur\n3. Lini Bisnis Prospektif: mengembangkan peluang bisnis baru dan potensi usaha untuk mendukung pertumbuhan perusahaan ke depan"
+     "text": "JSMR memiliki tiga lini bisnis: konsesi jalan tol, operasi, dan prospektif. Sesi ini membahas proyek jalan tol prioritas, sumber dan instrumen pendanaan, serta peran CFI."
     },
     {
      "heading": "Yang harus dipahami",
@@ -20150,7 +20074,7 @@
     {
      "heading": "Ringkasan singkat",
      "type": "p",
-     "text": "Lihat topik di bawah."
+     "text": "Sesi ini membahas ekosistem Human Capital (HC) di Jasa Marga, aspirasi pemangku kepentingan, tantangan HC, tiga peran strategis JM (asset owner, asset manager, service provider), dan tujuh komponen HC Management System."
     },
     {
      "heading": "Yang harus dipahami",
@@ -20282,7 +20206,7 @@
     {
      "heading": "Ringkasan singkat",
      "type": "p",
-     "text": "Sesi ini soal fasilitas, benefit, kompensasi, dan kesejahteraan karyawan JM — khususnya hak dan fasilitas yang didapat setelah berstatus Karyawan Tetap (Kartap).\n\nHuman Capital Services mengelola layanan kepegawaian, administrasi kompensasi, benefit, dan fasilitas penunjang kesejahteraan."
+     "text": "Sesi ini membahas fasilitas, benefit, kompensasi, dan kesejahteraan karyawan JM, khususnya hak dan fasilitas setelah berstatus Karyawan Tetap (Kartap). Human Capital Services mengelola layanan kepegawaian, administrasi kompensasi, benefit, dan fasilitas penunjang kesejahteraan."
     },
     {
      "heading": "Yang harus dipahami",
@@ -20422,7 +20346,7 @@
     {
      "heading": "Ringkasan singkat",
      "type": "p",
-     "text": "Sesi ini soal peran PFA dalam pengadaan barang dan jasa serta pengelolaan aset JM. Mulai dari identifikasi kebutuhan sampai serah terima, regulasi, e-procurement, DRJM, dan metode pemilihan penyedia."
+     "text": "Sesi ini membahas peran PFA dalam pengadaan barang dan jasa serta pengelolaan aset JM: dari identifikasi kebutuhan sampai serah terima, regulasi, e-procurement, DRJM, dan metode pemilihan penyedia."
     },
     {
      "heading": "Yang harus dipahami",
@@ -20643,7 +20567,7 @@
     {
      "heading": "Ringkasan singkat",
      "type": "p",
-     "text": "Empat departemen di bawah Legal and Compliance:\n\n- Litigation: Wildan Firdaus\n- Regulation: RR Rizky Putri M\n- Governance & Compliance: Ardanty Sista H\n- Corporate Legal: Rezy Remadhani P"
+     "text": "Legal and Compliance Group terdiri atas empat departemen: Litigation, Corporate Legal, Regulation, dan Governance & Compliance. Sesi ini membahas proses bisnis, sejarah regulasi jalan tol, kebijakan anti fraud, prinsip 5 NO's, gratifikasi, dan WBS."
     },
     {
      "heading": "Yang harus dipahami",
@@ -20652,7 +20576,7 @@
       "Empat departemen: Litigation, Corporate Legal, Regulation, Governance & Compliance.",
       "Regulasi jalan tol berkembang dari operator tunggal (1978–1987) ke operator murni (2004–sekarang).",
       "Enam bentuk fraud: korupsi, penipuan/manipulasi, kecurangan laporan, penyalahgunaan aset, pembocoran rahasia, perbuatan setara.",
-      "5 NO's + pelaporan gratifikasi maksimal 30 hari kerja lewat WBS/formulir."
+      "5 NO's + pelaporan gratifikasi maksimal 30 hari kerja melalui WBS/formulir."
      ]
     },
     {
@@ -20673,7 +20597,7 @@
       ],
       [
        "Sejarah regulasi jalan tol",
-       "- Periode I (1978–1987): UU No. 13 Tahun 1980 tentang Jalan. Peran JM: operator tunggal jalan tol - Periode II (1987–2004): UU No. 13/1980, PP No. 8/1990, PP No. 40/2001. JM menjadi operator dan otorisator jalan tol; pem…"
+       "Periode                      Dasar hukum                                              Peran JM Periode I (1978–1987)        UU No. 13 Tahun 1980 tentang Jalan                       Operator tunggal jalan tol Periode II (…"
       ],
       [
        "Regulasi core business",
@@ -21201,7 +21125,7 @@
   {
    "file": "Day 1 - Kejasamargaan.txt",
    "sessionId": "d1-1",
-   "bytes": 7383,
+   "bytes": 7387,
    "modified": "2026-12-09 00:00"
   },
   {
@@ -21219,7 +21143,7 @@
   {
    "file": "Sesi 1 Day 3 - Jasa Marga Learning Institute (JMLI).txt",
    "sessionId": "d3-1",
-   "bytes": 5617,
+   "bytes": 5619,
    "modified": "2026-12-09 00:00"
   },
   {
@@ -21267,7 +21191,7 @@
   {
    "file": "Sesi 3 Day 3 - Accounting & Tax Group (ATA).txt",
    "sessionId": "d3-3",
-   "bytes": 7206,
+   "bytes": 7225,
    "modified": "2026-12-09 00:00"
   },
   {
@@ -21303,7 +21227,7 @@
   {
    "file": "Sesi 4 Day 5 - Legal and Compliance Group.txt",
    "sessionId": "d5-4",
-   "bytes": 8885,
+   "bytes": 8987,
    "modified": "2026-12-09 00:00"
   },
   {

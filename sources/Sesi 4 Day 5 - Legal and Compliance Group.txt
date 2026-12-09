@@ -35,9 +35,10 @@ Proses pendukung: Shared Service, manajemen informasi dan pengetahuan (JDIH), pe
 
 3. Sejarah regulasi jalan tol
 
-- Periode I (1978–1987): UU No. 13 Tahun 1980 tentang Jalan. Peran JM: operator tunggal jalan tol
-- Periode II (1987–2004): UU No. 13/1980, PP No. 8/1990, PP No. 40/2001. JM menjadi operator dan otorisator jalan tol; pemerintah memberikan kesempatan kepada swasta untuk mengusahakan jalan tol dengan JM
-- Periode III (2004–sekarang): UU No. 38/2004 (diubah UU No. 2/2022), PP No. 23/2024. JM menjadi pengembang dan operator; fungsi otorisator kembali ke pemerintah, JM menjadi operator murni
+Periode                      Dasar hukum                                              Peran JM
+Periode I (1978–1987)        UU No. 13 Tahun 1980 tentang Jalan                       Operator tunggal jalan tol
+Periode II (1987–2004)       UU No. 13/1980, PP No. 8/1990, PP No. 40/2001            Operator dan otorisator jalan tol; pemerintah memberikan kesempatan kepada swasta untuk mengusahakan jalan tol dengan JM
+Periode III (2004–sekarang)  UU No. 38/2004 (diubah UU No. 2/2022), PP No. 23/2024    Pengembang dan operator; fungsi otorisator kembali ke pemerintah, JM menjadi operator murni
 
 4. Regulasi core business
 

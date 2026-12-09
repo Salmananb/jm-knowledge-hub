@@ -73,7 +73,7 @@ Skala layanan:
 - 3,6 juta kendaraan per hari. Ini kepercayaan yang harus dijaga.
 - 1,3 m kendaraan melintas per tahun (satuan sesuai catatan, perlu konfirmasi).
 - 3,6 juta data.
-- 3,6 juta peluang nilai yang bisa dimanfaatkan.
+- 3,6 juta peluang nilai yang dapat dimanfaatkan.
 
 Ekosistem dan pelayanan harus tetap dijaga. Tantangan utama JM adalah mengelola asimetri perilaku pengguna jalan tol.
 
@@ -194,7 +194,7 @@ Sesi ini mengenalkan bisnis dan arah masa depan JM melalui tiga bahasan: bisnis 
 
 Jaringan Jasa Marga di Indonesia membentang dari ujung barat (Medan), Kalimantan (Balikpapan), Sulawesi (Manado), hingga Bali. Total ada 36 ruas dengan hak konsesi +- 1736 km. Hak konsesi adalah hak untuk memelihara jalan tol.
 
-Lima ruas yang belum jadi:
+Lima ruas yang belum selesai:
 
 - Jogja-Solo.
 - Jogja-Bawen.

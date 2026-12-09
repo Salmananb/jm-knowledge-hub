@@ -50,6 +50,7 @@ def notes(session):
 
 def numbers(text):
     found = set()
+    text = re.sub(r"(?m)^\s*\d{1,2}\.\s", "", text)  # penomoran daftar bukan angka materi
     for token in re.findall(r"\d+(?:[.,]\d+)*", text):
         if re.fullmatch(r"\d{1,3}(?:\.\d{3})+", token):  # 1.736 = 1736
             token = token.replace(".", "")
