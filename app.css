@@ -122,7 +122,7 @@ p{margin:0 0 12px}
 .shelf{--sheet:#F4F2ED;--shelf-bg:#F4F2ED;margin:22px 0 8px;scroll-margin-top:84px}
 [data-theme="dark"] .shelf{--shelf-bg:#121a2c}
 .rak-days{position:relative;display:inline-flex;flex-wrap:wrap;border:1px solid var(--text);border-radius:4px;margin:0 auto 6px;left:50%;transform:translateX(-50%);background:var(--panel)}
-.rak-days button{position:relative;z-index:1;background:none;border:0;border-left:1px solid var(--line-2);padding:5px 13px;font:600 11.5px/1.4 var(--font);letter-spacing:.6px;text-transform:uppercase;color:var(--text);cursor:pointer;transition:color .45s}
+.rak-days button{position:relative;z-index:1;background:none;border:0;border-left:1px solid var(--line-2);padding:5px 13px;font:600 11.5px/1.4 var(--font);letter-spacing:.6px;text-transform:uppercase;color:var(--text);cursor:pointer}
 .rak-days button:first-of-type{border-left:0}
 .rak-days button[aria-current]{color:#fff}
 .rak-days button:disabled{color:var(--muted);opacity:.55;cursor:default}

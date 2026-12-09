@@ -1152,10 +1152,11 @@ function emptyView(title,sub,href){return `<div class="empty"><b>${esc(title)}</
 // Sesi direksi: {dir}. Group di bawah direksi: {dir,group}. Anak perusahaan: {anak}. Pihak luar: {ext:true}.
 const ORG_DIREKSI={
   dirut:{label:"Direktur Utama",short:"DIRUT",color:"#12306B"},
-  keu:{label:"Keuangan & Manajemen Risiko",short:"KEU",color:"#1F6F4A"},
+  bisnis:{label:"Bisnis dan Layanan",short:"BISLAY",color:"#8A6A0E"},
   ops:{label:"Operasi",short:"OPS",color:"#B5531B"},
-  sdm:{label:"SDM & Transformasi",short:"SDM",color:"#6E2A63"},
-  bisnis:{label:"Pengembangan Bisnis",short:"BIS",color:"#8A6A0E"}
+  teknik:{label:"Teknik",short:"TEK",color:"#3E5568"},
+  keu:{label:"Keuangan & Manajemen Risiko",short:"KEU",color:"#1F6F4A"},
+  sdm:{label:"SDM & Transformasi",short:"SDM",color:"#6E2A63"}
 };
 const ORG_ANAK={
   jtt:{label:"PT Jasamarga Transjawa Tol",short:"JTT",color:"#8CC3D1"},
@@ -1163,13 +1164,14 @@ const ORG_ANAK={
   jmto:{label:"PT Jasamarga Tollroad Operator",short:"JMTO",color:"#EDD27A"},
   jmtm:{label:"PT Jasamarga Tollroad Maintenance",short:"JMTM",color:"#B4D195"}
 };
-// Draf pemetaan; tanda "?" di plan masih menunggu konfirmasi.
+// Struktur Jasa Marga pasca RUPSLB 25 Nov 2026 (dikonfirmasi 10 Des 2026). CCO, Legal, dan PFA lewat Corsec, tetap keluarga Dirut.
 const SESSION_ORG={
-  "d1-2":{dir:"dirut"},"d1-1":{dir:"dirut",group:"STO"},"d1-3":{dir:"dirut",group:"CCO"},"d1-4":{dir:"dirut",group:"CPP"},"d5-4":{dir:"dirut",group:"LEGAL"},
-  "d4-1":{dir:"keu"},"d3-3":{dir:"keu",group:"ATA"},"d4-2":{dir:"keu",group:"RQHSE"},"d4-5":{dir:"keu",group:"CFI"},"d5-3":{dir:"keu",group:"PFA"},
-  "d3-2":{dir:"ops"},"d3-4":{dir:"ops",group:"OMM"},"d4-4":{dir:"ops",group:"CX"},
-  "d4-3":{dir:"sdm"},"d3-1":{dir:"sdm",group:"JMLI"},"d5-1":{dir:"sdm",group:"HCD"},"d5-2":{dir:"sdm",group:"HCS"},"d2-6":{dir:"sdm",group:"IT"},
-  "d2-1":{dir:"bisnis",group:"CBP"},"d2-3":{dir:"bisnis",group:"TPD"},"d2-5":{dir:"bisnis",group:"NCB"},
+  "d1-2":{dir:"dirut"},"d1-1":{dir:"dirut",group:"STO"},"d1-3":{dir:"dirut",group:"CCO"},"d5-4":{dir:"dirut",group:"LEGAL"},"d5-3":{dir:"dirut",group:"PFA"},
+  "d2-1":{dir:"bisnis",group:"CBP"},"d4-4":{dir:"bisnis",group:"CX"},
+  "d3-2":{dir:"ops"},"d3-4":{dir:"ops",group:"OMM"},"d2-6":{dir:"ops",group:"IT"},
+  "d2-3":{dir:"teknik",group:"TPD"},"d2-5":{dir:"teknik",group:"NCB"},
+  "d4-1":{dir:"keu"},"d4-5":{dir:"keu",group:"CFI"},"d1-4":{dir:"keu",group:"CPP"},"d3-3":{dir:"keu",group:"ATA"},"d4-2":{dir:"keu",group:"RQHSE"},
+  "d4-3":{dir:"sdm"},"d5-1":{dir:"sdm",group:"HCD"},"d5-2":{dir:"sdm",group:"HCS"},"d3-1":{dir:"sdm",group:"JMLI"},
   "d2-2":{anak:"jtt"},"d2-4":{anak:"jmrb"},"d3-5":{anak:"jmto"},"d3-6":{anak:"jmtm"},
   "d6-1":{ext:true}
 };
