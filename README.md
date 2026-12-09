@@ -180,7 +180,7 @@ KnowledgeHub/
 │   └── 12_certificate_candidates.sql eligible exams without certificates
 ├── scripts/apply_migrations.py applies pending SQL once
 ├── scripts/publish_state.py    push knowledge.json into Supabase hub_state
-├── tests/                      dependency-free checks (XSS, editor round trip)
+├── tests/                      dependency-free checks (XSS, editor round trip, mind map)
 ├── .github/workflows/
 │   ├── pages.yml               build + deploy GitHub Pages
 │   └── migrate.yml             apply new migrations automatically
@@ -255,7 +255,7 @@ The pages build embeds only `SUPABASE_URL` and `SUPABASE_ANON_KEY`. Never put th
 
 The committed `index.html`, `knowledge.json`, and `data.js` carry the production Supabase config. **Do not open the committed `index.html` to try changes**, and do not run `scripts/apply_migrations.py` or `scripts/publish_state.py` against production.
 
-- Checks that need no database: `node --check app.js`, `node tests/xss-check.js`, `node tests/editor-check.js`.
+- Checks that need no database: `node --check app.js`, `node tests/xss-check.js`, `node tests/editor-check.js`, `node tests/mindmap-check.js`.
 - UI without Supabase: build in a **copy** of the repository with `SUPABASE_URL` and `SUPABASE_ANON_KEY` unset (`python build.py`), then serve it (`python -m http.server 8000`). The content is embedded and nothing is sent to production. Use a private window, because a connection saved earlier in **Data & pengaturan** is reused. Do not commit the files this build rewrites.
 - Quiz and migrations: use a separate Supabase test project (or any disposable Postgres for the SQL). Apply `migration/1` through `10` there, apply them a second time to check reruns, then enter the test URL and publishable key in **Data & pengaturan** of the copy above.
 
@@ -264,7 +264,7 @@ The committed `index.html`, `knowledge.json`, and `data.js` carry the production
 - `app.js` handles views, search, editor, mind map, auth, analytics, and Supabase sync.
 - `app.css` handles layout, themes, print, and mobile.
 - `template.html` is the shell; placeholders are filled by `build.py`.
-- Run `node --check app.js`, `node tests/xss-check.js`, and `node tests/editor-check.js` before committing.
+- Run `node --check app.js`, `node tests/xss-check.js`, `node tests/editor-check.js`, and `node tests/mindmap-check.js` before committing.
 - `build.py` requires Python 3 and no external packages for the static build.
 
 ### Content rules
