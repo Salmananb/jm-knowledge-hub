@@ -507,6 +507,81 @@ body:not(.locked) .lock-screen{display:none}
   .content{padding:0;max-width:none}
   body{background:#fff;color:#000}
 }
+
+/* ---------- certificates / verification ---------- */
+.quiz-cert-identity{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.certificate-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.certificate-sheet{position:relative;width:100%;max-width:1040px;margin:0 auto;background:#fffdf7;border:10px solid #0b2a5b;padding:16px 26px 12px;box-shadow:0 18px 40px rgba(11,42,91,.18);color:#172033;overflow:hidden;aspect-ratio:1.414/1;display:flex;flex-direction:column}
+.certificate-sheet:before{content:"";position:absolute;inset:8px;border:2px solid #c8a24a;pointer-events:none}
+.certificate-sheet.is-revoked{opacity:.72}
+.cert-revoked{position:absolute;inset:0;display:grid;place-items:center;font:800 64px/1 Arial,sans-serif;letter-spacing:8px;color:rgba(185,28,28,.18);transform:rotate(-22deg);pointer-events:none;z-index:3}
+.cert-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;position:relative;z-index:2}
+.cert-brand{display:flex;align-items:center;gap:12px}.cert-brand img{width:52px;height:auto;display:block}
+.cert-brand b{display:block;font-size:12px;letter-spacing:2.4px;color:#0b2a5b}.cert-brand span{display:block;font-size:9px;letter-spacing:1px;color:#647084;margin-top:2px}
+.cert-id{text-align:right;font-size:9px;color:#647084;line-height:1.6}.cert-id b{display:block;color:#0b2a5b;font-size:10px;letter-spacing:.3px}
+.cert-hero{text-align:center;margin:10px 0 4px;position:relative;z-index:2}
+.cert-eyebrow{font-size:9px;letter-spacing:4px;color:#b08b34;text-transform:uppercase;font-weight:700}
+.cert-hero h1{font-family:Georgia,"Times New Roman",serif;font-size:40px;line-height:1;color:#0b2a5b;margin:3px 0 0;letter-spacing:1px}
+.cert-hero h2{font-family:Georgia,"Times New Roman",serif;font-size:16px;font-weight:400;letter-spacing:5px;color:#123a78;margin:4px 0 0;text-transform:uppercase}
+.cert-rule{width:96px;height:2px;background:#c8a24a;margin:8px auto 7px}
+.cert-to{font-size:11px;color:#647084;letter-spacing:.4px}
+.cert-name{font-family:Georgia,"Times New Roman",serif;font-size:28px;font-weight:700;color:#0b2a5b;text-align:center;margin:2px 0 1px;position:relative;z-index:2}
+.cert-name-line{width:480px;max-width:80%;height:1px;background:#b9c3d3;margin:0 auto 8px}
+.cert-details{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;max-width:700px;margin:0 auto 8px;font-size:10.5px;position:relative;z-index:2}
+.cert-details>div{display:flex;gap:8px;justify-content:space-between;border-bottom:1px dotted #c7d0dd;padding:3px 0}
+.cert-details .wide{grid-column:1/-1}.cert-details span{color:#647084}.cert-details b{color:#0b2a5b;text-align:right}
+.cert-body{text-align:center;font-size:10.8px;line-height:1.55;max-width:760px;margin:0 auto;color:#33405a;position:relative;z-index:2}
+.cert-body b{color:#0b2a5b}
+.cert-score{display:inline-flex;align-items:baseline;gap:5px;margin:4px 0 0;padding:2px 12px;border:1px solid #d9c48b;background:#fff8e4;border-radius:999px;font-size:9.5px;color:#0b2a5b}
+.cert-score strong{font-size:17px;font-family:Georgia,serif}
+.cert-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-top:10px;position:relative;z-index:2}
+.cert-seal{width:94px;height:94px;border-radius:50%;border:2px solid #c8a24a;display:grid;place-items:center;text-align:center;color:#0b2a5b;background:radial-gradient(circle,#fff9e7,#fdf4dc);box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 6px #d9c48b;font-size:6.5px;letter-spacing:1px;line-height:1.5;font-weight:700;flex:0 0 auto}
+.cert-seal span{display:block;font-family:Georgia,serif;font-size:13px;margin:1px 0}
+.cert-qr{text-align:center;font-size:8.5px;color:#647084;line-height:1.5;max-width:230px}
+.cert-qr #certQr{width:70px;height:70px;margin:0 auto 4px;background:#fff;padding:4px;border:1px solid #d8dfe8}
+.cert-qr svg{width:100%;height:100%;display:block}
+.cert-qr b{display:block;color:#0b2a5b;font-size:8px;word-break:break-all;margin-top:2px}
+.cert-footer{margin-top:auto;padding-top:6px;border-top:1px solid #d8dfe8;text-align:center;font-size:7.5px;color:#7b8799;line-height:1.4;position:relative;z-index:2}
+.cert-success{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-left:4px solid var(--ok)}
+.cert-success>div{flex:1;min-width:220px}
+.fail-meme{display:grid;grid-template-columns:minmax(180px,260px) 1fr;gap:16px;align-items:center;border-left:4px solid #b91c1c;overflow:hidden}
+.fail-meme-img{min-width:0}
+.meme-frame{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:8px;background:#dfe7f2}
+.meme-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.meme-caption{position:absolute;left:5%;right:5%;text-align:center;font-family:Impact,"Arial Black",Arial,sans-serif;text-transform:uppercase;color:#fff;line-height:1.05;letter-spacing:.2px;overflow-wrap:anywhere;text-shadow:0 2px 0 #000,2px 0 0 #000,0 -2px 0 #000,-2px 0 0 #000,2px 2px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000}
+.meme-caption.top{top:4%;font-size:clamp(13px,2.3vw,24px)}
+.meme-caption.bottom{bottom:4%;font-size:clamp(12px,2.1vw,22px)}
+.fail-meme-copy h2{margin:4px 0 6px;font-size:20px}
+.fail-meme-copy p{color:var(--muted);line-height:1.55}
+.cert-list{display:grid;gap:10px}
+.cert-list-item{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px}
+.cert-list-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.verify-only .sidebar,.verify-only .topbar,.verify-only .toc{display:none!important}
+.verify-only .app{grid-template-columns:1fr!important;background:var(--bg)!important}
+.verify-only .main{min-height:100vh}
+.verify-only .content{max-width:1120px;margin:0 auto;padding:28px 20px}
+.verify-wrap{display:grid;place-items:center;min-height:60vh}
+.verify-card{width:100%;max-width:620px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow);text-align:center}
+.verify-card h1{margin:6px 0 8px}
+.verify-card p{color:var(--muted);line-height:1.6}
+.verify-card .field{text-align:left;margin-top:14px}
+.verify-card .field input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}
+.verify-icon{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;margin:0 auto 8px;font-size:26px;font-weight:700;background:var(--panel-2);color:var(--muted)}
+.verify-card.valid .verify-icon{background:#e5f6ec;color:#15803d}
+.verify-card.invalid .verify-icon{background:#fde8e8;color:#b91c1c}
+.verify-details{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;text-align:left;margin:16px 0;padding:14px;background:var(--panel-2);border-radius:10px;font-size:12px}
+.verify-details .wide{grid-column:1/-1}.verify-details span{display:block;color:var(--muted);font-size:10.5px}.verify-details b{color:var(--text)}
+@media(max-width:900px){.certificate-sheet{aspect-ratio:auto}}
+@media(max-width:640px){.quiz-cert-identity{grid-template-columns:1fr}.fail-meme{grid-template-columns:1fr}.cert-bottom{align-items:center;flex-direction:column}.cert-details{grid-template-columns:1fr}.cert-details .wide{grid-column:auto}.certificate-sheet{padding:16px}}
+@media print{
+  .certificate-actions,.breadcrumb,.cert-success,.cert-list,.cert-lookup,.quiz-review,.quiz-scores,.quiz-review-title,.fail-meme,.verify-wrap,.sidebar,.topbar,.toc,.toc-inline{display:none!important}
+  body,html{background:#fff!important}
+  .app{display:block!important;background:#fff!important}
+  .main{min-height:0!important}
+  .content{padding:0!important;max-width:none!important}
+  .certificate-sheet{box-shadow:none!important;border-width:8px!important;margin:0!important;width:100%!important;max-width:none!important;page-break-inside:avoid}
+  @page{size:A4 landscape;margin:0}
+}
 </style>
 </head>
 <body class="locked">
@@ -527,6 +602,7 @@ body:not(.locked) .lock-screen{display:none}
       <button data-nav="paths" data-href="#/paths"><span class="ico">↗</span> Learning path</button>
       <button data-nav="cheatsheet" data-href="#/cheatsheet"><span class="ico">▦</span> Cheat sheet</button>
       <button data-nav="quiz" data-href="#/quiz"><span class="ico">✓</span> Quiz</button>
+      <button data-nav="certificates" data-href="#/certificates"><span class="ico">▧</span> Sertifikat</button>
       <button data-nav="quiz-editor" data-href="#/quiz/editor"><span class="ico">✎</span> Edit Quiz</button>
       <button data-nav="resources" data-href="#/resources"><span class="ico">▣</span> Sumber & istilah</button>
       <button data-nav="contributors" data-href="#/contributors"><span class="ico">◉</span> Kontributor</button>
@@ -585,7 +661,8 @@ body:not(.locked) .lock-screen{display:none}
   </form>
 </div>
 <div id="toast" class="toast"></div>
-<script>window.KNOWLEDGE_DATA={"meta": {"title": "Jasa Marga Knowledge Hub", "subtitle": "Corporate Learning Knowledge Platform", "version": "1.0.0", "builtAt": "2026-12-09T08:21:20.586761", "description": "Knowledge hub dari 24 catatan sesi Kejasamargaan Day 1–Day 5.", "sourceCount": 24, "supabase": {"url": "https://dqeldbwpvbujrpqnecws.supabase.co", "key": "sb_publishable_J6aSq9sZY0QHA70VVY9IgA_ZKMmENgi"}, "orgImages": [{"sid": "d1-4", "tkey": "Sharing Session Ricky Ricardo", "block": {"type": "image", "src": "assets/org/org_cpp.png", "label": "Struktur Organisasi — Corporate Planning & Portfolio Management Group (CPP)", "caption": "Sumber: Paparan Kejasamargaan MT Jetroadster 2026 (CPP)"}}, {"sid": "d2-1", "tkey": "Fungsi dan lingkup tugas", "block": {"type": "image", "src": "assets/org/org_cbp.png", "label": "Struktur Organisasi — Concession Business Planning Group (CBP)", "caption": "Sumber: Paparan Kejasamargaan MT Jetroadster 2026 (CBP)"}}, {"sid": "d2-3", "tkey": "Fokus dan lingkup bisnis", "block": {"type": "image", "src": "assets/org/org_tpd.png", "label": "Struktur Organisasi — Toll Project Development Group (TPD)", "caption": "Sumber: Paparan Kejasamargaan MT Jetroadster 2026 (TPD)"}}]}, "categories": [], "sessions": [], "paths": [], "glossary": [], "cheatsheets": [], "sources": []};</script>
+<script>window.KNOWLEDGE_DATA={"meta": {"title": "Jasa Marga Knowledge Hub", "subtitle": "Corporate Learning Knowledge Platform", "version": "1.0.0", "builtAt": "2026-12-09T08:43:29.710572", "description": "Knowledge hub dari 24 catatan sesi Kejasamargaan Day 1–Day 5.", "sourceCount": 24, "supabase": {"url": "https://dqeldbwpvbujrpqnecws.supabase.co", "key": "sb_publishable_J6aSq9sZY0QHA70VVY9IgA_ZKMmENgi"}, "orgImages": [{"sid": "d1-4", "tkey": "Sharing Session Ricky Ricardo", "block": {"type": "image", "src": "assets/org/org_cpp.png", "label": "Struktur Organisasi — Corporate Planning & Portfolio Management Group (CPP)", "caption": "Sumber: Paparan Kejasamargaan MT Jetroadster 2026 (CPP)"}}, {"sid": "d2-1", "tkey": "Fungsi dan lingkup tugas", "block": {"type": "image", "src": "assets/org/org_cbp.png", "label": "Struktur Organisasi — Concession Business Planning Group (CBP)", "caption": "Sumber: Paparan Kejasamargaan MT Jetroadster 2026 (CBP)"}}, {"sid": "d2-3", "tkey": "Fokus dan lingkup bisnis", "block": {"type": "image", "src": "assets/org/org_tpd.png", "label": "Struktur Organisasi — Toll Project Development Group (TPD)", "caption": "Sumber: Paparan Kejasamargaan MT Jetroadster 2026 (TPD)"}}]}, "categories": [], "sessions": [], "paths": [], "glossary": [], "cheatsheets": [], "sources": []};</script>
+<script src="assets/qrcode.js"></script>
 <script>(function(){
 "use strict";
 const EMBEDDED = window.KNOWLEDGE_DATA;
@@ -641,6 +718,9 @@ const state={
   quiz:null,
   quizRecords:null,
   quizEditor:null,
+  certList:null,
+  certLookup:null,
+  certVerify:null,
   contributors:null,
   contribLoading:false,
   contribSort:getStore("jmhub.contribSort","lines"),
@@ -975,6 +1055,9 @@ function route(){
   else if(p[0]==="quiz")view="quiz";
   else if(p[0]==="resources")view="resources";
   else if(p[0]==="contributors")view="contributors";
+  else if(p[0]==="certificates")view="certificates";
+  else if(p[0]==="certificate")view="certificate";
+  else if(p[0]==="verify")view="verify";
   else if(p[0]==="data")view="data";
   render(view,p,r.q);
 }
@@ -988,8 +1071,12 @@ function setNav(view){
 function render(view,parts,q){
   const navCount=$('#nav button[data-nav="sessions"] .count');if(navCount)navCount.textContent=sessions().length;
   const sideCount=$("#sideCount");if(sideCount)sideCount.textContent=sessions().length;
-  setNav(view==="session"?"sessions":view==="path"?"paths":view==="quiz"&&parts[1]==="editor"?"quiz-editor":view);
+  setNav(view==="session"?"sessions":view==="path"?"paths":view==="certificate"?"certificates":view==="quiz"&&parts[1]==="editor"?"quiz-editor":view);
   const c=$("#content"),toc=$("#toc");
+  const publicView=view==="certificate"||view==="verify";
+  document.body.classList.toggle("verify-only",publicView);
+  if(publicView)document.body.classList.remove("locked");
+  else if(!passOK())document.body.classList.add("locked");
   // Render ulang halaman yang sama (tandai selesai, simpan edit, sinkron) tidak menggeser posisi baca.
   const same=state.rendered===location.hash, y=same?window.scrollY:0;
   const openIds=same?$$("#content details[open]").map(d=>d.id):[];
@@ -1012,8 +1099,12 @@ function render(view,parts,q){
   else if(view==="quiz")c.innerHTML=viewQuiz(parts,q);
   else if(view==="resources")c.innerHTML=viewResources();
   else if(view==="contributors"){c.innerHTML=viewContributors();if(!state.contributors)loadContributors(false);}
+  else if(view==="certificates")c.innerHTML=viewCertificates();
+  else if(view==="certificate")c.innerHTML=viewCertificate(parts[1]||"");
+  else if(view==="verify")c.innerHTML=viewVerify(parts[1]||"");
   else if(view==="data")c.innerHTML=viewData();
   openIds.forEach(id=>{const d=document.getElementById(id);if(d)d.open=true});
+  if(view==="certificate")drawCertificateQr();
   window.scrollTo({top:y});
   if(s){
     renderTOC(s,path);recordRecent(s.id,parts[2],path);
@@ -1039,8 +1130,8 @@ const quizHref=(sessionId,mode)=>"#/quiz/run?mode="+mode+(sessionId?"&session="+
 const onQuizRun=()=>{const p=parseRoute().parts;return p[0]==="quiz"&&p[1]==="run"};
 const sameAnswer=(a,b)=>String(a||"").trim().toLowerCase()===String(b||"").trim().toLowerCase();
 const quizScopeName=quiz=>quiz.sessionId?shortTitle(sessionById(quiz.sessionId)||{title:quiz.questions[0].session_title}):"Semua sesi";
-function startQuiz(sessionId,mode,jetNumber,password){
-  const quiz=state.quiz={mode,sessionId,jetNumber:jetNumber||"",password:password||"",questions:[],answers:{},checked:{},checking:"",results:null,saved:null,finished:false,index:0,loading:true,submitting:false,error:"",checkError:"",submitError:"",token:uid("quiz")};
+function startQuiz(sessionId,mode,jetNumber,password,identity){
+  const quiz=state.quiz={mode,sessionId,jetNumber:jetNumber||"",password:password||"",identity:identity||null,questions:[],answers:{},checked:{},checking:"",results:null,saved:null,finished:false,index:0,loading:true,submitting:false,error:"",checkError:"",submitError:"",certificate:null,certificateError:"",failMeme:null,token:uid("quiz")};
   if(!sbBase()||!state.remote.cfg.key){quiz.loading=false;quiz.error="Supabase belum dikonfigurasi. Isi URL dan publishable key pada Data & pengaturan terlebih dahulu."}
   else loadQuizQuestions(sessionId,quiz.token);
 }
@@ -1063,6 +1154,7 @@ function quizCtaHtml(s){
 }
 function viewQuizStart(selected,mode){
   const list=quizSessions(),picked=list.some(s=>s.id===selected)?selected:"";
+  const identity=getStore("jmhub.cert.identity",{});
   const pick=(value,title,chip)=>`<label class="quiz-pick"><input type="radio" name="quiz-session" value="${esc(value)}" ${value===picked?"checked":""}><span>${esc(title)}</span>${chip}</label>`;
   const modeCard=(value,title,text)=>`<label class="quiz-mode"><input type="radio" name="quiz-mode" value="${value}" data-act="quiz-mode" ${mode===value?"checked":""}><span><b>${title}</b>${text}</span></label>`;
   return `
@@ -1090,7 +1182,12 @@ function viewQuizStart(selected,mode){
           <div><label for="quizJetNumber">Nomor JET</label><input id="quizJetNumber" type="text" maxlength="32" autocomplete="off" placeholder="Contoh: JET-12345"></div>
           <div><label for="quizPassword">Password riwayat</label><input id="quizPassword" type="password" maxlength="72" autocomplete="new-password" placeholder="10–72 karakter"></div>
         </div>
-        <p class="small muted">Nomor JET dan password dipakai untuk menyimpan serta membuka semua hasil Anda. Password disimpan sebagai hash di database dan tidak dapat dipulihkan jika terlupa.</p>
+        <div class="quiz-cert-identity">
+          <div><label for="quizFullName">Nama lengkap (sertifikat)</label><input id="quizFullName" type="text" maxlength="120" autocomplete="name" value="${esc(identity.fullName||"")}" placeholder="Nama sesuai sertifikat"></div>
+          <div><label for="quizEmployeeNumber">NK (Nomor Karyawan)</label><input id="quizEmployeeNumber" type="text" maxlength="32" autocomplete="off" value="${esc(identity.employeeNumber||"")}" placeholder="Contoh: NK-2026-001"></div>
+          <div><label for="quizBidang">Bidang</label><input id="quizBidang" type="text" maxlength="100" autocomplete="organization-title" value="${esc(identity.bidang||"")}" placeholder="Contoh: Bidang Operasi"></div>
+        </div>
+        <p class="small muted">Nomor JET dan password dipakai untuk menyimpan hasil dan membuka sertifikat. Nama, NK, dan Bidang akan tercetak di sertifikat.</p>
       </div>
       <div class="quiz-actions"><button class="btn primary" data-act="quiz-start"><span class="quiz-practice-only">Mulai latihan →</span><span class="quiz-exam-only">Mulai ujian →</span></button></div>
       ${!sbBase()||!state.remote.cfg.key?`<div class="banner info"><span>ℹ️</span><span>Quiz memerlukan Supabase. Isi URL dan publishable key pada <a href="#/data">Data & pengaturan</a>, lalu jalankan <code>migration/9_quiz.sql</code> dan <code>migration/10_quiz_upgrade.sql</code>.</span></div>`:""}
@@ -1198,11 +1295,50 @@ function showQuizQuestion(index){
   quiz.index=Math.max(0,Math.min(quiz.questions.length-1,index));quiz.checkError="";
   route();$("#quizQuestionTitle")?.focus();
 }
+const FAIL_MEME_TOP=[
+  "KETIKA NILAI UJIAN 74",
+  "AKU, UJIAN, DAN KKM 75",
+  "SERTIFIKAT? ENGGAK, MEME",
+  "NILAI 74: PLOT TWIST",
+  "COBA LAGI, JANGAN BEGITU",
+  "UJIAN: KAMU HAMPIR LULUS",
+];
+const FAIL_MEME_BOTTOM=[
+  "KKM 75 — COBA LAGI",
+  "JANGAN BEGITU, BRO",
+  "SERTIFIKAT DITOLAK, MARTABAT DIREVISI",
+  "MEME GRATIS, SERTIFIKAT PAKE BELAJAR",
+  "SKOR 74: DEKAT, TAPI TETAP GAGAL",
+  "NILAI BOLEH 74, SEMANGAT JANGAN 0",
+];
+function randomFailMeme(){
+  return {
+    top:FAIL_MEME_TOP[Math.floor(Math.random()*FAIL_MEME_TOP.length)],
+    bottom:FAIL_MEME_BOTTOM[Math.floor(Math.random()*FAIL_MEME_BOTTOM.length)],
+  };
+}
+function quizCertificatePanel(quiz,pct){
+  if(pct<75){
+    const meme=quiz.failMeme||(quiz.failMeme=randomFailMeme());
+    return `<section class="fail-meme card">
+      <div class="fail-meme-img"><div class="meme-frame"><img src="assets/meme-fail.svg" alt="Meme absurd: nilai di bawah KKM, sertifikat ditolak"><div class="meme-caption top">${esc(meme.top)}</div><div class="meme-caption bottom">${esc(meme.bottom)}</div></div></div>
+      <div class="fail-meme-copy"><div class="eyebrow">Sertifikat ditolak</div><h2>Nilai ${pct} — belum mencapai KKM 75.</h2><p>Sertifikat tidak diterbitkan. Sebagai gantinya, kamu mendapatkan meme ini secara cuma-cuma. Silakan tatap sampai termotivasi, lalu coba lagi.</p><button class="btn primary" data-act="quiz-back">Coba lagi</button></div>
+    </section>`;
+  }
+  if(quiz.certificate){
+    return `<section class="cert-success card"><div><div class="eyebrow">Sertifikat terbit</div><h2>Selamat, kamu lulus.</h2><p>Nomor sertifikat <b>${esc(quiz.certificate.certificate_no)}</b> · nilai ${pct} · ${esc(quiz.certificate.predicate)}.</p></div><a class="btn primary" href="#/certificate/${encodeURIComponent(certCode(quiz.certificate.verify_code))}">Lihat &amp; cetak sertifikat</a></section>`;
+  }
+  if(quiz.certificateError){
+    return `<div class="banner"><span>⚠️</span><span>Nilai sudah lulus, tetapi sertifikat gagal diterbitkan: ${esc(quiz.certificateError)} Hubungi admin dengan nomor JET kamu.</span></div>`;
+  }
+  return `<div class="banner info"><span>ℹ️</span><span>Nilai sudah lulus. Sertifikat akan muncul setelah data nama, NK, dan bidang lengkap.</span></div>`;
+}
 function viewQuizResults(quiz){
   const exam=quiz.mode==="ujian";
   const resultById=new Map(exam?quiz.results.map(result=>[result.question_id,result]):Object.entries(quiz.checked));
   const total=quiz.questions.length;
   const correct=exam?quiz.saved.correct_count:quiz.questions.filter(x=>resultById.get(x.question_id)?.is_correct).length;
+  const pct=Math.round(correct/total*100);
   const groups=new Map();
   quiz.questions.forEach(question=>{
     const group=groups.get(question.session_id)||{question,total:0,correct:0};
@@ -1219,10 +1355,11 @@ function viewQuizResults(quiz){
   return `<div class="breadcrumb"><a href="#/quiz">Quiz</a> / Hasil</div>
     <section class="quiz-result-hero">
       <div class="eyebrow">${exam?"Ujian selesai":"Latihan selesai"}</div><h1>${correct} dari ${total} benar</h1>
-      <p>${Math.round(correct/total*100)}% · ${esc(quizScopeName(quiz))}</p>
+      <p>${pct}% · ${esc(quizScopeName(quiz))}</p>
       <div class="banner info"><span>${exam?"✓":"ℹ️"}</span><span>${exam?`Hasil tersimpan untuk JET ${esc("••••"+quiz.jetNumber.slice(-4))}.`:"Hasil latihan tidak disimpan."}</span></div>
       <div class="hero-actions">${exam?`<a class="btn primary" href="#/quiz/records">Lihat semua hasil</a>`:`<button class="btn primary" data-act="quiz-practice" data-sid="${esc(quiz.sessionId)}">Latihan lagi</button>`}<button class="btn ghost" data-act="quiz-back">Quiz baru</button></div>
     </section>
+    ${exam?quizCertificatePanel(quiz,pct):""}
     <h2 class="quiz-review-title">${repeat?`${repeat} sesi perlu diulang`:"Semua sesi dijawab benar"}</h2>
     <ul class="quiz-scores card">${scores.map(row).join("")}</ul>
     <h2 class="quiz-review-title">Pembahasan</h2>
@@ -1251,6 +1388,25 @@ async function submitQuiz(){
     const results=saved&&saved.details;
     const expectedIds=new Set(quiz.questions.map(question=>question.question_id));
     if(!saved||typeof saved.attempt_id!=="string"||typeof saved.correct_count!=="number"||saved.correct_count<0||saved.correct_count>quiz.questions.length||!Array.isArray(results)||results.length!==quiz.questions.length||new Set(results.map(result=>result.question_id)).size!==quiz.questions.length||results.some(result=>!expectedIds.has(result.question_id)||typeof result.is_correct!=="boolean"||typeof result.question!=="string"||typeof result.selected_answer!=="string"||typeof result.correct_answer!=="string"||typeof result.explanation!=="string"))throw new Error("Respons penyimpanan hasil quiz tidak lengkap atau tidak valid.");
+    if(state.quiz!==quiz)return;
+    const pct=Math.round(saved.correct_count*100/saved.total_count);
+    quiz.certificate=null;quiz.certificateError="";
+    if(quiz.mode==="ujian"&&pct>=75){
+      const identity=quiz.identity||getStore("jmhub.cert.identity",null);
+      if(identity&&identity.fullName&&identity.employeeNumber&&identity.bidang){
+        try{
+          const cert=await quizRpc("issue_quiz_certificate",{
+            p_jet_number:quiz.jetNumber,p_password:quiz.password,p_session_id:quiz.sessionId||null,
+            p_full_name:identity.fullName,p_employee_number:identity.employeeNumber,p_bidang:identity.bidang,
+            p_exam_name:null,
+          });
+          if(!cert||typeof cert.verify_code!=="string"||typeof cert.certificate_no!=="string")throw new Error("Respons sertifikat tidak lengkap.");
+          quiz.certificate=cert;
+        }catch(e){quiz.certificateError=e.message||"Sertifikat gagal diterbitkan"}
+      }else{
+        quiz.certificateError="Data nama, NK, dan bidang belum lengkap.";
+      }
+    }
     if(state.quiz!==quiz)return;
     quiz.results=results;quiz.saved=saved;quiz.submitting=false;quiz.password="";route();window.scrollTo({top:0});
   }catch(error){
@@ -1283,6 +1439,123 @@ function renderQuizRecord(row,index){
       <p><b>Jawaban Anda:</b> ${esc(item.selected_answer||"—")}</p>${!item.is_correct?`<p><b>Jawaban benar:</b> ${esc(item.correct_answer||"")}</p>`:""}<p class="muted">${esc(item.explanation||"")}</p>
     </article>`).join("")}</div>
   </details>`;
+}
+function certCode(code){return String(code||"").trim().toUpperCase()}
+function certVerifyUrl(code){return location.origin+location.pathname+"#/verify/"+encodeURIComponent(certCode(code))}
+function drawCertificateQr(){
+  const el=$("#certQr");if(!el||el.dataset.done)return;
+  const code=el.dataset.code||"";
+  const QR=window.qrcode||(typeof qrcode!=="undefined"?qrcode:null);
+  if(!code||typeof QR!=="function"){el.innerHTML=`<div class="small muted">QR tidak tersedia</div>`;return}
+  try{
+    const qr=QR(0,"M");qr.addData(certVerifyUrl(code));qr.make();
+    el.innerHTML=qr.createSvgTag(4,0);
+    el.dataset.done="1";
+  }catch(e){el.innerHTML=`<div class="small muted">QR gagal dibuat</div>`}
+}
+function certificateSheet(c){
+  const code=certCode(c.verify_code);
+  const name=esc(c.participant_name||"Nama Peserta");
+  const nk=esc(c.employee_number||c.employee_number_masked||"-");
+  const bidang=esc(c.bidang||"-");
+  const exam=esc(c.exam_name||"Ujian");
+  const score=Number(c.score_percent)||0;
+  const predicate=esc(c.predicate||"");
+  const no=esc(c.certificate_no||"-");
+  const issued=fmtDate(c.issued_at);
+  return `<div class="certificate-sheet ${c.status==="revoked"?"is-revoked":""}" id="certificateSheet">
+    ${c.status==="revoked"?`<div class="cert-revoked">DICABUT</div>`:""}
+    <div class="cert-top">
+      <div class="cert-brand"><img src="assets/logo.png" alt="Jasa Marga"><div><b>JASA MARGA</b><span>KNOWLEDGE HUB · CORPORATE LEARNING</span></div></div>
+      <div class="cert-id"><div>SERTIFIKAT NOMOR</div><b>${no}</b><div>Diterbitkan ${esc(issued)}</div></div>
+    </div>
+    <div class="cert-hero"><div class="cert-eyebrow">Sertifikat Kelulusan</div><h1>SERTIFIKAT</h1><h2>Kelulusan Ujian</h2><div class="cert-rule"></div><div class="cert-to">Diberikan dengan bangga kepada</div></div>
+    <div class="cert-name">${name}</div>
+    <div class="cert-name-line"></div>
+    <div class="cert-details">
+      <div><span>NK</span><b>${nk}</b></div>
+      <div><span>Bidang</span><b>${bidang}</b></div>
+      <div class="wide"><span>Nama Ujian</span><b>${exam}</b></div>
+    </div>
+    <div class="cert-body">Telah dinyatakan <b>LULUS</b> dan berhasil menyelesaikan ujian tersebut di atas dengan predikat <b>${predicate}</b>.
+      <div class="cert-score">Nilai akhir <strong>${score}</strong> / 100</div>
+    </div>
+    <div class="cert-bottom">
+      <div class="cert-seal">JASA MARGA<span>★</span>KNOWLEDGE HUB<br>OFFICIAL CERTIFICATE</div>
+      <div class="cert-qr"><div id="certQr" data-code="${esc(code)}"></div><div>Pindai untuk verifikasi</div><b>${esc(certVerifyUrl(code))}</b></div>
+    </div>
+    <div class="cert-footer">Dokumen ini diterbitkan secara elektronik oleh Jasa Marga Knowledge Hub. Keaslian dapat diverifikasi melalui nomor sertifikat dan QR code. Sertifikat ini merupakan bukti kelulusan ujian internal, bukan pengganti dokumen resmi perusahaan.</div>
+  </div>`;
+}
+function certificatePage(c,opts){
+  return `<div class="breadcrumb">Knowledge Hub / Sertifikat</div>
+  <div class="certificate-actions"><button class="btn primary" data-act="cert-print">Cetak / simpan PDF</button><a class="btn" target="_blank" rel="noopener" href="#/verify/${encodeURIComponent(certCode(c.verify_code))}">Verifikasi publik</a><a class="btn ghost" href="#/certificates">Daftar sertifikat</a></div>
+  ${c.status==="revoked"?`<div class="banner"><span>⚠️</span><span>Sertifikat ini berstatus <b>DICABUT</b> dan tidak berlaku.</span></div>`:""}
+  ${certificateSheet(c)}
+  <p class="small muted" style="text-align:center;margin-top:10px">${opts&&opts.masked?"NK ditampilkan dalam bentuk disamarkan pada halaman publik. Buka dari menu Sertifikat setelah login untuk data lengkap.":"Status: "+(c.status==="revoked"?"dicabut":"valid")+"."}</p>`;
+}
+async function loadCertificateVerify(code){
+  const c=certCode(code);
+  if(!c)return;
+  if(state.certVerify&&state.certVerify.code===c&&(state.certVerify.loading||state.certVerify.data))return;
+  state.certVerify={code:c,loading:true,data:null,error:""};
+  try{
+    const data=await quizRpc("verify_quiz_certificate",{p_code:c});
+    if(state.certVerify&&state.certVerify.code===c)state.certVerify.data=data||{valid:false,status:"not_found"};
+  }catch(e){
+    if(state.certVerify&&state.certVerify.code===c)state.certVerify.error=e.message||"Gagal memeriksa sertifikat";
+  }finally{
+    if(state.certVerify&&state.certVerify.code===c)state.certVerify.loading=false;
+    route();
+  }
+}
+function viewCertificate(code){
+  const c=certCode(code);
+  if(!c)return `<div class="breadcrumb">Knowledge Hub / Sertifikat</div><div class="empty"><b>Kode sertifikat kosong</b><div>Buka sertifikat dari menu Sertifikat atau scan QR pada dokumen.</div></div>`;
+  const local=(state.certLookup&&state.certLookup.verify_code===c?state.certLookup:null)||
+              (state.quiz&&state.quiz.certificate&&state.quiz.certificate.verify_code===c?state.quiz.certificate:null);
+  if(local)return certificatePage(local,{masked:false});
+  if(!state.certVerify||state.certVerify.code!==c){loadCertificateVerify(c);return `<div class="breadcrumb">Knowledge Hub / Sertifikat</div><h1>Memeriksa sertifikat…</h1><div class="quiz-loading">Menghubungi server verifikasi.</div>`}
+  if(state.certVerify.loading)return `<div class="breadcrumb">Knowledge Hub / Sertifikat</div><h1>Memeriksa sertifikat…</h1><div class="quiz-loading">Menghubungi server verifikasi.</div>`;
+  const d=state.certVerify.data;
+  if(state.certVerify.error)return `<div class="breadcrumb">Knowledge Hub / Sertifikat</div><div class="banner"><span>⚠️</span><span>${esc(state.certVerify.error)}</span></div>`;
+  if(!d||!d.valid)return `<div class="breadcrumb">Knowledge Hub / Sertifikat</div><h1>Sertifikat tidak valid</h1><div class="verify-card invalid"><div class="verify-icon">✕</div><b>${d&&d.status==="revoked"?"Sertifikat dicabut":"Sertifikat tidak ditemukan"}</b><p>Kode <code>${esc(c)}</code> tidak dapat diverifikasi. Periksa kembali atau hubungi penyelenggara.</p><a class="btn" href="#/verify/${encodeURIComponent(c)}">Halaman verifikasi</a></div>`;
+  return certificatePage({...d,verify_code:c,employee_number:d.employee_number_masked||"****",masked:true},{masked:true});
+}
+function viewVerify(code){
+  const c=certCode(code);
+  if(!c)return `<div class="breadcrumb">Knowledge Hub / Verifikasi</div><div class="verify-wrap"><div class="verify-card"><div class="verify-icon">⌕</div><h1>Verifikasi sertifikat</h1><p>Masukkan kode verifikasi yang tertera di bawah QR sertifikat.</p><div class="field"><label for="verifyCode">Kode sertifikat</label><input id="verifyCode" placeholder="Contoh: 50E6173E81C045E8" autocomplete="off"></div><button class="btn primary" data-act="verify-open">Cek sertifikat</button></div></div>`;
+  if(!state.certVerify||state.certVerify.code!==c){loadCertificateVerify(c);return `<div class="breadcrumb">Knowledge Hub / Verifikasi</div><div class="quiz-loading">Memeriksa sertifikat…</div>`}
+  if(state.certVerify.loading)return `<div class="breadcrumb">Knowledge Hub / Verifikasi</div><div class="quiz-loading">Memeriksa sertifikat…</div>`;
+  if(state.certVerify.error)return `<div class="breadcrumb">Knowledge Hub / Verifikasi</div><div class="banner"><span>⚠️</span><span>${esc(state.certVerify.error)}</span></div>`;
+  const d=state.certVerify.data;
+  if(!d||!d.valid)return `<div class="breadcrumb">Knowledge Hub / Verifikasi</div><div class="verify-wrap"><div class="verify-card invalid"><div class="verify-icon">✕</div><h1>${d&&d.status==="revoked"?"Sertifikat dicabut":"Tidak valid"}</h1><p>Kode <code>${esc(c)}</code> tidak ditemukan atau sudah tidak berlaku.</p><a class="btn" href="#/verify">Coba kode lain</a></div></div>`;
+  return `<div class="breadcrumb">Knowledge Hub / Verifikasi</div><div class="verify-wrap"><div class="verify-card valid"><div class="verify-icon">✓</div><div class="eyebrow">Sertifikat terverifikasi</div><h1>Valid</h1><p>Sertifikat ini tercatat di Jasa Marga Knowledge Hub.</p><div class="verify-details"><div><span>Nama</span><b>${esc(d.participant_name)}</b></div><div><span>NK</span><b>${esc(d.employee_number_masked||"****")}</b></div><div><span>Bidang</span><b>${esc(d.bidang||"-")}</b></div><div><span>Ujian</span><b>${esc(d.exam_name)}</b></div><div><span>Nilai</span><b>${esc(d.score_percent)} / 100 · ${esc(d.predicate)}</b></div><div><span>Terbit</span><b>${esc(fmtDate(d.issued_at))}</b></div><div class="wide"><span>Nomor</span><b>${esc(d.certificate_no)}</b></div></div><a class="btn primary" href="#/certificate/${encodeURIComponent(c)}">Lihat sertifikat</a></div></div>`;
+}
+function viewCertificates(){
+  const st=state.certList,rows=st&&st.rows;
+  return `<div class="breadcrumb">Knowledge Hub / Sertifikat</div><h1>Sertifikat</h1>
+  <section class="card quiz-start cert-lookup"><p>Masukkan nomor JET dan password riwayat untuk membuka sertifikat yang sudah terbit.</p>
+    <div class="quiz-credentials"><div><label for="certJet">Nomor JET</label><input id="certJet" type="text" maxlength="32" value="${esc(st?st.jetNumber:"")}" placeholder="Contoh: JET-12345" autocomplete="off"></div><div><label for="certPassword">Password riwayat</label><input id="certPassword" type="password" maxlength="72" placeholder="Password saat ujian" autocomplete="current-password"></div></div>
+    ${st&&st.error?`<div class="banner"><span>⚠️</span><span>${esc(st.error)}</span></div>`:""}
+    <div class="quiz-actions"><button class="btn primary" data-act="cert-load">Tampilkan sertifikat</button><a class="btn" href="#/quiz/records">Riwayat ujian</a></div>
+  </section>
+  ${st&&st.loading?`<div class="quiz-loading">Memuat sertifikat…</div>`:""}
+  ${Array.isArray(rows)?rows.length?`<h2 class="quiz-review-title">${rows.length} sertifikat</h2><div class="cert-list">${rows.map(r=>`<article class="card cert-list-item"><div><b>${esc(r.exam_name)}</b><div class="small muted">${esc(r.certificate_no)} · ${esc(fmtDate(r.issued_at))}</div></div><div class="cert-list-actions"><span class="chip ${r.status==="valid"?"ok":"warn"}">${esc(r.score_percent)}% · ${esc(r.predicate)}</span><button class="btn sm primary" data-act="open-cert" data-code="${esc(r.verify_code)}">Buka / cetak</button></div></article>`).join("")}</div>`:`<div class="banner info"><span>ℹ️</span><span>Belum ada sertifikat untuk nomor JET ini. Sertifikat terbit otomatis setelah ujian lulus KKM 75.</span></div>`:""}`;
+}
+async function loadCertificates(jetNumber,password){
+  const token=uid("cert");
+  state.certList={jetNumber,rows:null,loading:true,error:"",token};
+  try{
+    const rows=await quizRpc("get_quiz_certificates",{p_jet_number:jetNumber,p_password:password});
+    if(!state.certList||state.certList.token!==token)return;
+    state.certList.rows=Array.isArray(rows)?rows:[];
+  }catch(e){
+    if(state.certList&&state.certList.token===token)state.certList.error=e.message||"Gagal memuat sertifikat";
+  }finally{
+    if(state.certList&&state.certList.token===token)state.certList.loading=false;
+    route();
+  }
 }
 function quizSessionOptions(selected){
   return quizSessions().map(s=>`<option value="${esc(s.id)}" ${s.id===selected?"selected":""}>${esc(dayLabel(s))} · ${esc(shortTitle(s))}</option>`).join("");
@@ -1411,6 +1684,7 @@ function viewDashboard(){
     <div class="hero-actions">
       ${ts?`<a class="btn primary" href="${sessionHref(ts.id,target.path)}">${started?"Lanjutkan":"Mulai belajar"} →</a>`:`<a class="btn primary" href="#/sessions">Ulas sesi</a>`}
       <a class="btn ghost" href="#/paths">Learning path</a>
+      <a class="btn ghost" href="#/certificates">Sertifikat</a>
       <a class="btn ghost" href="#/sessions">Semua sesi</a>
       <a class="btn ghost" href="#/map">Mind map</a>
       <a class="btn ghost" href="#/visuals">Grafik &amp; diagram</a>
@@ -2210,16 +2484,40 @@ function handleAction(el){
   if(a==="sb-logout"){sbLogout();return}
   if(a==="analytics-refresh"){loadAnalytics();return}
   if(a==="quiz-mode"){const box=$("#quizStart");if(box)box.dataset.mode=el.value;return}
+  if(a==="cert-load"){
+    const jet=$("#certJet")?.value.trim().toUpperCase()||"",password=$("#certPassword")?.value||"";
+    if(!/^[a-z0-9-]{3,32}$/i.test(jet)){toast("Masukkan nomor JET yang valid");return}
+    if(password.length<10||password.length>72){toast("Password riwayat harus 10–72 karakter");return}
+    loadCertificates(jet,password);return;
+  }
+  if(a==="open-cert"){
+    const code=certCode(el.dataset.code),row=state.certList&&state.certList.rows&&state.certList.rows.find(r=>r.verify_code===code);
+    if(row)state.certLookup=row;
+    go("#/certificate/"+encodeURIComponent(code));return;
+  }
+  if(a==="cert-print"){window.print();return}
+  if(a==="verify-open"){
+    const code=$("#verifyCode")?.value.trim()||"";
+    if(!code){toast("Masukkan kode sertifikat");return}
+    go("#/verify/"+encodeURIComponent(code));return;
+  }
   if(a==="quiz-start"){
     const mode=quizMode($('input[name="quiz-mode"]:checked')?.value);
     const sessionId=$('input[name="quiz-session"]:checked')?.value||"";
     const jetNumber=$("#quizJetNumber")?.value.trim()||"",password=$("#quizPassword")?.value||"";
+    let identity=null;
     if(mode==="ujian"){
       if(!/^[a-z0-9-]{3,32}$/i.test(jetNumber)){toast("Masukkan nomor JET (3–32 karakter: huruf, angka, atau tanda hubung)");return}
       if(password.length<10||password.length>72){toast("Password riwayat harus 10–72 karakter");return}
+      const fullName=$("#quizFullName")?.value.trim()||"",employeeNumber=$("#quizEmployeeNumber")?.value.trim()||"",bidang=$("#quizBidang")?.value.trim()||"";
+      if(fullName.length<2){toast("Isi nama lengkap untuk sertifikat");return}
+      if(employeeNumber.length<2){toast("Isi NK (Nomor Karyawan)");return}
+      if(bidang.length<2){toast("Isi Bidang");return}
+      identity={fullName,employeeNumber,bidang};
+      setStore("jmhub.cert.identity",identity);
     }
     if(!sbBase()||!state.remote.cfg.key){toast("Konfigurasikan Supabase terlebih dahulu");return}
-    startQuiz(sessionId,mode,mode==="ujian"?jetNumber.toUpperCase():"",mode==="ujian"?password:"");
+    startQuiz(sessionId,mode,mode==="ujian"?jetNumber.toUpperCase():"",mode==="ujian"?password:"",identity);
     openQuizRun(sessionId,mode);return;
   }
   if(a==="quiz-practice"){startQuiz(sid||"","latihan");openQuizRun(sid||"","latihan");return}
@@ -2738,6 +3036,7 @@ function passOK(){
     return true;
   }catch(e){return false}
 }
+function isPublicCertRoute(){return /^#\/(verify|certificate)(\/|$)/.test(location.hash)}
 function lockApp(){
   document.body.classList.add("locked");
   try{localStorage.removeItem("jmhub.unlocked");localStorage.removeItem("jmhub.unlocked_at")}catch(e){}
@@ -2792,7 +3091,8 @@ async function lockLogin(){
   }catch(e){if(msg)msg.textContent=e.message}
 }
 async function init(){
-  if(passOK())document.body.classList.remove("locked");else document.body.classList.add("locked");
+  const publicRoute=isPublicCertRoute();
+  if(passOK()||publicRoute)document.body.classList.remove("locked");else document.body.classList.add("locked");
   $("#lockForm")?.addEventListener("submit",tryUnlock);
   $("#lockMagic")?.addEventListener("click",lockSendMagic);
   $("#lockLogin")?.addEventListener("click",lockLogin);
@@ -2820,6 +3120,8 @@ async function init(){
     await sbPull(false);
     startTracking();
     if(state.authError)toast(state.authError+" Login tetap opsional; akses baca memakai kata kunci.");
+  }else if(publicRoute){
+    document.body.classList.remove("locked");
   }else{
     document.body.classList.add("locked");
     if(state.authError)showLockAuth(state.authError+" Silakan kirim magic link baru.");

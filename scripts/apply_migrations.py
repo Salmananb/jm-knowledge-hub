@@ -27,8 +27,9 @@ if not URL:
 
 
 def checksum(path):
-    # Normalize line endings so Windows CRLF and Linux LF produce the same hash.
-    data = open(path, "rb").read().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    # Normalize line endings and a UTF-8 BOM so Windows/Linux produce the same hash.
+    data = open(path, "rb").read().lstrip(b"\xef\xbb\xbf")
+    data = data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
     return hashlib.sha256(data).hexdigest()
 
 
@@ -52,7 +53,7 @@ applied = updated = skipped = 0
 for path in files:
     version = os.path.basename(path)
     digest = checksum(path)
-    sql = open(path, encoding="utf-8").read()
+    sql = open(path, encoding="utf-8-sig").read()
     cur.execute("select checksum from public.jm_migrations where version = %s", (version,))
     row = cur.fetchone()
 
