@@ -834,7 +834,7 @@
     if (user) user.textContent = `${name} · ${gameLabel(state.gameKey)}`;
     $("#pointsAmount").value = "10";
     $("#pointsReason").value = "";
-    $("#pointsDialogHint").textContent = "Poin ditambahkan ke total pemain. Total tidak akan turun di bawah 0.";
+    $("#pointsDialogHint").textContent = "Nominal bebas, tanpa batas 100.000. Total tidak akan turun di bawah 0.";
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
     setTimeout(() => $("#pointsAmount")?.focus(), 50);
@@ -1081,8 +1081,8 @@
     const target = state.pointsTarget;
     if (!target) return;
     const amount = Math.trunc(Number($("#pointsAmount")?.value));
-    if (!Number.isFinite(amount) || amount === 0) {
-      notice("Masukkan jumlah poin selain 0.", "danger");
+    if (!Number.isSafeInteger(amount) || amount === 0) {
+      notice("Jumlah poin harus bilangan bulat selain 0.", "danger");
       return;
     }
     const reason = $("#pointsReason")?.value.trim() || "";
