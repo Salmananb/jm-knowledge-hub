@@ -1,0 +1,333 @@
+/* Jetro Hub — "Jetro in Motion" hero. Sizes (--hfs, --ic, --pfs, --cw, --jx-top)
+   are set by jetro-hero.js from the stage width. */
+
+.jx-story {
+  --jx-bg: #F3EFEA;
+  --jx-ink: #0B2A5B;
+  --jx-muted: #938B90;
+  --jx-sub: #5B5A62;
+  --jx-top: 63px;
+  position: relative;
+  height: 420vh;
+  scroll-margin-top: var(--jx-top);
+  background: var(--jx-bg);
+  color: var(--jx-ink);
+  font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+}
+
+.jx-story.is-mobile {
+  height: 300vh;
+}
+
+.jx-stage {
+  position: sticky;
+  top: var(--jx-top);
+  height: calc(100vh - var(--jx-top));
+  height: calc(100svh - var(--jx-top));
+  min-height: 300px;
+  overflow: hidden;
+}
+
+/* Hero header: laid over the first screen, scrolls away 1:1. */
+.jx-hero {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: calc((100svh - var(--jx-top)) * .72);
+  pointer-events: none;
+  text-align: center;
+}
+
+.jx-title {
+  position: relative;
+  margin: 0;
+  font-size: var(--hfs, 96px);
+  font-weight: 650;
+  letter-spacing: -.025em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.jx-word {
+  display: inline-block;
+}
+
+.jx-ch {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(.24em) scale(.7);
+  transition: opacity .28s ease, transform .42s cubic-bezier(.2, 1.4, .4, 1);
+}
+
+.jx-ch.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.jx-ic {
+  position: absolute;
+  width: var(--ic, 70px);
+  height: var(--ic, 70px);
+  margin: calc(var(--ic, 70px) / -2) 0 0 calc(var(--ic, 70px) / -2);
+  opacity: 0;
+  scale: .4;
+  transition: opacity .2s ease, scale .3s cubic-bezier(.2, 1.5, .4, 1);
+}
+
+.jx-ic.is-on {
+  opacity: 1;
+  scale: 1;
+}
+
+.jx-ic svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.jx-story.is-settled .jx-ic {
+  visibility: hidden;
+}
+
+.jx-meta {
+  margin: 14px 16px 0;
+  color: var(--jx-sub);
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.jx-meta b {
+  color: var(--jx-ink);
+  font-weight: 500;
+}
+
+.jx-manage {
+  margin-top: 14px;
+  padding: 8px 16px;
+  border: 1px solid rgba(11, 42, 91, .3);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--jx-ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.jx-manage:hover {
+  border-color: var(--jx-ink);
+}
+
+/* Process copy ----------------------------------------------------------- */
+.jx-process {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 30;
+  padding: 0 16px;
+  pointer-events: none;
+  text-align: center;
+  visibility: hidden;
+}
+
+.jx-line {
+  margin: 0;
+  font-size: var(--pfs, 52px);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.jx-line b {
+  color: var(--jx-muted);
+  font-weight: 600;
+}
+
+.jx-chip {
+  display: inline-block;
+  width: 1.5em;
+  height: .9em;
+  margin: 0 .08em;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--accent, var(--jx-ink));
+  vertical-align: -.1em;
+}
+
+.jx-chip img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+
+.jx-sub {
+  margin: 14px 0 0;
+  color: var(--jx-sub);
+  font-size: 14px;
+}
+
+.jx-cta {
+  margin-top: 16px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--jx-ink);
+  color: #fff;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* Division cards --------------------------------------------------------- */
+.jx-cards {
+  position: absolute;
+  inset: 0;
+}
+
+.jx-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--cw, 200px);
+  height: calc(var(--cw, 200px) * 1.32);
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--cw, 200px) * .075);
+  background: none;
+  cursor: pointer;
+  visibility: hidden;
+  will-change: transform;
+}
+
+.jx-face {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #FFF9EF;
+  box-shadow: 0 0 0 1px rgba(11, 42, 91, .12), 0 14px 26px -18px rgba(11, 42, 91, .55);
+  transition: translate .3s cubic-bezier(.2, .7, .2, 1);
+}
+
+.jx-card:hover .jx-face {
+  translate: 0 -8px;
+}
+
+.jx-card:focus-visible {
+  outline: 3px solid #F5C400;
+  outline-offset: 3px;
+}
+
+.jx-photo {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: linear-gradient(155deg, var(--accent), #0B2A5B);
+}
+
+.jx-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.jx-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-family: "Oswald", sans-serif;
+  font-size: calc(var(--cw, 200px) * .26);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.jx-strip {
+  display: block;
+  padding: calc(var(--cw, 200px) * .045) calc(var(--cw, 200px) * .065) calc(var(--cw, 200px) * .055);
+  border-top: 3px solid var(--accent);
+  text-align: left;
+}
+
+.jx-strip b {
+  display: block;
+  overflow: hidden;
+  color: var(--jx-ink);
+  font-family: "Oswald", sans-serif;
+  font-size: calc(var(--cw, 200px) * .085);
+  font-weight: 600;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.jx-strip small {
+  display: block;
+  color: var(--jx-sub);
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: calc(var(--cw, 200px) * .055);
+}
+
+@media (max-height: 520px) {
+  .jx-meta,
+  .jx-manage {
+    margin-top: 8px;
+  }
+
+  .jx-sub {
+    margin-top: 4px;
+    font-size: 12px;
+  }
+
+  .jx-cta {
+    margin-top: 6px;
+    padding: 8px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jx-story,
+  .jx-story.is-mobile {
+    height: auto;
+  }
+
+  .jx-stage {
+    position: relative;
+    top: 0;
+  }
+
+  .jx-process {
+    display: none;
+  }
+
+  .jx-ch,
+  .jx-ic,
+  .jx-face {
+    transition: none;
+  }
+
+  .jx-card:hover .jx-face {
+    translate: none;
+  }
+}
