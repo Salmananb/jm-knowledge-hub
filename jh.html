@@ -479,7 +479,7 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
           <div class="division-tools">
             <div class="division-summary-copy">
               <span class="small" id="divisionSummary">9 divisi · 87 anggota</span>
-              <span class="rail-hint">Klik kartu untuk melihat anggota</span>
+              <span class="rail-hint">Klik divisi untuk membuka anggotanya</span>
             </div>
             <div class="rail-controls" role="group" aria-label="Navigasi kartu divisi">
               <button type="button" id="divisionPrev" class="rail-arrow" aria-label="Divisi sebelumnya" title="Divisi sebelumnya">←</button>
@@ -487,9 +487,34 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
             </div>
           </div>
         </div>
-        <div class="division-rail">
+        <div class="division-gallery" id="divisionGallery">
           <div class="division-fan" id="divisionGrid" role="region" aria-label="Daftar divisi Angkatan 2026 Batch 2" tabindex="0"></div>
-          <div class="division-progress" aria-hidden="true"><i id="divisionProgress"></i></div>
+          <div class="gallery-stage">
+            <canvas id="divisionGalleryCanvas" tabindex="0" role="application" aria-label="Galeri 3D divisi. Gunakan panah kiri dan kanan untuk berjalan, Enter untuk membuka divisi."></canvas>
+          </div>
+          <div class="gallery-ui" id="galleryUI">
+            <div class="gallery-topbar">
+              <span class="gallery-kicker">JETRO · Galeri Divisi</span>
+              <span class="gallery-hint">Scroll atau geser · Klik lukisan untuk membuka</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="gallery-count" id="galleryIndex">01 / 09</span>
+              <h3 id="galleryTitle">Bisnis</h3>
+              <p id="galleryMeta">10 anggota · Angkatan 2026</p>
+              <div class="gallery-dots" id="galleryDots" aria-hidden="true"></div>
+              <div class="gallery-actions">
+                <button type="button" class="gallery-open" id="galleryOpen">Buka divisi <span aria-hidden="true">→</span></button>
+                <button type="button" class="gallery-skip" id="gallerySkip">Lewati galeri ↓</button>
+              </div>
+            </div>
+            <div class="gallery-controls">
+              <button type="button" class="gallery-arrow" id="galleryPrev" aria-label="Divisi sebelumnya">←</button>
+              <button type="button" class="gallery-arrow" id="galleryNext" aria-label="Divisi berikutnya">→</button>
+            </div>
+            <div class="gallery-tip" id="galleryTip" hidden></div>
+            <p class="sr-only" id="galleryStatus" aria-live="polite"></p>
+          </div>
+          <div class="gallery-loader" id="galleryLoader"><i aria-hidden="true"></i><span>Menyiapkan galeri 3D</span></div>
         </div>
       </section>
 
@@ -1032,6 +1057,17 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
 
   bootAuth();
 })();
+</script>
+<script type="module" src="assets/division-gallery.js"></script>
+<script>
+  // If WebGL or the gallery module never arrives, keep the accessible card rail.
+  window.setTimeout(() => {
+    const gallery = document.getElementById("divisionGallery");
+    if (!gallery || gallery.classList.contains("is-3d")) return;
+    gallery.classList.add("is-fallback");
+    const loader = document.getElementById("galleryLoader");
+    if (loader) loader.hidden = true;
+  }, 7000);
 </script>
 </body>
 </html>

@@ -1446,6 +1446,7 @@
   }
 
   function layoutDivisionFan() {
+    if (window.JetroDivisionGallery?.isActive?.()) return;
     const fan = dom.divisionGrid;
     if (!fan) return;
     const cards = $$(".division-card", fan);
@@ -1548,6 +1549,7 @@
   }
 
   function updateRailControls() {
+    if (window.JetroDivisionGallery?.isActive?.()) return;
     const track = dom.divisionGrid;
     if (!track) return;
     const desktop = window.matchMedia("(min-width: 901px)").matches;
@@ -1574,6 +1576,10 @@
   }
 
   function scrollDivisionRail(direction) {
+    if (window.JetroDivisionGallery?.isActive?.()) {
+      window.JetroDivisionGallery.step(direction);
+      return;
+    }
     if (window.matchMedia("(min-width: 901px)").matches) {
       const track = dom.divisionGrid;
       if (!track) return;
