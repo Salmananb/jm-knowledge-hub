@@ -408,7 +408,7 @@
     const member = findMemberByRoadster(cohort, normalized);
     if (!member) {
       if (status) {
-        status.textContent = `Nomor ${normalized} tidak ditemukan di Angkatan 2026 — Batch 2.`;
+        status.textContent = `Nomor ${normalized} tidak ditemukan di Angkatan ${cohort.year} — ${cohort.name}.`;
         status.className = "roadster-status is-error";
       }
       return null;
@@ -941,6 +941,26 @@
       .join("");
   }
 
+  function renderCohortPicker() {
+    const select = dom.cohortSelect;
+    if (!select) return;
+    const cohorts = DATA.cohorts
+      .slice()
+      .sort((a, b) => (a.year || 0) - (b.year || 0) || (a.batch || 0) - (b.batch || 0));
+    select.innerHTML =
+      cohorts
+        .map(
+          (cohort) =>
+            `<option value="${esc(cohort.id)}">${esc(cohort.year)} · ${esc(cohort.name)}${
+              cohort.available ? "" : " · data menyusul"
+            }</option>`
+        )
+        .join("") + (canEdit() ? '<option value="__new">+ Angkatan baru</option>' : "");
+    const current = cohorts.find((cohort) => cohort.id === state.cohortId) || cohorts[0];
+    select.value = current ? current.id : "";
+    if (dom.cohortAddBtn) dom.cohortAddBtn.hidden = !canEdit();
+  }
+
   function renderHero() {
     const cohort = getCohort();
     if (!cohort) return;
@@ -949,12 +969,23 @@
       const element = $(selector);
       if (element) element.textContent = value;
     };
+    renderCohortPicker();
     set("#heroBatchLabel", `${cohort.year} — ${cohort.name}`);
     set(
       "#heroBatchStatus",
       cohort.available ? `· ${stats.members} anggota · ${stats.divisions} divisi` : "· data belum tersedia"
     );
-    set("#envBatch", `${cohort.year} · ${cohort.name}`);
+    set("#cohortTitle", `Angkatan ${cohort.year} - ${cohort.name}`);
+    set("#sideCohortLabel", `Angkatan ${cohort.year}`);
+    set(
+      "#sideCohortCopy",
+      cohort.available
+        ? `${cohort.name} · ${cohort.period}. ${stats.members} profil anggota dalam ${stats.divisions} divisi.`
+        : `${cohort.name} · ${cohort.period}. Data angkatan belum tersedia.`
+    );
+    set("#gamesTitle", `Games Angkatan ${cohort.year} — ${cohort.name}`);
+    set("#directoryKicker", `${cohort.name} — All Members`);
+    set("#footerCohort", `Jetro Hub · Angkatan ${cohort.year} — ${cohort.name} · ${cohort.period}`);
     document.title = `Jetro Hub — Angkatan ${cohort.year} · ${cohort.name}`;
     document.body.dataset.angkatanId = cohort.id;
     const gamesSection = document.getElementById("gamesSection");
@@ -1006,9 +1037,12 @@
 
     if (dom.mapTitle) dom.mapTitle.textContent = available ? `Struktur ${cohort.name}` : `Struktur ${cohort.name}`;
     if (dom.mapSubtitle) {
+      const fallback = DATA.cohorts.find((item) => item.available && item.id !== cohort.id);
       dom.mapSubtitle.textContent = available
         ? `Ketua, wakil, dan ${stats.divisions} divisi dalam satu peta yang bisa dijelajahi.`
-        : "Struktur angkatan ini belum didigitalkan. Pilih Batch 2 · 2026 untuk melihat contoh lengkap.";
+        : fallback
+          ? `Struktur angkatan ini belum didigitalkan. Pilih ${fallback.name} · ${fallback.year} untuk melihat contoh lengkap.`
+          : "Struktur angkatan ini belum didigitalkan.";
     }
     if (dom.stageLabel) {
       dom.stageLabel.innerHTML = `<span class="live-dot"></span> ${
@@ -1032,6 +1066,7 @@
     }
 
     if (!available) {
+      const fallback = DATA.cohorts.find((item) => item.available);
       dom.view3d.hidden = true;
       dom.view2d.hidden = true;
       dom.stageEmpty.hidden = false;
@@ -1039,7 +1074,9 @@
         <div class="empty-kicker">${esc(cohort.statusLabel || "Data menyusul")}</div>
         <h3>${esc(cohort.name)} belum punya peta</h3>
         <p>${esc(cohort.description || "Struktur organisasi angkatan ini belum diisi.")}</p>
-        <button type="button" data-cohort-jump="${esc(DATA.cohorts.find((item) => item.available)?.id || "")}">Buka Batch 2 · 2026 →</button>
+        <button type="button" data-cohort-jump="${esc(fallback?.id || "")}">Buka ${esc(
+          fallback ? `${fallback.name} · ${fallback.year}` : "arsip"
+        )} →</button>
       </div>`;
       if (renderer) renderer.deactivate();
       renderPanel();
@@ -1652,7 +1689,9 @@
     set("#modalName", member.name);
     set("#modalRole", position);
     set("#modalDivision", division ? division.name : "Belum tercatat");
-    set("#modalAngkatan", `Angkatan ${cohort.year} — ${cohort.name}`);
+    set("#modalAngkatan", `Angkatan ${cohort.year} - ${cohort.name}`);
+    set("#modalArtBatch", `${cohort.year} · ${cohort.name}`);
+    set("#modalPortraitBatch", `${cohort.year} · ${cohort.name}`);
     set("#modalHobby", member.hobby || "Belum diisi di Buku Angkatan.");
     set("#modalFun", member.funFact || "Belum diisi di Buku Angkatan.");
     set("#modalInstagram", handle ? `@${handle}` : "Tidak dicantumkan.");
@@ -1861,6 +1900,8 @@
   function cacheDom() {
     const ids = [
       "cohortGrid",
+      "cohortSelect",
+      "cohortAddBtn",
       "mapSection",
       "mapTitle",
       "mapSubtitle",
@@ -1931,6 +1972,21 @@
       const button = event.target.closest("[data-cohort]");
       if (!button) return;
       setCohort(button.dataset.cohort);
+    });
+
+    dom.cohortSelect?.addEventListener("change", () => {
+      const value = dom.cohortSelect.value;
+      if (value === "__new") {
+        renderCohortPicker();
+        if (canEdit()) window.JetroAngkatanEditor?.open?.({ tab: "cohort", newCohort: true });
+        return;
+      }
+      if (value) setCohort(value);
+    });
+
+    dom.cohortAddBtn?.addEventListener("click", () => {
+      if (!canEdit()) return;
+      window.JetroAngkatanEditor?.open?.({ tab: "cohort", newCohort: true });
     });
 
     dom.viewSwitch?.addEventListener("click", (event) => {

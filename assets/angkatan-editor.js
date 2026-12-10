@@ -625,7 +625,7 @@
     state.bulk = [];
   }
 
-  function open() {
+  function open(options = {}) {
     if (!API.canEdit()) {
       API.toast("Mode kelola hanya untuk owner, admin, atau maintainer.");
       return;
@@ -633,6 +633,11 @@
     ensureDialog();
     syncButton();
     state.open = true;
+    if (options && options.tab) state.tab = options.tab;
+    if (options && options.newCohort) {
+      state.tab = "cohort";
+      state.newCohort = true;
+    }
     if (typeof dialog.showModal === "function" && !dialog.open) dialog.showModal();
     else if (!dialog.open) dialog.setAttribute("open", "");
     setStatus("Memuat data angkatan…", "busy");

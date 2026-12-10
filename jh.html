@@ -67,6 +67,13 @@ button{font-family:inherit}
 .crumb b{color:var(--text)}
 .top-actions{margin-left:auto;display:flex;align-items:center;gap:9px}
 .env{font-size:10.5px;font-weight:700;letter-spacing:.35px;color:var(--warn);background:var(--warn-soft);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.cohort-picker{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:1px solid #ead9a3;border-radius:999px;background:var(--warn-soft);color:#7a5a00;font-size:10.5px;font-weight:700;letter-spacing:.35px;white-space:nowrap}
+.cohort-picker-label{font-size:8.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;opacity:.62}
+.cohort-picker select{appearance:none;max-width:148px;padding:0 13px 0 0;border:0;background:transparent;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 7px) 54%,calc(100% - 3px) 54%;background-size:4px 4px;background-repeat:no-repeat}
+.cohort-picker select:focus-visible{outline:2px solid var(--navy);outline-offset:3px;border-radius:4px}
+.cohort-add{display:grid;place-items:center;width:28px;height:28px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--panel);color:var(--navy);font-size:18px;line-height:1;cursor:pointer}
+.cohort-add:hover{border-color:var(--line-2);background:var(--panel-2)}
+.cohort-add[hidden]{display:none}
 .icon-btn{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);cursor:pointer;font-size:15px;display:grid;place-items:center}
 .icon-btn:hover{border-color:var(--line-2);background:var(--panel-2)}
 .user{display:flex;align-items:center;gap:9px;padding-left:10px;border-left:1px solid var(--line)}
@@ -259,6 +266,10 @@ button{font-family:inherit}
   .topbar{padding:10px 16px}
   .user-copy{display:none}
   .env{display:none}
+  .cohort-picker{padding:4px 7px}
+  .cohort-picker-label{display:none}
+  .cohort-picker select{max-width:104px}
+  .cohort-add{display:none}
   .crumb span{display:none}
   .crumb i{display:none}
   .batch-grid{grid-template-columns:1fr}
@@ -344,10 +355,10 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
       <button class="nav-item" type="button" data-soon="Pengaturan"><span class="ico">⚙</span><span>Pengaturan</span><span class="soon">Soon</span></button>
     </nav>
     <div class="side-card">
-      <div class="side-card-title">Angkatan 2026</div>
-      <p>Batch 2 · 2026–2027. Peta organisasi, sembilan divisi, dan 87 profil anggota. Hanya angkatan terverifikasi yang ditampilkan.</p>
+      <div class="side-card-title" id="sideCohortLabel">Angkatan 2026</div>
+      <p id="sideCohortCopy">Batch 2 · 2026–2027. Peta organisasi, sembilan divisi, dan 87 profil anggota. Hanya angkatan terverifikasi yang ditampilkan.</p>
       <div class="phase"><span class="dot done"></span> Foundation</div>
-      <div class="phase"><span class="dot done"></span> Data Batch 2</div>
+      <div class="phase"><span class="dot done"></span> Data angkatan</div>
       <div class="phase"><span class="dot done"></span> Peta 3D &amp; 2D</div>
       <div class="phase"><span class="dot done"></span> Profil anggota</div>
       <div class="phase"><span class="dot current"></span> Kelola angkatan</div>
@@ -365,7 +376,13 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
       <div class="crumb"><span>Jetro Hub</span><i>/</i><b>Angkatan</b></div>
       <div class="top-actions">
         <a class="icon-btn" href="index.html?apps=1" title="Pilih aplikasi" aria-label="Pilih aplikasi">▦</a>
-        <span class="env" id="envBatch">Batch 2 · 2026</span>
+        <label class="cohort-picker">
+          <span class="cohort-picker-label">Angkatan</span>
+          <select id="cohortSelect" aria-label="Pilih angkatan">
+            <option value="2026-b2">2026 · Batch 2</option>
+          </select>
+        </label>
+        <button class="cohort-add" type="button" id="cohortAddBtn" title="Tambah angkatan" aria-label="Tambah angkatan" hidden>+</button>
         <button class="icon-btn" type="button" data-soon="Notifikasi" aria-label="Notifikasi">🔔</button>
         <button class="icon-btn" type="button" id="jhLogoutTop" title="Keluar" aria-label="Keluar">⎋</button>
         <div class="user">
@@ -387,6 +404,15 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
           <p class="jx-line">dikenal <b>lewat</b> wajahnya</p>
           <p class="jx-sub" id="jxSub">Batch 2 · 2026–2027 · 87 anggota</p>
           <button class="jx-cta" type="button" data-goto="membersSection">Lihat semua anggota <span aria-hidden="true">→</span></button>
+          <div class="jx-wheel-nav" id="jxWheelNav" role="group" aria-label="Navigasi kartu divisi">
+            <button type="button" class="jx-wheel-arrow" id="jxWheelPrev" aria-label="Divisi sebelumnya">←</button>
+            <span class="jx-wheel-copy" aria-live="polite">
+              <b id="jxWheelLabel">Divisi</b>
+              <small id="jxWheelCount">05 / 09</small>
+            </span>
+            <button type="button" class="jx-wheel-arrow" id="jxWheelNext" aria-label="Divisi berikutnya">→</button>
+          </div>
+          <p class="jx-wheel-hint" id="jxWheelHint">Geser kartu ke kiri atau kanan · Klik untuk membuka</p>
         </div>
         <div class="jx-cards" id="jxCards" role="group" aria-label="Kartu divisi"></div>
       </div>
@@ -470,7 +496,7 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
       <section class="directory" id="membersSection" aria-labelledby="membersTitle">
         <div class="section-head directory-head">
           <div>
-            <div class="eyebrow">Batch 2 — All Members</div>
+            <div class="eyebrow" id="directoryKicker">Batch 2 — All Members</div>
             <h2 id="membersTitle">Semua Anggota</h2>
             <p>87 profil, satu koleksi. Klik kartu untuk membuka profil lengkap, hobi, fun fact, dan sumber data.</p>
           </div>
@@ -496,20 +522,20 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
       <section class="grid-2 games-anchor" id="gamesSection">
         <article class="card">
           <div class="card-head">
-            <div><div class="eyebrow">Games</div><h2>Games Angkatan 2026 — Batch 2</h2></div>
+            <div><div class="eyebrow">Games</div><h2 id="gamesTitle">Games Angkatan 2026 — Batch 2</h2></div>
             <span class="pill" id="gamesScope">Scope: 2026-b2</span>
           </div>
-          <p class="card-note">Tebak nama peserta dari fotonya. Bingo hanya memakai anggota dan foto Angkatan 2026 — Batch 2.</p>
+          <p class="card-note">Tebak nama peserta dari fotonya. Bingo hanya memakai anggota dan foto angkatan yang sedang aktif.</p>
           <div class="game-grid">
-            <div class="game-card"><span class="game-icon">▦</span><b>Bingo Perkenalan</b><small>Kenali peserta Batch 2 dari foto dan pilihan nama.</small><button class="ice-btn bingo-start" type="button" id="bingoStart">Mulai Bingo</button><small id="bingoStatus" role="status">Data foto memakai Angkatan 2026 — Batch 2.</small></div>
-            <div class="game-card"><span class="game-icon">◈</span><b>Roadster Hunt</b><small>Temukan anggota Batch 2 dari nomor Roadster yang diberikan.</small><em>Batch 2</em></div>
-            <div class="game-card"><span class="game-icon">⌘</span><b>Siapa Pengurusnya?</b><small>Cocokkan pengurus Batch 2 dengan divisinya.</small><em>Batch 2</em></div>
-            <div class="game-card"><span class="game-icon">↗</span><b>Jejak Divisi</b><small>Tebak divisi seorang anggota dari petunjuk singkat.</small><em>Batch 2</em></div>
+            <div class="game-card"><span class="game-icon">▦</span><b>Bingo Perkenalan</b><small>Kenali peserta angkatan ini dari foto dan pilihan nama.</small><button class="ice-btn bingo-start" type="button" id="bingoStart">Mulai Bingo</button><small id="bingoStatus" role="status">Data foto mengikuti angkatan aktif.</small></div>
+            <div class="game-card"><span class="game-icon">◈</span><b>Roadster Hunt</b><small>Temukan anggota angkatan ini dari nomor Roadster yang diberikan.</small><em>Angkatan</em></div>
+            <div class="game-card"><span class="game-icon">⌘</span><b>Siapa Pengurusnya?</b><small>Cocokkan pengurus angkatan ini dengan divisinya.</small><em>Angkatan</em></div>
+            <div class="game-card"><span class="game-icon">↗</span><b>Jejak Divisi</b><small>Tebak divisi seorang anggota dari petunjuk singkat.</small><em>Angkatan</em></div>
           </div>
           <div class="bingo-panel" id="bingoPanel" hidden>
             <div class="bingo-top"><b>Papan Bingo · 5 × 5</b><small id="bingoScore">0 kotak benar</small></div>
             <div class="bingo-content">
-              <div class="bingo-board" id="bingoBoard" aria-label="Papan Bingo Perkenalan Batch 2"></div>
+              <div class="bingo-board" id="bingoBoard" aria-label="Papan Bingo Perkenalan angkatan aktif"></div>
               <section class="bingo-question" id="bingoQuestion" aria-live="polite">
                 <p>Pilih foto pada papan untuk mulai menebak namanya.</p>
               </section>
@@ -518,18 +544,18 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
         </article>
         <article class="card">
           <div class="card-head">
-            <div><div class="eyebrow">Preview</div><h2>Ice-breaker Batch 2</h2></div>
+            <div><div class="eyebrow">Preview</div><h2>Ice-breaker Angkatan</h2></div>
             <span class="pill">Belum bisa dimainkan</span>
           </div>
           <div class="ice-prompt">
             <span class="ice-cat">Satu angkatan</span>
-            <p>Cari satu orang dari Batch 2 yang belum kamu kenal dan tanyakan hal yang paling dia banggakan dari divisinya.</p>
+            <p>Cari satu orang dari angkatan ini yang belum kamu kenal dan tanyakan hal yang paling dia banggakan dari divisinya.</p>
           </div>
           <div class="ice-actions">
             <button class="ice-btn" type="button" disabled style="opacity:.55;cursor:not-allowed">Putar pertanyaan</button>
             <span class="ice-count">Preview · scaffold UI</span>
           </div>
-          <p class="card-note" style="margin:10px 0 0">Gameplay, quiz, dan leaderboard akan memakai `angkatanId` yang sama dengan arsip ini. Tidak ada cross-batch data di UI Batch 2.</p>
+          <p class="card-note" style="margin:10px 0 0">Gameplay, quiz, dan leaderboard akan memakai `angkatanId` yang sama dengan arsip ini. Tidak ada data lintas angkatan di UI angkatan aktif.</p>
         </article>
       </section>
 
@@ -563,7 +589,7 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
       </section>
 
       <footer class="page-foot">
-        <span>Jetro Hub · Angkatan 2026 — Batch 2 · 2026/2027</span>
+        <span id="footerCohort">Jetro Hub · Angkatan 2026 — Batch 2 · 2026/2027</span>
         <a href="index.html?apps=1">Kembali ke pemilih aplikasi</a>
       </footer>
     </main>
@@ -627,7 +653,7 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
       </div>
       <div class="portrait-overlay">
         <span class="portrait-caption" id="modalPortraitCaption"></span>
-        <span class="portrait-batch">2026 · Batch 2</span>
+        <span class="portrait-batch" id="modalPortraitBatch">2026 · Batch 2</span>
       </div>
     </div>
     <div class="member-detail">
@@ -954,7 +980,7 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
   $("#bingoStart")?.addEventListener("click",async()=>{
     const button=$("#bingoStart"),status=$("#bingoStatus");
     button.disabled=true;
-    status.textContent="Memuat foto peserta Angkatan 2026 — Batch 2…";
+    status.textContent="Memuat foto peserta angkatan aktif…";
     try{
       bingo.participants=await loadBingoParticipants();
       bingo.board=shuffle(bingo.participants).slice(0,25);
@@ -968,7 +994,9 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
       prompt.textContent="Pilih foto pada papan untuk mulai menebak namanya.";
       bingoQuestion.append(prompt);
       updateBingoScore();
-      status.textContent=`Papan siap · ${bingo.participants.length} foto dari Angkatan 2026 — Batch 2.`;
+      const activeCohort=window.JetroAngkatan?.cohort;
+      const scopeLabel=activeCohort?`Angkatan ${activeCohort.year} — ${activeCohort.name}`:"angkatan aktif";
+      status.textContent=`Papan siap · ${bingo.participants.length} foto dari ${scopeLabel}.`;
     }catch(error){
       console.error("Bingo Perkenalan gagal dimulai:",error);
       status.textContent=error.message||"Foto gagal dimuat dari Supabase. Coba lagi.";

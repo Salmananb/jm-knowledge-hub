@@ -14,10 +14,16 @@
   const cardLayer = story.querySelector(".jx-cards");
   const chip = story.querySelector("#jxChip");
   const sub = story.querySelector("#jxSub");
+  const wheelNav = story.querySelector("#jxWheelNav");
+  const wheelLabel = story.querySelector("#jxWheelLabel");
+  const wheelCount = story.querySelector("#jxWheelCount");
+  const wheelPrev = story.querySelector("#jxWheelPrev");
+  const wheelNext = story.querySelector("#jxWheelNext");
   const topbar = document.querySelector(".topbar");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const TITLE = "Jetro in Motion";
+  const NUM_WORDS = ["Nol", "Satu", "Dua", "Tiga", "Empat", "Lima", "Enam", "Tujuh", "Delapan", "Sembilan", "Sepuluh", "Sebelas", "Dua belas"];
   const MORPH_AT = 1.9;
   const MORPH_STEP = 0.22;
   const INTRO_END = MORPH_AT + MORPH_STEP * TITLE.length;
@@ -43,6 +49,7 @@
   const seg = (v, from, to) => clamp((v - from) / (to - from));
   const lerp = (a, b, t) => a + (b - a) * t;
   const mod = (v, n) => ((v % n) + n) % n;
+  const pad = (v) => String(v).padStart(2, "0");
   const eInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const eGlide = (t) => (t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2);
   const eOut = (t) => 1 - Math.pow(1 - t, 3);
@@ -57,6 +64,11 @@
   let visible = true;
   let frame = 0;
   let lastTime = 0;
+  let manualRot = 0;
+  let wheelActive = false;
+  let activeIndex = -1;
+  let wheelItems = [];
+  let wheelDrag = null;
 
   /* ---------------------------------------------------------------- markup */
 
@@ -150,6 +162,14 @@
       })
       .join("");
     cards = [...cardLayer.children].map((el) => ({ el, now: null }));
+    wheelItems = items;
+    manualRot = 0;
+    activeIndex = -1;
+    wheelActive = false;
+    story.classList.remove("is-wheel");
+    cards.forEach((card) => card.el.classList.remove("is-active"));
+    const countLead = processBlock.querySelector(".jx-line b");
+    if (countLead) countLead.textContent = items.length ? NUM_WORDS[items.length] || String(items.length) : "Nol";
     chip.innerHTML = items[0]?.photo ? `<img src="${esc(items[0].photo)}" alt="">` : "";
     chip.style.setProperty("--accent", items[0]?.color || "#0B2A5B");
     if (sub) {
@@ -160,6 +180,16 @@
     schedule();
   }
 
+  function updateWheelNav(index) {
+    const item = wheelItems[index];
+    if (wheelLabel) wheelLabel.textContent = item?.name || "Divisi";
+    if (wheelCount) {
+      wheelCount.textContent = wheelItems.length
+        ? `${pad(index + 1)} / ${pad(wheelItems.length)}`
+        : "00 / 00";
+    }
+  }
+
   /* -------------------------------------------------------------- geometry */
 
   function measure() {
@@ -167,12 +197,12 @@
     const W = stage.clientWidth;
     const H = stage.clientHeight;
     if (!W || !H) return;
-    const mobile = W < 820 && W < H * 1.1;
+    const mobile = (W < 820 && W < H * 1.1) || (H < 500 && W < 1100);
     story.classList.toggle("is-mobile", mobile);
 
     let hfs = mobile ? Math.min(W * 0.12, H * 0.09) : Math.min(W * 0.074, H * 0.135);
     const pfs = mobile ? Math.min(W * 0.085, 40) : Math.min(W * 0.0335, H * 0.062);
-    const cw = mobile ? Math.min(W * 0.3, H * 0.2) : Math.min(W / 1440, H / 780) * 218;
+    const cw = mobile ? Math.min(W * 0.56, H * 0.46, 260) : Math.min(W / 1440, H / 780) * 218;
     const set = (name, value) => story.style.setProperty(name, `${value}px`);
     set("--sh", H);
     set("--hfs", hfs);
@@ -424,6 +454,27 @@
     const p = progress();
     const n = cards.length;
 
+    const wheelNow = p >= 0.55 && wheelItems.length > 0;
+    if (wheelNow !== wheelActive) {
+      wheelActive = wheelNow;
+      story.classList.toggle("is-wheel", wheelNow);
+    }
+
+    const scrollRot = n ? -n * eInOut(seg(p, 0.62, 0.92)) : 0;
+    const rot = scrollRot + manualRot;
+
+    if (wheelNow && n) {
+      const nextActive = mod(Math.round(n / 2 - 0.5 - rot), n);
+      if (nextActive !== activeIndex) {
+        activeIndex = nextActive;
+        updateWheelNav(nextActive);
+        cards.forEach((card, index) => card.el.classList.toggle("is-active", index === nextActive));
+      }
+    } else if (activeIndex !== -1) {
+      activeIndex = -1;
+      cards.forEach((card) => card.el.classList.remove("is-active"));
+    }
+
     hero.style.opacity = String(1 - seg(p, 0, 0.08));
     hero.style.visibility = p >= 0.08 ? "hidden" : "";
     // The headline is gone before it reaches the top bar.
@@ -438,7 +489,6 @@
     const toScatter = eInOut(seg(p, 0.01, 0.16));
     const toPile = eInOut(seg(p, 0.3, 0.45));
     const toWheel = eGlide(seg(p, 0.45, 0.62));
-    const rot = -3 * eInOut(seg(p, 0.62, 0.92));
     let moving = false;
 
     cards.forEach((card, i) => {
@@ -524,6 +574,62 @@
   let pressed = null;
   cardLayer.addEventListener("pointerdown", (event) => {
     pressed = { x: event.clientX, y: event.clientY };
+    wheelDrag = wheelActive
+      ? { id: event.pointerId, x: event.clientX, y: event.clientY, base: manualRot, moved: false }
+      : null;
+  });
+  cardLayer.addEventListener("pointermove", (event) => {
+    if (!wheelDrag || wheelDrag.id !== event.pointerId || !wheelActive) return;
+    const dx = event.clientX - wheelDrag.x;
+    const dy = event.clientY - wheelDrag.y;
+    if (!wheelDrag.moved && Math.abs(dx) < 6) return;
+    if (Math.abs(dx) <= Math.abs(dy)) return;
+    wheelDrag.moved = true;
+    try {
+      cardLayer.setPointerCapture?.(event.pointerId);
+    } catch (error) {
+      /* synthetic pointer */
+    }
+    manualRot = wheelDrag.base + dx * 0.005;
+    schedule();
+  });
+  const endWheelDrag = () => {
+    if (wheelDrag?.moved) {
+      manualRot = Math.round(manualRot);
+      schedule();
+    }
+    wheelDrag = null;
+  };
+  cardLayer.addEventListener("pointerup", endWheelDrag);
+  cardLayer.addEventListener("pointercancel", endWheelDrag);
+  cardLayer.addEventListener("wheel", (event) => {
+    if (!wheelActive) return;
+    if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+    event.preventDefault();
+    manualRot -= event.deltaX * 0.004;
+    schedule();
+  }, { passive: false });
+  cardLayer.addEventListener("keydown", (event) => {
+    if (!wheelActive) return;
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      manualRot -= 1;
+      schedule();
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      manualRot += 1;
+      schedule();
+    }
+  });
+  wheelPrev?.addEventListener("click", () => {
+    if (!wheelActive) return;
+    manualRot += 1;
+    schedule();
+  });
+  wheelNext?.addEventListener("click", () => {
+    if (!wheelActive) return;
+    manualRot -= 1;
+    schedule();
   });
   cardLayer.addEventListener("click", (event) => {
     const card = event.target.closest(".jx-card");

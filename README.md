@@ -20,14 +20,17 @@ in Supabase and is protected by Supabase Auth + Row Level Security (RLS).**
 
 ### Jetro Hub Angkatan
 
-`jh.html` is a data-driven archive. The only visible cohort is **Angkatan 2026 —
-Batch 2 (2026–2027)**; unsupported cohorts are not rendered.
+`jh.html` is a data-driven archive. The angkatan picker switches between
+cohorts present in `DATA.cohorts`; the bundled and verified cohort is
+**Angkatan 2026 — Batch 2 (2026–2027)**. Owners can add another angkatan from
+the picker or **Kelola angkatan**, then switch to it instantly.
 
 - `assets/angkatan-data.js` — seed/fallback data, one object per cohort.
 - `assets/angkatan.js` — 3D canvas map, 2D hierarchy, division inspector,
   directory, Roadster lookup, and profile modal.
-- `assets/jetro-hero.js` / `.css` — the "Jetro in Motion" hero; each card
-  opens one division.
+- `assets/jetro-hero.js` / `.css` — the "Jetro in Motion" hero; the nine
+  division cards form a wheel that can be dragged or stepped left/right, and
+  each card opens its division.
 - `assets/division-hall.js` / `.css` and `assets/three.module.min.js` — the
   per-division gallery overlay (`#divisi/<id>`): a curved WebGL corridor of
   member portraits with a list view fallback. Loaded on first open.
