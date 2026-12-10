@@ -1010,7 +1010,13 @@
     if (dom.cohortSearch) dom.cohortSearch.value = "";
     renderCohortOptions();
     positionCohortMenu();
-    window.requestAnimationFrame(() => dom.cohortSearch?.focus());
+    const focusSearch = () => {
+      if (!cohortMenuOpen) return;
+      dom.cohortSearch?.focus({ preventScroll: true });
+    };
+    focusSearch();
+    window.requestAnimationFrame(focusSearch);
+    window.setTimeout(focusSearch, 80);
   }
 
   function closeCohortMenu(returnFocus = true) {

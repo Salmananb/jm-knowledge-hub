@@ -293,7 +293,7 @@
     const degrees = angle / RAD;
     return {
       x: W * 0.5 + R * Math.sin(angle),
-      y: belowText(H * (mobile ? 0.76 : 0.82)) + R * (1 - Math.cos(angle)),
+      y: belowText(H * (mobile ? 0.64 : 0.66)) + R * (1 - Math.cos(angle)),
       r: degrees,
       s: 1,
       o: (1 - seg(Math.abs(degrees), 60, 62)) * (1 - seg(Math.abs(slot), n / 2 - 0.35, n / 2)),
