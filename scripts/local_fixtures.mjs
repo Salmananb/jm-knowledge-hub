@@ -525,6 +525,7 @@ export function createInitialDb() {
     devices: [],
     flags,
     agenda_events: [],
+    bingo_scores: {},
     quiz_questions: quizQuestions,
     quiz_attempts: [],
     quiz_certificates: quizCertificates,

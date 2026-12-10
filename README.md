@@ -35,11 +35,15 @@ the picker or **Kelola angkatan**, then switch to it instantly.
   per-division gallery overlay (`#divisi/<id>`): a curved WebGL corridor of
   member portraits with a list view fallback. Loaded on first open.
 - `assets/angkatan.css` / `assets/angkatan-editor.css` — presentation.
-- `assets/agenda-calendar.js` — Agenda & Kalender tab. Shared events live in
+- `assets/agenda-calendar.js` - Agenda & Kalender tab. Shared events live in
   `public.agenda_events` (migration 22), update live through Supabase Realtime,
   and fall back to polling when the socket is unavailable. National holidays
   and cuti bersama are fetched from the public `rust.am` JSON API instead of
   being hardcoded in the repository.
+- `assets/bingo.js` / `assets/bingo.css` - Bingo Perkenalan modal with 4x4 and
+  6x6 boards. Correct answers earn 10 base points plus up to 20 speed points;
+  a completed line adds 50. Points are stored per logged-in user in
+  `public.bingo_scores` (migration 24) and shown on the leaderboard.
 - `assets/angkatan-editor.js` — owner/admin/maintainer editor: add/edit cohort,
   divisions, members, leadership, positions, searchable selects, and photo
   upload (single or bulk by filename).
@@ -348,6 +352,8 @@ node scripts/local_server.mjs --reset
   ```powershell
   python tests/env-isolation-check.py
   node tests/local-server-check.mjs
+  node tests/agenda-calendar-check.mjs
+  node tests/bingo-check.mjs
   node tests/xss-check.js
   python tests/publish-materi-check.py
   ```
