@@ -564,6 +564,11 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
             <div class="eyebrow">Peta organisasi</div>
             <h2 id="mapTitle">Struktur Batch 2</h2>
             <p class="map-sub" id="mapSubtitle">Ketua, wakil, dan 9 divisi dalam satu peta yang bisa dijelajahi.</p>
+            <div class="map-meta" aria-live="polite">
+              <span><b id="mapDivisionCount">9</b><small>Divisi</small></span>
+              <span><b id="mapMemberCount">87</b><small>Anggota</small></span>
+              <span><b id="mapLeaderCount">3</b><small>Pimpinan</small></span>
+            </div>
           </div>
           <div class="view-switch" id="viewSwitch" role="group" aria-label="Mode tampilan peta">
             <button type="button" data-view="3d" aria-pressed="true"><span>3D</span> Eksplorasi</button>
@@ -578,7 +583,7 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
             </div>
             <div class="map-viewport" id="mapViewport">
               <div class="view-pane view-3d" id="view3d">
-                <canvas id="orgCanvas" tabindex="0" role="application" aria-label="Peta organisasi 3D. Seret untuk memutar, scroll untuk memperbesar, klik divisi atau anggota."></canvas>
+                <canvas id="orgCanvas" tabindex="0" role="application" aria-label="Peta organisasi 3D. Seret untuk memutar, scroll untuk memperbesar, klik divisi."></canvas>
                 <div class="stage-tools" id="stageTools" role="toolbar" aria-label="Kontrol peta 3D">
                   <button type="button" data-cam="in" title="Perbesar" aria-label="Perbesar">+</button>
                   <button type="button" data-cam="out" title="Perkecil" aria-label="Perkecil">−</button>
@@ -591,7 +596,6 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
                   <span><i style="--dot:#f5c400"></i>Ketua</span>
                   <span><i style="--dot:#6fe3b0"></i>Wakil</span>
                   <span><i style="--dot:#8fa9d6"></i>Divisi</span>
-                  <span><i style="--dot:#fff"></i>Anggota</span>
                 </div>
                 <div class="stage-tooltip" id="canvasTooltip" role="status"></div>
               </div>
@@ -600,6 +604,7 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
               </div>
               <div class="stage-empty" id="stageEmpty" hidden></div>
             </div>
+            <div class="map-rail" id="mapRail" aria-label="Navigasi divisi peta"></div>
           </div>
           <aside class="division-panel" id="divisionPanel" aria-label="Detail divisi" aria-live="polite"></aside>
         </div>

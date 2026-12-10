@@ -1106,6 +1106,38 @@
      Map shell
      ---------------------------------------------------------------------- */
 
+  function renderMapRail(cohort) {
+    if (!dom.mapRail) return;
+    if (!cohort || !cohort.available) {
+      dom.mapRail.hidden = true;
+      dom.mapRail.innerHTML = "";
+      return;
+    }
+    dom.mapRail.hidden = false;
+    dom.mapRail.innerHTML = `<button type="button" class="map-rail-item map-rail-all" data-rail-division="">
+        <span class="map-rail-name">Semua</span><span class="map-rail-count">${cohort.members.length}</span>
+      </button>` +
+      cohort.divisions.map((division, index) => `<button type="button" class="map-rail-item" data-rail-division="${esc(
+        division.id
+      )}" style="--accent:${safeColor(division.color)}" aria-pressed="false">
+        <span class="map-rail-index">${String(index + 1).padStart(2, "0")}</span>
+        <span class="map-rail-dot" aria-hidden="true"></span>
+        <span class="map-rail-name">${esc(division.name)}</span>
+        <span class="map-rail-count">${division.memberIds.length}</span>
+      </button>`).join("");
+    syncMapRail();
+  }
+
+  function syncMapRail() {
+    if (!dom.mapRail) return;
+    const active = state.selectedDivisionId || "";
+    $$("[data-rail-division]", dom.mapRail).forEach((button) => {
+      const isActive = (button.dataset.railDivision || "") === active;
+      button.classList.toggle("is-active", isActive);
+      button.setAttribute("aria-pressed", String(isActive));
+    });
+  }
+
   function renderMap() {
     const cohort = getCohort();
     if (!cohort) return;
@@ -1129,9 +1161,12 @@
     if (dom.stageHint) {
       dom.stageHint.textContent =
         state.view === "3d"
-          ? "Seret untuk memutar · scroll untuk zoom · klik node"
-          : "Bagan hierarki · klik divisi atau anggota";
+          ? "Seret untuk memutar · scroll untuk zoom · klik divisi"
+          : "Peta divisi · klik kartu untuk detail";
     }
+    if (dom.mapDivisionCount) dom.mapDivisionCount.textContent = String(stats.divisions);
+    if (dom.mapMemberCount) dom.mapMemberCount.textContent = String(stats.members);
+    if (dom.mapLeaderCount) dom.mapLeaderCount.textContent = String(stats.leaders);
 
     dom.mapStage?.classList.toggle("is-3d", state.view === "3d");
     dom.mapStage?.classList.toggle("is-2d", state.view === "2d");
@@ -1156,10 +1191,12 @@
         )} →</button>
       </div>`;
       if (renderer) renderer.deactivate();
+      renderMapRail(null);
       renderPanel();
       return;
     }
 
+    renderMapRail(cohort);
     dom.stageEmpty.hidden = true;
     dom.stageEmpty.innerHTML = "";
     const show3d = state.view === "3d";
@@ -1208,6 +1245,7 @@
     if (!division) return;
     state.selectedDivisionId = id;
     renderPanel();
+    syncMapRail();
     if (state.view === "3d" && renderer) renderer.setSelectedDivision(id);
     if (state.view === "2d") {
       $$("[data-division-card]", dom.org2d).forEach((card) => {
@@ -1229,6 +1267,7 @@
   function clearDivisionSelection() {
     state.selectedDivisionId = null;
     renderPanel();
+    syncMapRail();
     if (renderer) renderer.setSelectedDivision(null);
     $$("[data-division-card]", dom.org2d).forEach((card) => card.classList.remove("is-selected"));
   }
@@ -1297,57 +1336,81 @@
     </button>`;
   }
 
+  function o2cLeaderMarkup(member, role, roleClass) {
+    if (!member) return "";
+    const cohort = getCohort();
+    const division = divisionOf(cohort, member);
+    return `<button type="button" class="o2c-leader ${roleClass}" data-member="${esc(member.id)}" aria-label="Buka profil ${esc(
+      member.name
+    )}">
+      <span class="o2c-avatar is-large">${photoMarkup(member)}</span>
+      <span class="o2c-leader-copy">
+        <span class="o2c-role">${esc(role)}</span>
+        <span class="o2c-leader-name">${esc(member.name)}</span>
+        <span class="o2c-leader-org">${esc(division ? division.name : "Angkatan")} · ${esc(member.idJetro || "")}</span>
+      </span>
+      <span class="o2c-arrow" aria-hidden="true">↗</span>
+    </button>`;
+  }
+
+  function o2cDivisionMarkup(cohort, division, index) {
+    const members = membersOfDivision(cohort, division);
+    const lead = division.leadId ? getMember(cohort, division.leadId) : null;
+    const preview = members.slice(0, 5);
+    return `<article class="o2c-card${state.selectedDivisionId === division.id ? " is-selected" : ""}" data-division-card="${esc(
+      division.id
+    )}" style="--accent:${safeColor(division.color)};--i:${index}">
+      <button type="button" class="o2c-card-head" data-division="${esc(division.id)}" aria-label="Pilih divisi ${esc(
+      division.name
+    )}">
+        <span class="o2c-index">${String(index + 1).padStart(2, "0")}</span>
+        <span class="o2c-name">${esc(division.name)}</span>
+        <span class="o2c-count">${members.length}</span>
+      </button>
+      <div class="o2c-lead-row">
+        ${
+          lead
+            ? `<span class="o2c-avatar">${photoMarkup(lead)}</span><div><b>${esc(
+                lead.name
+              )}</b><small>${esc(division.leadTitle || "Koordinator")}</small></div>`
+            : '<span class="o2c-lead-empty">Koordinator belum tercatat</span>'
+        }
+      </div>
+      <div class="o2c-stack-row">
+        <div class="o2c-stack">${preview
+          .map((member) => `<span class="o2c-stack-avatar">${photoMarkup(member)}</span>`)
+          .join("")}${
+          members.length > 5 ? `<span class="o2c-stack-more">+${members.length - 5}</span>` : ""
+        }</div>
+        <span class="o2c-stack-label">${members.length} anggota</span>
+      </div>
+      <div class="o2c-card-foot">
+        <button type="button" class="o2c-open" data-division-open="${esc(division.id)}">Buka divisi <span aria-hidden="true">→</span></button>
+        <span class="o2c-accent-line" aria-hidden="true"></span>
+      </div>
+    </article>`;
+  }
+
   function render2D() {
     const cohort = getCohort();
     if (!cohort || !dom.org2d) return;
     const { ketua, wakil } = leadershipMembers(cohort);
     const divisions = cohort.divisions;
-    const divisionMarkup = divisions
-      .map((division, index) => {
-        const side = index % 2 === 0 ? "o2-side-left" : "o2-side-right";
-        const members = membersOfDivision(cohort, division);
-        const lead = division.leadId ? getMember(cohort, division.leadId) : null;
-        const memberButtons = members.length
-          ? members.map((member) => o2MemberMarkup(cohort, member, division)).join("")
-          : '<div class="o2-empty-members">Belum ada anggota di divisi ini.</div>';
-        return `<article class="o2-division ${side}${
-          state.selectedDivisionId === division.id ? " is-selected" : ""
-        }" data-division-card="${esc(division.id)}" style="--accent:${safeColor(division.color)}">
-          <button type="button" class="o2-division-head" data-division="${esc(division.id)}" aria-label="Buka detail divisi ${esc(
-          division.name
-        )}">
-            <span class="o2-div-color" aria-hidden="true"></span>
-            <span class="o2-div-copy"><span class="o2-div-name">${esc(division.name)}</span><small>${members.length} anggota${
-          lead ? ` · ${esc(lead.name)}` : ""
-        }</small></span>
-            <span class="o2-open">Lihat divisi →</span>
-          </button>
-          ${
-            lead
-              ? `<div class="o2-lead-note">${photoMarkup(lead)}<span><b>${esc(
-                  lead.name
-                )}</b> · ${esc(division.leadTitle || "Koordinator")}</span></div>`
-              : ""
-          }
-          <div class="o2-members">${memberButtons}</div>
-        </article>`;
-      })
-      .join("");
+    const leaderCount = (ketua ? 1 : 0) + wakil.length;
 
-    dom.org2d.innerHTML = `<div class="o2-board">
-      <div class="o2-leadership">
-        ${ketua ? leaderCardMarkup(ketua, "is-ketua", "Ketua Angkatan") : ""}
-        <div class="o2-stem" aria-hidden="true"></div>
-        <div class="o2-deputies">${wakil
-          .map((member) => leaderCardMarkup(member, "is-wakil", "Wakil Ketua"))
-          .join("")}</div>
-        <div class="o2-stem" aria-hidden="true"></div>
-        <div class="o2-hub">${divisions.length} Divisi</div>
+    dom.org2d.innerHTML = `<div class="o2c-board">
+      <div class="o2c-intro">
+        <div><div class="eyebrow">Leadership</div><h3>${leaderCount} pimpinan inti</h3></div>
+        <p>Ketua dan wakil membawahi ${divisions.length} divisi. Pilih kartu divisi untuk melihat anggotanya di panel.</p>
       </div>
-      <div class="o2-grid">
-        <div class="o2-spine" aria-hidden="true"></div>
-        ${divisionMarkup}
+      <div class="o2c-leaders">
+        ${ketua ? o2cLeaderMarkup(ketua, "Ketua Angkatan", "is-ketua") : ""}
+        ${wakil.map((member) => o2cLeaderMarkup(member, "Wakil Ketua", "is-wakil")).join("")}
       </div>
+      <div class="o2c-section-head"><div class="eyebrow">Divisi</div><span>${divisions.length} divisi · ${
+      cohort.members.length
+    } anggota</span></div>
+      <div class="o2c-grid">${divisions.map((division, index) => o2cDivisionMarkup(cohort, division, index)).join("")}</div>
     </div>`;
   }
 
@@ -1989,7 +2052,11 @@
       "mapSection",
       "mapTitle",
       "mapSubtitle",
+      "mapDivisionCount",
+      "mapMemberCount",
+      "mapLeaderCount",
       "mapStage",
+      "mapRail",
       "membersSection",
       "viewSwitch",
       "view3d",
@@ -2133,6 +2200,17 @@
       setView(button.dataset.view);
     });
 
+    dom.mapRail?.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-rail-division]");
+      if (!button) return;
+      const id = button.dataset.railDivision;
+      if (!id) {
+        clearDivisionSelection();
+        return;
+      }
+      selectDivision(id, { focusPanel: true });
+    });
+
     dom.stageTools?.addEventListener("click", (event) => {
       const button = event.target.closest("[data-cam]");
       if (!button || !renderer) return;
@@ -2215,6 +2293,11 @@
     });
 
     dom.org2d?.addEventListener("click", (event) => {
+      const openButton = event.target.closest("[data-division-open]");
+      if (openButton) {
+        openDivisionDialog(openButton.dataset.divisionOpen);
+        return;
+      }
       const memberButton = event.target.closest("[data-member]");
       if (memberButton) {
         const cohort = getCohort();
@@ -2554,28 +2637,22 @@
     }
 
     buildLayout(cohort) {
-      const index = indexCohort(cohort);
       const divisions = cohort.divisions.slice();
-      const memberNodes = [];
-      const divisionNodes = [];
       const count = divisions.length;
       const gridCols = count <= 4 ? 2 : count <= 9 ? 3 : 4;
       const gridRows = Math.max(1, Math.ceil(count / gridCols));
+      const cardH = 1.75;
 
       const metrics = divisions.map((division) => {
-        const members = division.memberIds.map((id) => index.members.get(id)).filter(Boolean);
-        const cols = Math.min(5, Math.max(3, Math.ceil(Math.sqrt(members.length * 1.6))));
-        const rows = Math.max(1, Math.ceil(members.length / cols));
-        const cardW = Math.max(4.7, cols * 1.02 - 0.2 + 1.0);
-        const cardH = 1.55;
-        const clusterH = cardH + 0.65 + rows * 1.0 + 0.4;
-        return { division, members, cols, rows, cardW, cardH, clusterH };
+        const nameLength = String(division.name || "").length;
+        const cardW = Math.max(5.4, Math.min(8.4, 4.7 + nameLength * 0.16));
+        return { division, cardW, cardH };
       });
 
-      const maxCardW = Math.max(4.7, ...metrics.map((item) => item.cardW));
-      const maxClusterH = Math.max(4.2, ...metrics.map((item) => item.clusterH));
-      const columnGap = maxCardW + 0.95;
-      const rowGap = maxClusterH + 0.9;
+      const maxCardW = Math.max(5.4, ...metrics.map((item) => item.cardW));
+      const columnGap = maxCardW + 1.15;
+      const rowGap = cardH + 1.55;
+      const divisionNodes = [];
 
       metrics.forEach((item, position) => {
         const row = Math.floor(position / gridCols);
@@ -2584,10 +2661,7 @@
         const x = (col - (countInRow - 1) / 2) * columnGap;
         const y = -row * rowGap;
         const z = (row - (gridRows - 1) / 2) * 1.15;
-        const plateTop = y + item.cardH / 2 + 0.25;
-        const plateBottom = y - item.cardH / 2 - 0.65 - (item.rows - 1) * 1.0 - 0.35;
-        const plateW = Math.max(item.cardW, item.cols * 1.02 - 0.2 + 0.8);
-        const divisionNode = {
+        divisionNodes.push({
           type: "division",
           data: item.division,
           x,
@@ -2595,36 +2669,16 @@
           z,
           w: item.cardW,
           h: item.cardH,
-          plate: { top: plateTop, bottom: plateBottom, w: plateW, h: plateTop - plateBottom },
           members: [],
-          cols: item.cols,
-          rows: item.rows,
-        };
-        divisionNodes.push(divisionNode);
-        item.members.forEach((member, memberIndex) => {
-          const memberRow = Math.floor(memberIndex / item.cols);
-          const memberCol = memberIndex % item.cols;
-          const inRow = Math.min(item.cols, item.members.length - memberRow * item.cols);
-          const memberNode = {
-            type: "member",
-            member,
-            divisionId: item.division.id,
-            x: x + (memberCol - (inRow - 1) / 2) * 1.02,
-            y: y - item.cardH / 2 - 0.65 - memberRow * 1.0,
-            z: z + 0.16 + memberRow * 0.05,
-            r: 0.41,
-          };
-          divisionNode.members.push(memberNode);
-          memberNodes.push(memberNode);
         });
       });
 
-      const ketua = index.members.get(cohort.leadership?.ketuaId) || null;
+      const ketua = indexCohort(cohort).members.get(cohort.leadership?.ketuaId) || null;
       const wakil = (cohort.leadership?.wakilIds || [])
-        .map((id) => index.members.get(id))
+        .map((id) => indexCohort(cohort).members.get(id))
         .filter(Boolean);
-      const ketuaY = 5.25;
-      const wakilY = 2.85;
+      const ketuaY = 5.35;
+      const wakilY = 2.95;
       const ketuaNode = ketua
         ? { type: "leader", role: "ketua", member: ketua, x: 0, y: ketuaY, z: 0, w: 7.4, h: 2.35 }
         : null;
@@ -2647,15 +2701,7 @@
         yValues.push(y - h / 2, y + h / 2);
         zValues.push(z - 0.6, z + 0.6);
       };
-      divisionNodes.forEach((division) => {
-        addBox(division.x, division.y, division.z, division.w, division.h);
-        addBox(division.x, division.plate.top - division.plate.h / 2, division.z, division.plate.w, division.plate.h);
-        division.members.forEach((member) => {
-          xValues.push(member.x - member.r, member.x + member.r);
-          yValues.push(member.y - member.r, member.y + member.r);
-          zValues.push(member.z - 0.2, member.z + 0.2);
-        });
-      });
+      divisionNodes.forEach((division) => addBox(division.x, division.y, division.z, division.w, division.h));
       [ketuaNode, ...wakilNodes].filter(Boolean).forEach((leader) => {
         addBox(leader.x, leader.y, leader.z, leader.w, leader.h);
       });
@@ -2678,12 +2724,12 @@
 
       return {
         divisions: divisionNodes,
-        memberNodes,
+        memberNodes: [],
         ketuaNode,
         wakilNodes,
         center,
         fitPoints,
-        busY: 1.42,
+        busY: 1.55,
         minDivisionX,
         maxDivisionX,
         ketuaY,
@@ -2898,13 +2944,33 @@
 
     drawBackground(ctx) {
       const gradient = ctx.createLinearGradient(0, 0, 0, this.viewH);
-      gradient.addColorStop(0, "#0a2247");
+      gradient.addColorStop(0, "#0b254b");
       gradient.addColorStop(0.55, "#071b39");
-      gradient.addColorStop(1, "#051226");
+      gradient.addColorStop(1, "#040f22");
       ctx.fillStyle = gradient;
       ctx.fillRect(0, 0, this.viewW, this.viewH);
 
-      ctx.fillStyle = "rgba(255,255,255,.026)";
+      const tealGlow = ctx.createRadialGradient(
+        this.viewW * 0.18, this.viewH * 0.08, 0,
+        this.viewW * 0.18, this.viewH * 0.08, Math.max(this.viewW, this.viewH) * 0.58
+      );
+      tealGlow.addColorStop(0, "rgba(15,118,110,.22)");
+      tealGlow.addColorStop(0.55, "rgba(15,118,110,.04)");
+      tealGlow.addColorStop(1, "rgba(15,118,110,0)");
+      ctx.fillStyle = tealGlow;
+      ctx.fillRect(0, 0, this.viewW, this.viewH);
+
+      const goldGlow = ctx.createRadialGradient(
+        this.viewW * 0.86, this.viewH * 0.92, 0,
+        this.viewW * 0.86, this.viewH * 0.92, Math.max(this.viewW, this.viewH) * 0.5
+      );
+      goldGlow.addColorStop(0, "rgba(245,196,0,.12)");
+      goldGlow.addColorStop(0.6, "rgba(245,196,0,.025)");
+      goldGlow.addColorStop(1, "rgba(245,196,0,0)");
+      ctx.fillStyle = goldGlow;
+      ctx.fillRect(0, 0, this.viewW, this.viewH);
+
+      ctx.fillStyle = "rgba(255,255,255,.028)";
       const gap = 26;
       for (let x = 13; x < this.viewW; x += gap) {
         for (let y = 13; y < this.viewH; y += gap) {
@@ -2993,35 +3059,21 @@
       const point = this.project(division.x, division.y, division.z);
       const selected = this.selectedDivisionId === division.data.id;
       const hovered = this.hover && this.hover.kind === "division" && this.hover.division.id === division.data.id;
-      const scale = point.s;
-      const plateW = division.plate.w * scale;
-      const plateH = division.plate.h * scale;
-      const plateX = point.x - plateW / 2;
-      const plateY = point.y - (division.h / 2 + 0.25) * scale;
       const accent = safeColor(division.data.color);
 
-      this.roundRect(ctx, plateX, plateY, plateW, plateH, clamp(10 * scale, 8, 18));
-      ctx.fillStyle = selected ? `${accent}18` : "rgba(12,38,76,.48)";
-      ctx.fill();
-      ctx.strokeStyle = selected ? `${accent}aa` : hovered ? `${accent}66` : "rgba(169,192,226,.13)";
-      ctx.lineWidth = selected ? 1.4 : 1;
-      ctx.stroke();
-
-      this.hit.push({
-        kind: "division",
-        division: division.data,
-        type: "rect",
-        x: plateX,
-        y: plateY,
-        w: plateW,
-        h: plateH,
-        z: point.z,
-      });
-
-      const members = division.members
-        .map((member) => ({ member, point: this.project(member.x, member.y, member.z) }))
-        .sort((a, b) => b.point.z - a.point.z);
-      members.forEach((item) => this.drawMember(ctx, item.member, item.point));
+      if (selected || hovered) {
+        const width = division.w * point.s * (hovered ? 1.08 : 1.12);
+        const height = division.h * point.s * (hovered ? 1.35 : 1.5);
+        const x = point.x - width / 2;
+        const y = point.y - height / 2;
+        ctx.save();
+        ctx.shadowColor = `${accent}55`;
+        ctx.shadowBlur = clamp(20 * point.s, 10, 34);
+        this.roundRect(ctx, x, y, width, height, clamp(14 * point.s, 8, 22));
+        ctx.fillStyle = `${accent}10`;
+        ctx.fill();
+        ctx.restore();
+      }
 
       this.drawDivisionCard(ctx, division, point, selected, hovered);
     }
@@ -3057,7 +3109,16 @@
       this.roundRect(ctx, x + 1, y + 1, Math.max(3, 0.09 * scale), height - 2, radius);
       ctx.fill();
 
-      const titleSizeMax = clamp(9.5, 0.4 * scale, 14);
+      const index = this.layout.divisions.indexOf(division) + 1;
+      ctx.save();
+      ctx.font = `600 ${Math.max(16, height * 0.82)}px "Oswald", "Arial Narrow", sans-serif`;
+      ctx.fillStyle = `${accent}14`;
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      ctx.fillText(String(index).padStart(2, "0"), x + width - Math.max(6, 0.2 * scale), point.y + height * 0.12);
+      ctx.restore();
+
+      const titleSizeMax = clamp(9.5, 0.4 * scale, 15);
       const metaSize = clamp(7.5, 0.27 * scale, 10);
       const left = x + Math.max(7, 0.3 * scale);
       const right = x + width - Math.max(6, 0.25 * scale);
@@ -3066,18 +3127,18 @@
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
       let titleSize = titleSizeMax;
-      ctx.font = `700 ${titleSize}px "Segoe UI", system-ui, -apple-system, sans-serif`;
+      ctx.font = `600 ${titleSize}px "Oswald", "Arial Narrow", sans-serif`;
       while (titleSize > 7.5 && ctx.measureText(division.data.name).width > maxText) {
         titleSize -= 0.5;
-        ctx.font = `700 ${titleSize}px "Segoe UI", system-ui, -apple-system, sans-serif`;
+        ctx.font = `600 ${titleSize}px "Oswald", "Arial Narrow", sans-serif`;
       }
       ctx.fillStyle = "#ffffff";
       const title = this.fitText(ctx, division.data.name, maxText);
       ctx.fillText(title, left, point.y - titleSize * 0.35);
 
-      ctx.font = `500 ${metaSize}px "Segoe UI", system-ui, -apple-system, sans-serif`;
+      ctx.font = `500 ${metaSize}px "DM Mono", ui-monospace, monospace`;
       ctx.fillStyle = "#a9bbd8";
-      ctx.fillText(`${division.data.memberIds.length} anggota`, left, point.y + metaSize * 1.15);
+      ctx.fillText(`${division.data.memberIds.length} anggota`, left, point.y + metaSize * 1.2);
 
       if (width > 90) {
         ctx.textAlign = "right";
@@ -3141,7 +3202,7 @@
         ctx.fillStyle = "rgba(255,255,255,.86)";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.font = `700 ${Math.max(6, drawRadius * 0.62)}px "Segoe UI", system-ui, sans-serif`;
+        ctx.font = `600 ${Math.max(6, drawRadius * 0.62)}px "Oswald", "Arial Narrow", sans-serif`;
         ctx.fillText(initials(member.name), point.x, point.y + 0.5);
       }
       ctx.restore();
@@ -3156,7 +3217,7 @@
         const fontSize = clamp(7, 0.26 * point.s, 10);
         ctx.textAlign = "center";
         ctx.textBaseline = "top";
-        ctx.font = `600 ${fontSize}px "Segoe UI", system-ui, -apple-system, sans-serif`;
+        ctx.font = `500 ${fontSize}px "DM Mono", ui-monospace, monospace`;
         ctx.fillStyle = "rgba(255,255,255,.92)";
         ctx.shadowColor = "rgba(2,9,20,.8)";
         ctx.shadowBlur = 4;
@@ -3236,7 +3297,7 @@
         ctx.fillStyle = "#fff";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.font = `700 ${Math.max(7, photoRadius * 0.58)}px "Segoe UI", system-ui, sans-serif`;
+        ctx.font = `600 ${Math.max(7, photoRadius * 0.58)}px "Oswald", "Arial Narrow", sans-serif`;
         ctx.fillText(initials(node.member.name), photoX, photoY);
       }
       ctx.restore();
@@ -3254,10 +3315,10 @@
       const maxText = Math.max(20, right - textX);
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
-      ctx.font = `800 ${roleSize}px "Segoe UI", system-ui, sans-serif`;
+      ctx.font = `700 ${roleSize}px "DM Mono", ui-monospace, monospace`;
       ctx.fillStyle = accent;
       ctx.fillText((isKetua ? "KETUA ANGKATAN" : "WAKIL KETUA").toUpperCase(), textX, point.y - height * 0.33);
-      ctx.font = `700 ${nameSize}px "Segoe UI", system-ui, sans-serif`;
+      ctx.font = `600 ${nameSize}px "Newsreader", Georgia, serif`;
       ctx.fillStyle = "#fff";
       const words = String(node.member.name || "").split(/\s+/).filter(Boolean);
       const nameLines = [];
@@ -3280,7 +3341,7 @@
       visibleLines.forEach((line, index) => {
         ctx.fillText(this.fitText(ctx, line, maxText), textX, point.y - height * 0.13 + index * lineHeight);
       });
-      ctx.font = `500 ${orgSize}px "Segoe UI", system-ui, sans-serif`;
+      ctx.font = `500 ${orgSize}px "DM Mono", ui-monospace, monospace`;
       ctx.fillStyle = "#a9bbd8";
       const division = divisionOf(this.cohort, node.member);
       ctx.fillText(
