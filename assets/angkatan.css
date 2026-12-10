@@ -155,7 +155,7 @@
 /* Map shell -------------------------------------------------------------- */
 .angk-map {
   margin-top: 28px;
-  scroll-margin-top: 82px;
+  scroll-margin-top: 112px;
 }
 
 .map-head {
@@ -1311,7 +1311,7 @@
 /* Directory -------------------------------------------------------------- */
 .directory {
   margin-top: 28px;
-  scroll-margin-top: 82px;
+  scroll-margin-top: 112px;
 }
 
 .directory-head {
@@ -4557,4 +4557,434 @@
   #galleryTitle {
     font-size: 26px;
   }
+}
+
+/* ==========================================================================
+   Warm editorial archive surface after the motion hero
+   ========================================================================== */
+
+.batch-section {
+  margin-top: 0;
+}
+
+.batch-section .section-head,
+.angk-map .section-head {
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+.batch-section .eyebrow,
+.angk-map .section-head .eyebrow,
+.content .card-head .eyebrow {
+  color: var(--muted);
+  font-family: "DM Mono", Consolas, "Courier New", monospace;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.batch-section .section-head h2,
+.angk-map .section-head h2 {
+  margin: 8px 0 0;
+  color: var(--navy);
+  font-family: "Oswald", "Arial Narrow", "Segoe UI", sans-serif;
+  font-size: clamp(26px, 2.8vw, 36px);
+  font-weight: 600;
+  letter-spacing: -.01em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.batch-section .section-head .small,
+.angk-map .section-head .small {
+  max-width: 310px;
+  color: var(--muted);
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.angk-map .map-sub {
+  max-width: 680px;
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Cohort card ----------------------------------------------------------- */
+.cohort-grid {
+  gap: 14px;
+}
+
+.cohort-card {
+  padding: 19px 19px 17px;
+  border-color: var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: 0 1px 2px rgba(58, 53, 80, .04);
+}
+
+.cohort-card::before {
+  background: var(--line-2);
+  opacity: .45;
+}
+
+.cohort-card:hover {
+  border-color: var(--line-2);
+  box-shadow: 0 12px 28px rgba(58, 53, 80, .08);
+}
+
+.cohort-card.is-active {
+  border-color: var(--navy);
+  background: #FFFCF5;
+  box-shadow: 0 0 0 2px rgba(11, 42, 91, .07), 0 12px 28px rgba(58, 53, 80, .07);
+}
+
+.cohort-card.is-active::before {
+  background: var(--yellow);
+}
+
+.cohort-card.is-muted {
+  background: var(--panel);
+}
+
+.cohort-card h3 {
+  margin: 8px 0 4px;
+  color: var(--navy);
+  font-family: "Oswald", "Arial Narrow", "Segoe UI", sans-serif;
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.cohort-card p {
+  color: var(--muted);
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.cohort-year,
+.cohort-status,
+.cohort-meta {
+  font-family: "DM Mono", Consolas, "Courier New", monospace;
+  font-size: 8.5px;
+  letter-spacing: .06em;
+}
+
+.cohort-card.is-active .cohort-status {
+  background: var(--yellow-soft);
+  color: #7A5A00;
+}
+
+/* Editorial stat band ---------------------------------------------------- */
+.angk-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 26px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.angk-stats .stat {
+  padding: 19px 22px 18px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.angk-stats .stat:last-child {
+  border-right: 0;
+}
+
+.angk-stats .stat-top {
+  color: var(--muted);
+  font-family: "DM Mono", Consolas, "Courier New", monospace;
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: .14em;
+}
+
+.angk-stats .stat-icon {
+  width: auto;
+  height: auto;
+  background: transparent;
+  color: var(--teal);
+  font-size: 12px;
+}
+
+.angk-stats .stat b {
+  margin: 10px 0 5px;
+  color: var(--navy);
+  font-family: "Oswald", "Arial Narrow", "Segoe UI", sans-serif;
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+.angk-stats .stat b.stat-text {
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1.1;
+}
+
+.angk-stats .stat small {
+  min-height: 0;
+  color: var(--muted);
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 12px;
+}
+
+.angk-stats .trend {
+  margin-top: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--yellow-soft);
+  color: #7A5A00;
+  font-family: "DM Mono", Consolas, "Courier New", monospace;
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+
+/* General cards and games ------------------------------------------------ */
+.content .card {
+  border-color: var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 1px 2px rgba(58, 53, 80, .04);
+}
+
+.content .card-head h2 {
+  margin: 7px 0 0;
+  color: var(--navy);
+  font-family: "Oswald", "Arial Narrow", "Segoe UI", sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  line-height: 1.08;
+  text-transform: uppercase;
+}
+
+.content .card-note {
+  color: var(--muted);
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.content .pill {
+  background: var(--panel-2);
+  color: var(--muted);
+  font-family: "DM Mono", Consolas, "Courier New", monospace;
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: .06em;
+}
+
+.games-anchor .game-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #FBF4E8;
+}
+
+.games-anchor .game-card b {
+  color: var(--navy);
+  font-family: "Oswald", "Arial Narrow", "Segoe UI", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+.games-anchor .game-card small {
+  color: var(--muted);
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 11.5px;
+}
+
+.games-anchor .game-card em {
+  color: var(--muted);
+  font-family: "DM Mono", Consolas, "Courier New", monospace;
+  font-size: 8px;
+}
+
+.games-anchor .bingo-panel {
+  border-color: var(--line);
+  background: #FBF4E8;
+}
+
+.games-anchor .bingo-top b {
+  color: var(--navy);
+  font-family: "Oswald", "Arial Narrow", "Segoe UI", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.games-anchor .bingo-choice {
+  border-color: var(--line);
+  background: var(--panel);
+  color: var(--text);
+  font-family: "DM Mono", Consolas, "Courier New", monospace;
+  font-size: 10px;
+}
+
+.games-anchor .bingo-question {
+  border-color: var(--line);
+  background: var(--panel);
+}
+
+.games-anchor .view-switch {
+  border-color: var(--line);
+  background: var(--panel);
+}
+
+.games-anchor .view-switch button {
+  font-family: "DM Mono", Consolas, "Courier New", monospace;
+  font-size: 9px;
+  letter-spacing: .04em;
+}
+
+/* Map heading controls --------------------------------------------------- */
+.angk-map .view-switch {
+  border-color: var(--line);
+  background: var(--panel);
+}
+
+.angk-map .view-switch button {
+  font-family: "DM Mono", Consolas, "Courier New", monospace;
+  font-size: 9px;
+  letter-spacing: .04em;
+}
+
+.page-foot {
+  margin-top: 30px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-family: "DM Mono", Consolas, "Courier New", monospace;
+  font-size: 9px;
+  letter-spacing: .03em;
+}
+
+.page-foot a {
+  color: var(--navy);
+}
+
+@media (max-width: 900px) {
+  .angk-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .angk-stats .stat:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .angk-stats .stat:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 640px) {
+  .angk-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .angk-stats .stat {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .angk-stats .stat:last-child {
+    border-bottom: 0;
+  }
+
+  .batch-section .section-head,
+  .angk-map .section-head {
+    align-items: flex-start;
+  }
+
+  .batch-section .section-head .small,
+  .angk-map .section-head .small {
+    text-align: left;
+  }
+
+  .batch-section .section-head h2,
+  .angk-map .section-head h2 {
+    font-size: 27px;
+  }
+
+  .cohort-card h3 {
+    font-size: 24px;
+  }
+}
+
+.games-anchor .ice-prompt {
+  min-height: 150px;
+  border-color: var(--line);
+  border-radius: 12px;
+  background: #FBF4E8;
+}
+
+.games-anchor .ice-cat {
+  color: var(--muted);
+  font-family: "DM Mono", Consolas, "Courier New", monospace;
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: .12em;
+}
+
+.games-anchor .ice-prompt p {
+  color: var(--navy);
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.games-anchor .ice-btn {
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: #14213c;
+  font-family: "Oswald", "Arial Narrow", "Segoe UI", sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.games-anchor .ice-btn:hover {
+  background: #FFE17A;
+}
+
+.games-anchor .ice-count {
+  color: var(--muted);
+  font-family: "DM Mono", Consolas, "Courier New", monospace;
+  font-size: 8.5px;
+  letter-spacing: .04em;
+}
+
+.angk-map .map-stage.is-2d {
+  border-color: var(--line);
+  background: var(--panel);
+  box-shadow: 0 12px 32px rgba(58, 53, 80, .08);
+}
+
+.angk-map .map-stage.is-2d .stage-topbar {
+  border-bottom-color: var(--line);
+  background: var(--panel);
+  color: var(--text);
+}
+
+.angk-map .map-stage.is-2d .stage-hint {
+  color: var(--muted);
 }

@@ -20,8 +20,8 @@ in Supabase and is protected by Supabase Auth + Row Level Security (RLS).**
 
 ### Jetro Hub Angkatan
 
-`jh.html` is a data-driven archive. The angkatan picker switches between
-cohorts present in `DATA.cohorts`; the bundled and verified cohort is
+`jh.html` is a data-driven archive. The searchable angkatan picker switches
+between cohorts present in `DATA.cohorts`; the bundled and verified cohort is
 **Angkatan 2026 — Batch 2 (2026–2027)**. Owners can add another angkatan from
 the picker or **Kelola angkatan**, then switch to it instantly.
 
