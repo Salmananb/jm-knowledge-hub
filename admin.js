@@ -9,6 +9,7 @@
   const TAB_KEY = "jmhub.admin.tab";
   const TABS = ["overview", "users", "changes", "analytics", "data", "apps"];
   const USERS_LIVE_MS = 5000;
+  const DASHBOARD_POLL_MS = 15000;
 
   function isLocalHostUrl(url) {
     try {
@@ -50,7 +51,7 @@
 
   const state = {
     sess: null, profile: null,
-    stats: null, live: [], recent: [], users: [], hub: null, hubUpdated: null, flags: null,
+    stats: null, dashboard: null, live: [], recent: [], users: [], hub: null, hubUpdated: null, flags: null,
     tab: "overview", loading: true
   };
 
@@ -58,10 +59,15 @@
   let usersBusy = false;
   let usersSig = "";
   let usersUpdated = null;
+  let overviewTimer = 0;
+  let overviewBusy = false;
+  let dashboardSig = "";
+  let liveSig = "";
+  let overviewUpdated = null;
 
   function deviceLabel(ua) {
     ua = ua || "";
-    const b = /Edg\//.test(ua) ? "Edge" : /Chrome\//.test(ua) ? "Chrome" : /Firefox\//.test(ua) ? "Firefox" : /Safari\//.test(ua) ? "Safari" : "Browser";
+    const b = /Edg(e)?\//.test(ua) ? "Edge" : /Chrome\//.test(ua) ? "Chrome" : /Firefox\//.test(ua) ? "Firefox" : /Safari\//.test(ua) ? "Safari" : "Browser";
     const o = /Windows/.test(ua) ? "Windows" : /Android/.test(ua) ? "Android" : /iPhone|iPad|iOS/.test(ua) ? "iOS" : /Mac OS X/.test(ua) ? "macOS" : /Linux/.test(ua) ? "Linux" : "?";
     return b + " · " + o;
   }
@@ -252,8 +258,9 @@
   async function loadAll() {
     state.loading = true;
     try {
-      const [stats, live, recent, users, flags, hubRes] = await Promise.all([
+      const [stats, dashboard, live, recent, users, flags, hubRes] = await Promise.all([
         rpc("get_hub_stats", {}).catch(() => null),
+        rpc("admin_get_dashboard", {}).catch(() => null),
         rpc("get_hub_live_users", {}).catch(() => []),
         rpc("get_hub_recent_users", {}).catch(() => []),
         rpc("admin_list_users", {}).catch(() => []),
@@ -261,11 +268,15 @@
         authFetch("/rest/v1/hub_state?id=eq.main&select=data,updated_at").catch(() => null)
       ]);
       state.stats = stats;
+      state.dashboard = dashboard || null;
       state.live = Array.isArray(live) ? live : [];
       state.recent = Array.isArray(recent) ? recent : [];
       state.users = Array.isArray(users) ? users : [];
       usersSig = JSON.stringify(state.users);
       usersUpdated = new Date();
+      dashboardSig = JSON.stringify(state.dashboard);
+      liveSig = JSON.stringify(state.live);
+      overviewUpdated = new Date();
       state.flags = flags || {};
       if (hubRes && hubRes.ok) {
         const rows = await hubRes.json();
@@ -296,6 +307,7 @@
     const titles = { overview: "Ringkasan", users: "Pengguna", changes: "Modul berubah", analytics: "Analitik", data: "Data", apps: "Apps" };
     $("#pageTitle").textContent = titles[tab] || "Admin";
     if (render) renderAll();
+    if (tab === "overview") startOverviewLive(); else stopOverviewLive();
     if (tab === "users") startUsersLive(); else stopUsersLive();
   }
 
@@ -307,25 +319,284 @@
     el.style.background = kind === "ok" ? "var(--ok-soft)" : kind === "danger" ? "var(--danger-soft)" : "";
   }
 
-  function renderOverview() {
-    const s = state.stats || {};
-    const live = state.live || [];
-    $("#tab-overview").innerHTML = `
-      <div class="cards">
-        <div class="card stat"><div class="n">${n(s.active_now)}</div><div class="l">Aktif sekarang</div></div>
-        <div class="card stat"><div class="n">${n(s.unique_visitors)}</div><div class="l">Pengunjung unik</div></div>
-        <div class="card stat"><div class="n">${n(s.unique_ips)}</div><div class="l">IP unik</div></div>
-        <div class="card stat"><div class="n">${n(s.visits_24h)}</div><div class="l">Kunjungan 24 jam</div></div>
-        <div class="card stat"><div class="n">${n(s.total_visits)}</div><div class="l">Total kunjungan</div></div>
-      </div>
-      <div class="card"><h2>Aktif sekarang <span class="chip ok">live</span></h2>
-        <div class="table-wrap" style="box-shadow:none"><table><thead><tr><th>Nama</th><th>Akun</th><th>Role</th><th>Halaman</th><th>Terakhir</th></tr></thead><tbody>
-        ${live.length ? live.map((u) => `<tr><td><b>${esc(u.display_name || u.email || "-")}</b>${u.nickname ? `<div class="small muted">${esc(u.nickname)}</div>` : ""}</td><td>${esc(u.email || "-")}</td><td>${esc(roleLabel(u.role))}</td><td class="mono">${esc(u.path || "-")}</td><td>${fmt(u.last_seen)}</td></tr>`).join("") : '<tr><td colspan="5" class="muted">Tidak ada pengguna aktif dalam 2 menit terakhir.</td></tr>'}
-        </tbody></table></div>
-      </div>
-      <div class="card"><h2>Status</h2><div class="small muted">Data terakhir: ${state.hubUpdated ? fmt(state.hubUpdated) : "-"} · ${state.loading ? "Memuat…" : "Siap"}</div>
-        <div class="actions" style="margin-top:10px"><button class="btn ghost sm" data-act="refresh">Refresh</button><a class="btn ghost sm" href="index.html">Buka Knowledge Hub</a></div>
+  function localDayKey(d) {
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  function lastDays(count) {
+    const out = [];
+    for (let i = count - 1; i >= 0; i--) {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() - i);
+      out.push(localDayKey(d));
+    }
+    return out;
+  }
+
+  function pct(part, total) {
+    const p = Number(part) || 0;
+    const t = Number(total) || 0;
+    return t > 0 ? Math.round((p / t) * 100) : 0;
+  }
+
+  function sumBy(list, key) {
+    return (list || []).reduce((total, item) => total + (Number(item[key]) || 0), 0);
+  }
+
+  function barRows(items, total) {
+    return `<div class="bar-list">${items.map((it) => `
+      <div class="bar-row">
+        <span class="bar-label">${esc(it.label)}</span>
+        <span class="track"><span class="fill ${it.cls || ""}" style="width:${pct(it.value, total)}%"></span></span>
+        <span class="val">${n(it.value)}</span>
+      </div>`).join("")}</div>`;
+  }
+
+  function listRows(items) {
+    if (!items || !items.length) return '<p class="empty">Belum ada data.</p>';
+    return `<div class="list-rows">${items.map((it) => `
+      <div class="list-row"><span>${esc(it.label)}</span><span class="count">${n(it.count)}</span></div>`).join("")}</div>`;
+  }
+
+  function trafficChart(daily) {
+    const max = Math.max(1, ...daily.map((d) => Math.max(Number(d.visits) || 0, Number(d.visitors) || 0)));
+    return `<div class="chart">${daily.map((d) => {
+      const label = new Date(d.date + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "short" });
+      const v = Number(d.visits) || 0;
+      const u = Number(d.visitors) || 0;
+      return `<div class="col" title="${esc(d.date)} · ${n(v)} kunjungan · ${n(u)} pengunjung unik">
+        <div class="bars">
+          <span class="bar" style="height:${Math.max(2, Math.round((v / max) * 100))}%"></span>
+          <span class="bar alt" style="height:${Math.max(2, Math.round((u / max) * 100))}%"></span>
+        </div>
+        <span class="day">${esc(label)}</span>
       </div>`;
+    }).join("")}</div>`;
+  }
+
+  function signupChart(signups) {
+    const max = Math.max(1, ...signups.map((d) => Number(d.count) || 0));
+    return `<div class="chart">${signups.map((d) => {
+      const label = new Date(d.date + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "short" });
+      const count = Number(d.count) || 0;
+      return `<div class="col" title="${esc(d.date)} · ${n(count)} akun baru">
+        <div class="bars"><span class="bar alt" style="height:${Math.max(2, Math.round((count / max) * 100))}%"></span></div>
+        <span class="day">${esc(label)}</span>
+      </div>`;
+    }).join("")}</div>`;
+  }
+
+  function fallbackSignups(users) {
+    const counts = {};
+    for (const u of users) {
+      const key = String(u.created_at || "").slice(0, 10);
+      if (key) counts[key] = (counts[key] || 0) + 1;
+    }
+    return lastDays(14).map((date) => ({ date, count: counts[date] || 0 }));
+  }
+
+  function fallbackDaily(recent) {
+    const counts = {};
+    for (const v of recent || []) {
+      const key = String(v.created_at || "").slice(0, 10);
+      if (key) counts[key] = (counts[key] || 0) + 1;
+    }
+    return lastDays(14).map((date) => ({ date, visits: counts[date] || 0, visitors: 0 }));
+  }
+
+  function fallbackBreakdown(recent, keyFn) {
+    const counts = {};
+    for (const row of recent || []) {
+      const key = keyFn(row) || "?";
+      counts[key] = (counts[key] || 0) + 1;
+    }
+    return Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([label, count]) => ({ label, count }));
+  }
+
+  function updateDashStamp() {
+    const el = $("#dashUpdatedAt");
+    if (el && overviewUpdated) el.textContent = overviewUpdated.toLocaleTimeString("id-ID");
+  }
+
+  function renderOverview() {
+    const d = state.dashboard || {};
+    const users = state.users || [];
+    const stats = state.stats || {};
+    const live = state.live || [];
+
+    const userStats = d.users || {
+      total: users.length,
+      approved: users.filter((u) => u.status === "approved").length,
+      pending: users.filter((u) => u.status === "pending").length,
+      rejected: users.filter((u) => u.status === "rejected").length,
+      active: users.filter((u) => u.active).length,
+      inactive: users.filter((u) => !u.active).length,
+      new_7d: users.filter((u) => Date.now() - new Date(u.created_at || 0).getTime() < 7 * 86400000).length,
+      new_30d: users.filter((u) => Date.now() - new Date(u.created_at || 0).getTime() < 30 * 86400000).length,
+    };
+    const roles = d.roles || users.reduce((acc, u) => {
+      acc[u.role] = (acc[u.role] || 0) + 1;
+      return acc;
+    }, {});
+    const traffic = { ...stats, ...(d.traffic || {}) };
+    const daily = Array.isArray(d.daily) && d.daily.length ? d.daily : fallbackDaily(state.recent);
+    const signups = Array.isArray(d.signups) && d.signups.length ? d.signups : fallbackSignups(users);
+    const devices = Array.isArray(d.devices) && d.devices.length ? d.devices : fallbackBreakdown(state.recent, (r) => deviceLabel(r.ua));
+    const pages = Array.isArray(d.pages) && d.pages.length ? d.pages : fallbackBreakdown(state.recent, (r) => r.path || "(tidak diketahui)");
+    const recentUsers = [...users].sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || ""))).slice(0, 6);
+    const hub = state.hub || {};
+    const sessions = Array.isArray(hub.sessions) ? hub.sessions : [];
+    const topicCount = sessions.reduce((count, s) => count + 1 + (Array.isArray(s.children) ? s.children.length : 0), 0);
+    const new14 = sumBy(signups, "count");
+    const visits14 = sumBy(daily, "visits");
+
+    const kpis = [
+      { label: "Total pengguna", value: userStats.total, sub: `${n(userStats.approved)} disetujui · ${n(userStats.pending)} menunggu · ${n(userStats.rejected)} ditolak`, accent: true },
+      { label: "Pengguna aktif", value: userStats.active, sub: `${n(userStats.inactive)} nonaktif · ${n(userStats.new_7d)} baru 7 hari` },
+      { label: "Online sekarang", value: traffic.active_now, sub: "presence 2 menit terakhir", badge: '<span class="chip ok">live</span>' },
+      { label: "Menunggu persetujuan", value: userStats.pending, sub: "perlu ditinjau admin", badge: userStats.pending > 0 ? '<span class="chip warn">pending</span>' : "" },
+      { label: "Kunjungan 24 jam", value: traffic.visits_24h, sub: `${n(traffic.visits_7d)} dalam 7 hari` },
+      { label: "Total kunjungan", value: traffic.total_visits, sub: `${n(traffic.visits_30d)} dalam 30 hari` },
+      { label: "Pengunjung unik", value: traffic.unique_visitors, sub: "sepanjang waktu" },
+      { label: "IP unik", value: traffic.unique_ips, sub: "alamat IP tercatat" },
+    ];
+
+    const appStatus = APPS.map((app) => {
+      const f = { ...defaultFlag(app.key), ...(state.flags?.[app.key] || {}) };
+      const label = f.enabled === false ? "off" : f.wip ? "WIP" : "aktif";
+      const cls = f.enabled === false ? "danger" : f.wip ? "warn" : "ok";
+      return `<span class="chip ${cls}">${esc(app.name)}: ${label}</span>`;
+    }).join("");
+
+    $("#tab-overview").innerHTML = `
+      <div class="dash-toolbar">
+        <div class="meta">Diperbarui <b id="dashUpdatedAt">${overviewUpdated ? overviewUpdated.toLocaleTimeString("id-ID") : "-"}</b> · otomatis tiap ${DASHBOARD_POLL_MS / 1000} detik</div>
+        <div class="actions">
+          <button class="btn ghost sm" type="button" data-act="refresh">Refresh data</button>
+          <button class="btn ghost sm" type="button" data-tab="users">Kelola pengguna</button>
+          <a class="btn ghost sm" href="index.html">Buka Knowledge Hub</a>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        ${kpis.map((kpi) => `<article class="card stat kpi ${kpi.accent ? "accent" : ""}">
+          <div class="top"><span class="label">${esc(kpi.label)}</span>${kpi.badge || ""}</div>
+          <div class="n">${n(kpi.value)}</div>
+          <div class="sub">${esc(kpi.sub)}</div>
+        </article>`).join("")}
+      </div>
+
+      <div class="dash-grid wide-left">
+        <article class="card">
+          <h2>Kunjungan 14 hari</h2>
+          ${trafficChart(daily)}
+          <div class="chart-legend"><span><i class="legend-navy"></i>Kunjungan</span><span><i class="legend-yellow"></i>Pengunjung unik</span></div>
+          <p class="dash-note">Total ${n(visits14)} kunjungan dalam 14 hari terakhir.</p>
+        </article>
+        <article class="card">
+          <h2>Status akun</h2>
+          ${barRows([
+            { label: "Disetujui", value: userStats.approved, cls: "ok" },
+            { label: "Menunggu", value: userStats.pending, cls: "warn" },
+            { label: "Ditolak", value: userStats.rejected, cls: "danger" },
+            { label: "Nonaktif", value: userStats.inactive, cls: "danger" },
+          ], userStats.total)}
+          <p class="dash-note">${n(userStats.total)} akun terdaftar · ${n(userStats.active)} aktif.</p>
+        </article>
+      </div>
+
+      <div class="dash-grid">
+        <article class="card">
+          <h2>Pendaftaran pengguna</h2>
+          ${signupChart(signups)}
+          <p class="dash-note">${n(new14)} akun baru dalam 14 hari terakhir.</p>
+        </article>
+        <article class="card">
+          <h2>Role pengguna</h2>
+          ${barRows(["owner", "admin", "maintainer", "viewer"].map((role) => ({
+            label: roleLabel(role),
+            value: roles[role] || 0,
+          })), userStats.total)}
+          <p class="dash-note">Hanya owner yang dapat mengangkat admin/owner lain.</p>
+        </article>
+      </div>
+
+      <div class="dash-grid">
+        <article class="card"><h2>Perangkat</h2>${listRows(devices)}</article>
+        <article class="card"><h2>Halaman teratas</h2>${listRows(pages)}</article>
+      </div>
+
+      <div class="dash-grid">
+        <article class="card">
+          <h2>Aktif sekarang <span class="chip ok">live</span></h2>
+          ${live.length ? `<div class="table-wrap" style="box-shadow:none"><table><thead><tr><th>Nama</th><th>Role</th><th>Halaman</th><th>Terakhir</th></tr></thead><tbody>
+            ${live.slice(0, 8).map((u) => `<tr><td><b>${esc(u.display_name || u.email || "-")}</b>${u.nickname ? `<div class="small muted">${esc(u.nickname)}</div>` : ""}</td><td>${esc(roleLabel(u.role))}</td><td class="mono">${esc(u.path || "-")}</td><td>${fmt(u.last_seen)}</td></tr>`).join("")}
+          </tbody></table></div>` : '<p class="empty">Tidak ada pengguna aktif dalam 2 menit terakhir.</p>'}
+        </article>
+        <article class="card">
+          <h2>Pendaftar terbaru</h2>
+          ${recentUsers.length ? `<div class="table-wrap" style="box-shadow:none"><table><thead><tr><th>Nama / email</th><th>Role</th><th>Status</th><th>Bergabung</th></tr></thead><tbody>
+            ${recentUsers.map((u) => `<tr><td><b>${esc(u.display_name || u.email || "-")}</b><div class="small muted">${esc(u.email || "")}</div></td><td>${esc(roleLabel(u.role))}</td><td>${statusChip(u.status)}</td><td>${u.created_at ? fmt(u.created_at) : "-"}</td></tr>`).join("")}
+          </tbody></table></div>` : '<p class="empty">Belum ada pengguna.</p>'}
+        </article>
+      </div>
+
+      <article class="card">
+        <h2>Status sistem</h2>
+        <div class="sys-grid">
+          <div><span class="sys-label">Versi konten</span><b>${esc(hub?.meta?.version || "-")}</b></div>
+          <div><span class="sys-label">Remote update</span><b>${state.hubUpdated ? fmt(state.hubUpdated) : "-"}</b></div>
+          <div><span class="sys-label">Modul</span><b>${n(sessions.length)}</b></div>
+          <div><span class="sys-label">Topik</span><b>${n(topicCount)}</b></div>
+          <div><span class="sys-label">Total pengguna</span><b>${n(userStats.total)}</b></div>
+          <div><span class="sys-label">Total kunjungan</span><b>${n(traffic.total_visits)}</b></div>
+        </div>
+        <div class="app-flags">${appStatus}</div>
+      </article>`;
+  }
+
+  async function refreshOverviewLive(showError) {
+    if (overviewBusy || document.hidden || !state.profile) return;
+    overviewBusy = true;
+    try {
+      const [dashboard, live] = await Promise.all([
+        rpc("admin_get_dashboard", {}).catch(() => null),
+        rpc("get_hub_live_users", {}).catch(() => null),
+      ]);
+      const nextDashSig = JSON.stringify(dashboard || null);
+      const nextLiveSig = JSON.stringify(Array.isArray(live) ? live : null);
+      let changed = false;
+      if (dashboard && nextDashSig !== dashboardSig) {
+        state.dashboard = dashboard;
+        dashboardSig = nextDashSig;
+        changed = true;
+      }
+      if (Array.isArray(live) && nextLiveSig !== liveSig) {
+        state.live = live;
+        liveSig = nextLiveSig;
+        changed = true;
+      }
+      overviewUpdated = new Date();
+      if (changed) renderOverview();
+      else updateDashStamp();
+    } catch (e) {
+      if (showError) notice("Gagal memperbarui dashboard: " + e.message, "danger");
+    } finally {
+      overviewBusy = false;
+    }
+  }
+
+  function startOverviewLive() {
+    if (overviewTimer) return;
+    refreshOverviewLive();
+    overviewTimer = setInterval(refreshOverviewLive, DASHBOARD_POLL_MS);
+  }
+
+  function stopOverviewLive() {
+    if (!overviewTimer) return;
+    clearInterval(overviewTimer);
+    overviewTimer = 0;
   }
 
   function renderUsers() {
@@ -551,7 +822,7 @@
   }
 
   document.addEventListener("click", (e) => {
-    const tab = e.target.closest("#adminNav button[data-tab]");
+    const tab = e.target.closest("[data-tab]");
     if (tab) { switchTab(tab.dataset.tab); return; }
     const b = e.target.closest("[data-act]");
     if (!b) return;
@@ -610,10 +881,14 @@
     if (tab && tab !== state.tab) switchTab(tab);
   });
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && state.profile && state.tab === "users") refreshUsersLive();
+    if (document.hidden || !state.profile) return;
+    if (state.tab === "users") refreshUsersLive();
+    if (state.tab === "overview") refreshOverviewLive();
   });
   window.addEventListener("focus", () => {
-    if (state.profile && state.tab === "users") refreshUsersLive();
+    if (!state.profile) return;
+    if (state.tab === "users") refreshUsersLive();
+    if (state.tab === "overview") refreshOverviewLive();
   });
 
   document.addEventListener("DOMContentLoaded", boot);

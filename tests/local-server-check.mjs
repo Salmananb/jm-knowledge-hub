@@ -152,6 +152,14 @@ try {
     const newUid = signup.json.user.id;
 
     const adminTok = await login(base, "admin@local.test");
+    const dashboard = await api(base, "/rest/v1/rpc/admin_get_dashboard", { method: "POST", body: "{}" }, adminTok);
+    assert.equal(dashboard.status, 200);
+    assert.ok(dashboard.json.users.total >= 6, "dashboard must include user totals");
+    assert.equal(dashboard.json.daily.length, 14, "dashboard must include a 14-day visit series");
+    assert.equal(dashboard.json.signups.length, 14, "dashboard must include a 14-day signup series");
+    assert.ok(Array.isArray(dashboard.json.devices), "dashboard must include device breakdown");
+    const viewerTok = await login(base, "viewer@local.test");
+    assert.equal((await api(base, "/rest/v1/rpc/admin_get_dashboard", { method: "POST", body: "{}" }, viewerTok)).status, 403);
     // Admin can approve newbie
     const approve = await api(base, "/rest/v1/rpc/admin_update_user", {
       method: "POST",

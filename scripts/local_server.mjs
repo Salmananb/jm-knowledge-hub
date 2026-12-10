@@ -172,6 +172,93 @@ export function createLocalServer(options = {}) {
     };
   }
 
+  function browserLabel(ua) {
+    const s = String(ua || "");
+    const browser = /Edg(e)?\//.test(s) ? "Edge" : /Chrome\//.test(s) ? "Chrome" : /Firefox\//.test(s) ? "Firefox" : /Safari\//.test(s) ? "Safari" : "Lainnya";
+    const os = /Windows/.test(s) ? "Windows" : /Android/.test(s) ? "Android" : /iPhone|iPad/.test(s) ? "iOS" : /Mac OS X/.test(s) ? "macOS" : /Linux/.test(s) ? "Linux" : "?";
+    return browser + " · " + os;
+  }
+
+  function buildAdminDashboard(db) {
+    const DAY = 86_400_000;
+    const now = Date.now();
+    const users = Array.isArray(db.users) ? db.users : [];
+    const visits = Array.isArray(db.visits) ? db.visits : [];
+    const presence = Object.values(db.presence || {});
+    const roles = {};
+    for (const u of users) roles[u.role] = (roles[u.role] || 0) + 1;
+
+    const startOfDay = (offset) => {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() + offset);
+      return d;
+    };
+    const dayKey = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    const daily = [];
+    const signups = [];
+    for (let i = -13; i <= 0; i++) {
+      const start = startOfDay(i);
+      const end = startOfDay(i + 1);
+      const from = start.getTime();
+      const to = end.getTime();
+      const dayVisits = visits.filter((v) => {
+        const t = new Date(v.created_at).getTime();
+        return t >= from && t < to;
+      });
+      daily.push({
+        date: dayKey(start),
+        visits: dayVisits.length,
+        visitors: new Set(dayVisits.map((v) => v.visitor_id)).size,
+      });
+      signups.push({
+        date: dayKey(start),
+        count: users.filter((u) => {
+          const t = new Date(u.created_at).getTime();
+          return t >= from && t < to;
+        }).length,
+      });
+    }
+
+    const devices = {};
+    const pages = {};
+    for (const v of visits) {
+      const label = browserLabel(v.ua);
+      devices[label] = (devices[label] || 0) + 1;
+      const page = v.path || "(tidak diketahui)";
+      pages[page] = (pages[page] || 0) + 1;
+    }
+    const top = (obj) => Object.entries(obj).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([label, count]) => ({ label, count }));
+    const live = presence.filter((p) => new Date(p.last_seen).getTime() > now - 120_000);
+
+    return {
+      users: {
+        total: users.length,
+        approved: users.filter((u) => u.status === "approved").length,
+        pending: users.filter((u) => u.status === "pending").length,
+        rejected: users.filter((u) => u.status === "rejected").length,
+        active: users.filter((u) => u.active !== false).length,
+        inactive: users.filter((u) => u.active === false).length,
+        new_7d: users.filter((u) => new Date(u.created_at).getTime() > now - 7 * DAY).length,
+        new_30d: users.filter((u) => new Date(u.created_at).getTime() > now - 30 * DAY).length,
+      },
+      roles,
+      traffic: {
+        total_visits: visits.length,
+        unique_visitors: new Set(visits.map((v) => v.visitor_id)).size,
+        unique_ips: new Set(visits.map((v) => v.ip_masked || "unknown")).size,
+        visits_24h: visits.filter((v) => new Date(v.created_at).getTime() > now - DAY).length,
+        visits_7d: visits.filter((v) => new Date(v.created_at).getTime() > now - 7 * DAY).length,
+        visits_30d: visits.filter((v) => new Date(v.created_at).getTime() > now - 30 * DAY).length,
+        active_now: live.length,
+      },
+      daily,
+      signups,
+      devices: top(devices),
+      pages: top(pages),
+    };
+  }
+
   async function handleAuth(req, res, urlObj) {
     const subPath = urlObj.pathname.slice("/auth/v1".length);
     const body = req.method === "GET" ? {} : await readJsonBody(req);
@@ -350,6 +437,11 @@ export function createLocalServer(options = {}) {
         visits_24h: db.visits.filter((v) => new Date(v.created_at).getTime() >= dayAgo).length,
         total_visits: db.visits.length,
       });
+    }
+
+    if (rpcName === "admin_get_dashboard") {
+      if (!isAdmin(user)) return sendError(res, 403, "Admin only");
+      return sendJson(res, 200, buildAdminDashboard(db));
     }
 
     if (rpcName === "get_hub_live_users") {
