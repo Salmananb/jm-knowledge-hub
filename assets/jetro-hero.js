@@ -21,8 +21,6 @@
   const MORPH_AT = 1.9;
   const MORPH_STEP = 0.22;
   const INTRO_END = MORPH_AT + MORPH_STEP * TITLE.length;
-  // Character span each icon stands in for before the letters take over.
-  const ICON_GROUPS = [[0, 1], [2, 3], [4, 5], [6, 7], [8, 9], [10, 12], [13, 14]];
   const COLORS = { k: "#0B2A5B", b: "#7DA3BB", w: "#FFFFFF", y: "#F5C400" };
   const ICONS = [
     // car
@@ -48,6 +46,7 @@
   const eInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const eGlide = (t) => (t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2);
   const eOut = (t) => 1 - Math.pow(1 - t, 3);
+  const backOut = (t, s) => 1 + (s + 1) * Math.pow(t - 1, 3) + s * Math.pow(t - 1, 2);
   const RAD = Math.PI / 180;
 
   let cards = [];
@@ -86,6 +85,24 @@
       .join(" ") + ICONS.map((rows) => `<span class="jx-ic">${iconSvg(rows)}</span>`).join("");
   const letters = new Map([...title.querySelectorAll(".jx-ch")].map((el) => [Number(el.dataset.i), el]));
   const icons = [...title.querySelectorAll(".jx-ic")];
+
+  let word = 0;
+  processBlock.querySelectorAll(".jx-line").forEach((line) => {
+    const nodes = [...line.childNodes].flatMap((node) => {
+      if (node.nodeType !== Node.TEXT_NODE) return [node];
+      return node.textContent.split(/(\s+)/).filter(Boolean).map((part) => {
+        if (!part.trim()) return document.createTextNode(" ");
+        const span = document.createElement("span");
+        span.textContent = part;
+        return span;
+      });
+    });
+    line.replaceChildren(...nodes);
+    line.querySelectorAll(":scope > *").forEach((el) => {
+      el.classList.add("jx-w");
+      el.style.setProperty("--d", `${(word++ * 0.11).toFixed(2)}s`);
+    });
+  });
 
   const esc = (value) =>
     String(value ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -153,98 +170,105 @@
     const mobile = W < 820 && W < H * 1.1;
     story.classList.toggle("is-mobile", mobile);
 
-    let hfs = mobile ? clamp(W * 0.122, 32, 64) : clamp(W * 0.088, 44, 128);
-    const cw = Math.round(mobile ? clamp(W * 0.38, 130, 200) : clamp(W * 0.17, 150, 230));
-    const pfs = Math.round(mobile ? clamp(W * 0.08, 24, 40) : clamp(Math.min(W * 0.045, H * 0.075), 22, 60));
-    story.style.setProperty("--hfs", `${hfs}px`);
-    story.style.setProperty("--ic", `${hfs * 0.74}px`);
-    story.style.setProperty("--pfs", `${pfs}px`);
-    story.style.setProperty("--cw", `${cw}px`);
-    const titleWidth = [...title.querySelectorAll(".jx-word")].reduce((sum, w) => sum + w.offsetWidth, hfs * 0.5);
-    if (titleWidth > W * 0.92) {
-      hfs *= (W * 0.92) / titleWidth;
-      story.style.setProperty("--hfs", `${hfs}px`);
-      story.style.setProperty("--ic", `${hfs * 0.74}px`);
+    let hfs = mobile ? Math.min(W * 0.12, H * 0.09) : Math.min(W * 0.074, H * 0.135);
+    const pfs = mobile ? Math.min(W * 0.085, 40) : Math.min(W * 0.0335, H * 0.062);
+    const cw = mobile ? Math.min(W * 0.3, H * 0.2) : Math.min(W / 1440, H / 780) * 218;
+    const set = (name, value) => story.style.setProperty(name, `${value}px`);
+    set("--sh", H);
+    set("--hfs", hfs);
+    set("--pfs", pfs);
+    set("--cw", cw);
+    if (title.offsetWidth > W * 0.92) {
+      hfs *= (W * 0.92) / title.offsetWidth;
+      set("--hfs", hfs);
     }
+    const ic = hfs * 0.62;
+    set("--ic", ic);
 
-    geo = { W, H, mobile, cw, ch: cw * 1.32, ph: processBlock.offsetHeight };
-    placeIcons();
+    geo = {
+      W,
+      H,
+      mobile,
+      cw,
+      ch: cw * 1.32,
+      hfs,
+      ic,
+      textBottom: processBlock.offsetTop + processBlock.offsetHeight,
+    };
     schedule();
   }
 
-  function placeIcons() {
-    ICON_GROUPS.forEach(([from, to], index) => {
-      const first = letters.get(from) || letters.get(from + 1);
-      const last = letters.get(to) || letters.get(to - 1);
-      const left = first.offsetLeft;
-      const right = last.offsetLeft + last.offsetWidth;
-      const icon = icons[index];
-      icon.dataset.x = String((left + right) / 2);
-      icon.dataset.y = String(first.offsetTop + first.offsetHeight / 2);
-      icon.style.left = `${(left + right) / 2}px`;
-      icon.style.top = `${first.offsetTop + first.offsetHeight / 2}px`;
-    });
-  }
+  // Poses are the card centre in stage pixels, rotation in degrees, scale of --cw.
+  // Formulas follow the "Tides in Motion" reference, adapted from 12 cards to 9.
 
-  // Every pose is the card centre in stage pixels, rotation in degrees, scale of --cw.
+  // Angle between neighbours: the chord stays 1.05 card widths.
+  const stepFor = (R, width) => 2 * Math.asin(Math.min(0.95, (1.05 * width) / (2 * R)));
+
   function fanPose(i, n) {
-    const { W, H, mobile, cw, ch } = geo;
-    const width = mobile ? clamp(W * 0.2, 80, 150) : Math.min(200, W * 0.135, H * 0.22);
-    const s = width / cw;
-    const spacing = Math.min(width * 0.93, (W * 1.02 - width) / Math.max(1, n - 1));
-    const R = W * (mobile ? 1.8 : 1.6);
-    const angle = (i - (n - 1) / 2) * (spacing / R);
-    const cy = H - (ch * s) / 2 - Math.min(mobile ? 44 : 78, H * 0.09) + R;
-    return { x: W / 2 + R * Math.sin(angle), y: cy - R * Math.cos(angle), r: angle / RAD, s, o: 1, z: i };
-  }
-
-  // Cards ring the process copy: a row above it and a row below it.
-  function scatterPose(i, n) {
-    const { W, H, mobile, cw, ph } = geo;
-    const band = (H - ph) / 2;
-    // The divisor leaves room for the tilt so a rotated corner never reaches the copy.
-    const height = Math.max(56, Math.min((band - 24) / 1.15, (mobile ? W * 0.3 : cw * 0.82) * 1.32));
-    const s = height / geo.ch;
-    const topCount = Math.ceil(n / 2);
-    const top = i < topCount;
-    const count = top ? topCount : n - topCount;
-    const slot = top ? i : i - topCount;
-    const edge = (cw * s) / 2 + 10;
-    const spread = top ? slot / Math.max(1, count - 1) : (slot + 0.5) / count;
-    const jitter = [0, -9, 7, -5, 10, -8, 6, -10, 8][i % 9];
-    const x = lerp(edge, W - edge, spread);
-    const y = top ? band / 2 + jitter * 0.4 : H - band / 2 + jitter * 0.4;
-    return { x, y, r: jitter, s, o: 1, z: i };
-  }
-
-  function wheelLayout() {
-    const { W, H, mobile, cw, ch, ph } = geo;
-    const textTop = Math.max(16, H * 0.06);
-    const room = H - (textTop + ph + 24) - 12;
-    const s = Math.min(1, room / ch);
-    const width = cw * s;
-    const R = Math.max(width * 3.1, W * (mobile ? 0.9 : 0.42));
-    const step = Math.max(16, (2 * Math.asin(Math.min(0.9, (width * 1.1) / (2 * R)))) / RAD);
-    const top = Math.max(textTop + ph + 24 + (ch * s) / 2, Math.min(H * 0.66, H - (ch * s) / 2 - 12));
-    return { textTop, s, R, step, top };
-  }
-
-  function wheelPose(i, n, rot, wheel) {
-    const slot = mod(i + rot + Math.floor(n / 2), n) - Math.floor(n / 2);
-    const angle = slot * wheel.step;
+    const { W, H, mobile, cw } = geo;
+    // The reference arc holds six cards; nine fit it on desktop at 0.72 width.
+    const s = mobile ? 1 : 0.72;
+    const R = mobile ? W * 1.35 : (1250 * W) / 1440;
+    const angle = (i - (n - 1) / 2) * stepFor(R, cw * s);
     return {
-      x: geo.W / 2 + wheel.R * Math.sin(angle * RAD),
-      y: wheel.top + wheel.R * (1 - Math.cos(angle * RAD)),
-      r: angle,
-      s: wheel.s,
-      o: 1 - seg(Math.abs(angle), 56, 64),
-      z: 20 - Math.round(Math.abs(slot)),
+      x: W * 0.5 + R * Math.sin(angle),
+      y: H * 0.86 + R * (1 - Math.cos(angle)) + (mobile ? cw * 0.2 : 0),
+      r: angle / RAD,
+      s,
+      o: 1,
+      z: i,
     };
   }
 
-  function pilePose(i, n, wheel) {
-    const offset = i - (n - 1) / 2;
-    return { x: geo.W / 2 + offset * 3, y: wheel.top, r: offset * 2.6, s: wheel.s * 0.95, o: 1, z: i };
+  // [x, y] as fractions of the stage, then rotation. The last three are Jetro's.
+  const SCATTER = {
+    desktop: [
+      [0.08, 0.46, -20], [0.2, 0.86, -12], [0.8, 0.84, 14], [0.38, 1.04, -8], [0.92, 0.42, 16],
+      [0.62, 1.04, 9], [0.09, 0.17, -9], [0.91, 0.17, 11], [0.5, 0.9, -4],
+    ],
+    mobile: [
+      [0.06, 0.6, -20], [0.45, 0.66, 12], [0.94, 0.6, 16], [0.22, 0.93, -14], [0.72, 0.96, 9],
+      [0.5, 1.3, 0], [0.27, 0.79, -7], [0.76, 0.8, 10], [0.5, 0.88, -3],
+    ],
+  };
+
+  // Lowest-allowed centre for a card that sits under the process copy.
+  const belowText = (y) => Math.max(y, geo.textBottom + geo.ch * 0.6);
+
+  function scatterPose(i) {
+    const { W, H, mobile, ch } = geo;
+    const [fx, fy, r] = SCATTER[mobile ? "mobile" : "desktop"][i % 9];
+    const y = fy > 0.6 ? belowText(fy * H) : Math.max(fy * H, ch * 0.5 + 8);
+    return { x: fx * W, y, r, s: 1, o: 1, z: i };
+  }
+
+  function pilePose(i) {
+    const { W, H, cw } = geo;
+    return {
+      x: W * 0.5 + ((i % 3) - 1) * cw * 0.08,
+      y: belowText(H * 0.62) + (((i * 7) % 5) - 2) * cw * 0.04,
+      r: (i % 2 ? 1 : -1) * (4 + i * 1.3),
+      s: 1,
+      o: 1,
+      z: i,
+    };
+  }
+
+  function wheelPose(i, n, rot) {
+    const { W, H, mobile, cw } = geo;
+    const R = mobile ? W * 1.2 : (900 * W) / 1440;
+    // slot = ((i + rot) mod n) - 4, with the wrap moved half a slot out of view.
+    const slot = mod(i + rot + 0.5, n) - n / 2;
+    const angle = slot * stepFor(R, cw);
+    const degrees = angle / RAD;
+    return {
+      x: W * 0.5 + R * Math.sin(angle),
+      y: belowText(H * (mobile ? 0.76 : 0.82)) + R * (1 - Math.cos(angle)),
+      r: degrees,
+      s: 1,
+      o: (1 - seg(Math.abs(degrees), 60, 62)) * (1 - seg(Math.abs(slot), n / 2 - 0.35, n / 2)),
+      z: 20 - Math.round(Math.abs(slot)),
+    };
   }
 
   const mix = (a, b, t) => ({
@@ -265,63 +289,127 @@
 
   /* ----------------------------------------------------------------- intro */
 
-  function catmull(points, t) {
-    const count = points.length - 1;
-    const i = Math.min(count - 1, Math.floor(t * count));
-    const u = t * count - i;
-    const p0 = points[Math.max(0, i - 1)];
-    const p1 = points[i];
-    const p2 = points[i + 1];
-    const p3 = points[Math.min(count, i + 2)];
-    const at = (k) =>
-      0.5 *
-      (2 * p1[k] +
-        (p2[k] - p0[k]) * u +
-        (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * u * u +
-        (3 * p1[k] - p0[k] - 3 * p2[k] + p3[k]) * u * u * u);
-    return [at(0), at(1)];
+  // [time, x % of stage width, y % of stage height]; the last leg lands on slot one.
+  const FLIGHT = [
+    [0.33, -3, 73], [0.45, 4, 71], [0.6, 13, 65], [0.7, 22, 55], [0.8, 31, 44],
+    [0.87, 32.5, 47.5], [0.93, 26, 48], [1, 21.5, 45], [1.07, 22.5, 51.5], [1.15, 27, 52],
+  ];
+  const LANDING = 1.27;
+
+  function flightAt(points, t) {
+    let i = 0;
+    while (i < points.length - 2 && t > points[i + 1][0]) i += 1;
+    const u = seg(t, points[i][0], points[i + 1][0]);
+    const [p0, p1, p2, p3] = [i - 1, i, i + 1, i + 2].map((k) => points[clamp(k, 0, points.length - 1)]);
+    return [1, 2].map(
+      (k) =>
+        0.5 *
+        (2 * p1[k] +
+          (p2[k] - p0[k]) * u +
+          (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * u * u +
+          (3 * p1[k] - p0[k] - 3 * p2[k] + p3[k]) * u * u * u)
+    );
+  }
+
+  const lettersLeft = (shown) => TITLE.slice(shown).replace(/ /g, "").length;
+
+  // Letters shown plus the icons still waiting are kept as one centred group.
+  function rowLayout(shown) {
+    const gap = geo.ic * 0.2;
+    const left = Math.ceil((ICONS.length * lettersLeft(shown)) / lettersLeft(0));
+    const last = letters.get(shown - 1) || letters.get(shown - 2);
+    const space = shown && !letters.has(shown - 1) ? geo.hfs * 0.22 : 0;
+    // A translated .jx-word becomes the offsetParent of its letters.
+    const wordLeft = last && last.offsetParent !== title ? last.offsetParent.offsetLeft : 0;
+    const prefix = last ? wordLeft + last.offsetLeft + last.offsetWidth + space : 0;
+    const start = shown ? prefix + gap * 1.6 : 0;
+    const width = left ? start + left * geo.ic + (left - 1) * gap : prefix;
+    return { left, start, shift: (title.offsetWidth - width) / 2 };
+  }
+
+  const iconX = (row, index) =>
+    row.shift + row.start + (index - (ICONS.length - row.left)) * geo.ic * 1.2 + geo.ic / 2;
+
+  function placeIcon(icon, x, y, transform = "", opacity = 1) {
+    icon.style.transform = `translate(${x - geo.ic / 2}px, ${y - geo.ic / 2}px) ${transform}`;
+    icon.style.opacity = String(opacity);
   }
 
   function drawIntro(t) {
-    const done = t >= INTRO_END;
-    letters.forEach((el, index) => {
-      el.classList.toggle("is-on", done || t >= MORPH_AT + MORPH_STEP * index);
-    });
-    icons.forEach((icon, index) => {
-      const gone = done || t >= MORPH_AT + MORPH_STEP * ICON_GROUPS[index][0];
-      icon.classList.toggle("is-on", !gone && (index === 0 ? t >= 0.2 : t >= 0.5 + index * 0.18));
-    });
-    // The car flies a Catmull-Rom loop and parks in the first icon slot.
-    const car = icons[0];
-    const u = eInOut(seg(t, 0.2, 1.7));
-    if (u >= 1 || done) {
-      car.style.transform = "";
-    } else {
-      const endX = Number(car.dataset.x);
-      const endY = Number(car.dataset.y);
-      const { W, H } = geo;
-      const path = [
-        [-endX - W * 0.2, H * 0.16],
-        [W * 0.16, H * 0.2],
-        [W * 0.62, -H * 0.12],
-        [W * 0.34, -H * 0.24],
-        [0, 0],
-      ];
-      const [dx, dy] = catmull(path, u);
-      const [nx, ny] = catmull(path, Math.min(1, u + 0.02));
-      const heading = Math.atan2(ny - dy, nx - dx) / RAD;
-      const flip = Math.abs(heading) > 90 ? -1 : 1;
-      const tilt = clamp(flip < 0 ? heading - Math.sign(heading) * 180 : heading, -22, 22) * (1 - seg(u, 0.85, 1));
-      // Coordinates are relative to the landing slot (endX, endY).
-      car.style.transform = `translate(${dx}px, ${dy}px) rotate(${tilt}deg) scaleX(${u > 0.9 ? 1 : flip})`;
-    }
-    if (done) {
+    if (t >= INTRO_END) {
+      letters.forEach((el) => {
+        el.style.clipPath = "";
+        el.classList.add("is-on");
+      });
+      title.style.setProperty("--jx-shift", "0px");
       introDone = true;
       story.classList.add("is-settled");
+      return;
     }
+    story.classList.remove("is-settled");
+    const step = Math.floor((t - MORPH_AT) / MORPH_STEP);
+    const morphing = step >= 0;
+    const q = morphing ? (t - MORPH_AT) / MORPH_STEP - step : 0;
+    const before = rowLayout(Math.max(0, step));
+    const after = morphing ? rowLayout(step + 1) : before;
+    const glide = eOut(q);
+    const shift = lerp(before.shift, after.shift, glide);
+    const midY = title.offsetHeight / 2;
+    title.style.setProperty("--jx-shift", `${shift}px`);
+
+    letters.forEach((el, index) => {
+      const shown = morphing && index <= step;
+      el.classList.toggle("is-on", shown);
+      el.style.clipPath = shown && index === step ? `inset(-20% ${100 - seg(q, 0.32, 0.9) * 100}% -20% 0)` : "";
+    });
+
+    icons.forEach((icon, index) => {
+      if (index < ICONS.length - before.left) {
+        icon.style.opacity = "0";
+        return;
+      }
+      if (index < ICONS.length - after.left) {
+        // This icon squashes into an ink stroke and makes way for the letter.
+        const squash = seg(q, 0, 0.45);
+        const spin = -28 * squash - 62 * seg(q, 0.45, 1);
+        placeIcon(
+          icon,
+          iconX(before, index) - before.shift + shift,
+          midY,
+          `rotate(${spin}deg) scale(${1 + 0.25 * squash}, ${1 - 0.84 * squash})`,
+          1 - seg(q, 0.45, 1)
+        );
+        icon.style.filter = `brightness(${1 - squash})`;
+        return;
+      }
+      icon.style.filter = "";
+      const x = lerp(iconX(before, index), iconX(after, index), glide);
+      if (index > 0) {
+        const from = LANDING + 0.03 + (index - 1) * 0.07;
+        placeIcon(icon, x, midY, `scale(${backOut(seg(t, from, from + 0.32), 1.7)})`, seg(t, from, from + 0.12));
+        return;
+      }
+      if (t >= LANDING) {
+        placeIcon(icon, x, midY);
+        return;
+      }
+      // The car flies the reference loop in stage space and parks in slot one.
+      const { W, H } = geo;
+      const points = FLIGHT.map(([at, px, py]) => [at, (px / 100) * W - title.offsetLeft, (py / 100) * H - title.offsetTop]);
+      points.push([LANDING, x, midY]);
+      const [cx, cy] = flightAt(points, t);
+      const [nx, ny] = flightAt(points, Math.min(LANDING, t + 0.02));
+      const heading = Math.atan2(ny - cy, nx - cx) / RAD;
+      const flip = Math.abs(heading) > 90 && t < 1.18 ? -1 : 1;
+      const tilt = clamp(flip < 0 ? heading - Math.sign(heading) * 180 : heading, -28, 28) * (1 - seg(t, 1.15, LANDING));
+      placeIcon(icon, cx, cy, `rotate(${tilt}deg) scaleX(${flip})`, t >= FLIGHT[0][0] ? 1 : 0);
+    });
   }
 
   /* ----------------------------------------------------------------- frame */
+
+  // When each card starts rising from below the screen, in seconds.
+  const RISE_AT = [0.63, 0.7, 0.6, 0.8, 0.86, 0.53, 0.66, 0.76, 0.9];
 
   function draw(now) {
     frame = 0;
@@ -329,21 +417,23 @@
     const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 1 / 60;
     lastTime = now;
     const still = reduced.matches;
+    const live = Boolean(startedAt) || still;
     const t = still ? INTRO_END : startedAt ? (now - startedAt) / 1000 : 0;
-    if (!introDone && (startedAt || still)) drawIntro(t);
+    if (!introDone && live) drawIntro(t);
 
     const p = progress();
     const n = cards.length;
-    const wheel = wheelLayout();
 
     hero.style.opacity = String(1 - seg(p, 0, 0.08));
     hero.style.visibility = p >= 0.08 ? "hidden" : "";
+    // The headline is gone before it reaches the top bar.
+    const clear = title.getBoundingClientRect().top - (topbar?.offsetHeight || 0);
+    title.style.opacity = String(still || p === 0 ? 1 : seg(clear, geo.hfs * 0.55, geo.hfs * 1.9));
+
     const shown = seg(p, 0.12, 0.18);
-    const lift = eInOut(seg(p, 0.3, 0.45));
-    const centred = (geo.H - geo.ph) / 2;
     processBlock.style.opacity = String(shown);
     processBlock.style.visibility = shown ? "visible" : "hidden";
-    processBlock.style.transform = `translateY(${lerp(centred, wheel.textTop, lift) + (1 - shown) * 18}px)`;
+    processBlock.classList.toggle("is-revealed", p >= 0.12);
 
     const toScatter = eInOut(seg(p, 0.01, 0.16));
     const toPile = eInOut(seg(p, 0.3, 0.45));
@@ -352,11 +442,10 @@
     let moving = false;
 
     cards.forEach((card, i) => {
-      let target = mix(fanPose(i, n), scatterPose(i, n), toScatter);
-      if (toPile) target = mix(target, pilePose(i, n, wheel), toPile);
-      if (toWheel) target = mix(target, wheelPose(i, n, rot, wheel), toWheel);
+      let target = mix(fanPose(i, n), scatterPose(i), toScatter);
+      if (toPile) target = mix(target, pilePose(i), toPile);
+      if (toWheel) target = mix(target, wheelPose(i, n, rot), toWheel);
 
-      const rise = still ? 1 : startedAt ? eOut(seg(t, 0.35 + i * 0.07, 1.25 + i * 0.07)) : 0;
       const snap = still || p < 0.002 || !card.now || (target.o === 0 && card.now.o < 0.03);
       const k = snap ? 1 : 1 - Math.pow(1 - (0.055 + (i % 4) * 0.008), dt * 60);
       const prev = card.now || target;
@@ -371,15 +460,18 @@
       card.now = next;
       if (Math.abs(next.x - target.x) + Math.abs(next.y - target.y) + Math.abs(next.r - target.r) > 0.2) moving = true;
 
-      const y = next.y + (1 - rise) * (geo.H - next.y + geo.ch);
+      const at = RISE_AT[i % RISE_AT.length];
+      const rise = still ? 1 : backOut(seg(t, at, at + 0.7), 1.15);
+      const y = lerp(geo.H + geo.cw * 1.2, next.y, rise);
+      const r = next.r + 8 * (1 - rise);
       const style = card.el.style;
-      style.transform = `translate3d(${next.x - geo.cw / 2}px, ${y - geo.ch / 2}px, 0) rotate(${next.r}deg) scale(${next.s})`;
-      style.opacity = String(startedAt || still ? next.o : 0);
-      style.visibility = next.o < 0.03 || !(startedAt || still) ? "hidden" : "visible";
+      style.transform = `translate3d(${next.x - geo.cw / 2}px, ${y - geo.ch / 2}px, 0) rotate(${r}deg) scale(${next.s})`;
+      style.opacity = String(live ? next.o : 0);
+      style.visibility = live && next.o >= 0.03 ? "visible" : "hidden";
       style.zIndex = String(next.z);
     });
 
-    if (visible && (moving || (startedAt && !introDone) || (startedAt && t < 2.2))) schedule();
+    if (visible && (moving || (startedAt && !introDone))) schedule();
     else lastTime = 0;
   }
 
