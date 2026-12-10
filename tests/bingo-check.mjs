@@ -68,4 +68,17 @@ const server = fs.readFileSync(path.join(ROOT, "scripts", "local_server.mjs"), "
 assert.ok(server.includes('rpcName === "bingo_award"'));
 assert.ok(server.includes('rpcName === "bingo_leaderboard"'));
 
-console.log("Bingo check OK: time-based points, 4×4/6×6 lines, modal + leaderboard wiring verified.");
+// Admin points menu + generic game_scores migration.
+const adminHtml = fs.readFileSync(path.join(ROOT, "admin.html"), "utf8");
+assert.ok(adminHtml.includes('data-tab="points"'), "admin must have a Poin Game tab");
+assert.ok(adminHtml.includes('id="pointsDialog"'), "admin must have a points dialog");
+const adminJs = fs.readFileSync(path.join(ROOT, "admin.js"), "utf8");
+for (const rpc of ["admin_list_game_scores", "admin_adjust_game_points", "admin_reset_game_points", "admin_reset_all_game_points"]) {
+  assert.ok(adminJs.includes(rpc), `admin.js must call ${rpc}`);
+}
+const sql25 = fs.readFileSync(path.join(ROOT, "migration", "25_game_scores_admin.sql"), "utf8");
+assert.ok(sql25.includes("create table if not exists public.game_scores"));
+assert.ok(sql25.includes("create or replace function public.admin_adjust_game_points"));
+assert.ok(sql25.includes("public.game_point_adjustments"));
+
+console.log("Bingo check OK: time-based points, 4×4/6×6 lines, modal + leaderboard + admin points verified.");

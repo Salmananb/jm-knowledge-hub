@@ -226,6 +226,47 @@ try {
     assert.equal(anon.status, 403);
   });
 
+  await test("admin can add, reset, and reset-all game points", async () => {
+    const ownerTok = await login(base, "owner@local.test");
+    const list = await api(base, "/rest/v1/rpc/admin_list_game_scores", {
+      method: "POST",
+      body: JSON.stringify({ p_game_key: "bingo_perkenalan" }),
+    }, ownerTok);
+    assert.equal(list.status, 200);
+    assert.ok(Array.isArray(list.json) && list.json.length >= 6, "admin list must include every profile");
+    const target = list.json.find((row) => row.email === "viewer@local.test");
+    assert.ok(target, "viewer must be present in the game score list");
+
+    const add = await api(base, "/rest/v1/rpc/admin_adjust_game_points", {
+      method: "POST",
+      body: JSON.stringify({ p_user_id: target.user_id, p_game_key: "bingo_perkenalan", p_delta: 123, p_reason: "test bonus" }),
+    }, ownerTok);
+    assert.equal(add.status, 200);
+    assert.equal(add.json.points, 123);
+    assert.equal(add.json.before, 0);
+
+    const reset = await api(base, "/rest/v1/rpc/admin_reset_game_points", {
+      method: "POST",
+      body: JSON.stringify({ p_user_id: target.user_id, p_game_key: "bingo_perkenalan" }),
+    }, ownerTok);
+    assert.equal(reset.status, 200);
+    assert.equal(reset.json.points, 0);
+    assert.equal(reset.json.before, 123);
+
+    const resetAll = await api(base, "/rest/v1/rpc/admin_reset_all_game_points", {
+      method: "POST",
+      body: JSON.stringify({ p_game_key: "bingo_perkenalan" }),
+    }, ownerTok);
+    assert.equal(resetAll.status, 200);
+    assert.ok(resetAll.json.reset >= 1);
+
+    const viewerTok = await login(base, "viewer@local.test");
+    assert.equal((await api(base, "/rest/v1/rpc/admin_adjust_game_points", {
+      method: "POST",
+      body: JSON.stringify({ p_user_id: target.user_id, p_game_key: "bingo_perkenalan", p_delta: 1 }),
+    }, viewerTok)).status, 403);
+  });
+
   await test("app.js runtime safeguards block cross-environment URLs and external calls in local mode", async () => {
     const el = () => ({
       innerHTML: "", textContent: "", value: "", dataset: {}, style: {},
