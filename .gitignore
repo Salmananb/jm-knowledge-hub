@@ -26,3 +26,7 @@ knowledge.json
 data.js
 index.html
 sources/
+
+# Angkatan and game member photographs are Supabase Storage objects, never Git blobs.
+assets/angkatan/
+assets/games/participants/

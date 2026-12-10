@@ -522,20 +522,20 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
       <section class="grid-2 games-anchor" id="gamesSection">
         <article class="card">
           <div class="card-head">
-            <div><div class="eyebrow">Games</div><h2>Games perkenalan</h2></div>
-            <span class="pill">Bingo · playable</span>
+            <div><div class="eyebrow">Games</div><h2>Games Angkatan 2026 — Batch 2</h2></div>
+            <span class="pill" id="gamesScope">Scope: 2026-b2</span>
           </div>
-          <p class="card-note">Tebak nama peserta dari fotonya. Jawaban benar mengisi kotak; dapatkan satu garis penuh untuk Bingo.</p>
+          <p class="card-note">Tebak nama peserta dari fotonya. Bingo hanya memakai anggota dan foto Angkatan 2026 — Batch 2.</p>
           <div class="game-grid">
-            <div class="game-card"><span class="game-icon">▦</span><b>Bingo Perkenalan</b><small>Kenali peserta dari foto dan pilihan nama.</small><button class="ice-btn bingo-start" type="button" id="bingoStart">Mulai Bingo</button><small id="bingoStatus" role="status">Data foto memakai Angkatan aktif.</small></div>
-            <div class="game-card"><span class="game-icon">◈</span><b>Tebak Angkatan</b><small>Tebak asal angkatan dari petunjuk singkat.</small><em>Segera</em></div>
-            <div class="game-card"><span class="game-icon">⌘</span><b>Siapa Pengurusnya?</b><small>Cocokkan pengurus dengan bidangnya.</small><em>Segera</em></div>
-            <div class="game-card"><span class="game-icon">↗</span><b>Cross-Batch Trivia</b><small>Kuis ringan lintas angkatan dan organisasi.</small><em>Segera</em></div>
+            <div class="game-card"><span class="game-icon">▦</span><b>Bingo Perkenalan</b><small>Kenali peserta Batch 2 dari foto dan pilihan nama.</small><button class="ice-btn bingo-start" type="button" id="bingoStart">Mulai Bingo</button><small id="bingoStatus" role="status">Data foto memakai Angkatan 2026 — Batch 2.</small></div>
+            <div class="game-card"><span class="game-icon">◈</span><b>Roadster Hunt</b><small>Temukan anggota Batch 2 dari nomor Roadster yang diberikan.</small><em>Batch 2</em></div>
+            <div class="game-card"><span class="game-icon">⌘</span><b>Siapa Pengurusnya?</b><small>Cocokkan pengurus Batch 2 dengan divisinya.</small><em>Batch 2</em></div>
+            <div class="game-card"><span class="game-icon">↗</span><b>Jejak Divisi</b><small>Tebak divisi seorang anggota dari petunjuk singkat.</small><em>Batch 2</em></div>
           </div>
           <div class="bingo-panel" id="bingoPanel" hidden>
             <div class="bingo-top"><b>Papan Bingo · 5 × 5</b><small id="bingoScore">0 kotak benar</small></div>
             <div class="bingo-content">
-              <div class="bingo-board" id="bingoBoard" aria-label="Papan Bingo Perkenalan"></div>
+              <div class="bingo-board" id="bingoBoard" aria-label="Papan Bingo Perkenalan Batch 2"></div>
               <section class="bingo-question" id="bingoQuestion" aria-live="polite">
                 <p>Pilih foto pada papan untuk mulai menebak namanya.</p>
               </section>
@@ -798,57 +798,6 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
     if(sess){try{if(await unlockWithSession(sess))return}catch(e){}}
     showLogin("");
   }
-  const batches={
-    1:{name:"Batch 1",year:"2025",status:"Alumni",peserta:74,bidang:6,pengurus:10,progress:100,
-       agenda:[
-         {d:"12",m:"Jan",title:"Kick-off angkatan",meta:"Perkenalan & pembagian bidang",tag:"Selesai"},
-         {d:"26",m:"Jan",title:"Company visit",meta:"Kunjungan unit bisnis",tag:"Selesai"},
-         {d:"06",m:"Feb",title:"Closing & refleksi",meta:"Evaluasi dan arsip angkatan",tag:"Selesai"}
-       ]},
-    2:{name:"Batch 2",year:"2026",status:"Aktif",peserta:87,bidang:6,pengurus:10,progress:62,
-       agenda:[
-         {d:"12",m:"Jan",title:"Kick-off & perkenalan",meta:"Pembukaan angkatan dan struktur",tag:"Selesai"},
-         {d:"26",m:"Jan",title:"Company visit",meta:"Kunjungan unit bisnis",tag:"Mendatang"},
-         {d:"06",m:"Feb",title:"Closing & refleksi",meta:"Evaluasi dan arsip angkatan",tag:"Mendatang"}
-       ]},
-    3:{name:"Batch 3",year:"2027",status:"Persiapan",peserta:45,bidang:6,pengurus:8,progress:12,
-       agenda:[
-         {d:"18",m:"Nov",title:"Rekrutmen peserta",meta:"Seleksi calon anggota",tag:"Persiapan"},
-         {d:"09",m:"Des",title:"Pembentukan pengurus",meta:"Penyusunan struktur angkatan",tag:"Persiapan"},
-         {d:"20",m:"Jan",title:"Kick-off angkatan",meta:"Target pembukaan angkatan",tag:"Rencana"}
-       ]}
-  };
-
-  function renderAgenda(batch){
-    const wrap=$("#agendaList");
-    if(!wrap)return;
-    wrap.innerHTML=batch.agenda.map(item=>`<div class="agenda-item"><div class="agenda-date"><b>${item.d}</b><small>${item.m}</small></div><div class="agenda-title"><b>${item.title}</b><small>${item.meta}</small></div><span class="tag">${item.tag}</span></div>`).join("");
-  }
-
-  function setBatch(id){
-    const b=batches[id];
-    if(!b)return;
-    document.querySelectorAll(".batch-card").forEach(card=>{
-      const on=Number(card.dataset.batch)===id;
-      card.classList.toggle("active",on);
-      card.setAttribute("aria-pressed",String(on));
-    });
-    const set=(sel,val)=>{const el=$(sel);if(el)el.textContent=val};
-    set("#heroBatch",`${b.name} · ${b.year}`);
-    set("#heroStatus","· "+b.status);
-    set("#envBatch",`Scaffold · ${b.name}`);
-    set("#statPeserta",String(b.peserta));
-    set("#statPesertaNote",`${b.name} · data contoh`);
-    set("#statPesertaTrend",b.status==="Aktif"?"Angkatan aktif":b.status);
-    set("#statBidang",String(b.bidang));
-    set("#statPengurus",String(b.pengurus));
-    set("#statProgress",b.progress+"%");
-    set("#statProgressNote",`${b.name} · pengenalan angkatan`);
-    set("#orgBatch",b.name);
-    set("#agendaPill",b.name);
-    const bar=$("#progressBar");if(bar)bar.style.width=b.progress+"%";
-    renderAgenda(b);
-  }
 
   const bingo={participants:[],board:[],correct:new Set(),selected:-1,won:false};
   const bingoPanel=$("#bingoPanel"),bingoBoard=$("#bingoBoard"),bingoQuestion=$("#bingoQuestion");
@@ -1007,16 +956,6 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
       $("#bingoStatus").textContent="Bingo! Klik “Acak & mulai lagi” untuk bermain lagi.";
       bingoBoard.querySelectorAll(".bingo-square").forEach(item=>{item.disabled=true});
     }
-  });
-
-  document.querySelectorAll(".batch-card").forEach(card=>{
-    card.addEventListener("click",()=>{
-      const id=Number(card.dataset.batch);
-      setBatch(id);
-      const b=batches[id];
-      toast(`${b.name} · ${b.year} dipilih.`);
-      if(id!==2)toast(`${b.name} masih data contoh; Batch 2 adalah angkatan aktif.`);
-    });
   });
 
   const sidebar=$("#sidebar"),menu=$("#menuBtn");
