@@ -1715,16 +1715,24 @@
           <span class="member-card-photo">
             ${photoMarkup(member)}
             ${position !== "Anggota" ? `<span class="member-badge${badgeClass}">${esc(position)}</span>` : ""}
-            <span class="member-card-division" style="--accent:${safeColor(division?.color)}"><i aria-hidden="true"></i>${esc(
-          division ? division.name : ""
-        )}</span>
           </span>
-          <span class="member-card-body"><b>${esc(member.name)}</b><small>${esc(
-          member.idJetro || ""
-        )}</small></span>
+          <span class="member-card-body"><b>${esc(member.name)}</b><small>${
+            division
+              ? `<span class="member-card-division" style="--accent:${safeColor(division.color)}"><i aria-hidden="true"></i>${esc(
+                  division.name
+                )}</span>`
+              : ""
+          }<span>${esc(member.idJetro || "")}</span></small></span>
         </button>`;
       })
       .join("");
+    $$(".member-card-photo img", dom.memberGrid).forEach((image) => {
+      if (image.complete) return;
+      image.classList.add("is-loading");
+      const reveal = () => image.classList.remove("is-loading");
+      image.addEventListener("load", reveal, { once: true });
+      image.addEventListener("error", reveal, { once: true });
+    });
   }
 
   /* ----------------------------------------------------------------------

@@ -1832,15 +1832,6 @@
   transform: scale(1.025);
 }
 
-.member-card-photo::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 42%;
-  background: linear-gradient(180deg, transparent, rgba(7, 20, 42, .42));
-  pointer-events: none;
-}
-
 .member-badge {
   position: absolute;
   top: 8px;
@@ -1869,32 +1860,6 @@
 .member-badge.is-wakil {
   background: #d9f7ea;
   color: #0b6b4c;
-}
-
-.member-card-division {
-  position: absolute;
-  right: 8px;
-  bottom: 8px;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  max-width: calc(100% - 16px);
-  overflow: hidden;
-  color: #fff;
-  font-size: 8px;
-  font-weight: 700;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.member-card-division i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent, var(--yellow));
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, .2);
-  flex: 0 0 auto;
 }
 
 .member-card-body {
@@ -4807,21 +4772,31 @@
   margin-top: 22px;
 }
 
+/* content-visibility stays off here: its paint containment clips the mat hairline. */
 .directory .member-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
   overflow: visible;
   padding: 0;
   border: 0;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  content-visibility: auto;
+  content-visibility: visible;
   transition: transform .35s cubic-bezier(.2, .7, .2, 1);
 }
 
 .directory .member-card:hover {
   border: 0;
-  transform: translateY(-5px);
+  transform: translateY(-4px);
   box-shadow: none;
+}
+
+.directory .member-card:focus-visible {
+  outline: 2px solid #F5C400;
+  outline-offset: 3px;
 }
 
 .directory .member-card-photo {
@@ -4832,31 +4807,29 @@
   border: 8px solid #F6EAD8;
   border-radius: 0;
   background: #F6EAD8;
-  box-shadow: 0 0 0 1px var(--zw-ink-15), 0 4px 14px rgba(58, 53, 80, .07);
+  box-shadow: 0 0 0 1px var(--zw-ink-15);
   overflow: hidden;
   transition: box-shadow .35s ease;
 }
 
 .directory .member-card:hover .member-card-photo {
-  box-shadow: 0 0 0 1px var(--zw-ink-35), 0 18px 30px rgba(58, 53, 80, .12);
+  box-shadow: 0 0 0 1px var(--zw-ink-35), 0 10px 18px -12px rgba(58, 53, 80, .5);
 }
 
 .directory .member-card-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(.94) contrast(1.01);
-  transition: transform .5s cubic-bezier(.2, .7, .2, 1), filter .35s ease;
+  object-position: 50% 20%;
+  transition: transform .5s cubic-bezier(.2, .7, .2, 1), opacity .35s ease;
+}
+
+.directory .member-card-photo img.is-loading {
+  opacity: 0;
 }
 
 .directory .member-card:hover .member-card-photo img {
   transform: scale(1.025);
-  filter: saturate(1) contrast(1.02);
-}
-
-.directory .member-card-photo::after {
-  inset: 0;
-  background: linear-gradient(180deg, transparent 58%, rgba(58, 53, 80, .36));
 }
 
 .directory .member-badge {
@@ -4865,36 +4838,25 @@
   padding: 3px 7px;
   border: 1px solid var(--zw-ink-15);
   border-radius: 99px;
-  background: rgba(255, 249, 239, .93);
+  background: #FFF9EF;
   color: var(--zw-ink);
   font-family: var(--zw-mono);
   font-size: 7px;
   font-weight: 500;
   letter-spacing: .06em;
-  backdrop-filter: blur(4px);
+  backdrop-filter: none;
 }
 
 .directory .member-badge.is-ketua {
   border-color: var(--zw-ink);
-  background: var(--zw-chip);
+  background: #FFF9EF;
   color: var(--zw-ink);
 }
 
 .directory .member-badge.is-wakil {
   border-color: var(--zw-ink-35);
-  background: var(--zw-blush);
+  background: #FFF9EF;
   color: var(--zw-ink);
-}
-
-.directory .member-card-division {
-  right: 9px;
-  bottom: 9px;
-  color: var(--zw-page);
-  font-family: var(--zw-mono);
-  font-size: 7px;
-  font-weight: 400;
-  letter-spacing: .08em;
-  text-transform: uppercase;
 }
 
 .directory .member-card-body {
@@ -4902,23 +4864,52 @@
 }
 
 .directory .member-card-body b {
-  min-height: 0;
-  overflow: visible;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  min-height: 2.36em;
+  overflow: hidden;
   color: var(--zw-ink);
   font-family: var(--zw-serif);
   font-size: 15px;
   font-weight: 500;
   line-height: 1.18;
+  text-wrap: balance;
   white-space: normal;
 }
 
 .directory .member-card-body small {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 5px;
   margin-top: 5px;
+  overflow: visible;
   color: var(--zw-ink-60);
   font-family: var(--zw-mono);
-  font-size: 9.5px;
+  font-size: 9px;
   font-weight: 400;
-  letter-spacing: .06em;
+  letter-spacing: .04em;
+  white-space: normal;
+}
+
+.member-card-division {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-transform: uppercase;
+}
+
+.member-card-division i {
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent, var(--zw-ink));
+}
+
+.member-card-division::after {
+  content: "·";
 }
 
 .directory .empty-state {
@@ -4975,7 +4966,7 @@
   border: 1px solid var(--zw-ink-15);
   border-radius: 0;
   background: #F6EAD8;
-  box-shadow: 0 2px 10px 10px rgba(58, 53, 80, .06);
+  box-shadow: none;
 }
 
 .member-dialog .member-portrait-frame img {
@@ -4987,7 +4978,7 @@
   background: #F6EAD8;
   box-shadow: none;
   object-fit: cover;
-  object-position: center top;
+  object-position: 50% 20%;
 }
 
 .member-dialog .member-portrait-frame .modal-photo-fallback {
@@ -5459,6 +5450,11 @@
   .directory .member-card-photo img {
     transition: none;
   }
+
+  .directory .member-card:hover,
+  .directory .member-card:hover .member-card-photo img {
+    transform: none;
+  }
 }
 
 /* Division modal — carry the editorial print-shop language */
@@ -5577,8 +5573,14 @@
 }
 
 .division-dialog-member:hover {
-  border-color: var(--zw-ink);
-  box-shadow: 0 10px 22px rgba(58, 53, 80, .09);
+  border-color: var(--zw-ink-35);
+  box-shadow: 0 10px 18px -12px rgba(58, 53, 80, .5);
+  transform: translateY(-2px);
+}
+
+.division-dialog-member:focus-visible {
+  outline: 2px solid #F5C400;
+  outline-offset: 3px;
 }
 
 .division-dialog-member img,
@@ -5586,10 +5588,22 @@
   border: 4px solid #F6EAD8;
   border-radius: 0;
   background: #F6EAD8;
+  box-shadow: 0 0 0 1px var(--zw-ink-15);
 }
 
 .division-dialog-member img {
   object-fit: cover;
+  object-position: 50% 20%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .division-dialog-member {
+    transition: none;
+  }
+
+  .division-dialog-member:hover {
+    transform: none;
+  }
 }
 
 .division-dialog-member .photo-fallback {
