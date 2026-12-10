@@ -185,6 +185,47 @@ try {
     assert.equal(promoteOk.json.role, "admin");
   });
 
+  await test("bingo points are tied to the logged-in member and time", async () => {
+    const ownerTok = await login(base, "owner@local.test");
+    const first = await api(base, "/rest/v1/rpc/bingo_award", {
+      method: "POST",
+      body: JSON.stringify({ p_correct: 1, p_elapsed_ms: 2000, p_bingo: false }),
+    }, ownerTok);
+    assert.equal(first.status, 200);
+    assert.equal(first.json.awarded, 28, "2s answer = 10 base + 18 speed");
+
+    const second = await api(base, "/rest/v1/rpc/bingo_award", {
+      method: "POST",
+      body: JSON.stringify({ p_correct: 1, p_elapsed_ms: 1000, p_bingo: true, p_finish: true }),
+    }, ownerTok);
+    assert.equal(second.status, 200);
+    assert.equal(second.json.awarded, 79, "1s + bingo = 10 + 19 + 50");
+
+    const board = await api(base, "/rest/v1/rpc/bingo_leaderboard", {
+      method: "POST",
+      body: JSON.stringify({ p_limit: 10 }),
+    }, ownerTok);
+    assert.equal(board.status, 200);
+    assert.equal(board.json.me.points, 107);
+    assert.equal(board.json.me.correct, 2);
+    assert.equal(board.json.me.bingos, 1);
+    assert.equal(board.json.rows[0].points, 107);
+
+    const viewerTok = await login(base, "viewer@local.test");
+    const viewerBoard = await api(base, "/rest/v1/rpc/bingo_leaderboard", {
+      method: "POST",
+      body: JSON.stringify({ p_limit: 10 }),
+    }, viewerTok);
+    assert.equal(viewerBoard.status, 200);
+    assert.equal(viewerBoard.json.me.points, 0);
+
+    const anon = await api(base, "/rest/v1/rpc/bingo_award", {
+      method: "POST",
+      body: JSON.stringify({ p_correct: 1, p_elapsed_ms: 1000 }),
+    });
+    assert.equal(anon.status, 403);
+  });
+
   await test("app.js runtime safeguards block cross-environment URLs and external calls in local mode", async () => {
     const el = () => ({
       innerHTML: "", textContent: "", value: "", dataset: {}, style: {},

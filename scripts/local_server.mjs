@@ -489,6 +489,58 @@ export function createLocalServer(options = {}) {
       return sendJson(res, 200, db.flags[body.p_key]);
     }
 
+    if (rpcName === "bingo_award") {
+      const correct = Number(body.p_correct) > 0 ? 1 : 0;
+      const elapsed = Math.max(0, Math.min(60000, Number(body.p_elapsed_ms) || 0));
+      const speed = correct ? Math.max(0, 20 - Math.floor(elapsed / 1000)) : 0;
+      const bingo = !!body.p_bingo;
+      const finish = !!body.p_finish;
+      const awarded = correct * (10 + speed) + (bingo ? 50 : 0);
+      if (!db.bingo_scores) db.bingo_scores = {};
+      const row = db.bingo_scores[user.id] || { points: 0, correct: 0, bingos: 0, games: 0, updated_at: new Date().toISOString() };
+      row.points = Number(row.points || 0) + awarded;
+      row.correct = Number(row.correct || 0) + correct;
+      row.bingos = Number(row.bingos || 0) + (bingo ? 1 : 0);
+      row.games = Number(row.games || 0) + (finish ? 1 : 0);
+      row.updated_at = new Date().toISOString();
+      db.bingo_scores[user.id] = row;
+      store.save();
+      return sendJson(res, 200, {
+        awarded,
+        speed_bonus: speed,
+        points: row.points,
+        correct: row.correct,
+        bingos: row.bingos,
+        games: row.games,
+      });
+    }
+
+    if (rpcName === "bingo_leaderboard") {
+      const limit = Math.max(1, Math.min(50, Number(body.p_limit) || 10));
+      const ranked = Object.entries(db.bingo_scores || {}).map(([uid, row]) => {
+        const profile = db.users.find((u) => u.id === uid);
+        const name = profile
+          ? (profile.display_name || profile.nickname || String(profile.email || "").split("@")[0] || "Anggota")
+          : "Anggota";
+        return {
+          user_id: uid,
+          name,
+          points: Number(row.points || 0),
+          correct: Number(row.correct || 0),
+          bingos: Number(row.bingos || 0),
+          games: Number(row.games || 0),
+          updated_at: row.updated_at || "",
+        };
+      }).sort((a, b) => b.points - a.points || String(a.updated_at).localeCompare(String(b.updated_at)));
+      ranked.forEach((row, index) => { row.rank = index + 1; });
+      const rows = ranked.slice(0, limit).map(({ user_id, updated_at, ...row }) => row);
+      const mine = ranked.find((row) => row.user_id === user.id);
+      const me = mine
+        ? { rank: mine.rank, name: mine.name, points: mine.points, correct: mine.correct, bingos: mine.bingos, games: mine.games }
+        : { rank: null, name: user.display_name || user.nickname || String(user.email || "").split("@")[0] || "Anggota", points: 0, correct: 0, bingos: 0, games: 0 };
+      return sendJson(res, 200, { rows, me, players: ranked.length });
+    }
+
     // Quiz RPCs (member)
     if (rpcName === "get_quiz_questions") {
       const sid = body.p_session_id || null;

@@ -47,6 +47,8 @@ jobs:
           test -f assets/division-hall.css
           test -f assets/three.module.min.js
           test -f assets/agenda-calendar.js
+          test -f assets/bingo.js
+          test -f assets/bingo.css
           ! grep -q '"env":"local"' env-config.js
           ! grep -q 'local-dev-anon-key' index.html
           ! grep -q '127.0.0.1' index.html
