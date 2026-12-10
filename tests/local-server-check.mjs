@@ -239,11 +239,18 @@ try {
 
     const add = await api(base, "/rest/v1/rpc/admin_adjust_game_points", {
       method: "POST",
-      body: JSON.stringify({ p_user_id: target.user_id, p_game_key: "bingo_perkenalan", p_delta: 123, p_reason: "test bonus" }),
+      body: JSON.stringify({ p_user_id: target.user_id, p_game_key: "bingo_perkenalan", p_delta: 250000, p_reason: "test bonus" }),
     }, ownerTok);
     assert.equal(add.status, 200);
-    assert.equal(add.json.points, 123);
+    assert.equal(add.json.points, 250000);
     assert.equal(add.json.before, 0);
+
+    const big = await api(base, "/rest/v1/rpc/admin_adjust_game_points", {
+      method: "POST",
+      body: JSON.stringify({ p_user_id: target.user_id, p_game_key: "bingo_perkenalan", p_delta: 1000000000, p_reason: "big bonus" }),
+    }, ownerTok);
+    assert.equal(big.status, 200);
+    assert.equal(big.json.points, 1000250000, "amounts above the old 100k cap must work");
 
     const reset = await api(base, "/rest/v1/rpc/admin_reset_game_points", {
       method: "POST",
@@ -251,7 +258,7 @@ try {
     }, ownerTok);
     assert.equal(reset.status, 200);
     assert.equal(reset.json.points, 0);
-    assert.equal(reset.json.before, 123);
+    assert.equal(reset.json.before, 1000250000);
 
     const resetAll = await api(base, "/rest/v1/rpc/admin_reset_all_game_points", {
       method: "POST",

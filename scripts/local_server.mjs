@@ -475,8 +475,8 @@ export function createLocalServer(options = {}) {
       const target = db.users.find((u) => u.id === body.p_user_id);
       if (!target) return sendError(res, 404, "Pengguna tidak ditemukan.");
       const delta = Math.trunc(Number(body.p_delta));
-      if (!Number.isFinite(delta) || delta === 0 || Math.abs(delta) > 100000) {
-        return sendError(res, 400, "Jumlah poin harus antara -100000 dan 100000 dan tidak nol.");
+      if (!Number.isFinite(delta) || !Number.isSafeInteger(delta) || delta === 0) {
+        return sendError(res, 400, "Jumlah poin harus bilangan bulat selain 0.");
       }
       if (!db.game_scores) db.game_scores = {};
       if (!db.game_scores[gameKey]) db.game_scores[gameKey] = {};

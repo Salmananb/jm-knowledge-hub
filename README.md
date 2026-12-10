@@ -115,8 +115,9 @@ Tabs:
 - **Pengguna** — approve/reject, roles, activate/deactivate, send password
   reset, and **Tambah akun** (name/email/temporary password/role).
 - **Poin Game** — per-player game points (currently Bingo Perkenalan):
-  add a custom positive/negative amount with a reason, reset one player, or
-  reset all. Changes are audited in `public.game_point_adjustments`.
+  add a custom positive/negative amount with a reason (no 100k cap), reset
+  one player, or reset all. Changes are audited in
+  `public.game_point_adjustments`.
 - **Modul berubah** — recent content edits with editor name.
 - **Analitik** — account, name, role, page, device, and masked IP history.
 - **Data** — export a JSON backup.
