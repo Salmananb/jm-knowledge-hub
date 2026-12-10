@@ -496,9 +496,9 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
       <section class="directory" id="membersSection" aria-labelledby="membersTitle">
         <div class="section-head directory-head">
           <div>
-            <div class="eyebrow">Direktori</div>
-            <h2 id="membersTitle">Semua anggota</h2>
-            <p>Klik kartu untuk membuka profil lengkap, hobi, fun fact, dan sumber data.</p>
+            <div class="eyebrow">Batch 2 — All Members</div>
+            <h2 id="membersTitle">Semua Anggota</h2>
+            <p>87 profil, satu koleksi. Klik kartu untuk membuka profil lengkap, hobi, fun fact, dan sumber data.</p>
           </div>
           <div class="directory-tools">
             <label class="search-box"><span aria-hidden="true">⌕</span><input id="memberSearch" type="search" placeholder="Cari nama, divisi, hobi..." autocomplete="off" aria-label="Cari anggota"></label>
@@ -605,6 +605,11 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
         <img id="modalPhoto" src="" alt="" width="420" height="525" decoding="async">
         <span class="modal-photo-fallback" id="modalPhotoFallback" aria-hidden="true"></span>
       </div>
+      <div class="profile-art-meta">
+        <span>1/1</span>
+        <span>JETRO ARCHIVE</span>
+        <span id="modalArtBatch">2026 · Batch 2</span>
+      </div>
       <div class="portrait-overlay">
         <span class="portrait-caption" id="modalPortraitCaption"></span>
         <span class="portrait-batch">2026 · Batch 2</span>
@@ -616,19 +621,13 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
         <span class="member-detail-mark">JETRO</span>
       </div>
       <h2 id="modalName">Nama</h2>
+      <p class="member-role" id="modalRole">Anggota</p>
       <div class="roadster-block">
         <span class="roadster-label">JETRO Roadster</span>
         <strong class="roadster-number" id="modalId">JET00000</strong>
       </div>
-      <p class="member-role" id="modalRole">Anggota</p>
+      <p class="profile-description"><span id="modalDivision"></span> · <span id="modalAngkatan">2026 — Batch 2</span></p>
       <div class="member-meta" id="modalMeta"></div>
-      <dl class="member-facts">
-        <div><dt>Divisi</dt><dd id="modalDivision"></dd></div>
-        <div><dt>Angkatan</dt><dd id="modalAngkatan">2026 — Batch 2</dd></div>
-        <div class="is-wide"><dt>Hobi</dt><dd id="modalHobby"></dd></div>
-        <div class="is-wide"><dt>Fun fact</dt><dd id="modalFun"></dd></div>
-        <div><dt>Instagram</dt><dd id="modalInstagram"></dd></div>
-      </dl>
       <div class="member-actions">
         <button type="button" class="btn-soft" id="modalDivisionBtn">Lihat divisi</button>
         <button type="button" class="btn-soft" id="modalEditBtn" hidden>Edit profil</button>
@@ -637,7 +636,24 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
         <input id="modalPhotoInput" type="file" accept="image/*" hidden>
       </div>
       <p class="member-upload-status" id="modalUploadStatus" role="status"></p>
-      <p class="member-source" id="modalSource"></p>
+      <div class="profile-accordions">
+        <details class="profile-accordion" open>
+          <summary>Hobi <span class="profile-plus" aria-hidden="true">+</span></summary>
+          <div class="profile-accordion-body"><p id="modalHobby"></p></div>
+        </details>
+        <details class="profile-accordion">
+          <summary>Fun fact <span class="profile-plus" aria-hidden="true">+</span></summary>
+          <div class="profile-accordion-body"><p id="modalFun"></p></div>
+        </details>
+        <details class="profile-accordion">
+          <summary>Instagram <span class="profile-plus" aria-hidden="true">+</span></summary>
+          <div class="profile-accordion-body"><p id="modalInstagram"></p></div>
+        </details>
+        <details class="profile-accordion">
+          <summary>Sumber data <span class="profile-plus" aria-hidden="true">+</span></summary>
+          <div class="profile-accordion-body"><p class="member-source" id="modalSource"></p></div>
+        </details>
+      </div>
     </div>
   </div>
   <div class="member-dialog-nav">
