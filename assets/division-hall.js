@@ -739,8 +739,12 @@ function glideTo(to, duration, ease) {
 }
 
 function setHint(focused) {
-  dom.hint1.textContent = focused ? "Klik foto untuk membuka profil" : "Scroll atau geser untuk berjalan";
-  dom.hint2.textContent = focused ? "Esc atau klik area kosong untuk mundur" : "Klik foto untuk melihat lebih dekat";
+  dom.hint1.textContent = focused
+    ? "Geser kiri/kanan atau pakai panah untuk foto lain"
+    : "Scroll atau geser untuk berjalan";
+  dom.hint2.textContent = focused
+    ? "Klik foto untuk membuka profil · Esc untuk mundur"
+    : "Klik foto untuk melihat lebih dekat";
 }
 
 function focusOn(print) {
@@ -749,7 +753,7 @@ function focusOn(print) {
   setHint(true);
   glideTo(focusPose(print), 950, FOCUS_EASE);
   const member = state.members.find((m) => m.id === print.userData.memberId);
-  if (member) dom.status.textContent = `${member.name}. Enter untuk membuka profil, Esc untuk mundur.`;
+  if (member) dom.status.textContent = `${member.name}. Geser kiri/kanan untuk foto lain. Enter untuk membuka profil, Esc untuk mundur.`;
 }
 
 function stepBack() {
@@ -760,8 +764,22 @@ function stepBack() {
   glideTo({ ...walkPose(), th: state.target }, 950, FOCUS_EASE);
 }
 
+function slideFocus(direction) {
+  if (!state.focus) return false;
+  const wall = state.prints.filter((print) => print.userData.inner === state.focus.userData.inner);
+  const index = wall.indexOf(state.focus);
+  if (index < 0 || wall.length < 2) return false;
+  const next = wall[(index + direction + wall.length) % wall.length];
+  if (!next) return false;
+  focusOn(next);
+  return true;
+}
+
 function walk(direction) {
-  if (state.focus) return stepBack();
+  if (state.focus) {
+    slideFocus(direction);
+    return;
+  }
   const base = startAngle();
   state.target = (Math.round((state.target - base) / state.step) - direction) * state.step + base;
   state.dirty = true;
@@ -886,7 +904,15 @@ function onPointerDown(event) {
   } catch (error) {
     /* synthetic pointers cannot be captured */
   }
-  state.drag = { id: event.pointerId, x: event.clientX, y: event.clientY, from: state.target, moved: false };
+  state.drag = {
+    id: event.pointerId,
+    x: event.clientX,
+    y: event.clientY,
+    from: state.target,
+    moved: false,
+    focus: Boolean(state.focus),
+    slid: false,
+  };
 }
 
 function onPointerMove(event) {
@@ -898,13 +924,22 @@ function onPointerMove(event) {
     if (!drag.moved) {
       drag.moved = true;
       dom.canvas.style.cursor = "grabbing";
-      if (state.focus) {
-        stepBack();
-        drag.from = state.target;
-      } else {
+      if (!state.focus) {
         state.glide = null;
         Object.assign(state.cam, walkPose());
       }
+    }
+    if (drag.focus) {
+      // A focused portrait is a carousel: horizontal swipe slides to the next
+      // or previous person, vertical swipe steps back to the room.
+      if (!drag.slid && Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 36) {
+        drag.slid = true;
+        slideFocus(dx < 0 ? 1 : -1);
+      } else if (!drag.slid && Math.abs(dy) >= Math.abs(dx) && Math.abs(dy) > 46) {
+        drag.slid = true;
+        stepBack();
+      }
+      return;
     }
     // The step-back glide finishes first; walking takes over right after.
     const delta = Math.abs(dx) > Math.abs(dy) ? dx : dy;
