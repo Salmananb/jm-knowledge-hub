@@ -22,7 +22,7 @@
   --radius:16px;--sidebar:272px;--font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
-html,body{min-height:100%;overflow-x:hidden}
+html,body{min-height:100%;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
 img{max-width:100%}
 a{color:inherit;text-decoration:none}
@@ -77,10 +77,7 @@ button{font-family:inherit}
 .content{width:100%;max-width:1220px;margin:0 auto;padding:28px 30px 40px;flex:1}
 
 /* hero */
-.hero{position:relative;overflow:hidden;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding:28px 30px;border-radius:var(--radius);background:linear-gradient(115deg,var(--navy-3),var(--navy) 58%,#154789);color:#fff;box-shadow:var(--shadow)}
-.hero>*{min-width:0}
-.hero:after{content:"";position:absolute;right:-70px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(245,196,0,.38),transparent 66%);pointer-events:none}
-.hero .eyebrow{color:var(--yellow)}
+.eyebrow{color:var(--yellow)}
 .hero h1{margin:7px 0 8px;font-size:30px;line-height:1.15;letter-spacing:-.3px}
 .hero p{margin:0;max-width:720px;color:#c9d6ea;font-size:13.5px;line-height:1.65}
 .hero-chip{position:relative;z-index:1;flex:0 0 auto;min-width:104px;text-align:center;padding:12px 15px;border:1px solid rgba(255,255,255,.18);border-radius:13px;background:rgba(255,255,255,.08)}
@@ -261,9 +258,6 @@ button{font-family:inherit}
   .content{padding:20px 16px 34px}
   .topbar{padding:10px 16px}
   .user-copy{display:none}
-  .hero{padding:22px;display:block}
-  .hero h1{font-size:24px}
-  .hero-chip{display:none}
   .env{display:none}
   .crumb span{display:none}
   .crumb i{display:none}
@@ -302,6 +296,8 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
 </style>
 <link rel="stylesheet" href="assets/angkatan.css">
 <link rel="stylesheet" href="assets/angkatan-editor.css">
+<link rel="stylesheet" href="assets/jetro-hero.css">
+<link rel="stylesheet" href="assets/division-hall.css">
 </head>
 <body class="jh-locked">
 <div class="jh-gate" id="jhGate">
@@ -339,6 +335,7 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
     <div class="nav-label">Workspace</div>
     <nav class="nav" id="nav" aria-label="Navigasi Jetro Hub">
       <button class="nav-item active" type="button" data-goto="angkatanTop"><span class="ico">▤</span><span>Angkatan</span></button>
+      <button class="nav-item" type="button" data-goto="angkatanTop"><span class="ico">◫</span><span>Divisi</span></button>
       <button class="nav-item" type="button" data-goto="mapSection"><span class="ico">⌘</span><span>Struktur Organisasi</span></button>
       <button class="nav-item" type="button" data-goto="membersSection"><span class="ico">◉</span><span>Peserta</span></button>
       <button class="nav-item" type="button" data-goto="gamesSection"><span class="ico">✦</span><span>Games</span><span class="soon">Play</span></button>
@@ -378,23 +375,24 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
       </div>
     </header>
 
-    <main class="content">
-      <section class="hero angk-hero" id="angkatanTop">
-        <div class="hero-copy">
-          <div class="eyebrow">Jetro Hub · Angkatan 2026</div>
-          <h1>Angkatan 2026</h1>
-          <p>Batch 2 · 2026–2027. Jelajahi peta organisasi, sembilan divisi, dan 87 profil anggota Jetroadster — dari ketua hingga setiap anggota.</p>
-          <div class="hero-meta">Angkatan: <b id="heroBatchLabel">2026 — Batch 2</b> <span id="heroBatchStatus">· 87 anggota · 9 divisi</span></div>
-          <div class="hero-actions">
-            <button class="hero-btn primary" type="button" data-goto="mapSection">Jelajahi peta <span>↗</span></button>
-            <button class="hero-btn" type="button" data-goto="membersSection">Lihat semua anggota</button>
-            <button class="hero-btn hero-btn-edit" type="button" id="manageAngkatanBtn" hidden>Kelola angkatan <span>✎</span></button>
-          </div>
+    <section class="jx-story" id="angkatanTop" aria-labelledby="jxTitle">
+      <header class="jx-hero">
+        <h1 class="jx-title" id="jxTitle" aria-label="Jetro in Motion"></h1>
+        <p class="jx-meta">Angkatan <b id="heroBatchLabel">2026 — Batch 2</b> <span id="heroBatchStatus">· 87 anggota · 9 divisi</span></p>
+        <button class="jx-manage" type="button" id="manageAngkatanBtn" hidden>Kelola angkatan <span aria-hidden="true">✎</span></button>
+      </header>
+      <div class="jx-stage">
+        <div class="jx-process">
+          <p class="jx-line"><b>Sembilan</b> divisi <span class="jx-chip" id="jxChip" aria-hidden="true"></span> <b>satu</b> angkatan</p>
+          <p class="jx-line">dikenal <b>lewat</b> wajahnya</p>
+          <p class="jx-sub" id="jxSub">Batch 2 · 2026–2027 · 87 anggota</p>
+          <button class="jx-cta" type="button" data-goto="membersSection">Lihat semua anggota <span aria-hidden="true">→</span></button>
         </div>
-        <div class="hero-mosaic" id="heroMosaic" aria-hidden="true"></div>
-        <div class="hero-chip"><span>Batch</span><b id="heroYear">02</b></div>
-      </section>
+        <div class="jx-cards" id="jxCards" role="group" aria-label="Kartu divisi"></div>
+      </div>
+    </section>
 
+    <main class="content">
       <section class="batch-section" aria-labelledby="cohortTitle">
         <div class="section-head">
           <div><div class="eyebrow">Angkatan terverifikasi</div><h2 id="cohortTitle">Angkatan 2026 — Batch 2</h2></div>
@@ -466,55 +464,6 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
             </div>
           </div>
           <aside class="division-panel" id="divisionPanel" aria-label="Detail divisi" aria-live="polite"></aside>
-        </div>
-      </section>
-
-      <section class="division-explorer" id="divisionsSection" aria-labelledby="divisionsTitle">
-        <div class="section-head division-head">
-          <div>
-            <div class="eyebrow">Divisi · Angkatan 2026</div>
-            <h2 id="divisionsTitle">Jelajahi per divisi</h2>
-            <p class="map-sub">Sembilan ruang kerja, satu angkatan. Pilih divisi untuk langsung membuka direktori anggotanya.</p>
-          </div>
-          <div class="division-tools">
-            <div class="division-summary-copy">
-              <span class="small" id="divisionSummary">9 divisi · 87 anggota</span>
-              <span class="rail-hint">Klik divisi untuk membuka anggotanya</span>
-            </div>
-            <div class="rail-controls" role="group" aria-label="Navigasi kartu divisi">
-              <button type="button" id="divisionPrev" class="rail-arrow" aria-label="Divisi sebelumnya" title="Divisi sebelumnya">←</button>
-              <button type="button" id="divisionNext" class="rail-arrow" aria-label="Divisi berikutnya" title="Divisi berikutnya">→</button>
-            </div>
-          </div>
-        </div>
-        <div class="division-gallery" id="divisionGallery">
-          <div class="division-fan" id="divisionGrid" role="region" aria-label="Daftar divisi Angkatan 2026 Batch 2" tabindex="0"></div>
-          <div class="gallery-stage">
-            <canvas id="divisionGalleryCanvas" tabindex="0" role="application" aria-label="Galeri 3D divisi. Gunakan panah kiri dan kanan untuk berjalan, Enter untuk membuka divisi."></canvas>
-          </div>
-          <div class="gallery-ui" id="galleryUI">
-            <div class="gallery-topbar">
-              <span class="gallery-kicker">JETRO · Galeri Divisi</span>
-              <span class="gallery-hint">Scroll atau geser · Klik lukisan untuk membuka</span>
-            </div>
-            <div class="gallery-caption">
-              <span class="gallery-count" id="galleryIndex">01 / 09</span>
-              <h3 id="galleryTitle">Bisnis</h3>
-              <p id="galleryMeta">10 anggota · Angkatan 2026</p>
-              <div class="gallery-dots" id="galleryDots" aria-hidden="true"></div>
-              <div class="gallery-actions">
-                <button type="button" class="gallery-open" id="galleryOpen">Buka divisi <span aria-hidden="true">→</span></button>
-                <button type="button" class="gallery-skip" id="gallerySkip">Lewati galeri ↓</button>
-              </div>
-            </div>
-            <div class="gallery-controls">
-              <button type="button" class="gallery-arrow" id="galleryPrev" aria-label="Divisi sebelumnya">←</button>
-              <button type="button" class="gallery-arrow" id="galleryNext" aria-label="Divisi berikutnya">→</button>
-            </div>
-            <div class="gallery-tip" id="galleryTip" hidden></div>
-            <p class="sr-only" id="galleryStatus" aria-live="polite"></p>
-          </div>
-          <div class="gallery-loader" id="galleryLoader"><i aria-hidden="true"></i><span>Menyiapkan galeri 3D</span></div>
         </div>
       </section>
 
@@ -622,6 +571,47 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<section class="dh" id="divisionHall" role="dialog" aria-modal="true" aria-labelledby="dhTitle" hidden>
+  <canvas class="dh-canvas" id="dhCanvas" tabindex="0" aria-label="Galeri foto anggota. Panah kiri dan kanan untuk berjalan, Enter untuk melihat lebih dekat atau membuka profil."></canvas>
+  <div class="dh-veil" aria-hidden="true"></div>
+  <div class="dh-list" id="dhList" hidden>
+    <div class="directory dh-sheet">
+      <h2 id="dhListTitle">Anggota divisi</h2>
+      <div class="member-grid" id="dhGrid"></div>
+    </div>
+  </div>
+  <header class="dh-bar">
+    <button type="button" class="dh-btn" data-dh="close"><span aria-hidden="true">←</span> Semua divisi</button>
+    <div class="dh-divnav">
+      <button type="button" class="dh-btn" data-dh="prevDivision" id="dhPrevDivision"><span aria-hidden="true">‹</span> <b></b></button>
+      <button type="button" class="dh-btn" data-dh="nextDivision" id="dhNextDivision"><b></b> <span aria-hidden="true">›</span></button>
+    </div>
+  </header>
+  <div class="dh-gui">
+    <div class="dh-arrows">
+      <button type="button" data-dh="back" aria-label="Foto sebelumnya">←</button>
+      <button type="button" data-dh="forward" aria-label="Foto berikutnya">→</button>
+    </div>
+    <p class="dh-hint">
+      <span class="dh-mask"><span id="dhHint1">Scroll atau geser untuk berjalan</span></span>
+      <span class="dh-mask"><span id="dhHint2">Klik foto untuk melihat lebih dekat</span></span>
+    </p>
+    <div class="dh-caption">
+      <p class="dh-kicker dh-mask"><span id="dhKicker">JETRO · DIVISI</span></p>
+      <div class="dh-headline">
+        <h2 class="dh-title dh-mask" id="dhTitle"><span>Divisi</span></h2>
+        <span class="dh-mask"><button type="button" class="dh-link" data-dh="list">Lihat daftar anggota →</button></span>
+      </div>
+    </div>
+  </div>
+  <div class="dh-toggle" role="group" aria-label="Tampilan">
+    <button type="button" data-dh="gallery" aria-pressed="true">Galeri</button>
+    <button type="button" data-dh="list" aria-pressed="false">Daftar</button>
+  </div>
+  <button type="button" class="dh-pill" id="dhPill" data-dh="profile">Buka profil</button>
+  <p class="dh-status" id="dhStatus" role="status"></p>
+</section>
+
 <dialog class="member-dialog" id="memberDialog" aria-labelledby="modalName">
   <div class="member-dialog-inner">
     <button class="dialog-close" type="button" data-modal-close aria-label="Tutup profil">×</button>
@@ -719,6 +709,7 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
 <script src="assets/angkatan-data.js" defer></script>
 <script src="assets/angkatan.js" defer></script>
 <script src="assets/angkatan-editor.js" defer></script>
+<script src="assets/jetro-hero.js" defer></script>
 <script>
 (function(){
   const $=(s,r=document)=>r.querySelector(s);
@@ -1055,19 +1046,28 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
     }
   });
 
+  // Galeri per divisi (Three.js) baru dimuat saat pertama dibuka.
+  let hallModule=null;
+  window.JetroDivisionHall={open(id){
+    hallModule=hallModule||import("./assets/division-hall.js");
+    hallModule.then(m=>m.open(id)).catch(error=>{
+      console.warn("Galeri divisi gagal dimuat:",error);
+      hallModule=null;
+      window.JetroAngkatan?.openDivisionDialog(id);
+    });
+  }};
+  function openHallFromHash(){
+    const match=/^#divisi\/([\w-]+)$/.exec(location.hash);
+    if(!match||!document.body.classList.contains("jh-ready"))return;
+    const go=()=>window.JetroDivisionHall.open(match[1]);
+    if(window.JetroAngkatan?.state?.dataReady)go();
+    else window.addEventListener("jh:angkatan-data",go,{once:true});
+  }
+  document.addEventListener("jh:unlocked",openHallFromHash);
+  window.addEventListener("hashchange",openHallFromHash);
+
   bootAuth();
 })();
-</script>
-<script type="module" src="assets/division-gallery.js"></script>
-<script>
-  // If WebGL or the gallery module never arrives, keep the accessible card rail.
-  window.setTimeout(() => {
-    const gallery = document.getElementById("divisionGallery");
-    if (!gallery || gallery.classList.contains("is-3d")) return;
-    gallery.classList.add("is-fallback");
-    const loader = document.getElementById("galleryLoader");
-    if (loader) loader.hidden = true;
-  }, 7000);
 </script>
 </body>
 </html>

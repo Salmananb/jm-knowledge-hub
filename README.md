@@ -26,8 +26,11 @@ Batch 2 (2026–2027)**; unsupported cohorts are not rendered.
 - `assets/angkatan-data.js` — seed/fallback data, one object per cohort.
 - `assets/angkatan.js` — 3D canvas map, 2D hierarchy, division inspector,
   directory, Roadster lookup, and profile modal.
-- `assets/division-gallery.js` and `assets/three.module.min.js` — the WebGL
-  division gallery: a curved corridor of framed division portraits.
+- `assets/jetro-hero.js` / `.css` — the "Jetro in Motion" hero; each card
+  opens one division.
+- `assets/division-hall.js` / `.css` and `assets/three.module.min.js` — the
+  per-division gallery overlay (`#divisi/<id>`): a curved WebGL corridor of
+  member portraits with a list view fallback. Loaded on first open.
 - `assets/angkatan.css` / `assets/angkatan-editor.css` — presentation.
 - `assets/angkatan-editor.js` — owner/admin/maintainer editor: add/edit cohort,
   divisions, members, leadership, positions, searchable selects, and photo

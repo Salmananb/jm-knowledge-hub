@@ -3,17 +3,6 @@
    Owner/admin/maintainer only. Loaded after angkatan.css.
    ========================================================================== */
 
-.hero-btn-edit {
-  border-color: rgba(245, 196, 0, .5);
-  background: rgba(245, 196, 0, .12);
-  color: #ffe680;
-}
-
-.hero-btn-edit:hover {
-  border-color: rgba(245, 196, 0, .75);
-  background: rgba(245, 196, 0, .2);
-}
-
 .ed-dialog {
   width: min(1080px, 95vw);
   max-width: none;

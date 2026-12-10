@@ -30,7 +30,6 @@
     view: "3d",
     selectedDivisionId: null,
     activeDivisionId: null,
-    fanStart: 0,
     filter: "all",
     query: "",
     visibleMemberIds: [],
@@ -955,7 +954,6 @@
       "#heroBatchStatus",
       cohort.available ? `· ${stats.members} anggota · ${stats.divisions} divisi` : "· data belum tersedia"
     );
-    set("#heroYear", String(cohort.batch || "").padStart(2, "0"));
     set("#envBatch", `${cohort.year} · ${cohort.name}`);
     document.title = `Jetro Hub — Angkatan ${cohort.year} · ${cohort.name}`;
     document.body.dataset.angkatanId = cohort.id;
@@ -963,41 +961,7 @@
     if (gamesSection) gamesSection.dataset.angkatanId = cohort.id;
     const gamesScope = document.getElementById("gamesScope");
     if (gamesScope) gamesScope.textContent = `Scope: ${cohort.id}`;
-
-    if (!dom.heroMosaic) return;
-    dom.heroMosaic.classList.toggle("is-empty", !cohort.available);
-    if (!cohort.available) {
-      dom.heroMosaic.innerHTML = Array.from({ length: 6 })
-        .map(() => '<span class="mosaic-tile"></span>')
-        .join("");
-      return;
-    }
-    const { ketua, wakil } = leadershipMembers(cohort);
-    const used = new Set();
-    const picks = [];
-    [ketua, ...wakil].forEach((member) => {
-      if (member && !used.has(member.id)) {
-        used.add(member.id);
-        picks.push(member);
-      }
-    });
-    sortedMembers(cohort).forEach((member) => {
-      if (picks.length >= 6) return;
-      if (!used.has(member.id)) {
-        used.add(member.id);
-        picks.push(member);
-      }
-    });
-    dom.heroMosaic.innerHTML = picks
-      .slice(0, 6)
-      .map(
-        (member) =>
-          `<span class="mosaic-tile">${photoMarkup(member, {
-            alt: "",
-            eager: true,
-          })}</span>`
-      )
-      .join("");
+    window.dispatchEvent(new CustomEvent("jh:angkatan-render"));
   }
 
   function renderStats() {
@@ -1385,107 +1349,6 @@
      Division cards & directory
      ---------------------------------------------------------------------- */
 
-  function renderDivisionGrid() {
-    const cohort = getCohort();
-    if (!dom.divisionGrid) return;
-    if (!cohort || !cohort.available) {
-      dom.divisionGrid.innerHTML = `<div class="empty-state" style="flex:1 0 100%"><b>Belum ada divisi</b><p>Data struktur angkatan ini belum diisi.</p></div>`;
-      return;
-    }
-    dom.divisionGrid.innerHTML = cohort.divisions
-      .map((division, index) => {
-        const members = membersOfDivision(cohort, division);
-        const lead = division.leadId ? getMember(cohort, division.leadId) : null;
-        const preview = members.slice(0, 3);
-        const spotlight = members[0] || null;
-        return `<article class="division-card" data-division-card="${esc(division.id)}" style="--accent:${safeColor(
-          division.color
-        )};--accent-2:${divisionGradient2(division)}">
-          <div class="fan-art" aria-hidden="true">${
-            spotlight ? photoMarkup(spotlight, { alt: "" }) : ""
-          }</div>
-          <div class="fan-shade" aria-hidden="true"></div>
-          <div class="fan-watermark" aria-hidden="true">${String(index + 1).padStart(2, "0")}</div>
-          <div class="fan-card-top">
-            <span class="fan-index">${String(index + 1).padStart(2, "0")}</span>
-            <span class="fan-count">${members.length} anggota</span>
-          </div>
-          <div class="fan-card-copy">
-            <h3>${esc(division.name)}</h3>
-            <p>${lead ? `Koordinator · ${esc(lead.name)}` : "Koordinator · belum tercatat"}</p>
-          </div>
-          <div class="fan-card-bottom">
-            <div class="fan-thumbs">${preview
-              .map(
-                (member) =>
-                  `<button type="button" class="fan-thumb" data-member="${esc(member.id)}" aria-label="Buka profil ${esc(
-                    member.name
-                  )}" title="${esc(member.name)}">${photoMarkup(member)}</button>`
-              )
-              .join("")}</div>
-            <button type="button" class="fan-open" data-open-division="${esc(division.id)}" aria-label="Buka anggota divisi ${esc(
-          division.name
-        )}">Jelajahi <span aria-hidden="true">→</span></button>
-          </div>
-        </article>`;
-      })
-      .join("");
-    dom.divisionGrid.scrollLeft = 0;
-    layoutDivisionFan();
-    updateRailControls();
-  }
-
-  function fanVisibleCount() {
-    const fan = dom.divisionGrid;
-    if (!fan) return 0;
-    const width = fan.clientWidth;
-    if (width < 700) return 3;
-    if (width < 980) return 4;
-    if (width < 1150) return 5;
-    return 6;
-  }
-
-  function layoutDivisionFan() {
-    if (window.JetroDivisionGallery?.isActive?.()) return;
-    const fan = dom.divisionGrid;
-    if (!fan) return;
-    const cards = $$(".division-card", fan);
-    if (!cards.length) return;
-    const isMobile = window.matchMedia("(max-width: 900px)").matches;
-    if (isMobile) {
-      cards.forEach((card) => {
-        card.style.removeProperty("--fan-w");
-        card.style.removeProperty("--fan-x");
-        card.style.removeProperty("--fan-r");
-        card.style.removeProperty("--fan-y");
-        card.style.removeProperty("--fan-z");
-        card.classList.remove("is-fanned-out");
-      });
-      return;
-    }
-    const count = cards.length;
-    const visible = Math.min(fanVisibleCount(), count);
-    const maxStart = Math.max(0, count - visible);
-    state.fanStart = clamp(state.fanStart, 0, maxStart);
-    const available = Math.max(520, fan.clientWidth - 100);
-    const cardW = clamp(180, available / (visible * 0.92), 236);
-    const spacing = visible > 1 ? Math.max(96, (available - cardW) / (visible - 1)) : 0;
-    const center = (visible - 1) / 2;
-    const angleStep = visible <= 5 ? 8 : 7;
-    cards.forEach((card, index) => {
-      const inWindow = index >= state.fanStart && index < state.fanStart + visible;
-      card.classList.toggle("is-fanned-out", !inWindow);
-      if (!inWindow) return;
-      const slot = index - state.fanStart;
-      const offset = slot - center;
-      card.style.setProperty("--fan-w", `${cardW}px`);
-      card.style.setProperty("--fan-x", `${offset * spacing}px`);
-      card.style.setProperty("--fan-r", `${offset * angleStep}deg`);
-      card.style.setProperty("--fan-y", `${Math.abs(offset) * 7}px`);
-      card.style.setProperty("--fan-z", String(30 - Math.abs(offset) * 3));
-    });
-  }
-
   function openDivisionDialog(divisionId) {
     const cohort = getCohort();
     const division = getDivision(cohort, divisionId);
@@ -1530,9 +1393,6 @@
             .join("")
         : '<div class="division-dialog-empty">Belum ada anggota di divisi ini.</div>';
     }
-    $$("[data-division-card]", dom.divisionGrid).forEach((card) => {
-      card.classList.toggle("is-active", card.dataset.divisionCard === divisionId);
-    });
     if (typeof dom.divisionDialog.showModal === "function" && !dom.divisionDialog.open) {
       dom.divisionDialog.showModal();
     } else if (!dom.divisionDialog.open) {
@@ -1545,61 +1405,6 @@
     if (dom.divisionDialog.open) dom.divisionDialog.close();
     else dom.divisionDialog.removeAttribute("open");
     state.activeDivisionId = null;
-    $$("[data-division-card]", dom.divisionGrid).forEach((card) => card.classList.remove("is-active"));
-  }
-
-  function updateRailControls() {
-    if (window.JetroDivisionGallery?.isActive?.()) return;
-    const track = dom.divisionGrid;
-    if (!track) return;
-    const desktop = window.matchMedia("(min-width: 901px)").matches;
-    if (desktop) {
-      const count = track.querySelectorAll(".division-card").length;
-      const visible = Math.min(fanVisibleCount(), count);
-      const maxStart = Math.max(0, count - visible);
-      state.fanStart = clamp(state.fanStart, 0, maxStart);
-      if (dom.divisionPrev) dom.divisionPrev.disabled = state.fanStart <= 0;
-      if (dom.divisionNext) dom.divisionNext.disabled = state.fanStart >= maxStart;
-      if (dom.divisionProgress) {
-        dom.divisionProgress.style.width =
-          maxStart > 0 ? `${Math.min(100, (state.fanStart / maxStart) * 100)}%` : "100%";
-      }
-      return;
-    }
-    const max = Math.max(0, track.scrollWidth - track.clientWidth - 2);
-    const left = track.scrollLeft;
-    if (dom.divisionPrev) dom.divisionPrev.disabled = left <= 2;
-    if (dom.divisionNext) dom.divisionNext.disabled = left >= max;
-    if (dom.divisionProgress) {
-      dom.divisionProgress.style.width = max > 0 ? `${Math.min(100, (left / max) * 100)}%` : "100%";
-    }
-  }
-
-  function scrollDivisionRail(direction) {
-    if (window.JetroDivisionGallery?.isActive?.()) {
-      window.JetroDivisionGallery.step(direction);
-      return;
-    }
-    if (window.matchMedia("(min-width: 901px)").matches) {
-      const track = dom.divisionGrid;
-      if (!track) return;
-      const count = track.querySelectorAll(".division-card").length;
-      const visible = Math.min(fanVisibleCount(), count);
-      const maxStart = Math.max(0, count - visible);
-      const next = clamp(state.fanStart + direction, 0, maxStart);
-      if (next !== state.fanStart) {
-        state.fanStart = next;
-        layoutDivisionFan();
-        updateRailControls();
-      }
-      return;
-    }
-    const track = dom.divisionGrid;
-    if (!track) return;
-    const card = track.querySelector(".division-card");
-    const gap = 16;
-    const delta = (card ? card.getBoundingClientRect().width : 320) + gap;
-    track.scrollBy({ left: direction * delta, behavior: smoothBehavior() });
   }
 
   function exploreDivision(id) {
@@ -1618,9 +1423,6 @@
       });
     }
     renderDirectory();
-    const sourceCard = dom.divisionGrid?.querySelector(`[data-division-card="${cssEscape(id)}"]`);
-    sourceCard?.classList.add("is-exploring");
-    window.setTimeout(() => sourceCard?.classList.remove("is-exploring"), 1200);
     dom.membersSection?.scrollIntoView({ behavior: smoothBehavior(), block: "start" });
     requestAnimationFrame(() => {
       const chip = dom.memberFilterChips?.querySelector(`[data-filter="${cssEscape(id)}"]`);
@@ -1703,28 +1505,41 @@
       dom.memberEmpty.innerHTML = `<b>Tidak ada anggota yang cocok</b><p>Coba kata kunci lain atau pilih divisi yang berbeda.</p>`;
       return;
     }
-    dom.memberGrid.innerHTML = members
-      .map((member) => {
-        const division = divisionOf(cohort, member);
-        const position = primaryPosition(cohort, member);
-        const badgeClass =
-          position === "Ketua Angkatan" ? " is-ketua" : position === "Wakil Ketua" ? " is-wakil" : "";
-        return `<button type="button" class="member-card" data-member="${esc(member.id)}" aria-label="Buka profil ${esc(
-          member.name
-        )}">
+    dom.memberGrid.innerHTML = members.map((member) => memberCardMarkup(cohort, member)).join("");
+    fadeInPhotos(dom.memberGrid);
+  }
+
+  // Shared by the directory and the division hall's list view.
+  function memberCardMarkup(cohort, member) {
+    const division = divisionOf(cohort, member);
+    const position = primaryPosition(cohort, member);
+    const badgeClass =
+      position === "Ketua Angkatan" ? " is-ketua" : position === "Wakil Ketua" ? " is-wakil" : "";
+    return `<button type="button" class="member-card" data-member="${esc(member.id)}" aria-label="Buka profil ${esc(
+      member.name
+    )}">
           <span class="member-card-photo">
             ${photoMarkup(member)}
             ${position !== "Anggota" ? `<span class="member-badge${badgeClass}">${esc(position)}</span>` : ""}
-            <span class="member-card-division" style="--accent:${safeColor(division?.color)}"><i aria-hidden="true"></i>${esc(
-          division ? division.name : ""
-        )}</span>
           </span>
-          <span class="member-card-body"><b>${esc(member.name)}</b><small>${esc(
-          member.idJetro || ""
-        )}</small></span>
+          <span class="member-card-body"><b>${esc(member.name)}</b><small>${
+            division
+              ? `<span class="member-card-division" style="--accent:${safeColor(division.color)}"><i aria-hidden="true"></i>${esc(
+                  division.name
+                )}</span>`
+              : ""
+          }<span>${esc(member.idJetro || "")}</span></small></span>
         </button>`;
-      })
-      .join("");
+  }
+
+  function fadeInPhotos(root) {
+    $$(".member-card-photo img", root).forEach((image) => {
+      if (image.complete) return;
+      image.classList.add("is-loading");
+      const reveal = () => image.classList.remove("is-loading");
+      image.addEventListener("load", reveal, { once: true });
+      image.addEventListener("error", reveal, { once: true });
+    });
   }
 
   /* ----------------------------------------------------------------------
@@ -1966,17 +1781,10 @@
     if (cohort && state.selectedDivisionId && !getDivision(cohort, state.selectedDivisionId)) {
       state.selectedDivisionId = null;
     }
-    if (dom.divisionSummary && cohort) {
-      const stats = cohortStats(cohort);
-      dom.divisionSummary.textContent = cohort.available
-        ? `${stats.divisions} divisi · ${stats.members} anggota`
-        : "Belum ada struktur";
-    }
     renderCohortCards();
     renderHero();
     renderStats();
     renderMap();
-    renderDivisionGrid();
     renderDirectory();
     renderSource();
   }
@@ -1989,7 +1797,6 @@
     state.cohortId = cohortId;
     state.selectedDivisionId = null;
     state.activeDivisionId = null;
-    state.fanStart = 0;
     state.filter = "all";
     state.query = "";
     state.modalList = [];
@@ -2008,7 +1815,6 @@
       ensureMedia(cohort).then(() => {
         if (state.cohortId !== cohort.id) return;
         renderHero();
-        renderDivisionGrid();
         renderDirectory();
         renderPanel();
         renderSource();
@@ -2055,7 +1861,6 @@
   function cacheDom() {
     const ids = [
       "cohortGrid",
-      "heroMosaic",
       "mapSection",
       "mapTitle",
       "mapSubtitle",
@@ -2071,10 +1876,6 @@
       "stageEmpty",
       "org2d",
       "divisionPanel",
-      "divisionGrid",
-      "divisionPrev",
-      "divisionNext",
-      "divisionProgress",
       "divisionDialog",
       "divisionDialogHead",
       "divisionDialogIndex",
@@ -2159,33 +1960,6 @@
       setCohort(button.dataset.cohortJump);
     });
 
-    dom.divisionGrid?.addEventListener("click", (event) => {
-      const memberButton = event.target.closest("[data-member]");
-      if (memberButton) {
-        const cohort = getCohort();
-        const card = memberButton.closest("[data-division-card]");
-        const division = card ? getDivision(cohort, card.dataset.divisionCard) : null;
-        openMember(memberButton.dataset.member, division ? division.memberIds : []);
-        return;
-      }
-      const openButton = event.target.closest("[data-open-division]");
-      if (openButton) {
-        openDivisionDialog(openButton.dataset.openDivision);
-        return;
-      }
-      const divisionButton = event.target.closest("[data-division]");
-      if (divisionButton) {
-        selectDivision(divisionButton.dataset.division, { scrollMap: true });
-        return;
-      }
-      const card = event.target.closest("[data-division-card]");
-      if (card) openDivisionDialog(card.dataset.divisionCard);
-    });
-
-    dom.divisionPrev?.addEventListener("click", () => scrollDivisionRail(-1));
-    dom.divisionNext?.addEventListener("click", () => scrollDivisionRail(1));
-    dom.divisionGrid?.addEventListener("scroll", updateRailControls, { passive: true });
-
     dom.divisionDialog?.addEventListener("click", (event) => {
       if (event.target === dom.divisionDialog) {
         closeDivisionDialog();
@@ -2216,7 +1990,6 @@
 
     dom.divisionDialog?.addEventListener("close", () => {
       state.activeDivisionId = null;
-      $$("[data-division-card]", dom.divisionGrid).forEach((card) => card.classList.remove("is-active"));
     });
 
     dom.divisionPanel?.addEventListener("click", (event) => {
@@ -2355,8 +2128,6 @@
 
     window.addEventListener("resize", () => {
       if (renderer && state.view === "3d") renderer.resize();
-      layoutDivisionFan();
-      updateRailControls();
     });
   }
 
@@ -2416,6 +2187,11 @@
       setView,
       selectDivision,
       openDivisionDialog,
+      photoSrc: (member) => mediaUrlFor(member, true),
+      divisionMembers: (id) => membersOfDivision(getCohort(), getDivision(getCohort(), id)),
+      positionOf: (member) => primaryPosition(getCohort(), member),
+      memberCardMarkup: (member) => memberCardMarkup(getCohort(), member),
+      fadeInPhotos,
       closeDivisionDialog,
       openMember,
       closeMember,
