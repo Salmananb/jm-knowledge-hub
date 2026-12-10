@@ -41,7 +41,8 @@ jobs:
           test -f assets/angkatan-editor.js
           test -f assets/angkatan.css
           test -f assets/angkatan-editor.css
-          test -f assets/division-gallery.js
+          test -f assets/division-hall.js
+          test -f assets/division-hall.css
           test -f assets/three.module.min.js
           mkdir -p dist
           cp index.html dist/

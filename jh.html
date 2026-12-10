@@ -297,6 +297,7 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
 <link rel="stylesheet" href="assets/angkatan.css">
 <link rel="stylesheet" href="assets/angkatan-editor.css">
 <link rel="stylesheet" href="assets/jetro-hero.css">
+<link rel="stylesheet" href="assets/division-hall.css">
 </head>
 <body class="jh-locked">
 <div class="jh-gate" id="jhGate">
@@ -569,6 +570,47 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
   </div>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<section class="dh" id="divisionHall" role="dialog" aria-modal="true" aria-labelledby="dhTitle" hidden>
+  <canvas class="dh-canvas" id="dhCanvas" tabindex="0" aria-label="Galeri foto anggota. Panah kiri dan kanan untuk berjalan, Enter untuk melihat lebih dekat atau membuka profil."></canvas>
+  <div class="dh-veil" aria-hidden="true"></div>
+  <div class="dh-list" id="dhList" hidden>
+    <div class="directory dh-sheet">
+      <h2 id="dhListTitle">Anggota divisi</h2>
+      <div class="member-grid" id="dhGrid"></div>
+    </div>
+  </div>
+  <header class="dh-bar">
+    <button type="button" class="dh-btn" data-dh="close"><span aria-hidden="true">←</span> Semua divisi</button>
+    <div class="dh-divnav">
+      <button type="button" class="dh-btn" data-dh="prevDivision" id="dhPrevDivision"><span aria-hidden="true">‹</span> <b></b></button>
+      <button type="button" class="dh-btn" data-dh="nextDivision" id="dhNextDivision"><b></b> <span aria-hidden="true">›</span></button>
+    </div>
+  </header>
+  <div class="dh-gui">
+    <div class="dh-arrows">
+      <button type="button" data-dh="back" aria-label="Foto sebelumnya">←</button>
+      <button type="button" data-dh="forward" aria-label="Foto berikutnya">→</button>
+    </div>
+    <p class="dh-hint">
+      <span class="dh-mask"><span id="dhHint1">Scroll atau geser untuk berjalan</span></span>
+      <span class="dh-mask"><span id="dhHint2">Klik foto untuk melihat lebih dekat</span></span>
+    </p>
+    <div class="dh-caption">
+      <p class="dh-kicker dh-mask"><span id="dhKicker">JETRO · DIVISI</span></p>
+      <div class="dh-headline">
+        <h2 class="dh-title dh-mask" id="dhTitle"><span>Divisi</span></h2>
+        <span class="dh-mask"><button type="button" class="dh-link" data-dh="list">Lihat daftar anggota →</button></span>
+      </div>
+    </div>
+  </div>
+  <div class="dh-toggle" role="group" aria-label="Tampilan">
+    <button type="button" data-dh="gallery" aria-pressed="true">Galeri</button>
+    <button type="button" data-dh="list" aria-pressed="false">Daftar</button>
+  </div>
+  <button type="button" class="dh-pill" id="dhPill" data-dh="profile">Buka profil</button>
+  <p class="dh-status" id="dhStatus" role="status"></p>
+</section>
 
 <dialog class="member-dialog" id="memberDialog" aria-labelledby="modalName">
   <div class="member-dialog-inner">
@@ -1003,6 +1045,26 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
       sidebar.classList.remove("open");menu?.setAttribute("aria-expanded","false");
     }
   });
+
+  // Galeri per divisi (Three.js) baru dimuat saat pertama dibuka.
+  let hallModule=null;
+  window.JetroDivisionHall={open(id){
+    hallModule=hallModule||import("./assets/division-hall.js");
+    hallModule.then(m=>m.open(id)).catch(error=>{
+      console.warn("Galeri divisi gagal dimuat:",error);
+      hallModule=null;
+      window.JetroAngkatan?.openDivisionDialog(id);
+    });
+  }};
+  function openHallFromHash(){
+    const match=/^#divisi\/([\w-]+)$/.exec(location.hash);
+    if(!match||!document.body.classList.contains("jh-ready"))return;
+    const go=()=>window.JetroDivisionHall.open(match[1]);
+    if(window.JetroAngkatan?.state?.dataReady)go();
+    else window.addEventListener("jh:angkatan-data",go,{once:true});
+  }
+  document.addEventListener("jh:unlocked",openHallFromHash);
+  window.addEventListener("hashchange",openHallFromHash);
 
   bootAuth();
 })();

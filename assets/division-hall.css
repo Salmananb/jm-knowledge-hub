@@ -1,0 +1,319 @@
+/* Galeri anggota per divisi — overlay di atas aplikasi.
+   --u adalah satuan desain 1440×900; di layar kecil menjadi 1px. */
+.dh {
+  --u: min(100vw / 1440, 100vh / 900);
+  --dh-wall: #05070f;
+  --dh-ink: #F2ECE2;
+  --dh-ink-60: rgba(242, 236, 226, .66);
+  --dh-ink-35: rgba(242, 236, 226, .35);
+  --dh-page: #231F29;
+  --dh-mono: "DM Mono", ui-monospace, Consolas, monospace;
+  --dh-cond: "Oswald", "Arial Narrow", sans-serif;
+  --dh-serif: "Newsreader", Georgia, serif;
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  overflow: hidden;
+  background: var(--dh-wall);
+  color: var(--dh-ink);
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.dh[hidden] { display: none; }
+.dh.is-open { opacity: 1; }
+html.dh-open { overflow: hidden; }
+/* Di dalam galeri, profil sudah berada di divisinya. */
+html.dh-open #modalDivisionBtn { display: none; }
+
+.dh button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.dh button:focus-visible,
+.dh-canvas:focus-visible {
+  outline: 2px solid #F5C400;
+  outline-offset: 3px;
+}
+.dh-canvas:focus-visible { outline-offset: -3px; }
+
+.dh-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.dh-veil {
+  position: absolute;
+  inset: 0;
+  background: var(--dh-wall);
+  pointer-events: none;
+  transition: opacity .9s ease-out;
+}
+.dh.is-lit .dh-veil { opacity: 0; }
+
+/* topbar */
+.dh-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: max(52px, calc(68 * var(--u)));
+  padding: 0 max(16px, calc(27 * var(--u)));
+  pointer-events: none;
+}
+.dh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 6px 14px;
+  border: 1px solid var(--dh-ink-35);
+  border-radius: 99px;
+  background: rgba(5, 7, 15, .72);
+  font-family: var(--dh-mono) !important;
+  font-size: max(11px, calc(11 * var(--u))) !important;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: auto;
+  transition: background .25s ease, color .25s ease;
+}
+.dh .dh-btn:hover { background: var(--dh-ink); color: #1F1D24; }
+.dh-btn b { font-weight: 400; }
+.dh-divnav { display: flex; gap: 8px; }
+
+/* gallery chrome */
+.dh-gui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity .3s ease, visibility .3s;
+}
+.dh-gui button { pointer-events: auto; }
+.dh.is-list .dh-gui { opacity: 0; visibility: hidden; }
+
+.dh-arrows {
+  position: absolute;
+  left: calc(27 * var(--u));
+  top: calc(262 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--u));
+}
+.dh-arrows button {
+  width: max(36px, calc(50 * var(--u)));
+  height: max(36px, calc(50 * var(--u)));
+  border: 1.5px solid var(--dh-ink);
+  border-radius: 50%;
+  background: rgba(5, 7, 15, .45);
+  font-size: max(14px, calc(20 * var(--u))) !important;
+  transition: background .25s ease, color .25s ease;
+}
+.dh .dh-arrows button:hover { background: var(--dh-ink); color: var(--dh-wall); }
+
+.dh-hint {
+  position: absolute;
+  right: calc(27 * var(--u));
+  bottom: calc(229 * var(--u));
+  margin: 0;
+  font-family: var(--dh-mono);
+  font-size: max(11px, calc(11 * var(--u)));
+  line-height: 1.65;
+  letter-spacing: .12em;
+  text-align: right;
+  text-transform: uppercase;
+  text-shadow: 0 1px 6px var(--dh-wall);
+}
+
+.dh-toggle {
+  position: absolute;
+  right: calc(29 * var(--u));
+  bottom: calc(174 * var(--u));
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--dh-ink-35);
+  border-radius: 99px;
+  background: rgba(5, 7, 15, .72);
+}
+.dh-toggle button {
+  height: max(24px, calc(24 * var(--u)));
+  padding: 0 calc(14 * var(--u));
+  min-width: 68px;
+  border: 0;
+  border-radius: 99px;
+  background: transparent;
+  font-family: var(--dh-mono) !important;
+  font-size: max(11px, calc(10 * var(--u))) !important;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.dh .dh-toggle button[aria-pressed="true"] { background: var(--dh-ink); color: #1F1D24; }
+.dh .dh-toggle button:disabled { opacity: .4; cursor: default; }
+
+.dh-caption {
+  position: absolute;
+  left: calc(25 * var(--u));
+  right: calc(25 * var(--u));
+  bottom: calc(30 * var(--u));
+  text-shadow: 0 2px 18px rgba(5, 7, 15, .85);
+}
+.dh-mask { display: block; overflow: hidden; }
+.dh-kicker {
+  width: max-content;
+  margin: 0 0 calc(10 * var(--u)) 3px;
+  font-family: var(--dh-mono);
+  font-size: max(11px, calc(11.5 * var(--u)));
+  letter-spacing: .14em;
+}
+.dh-headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px calc(26 * var(--u));
+}
+.dh .dh-title {
+  margin: 0;
+  padding-top: .06em;
+  font-family: var(--dh-cond);
+  font-size: calc(170 * var(--u));
+  font-weight: 600;
+  line-height: .96;
+  letter-spacing: .005em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--dh-ink);
+  transform: scaleX(.855);
+  transform-origin: left bottom;
+}
+.dh-title > span { display: block; }
+.dh-link {
+  display: block;
+  margin-bottom: calc(14 * var(--u));
+  padding: 0 0 2px;
+  min-height: 24px;
+  border: 0;
+  border-bottom: 1px solid var(--dh-ink);
+  background: none;
+  font-family: var(--dh-mono) !important;
+  font-size: max(11px, calc(11 * var(--u))) !important;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+/* teks naik bertahap saat dibuka */
+.dh.is-in .dh-mask > * {
+  animation: dh-rise 1s cubic-bezier(.2, .7, .2, 1) backwards;
+  animation-delay: .25s;
+}
+.dh.is-in .dh-kicker > * { animation-delay: .31s; }
+.dh.is-in .dh-title > * { animation-delay: .37s; }
+.dh.is-in .dh-headline > .dh-mask > * { animation-delay: .43s; }
+@keyframes dh-rise { from { transform: translateY(105%); } }
+
+.dh-pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--dh-ink);
+  color: #1F1D24 !important;
+  font-family: var(--dh-mono) !important;
+  font-size: max(11px, calc(10 * var(--u))) !important;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .12s ease, visibility .12s;
+}
+.dh-pill.is-on { opacity: 1; visibility: visible; }
+.dh-pill.is-tap { pointer-events: auto; }
+
+.dh-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* daftar */
+.dh-list {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: max(64px, calc(84 * var(--u))) max(14px, calc(48 * var(--u))) 84px;
+  background: var(--dh-page);
+}
+.dh-list[hidden] { display: none; }
+.dh .dh-sheet {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.dh .dh-sheet h2 { margin-top: 0; }
+.dh .dh-sheet button { color: var(--zw-ink); }
+.dh.is-list .dh-toggle {
+  top: auto;
+  right: 50%;
+  bottom: 18px;
+  transform: translateX(50%);
+  background: var(--dh-wall);
+}
+
+/* desktop tegak */
+@media (min-width: 820px) and (max-aspect-ratio: 1/1) {
+  .dh .dh-title { font-size: calc(150 * var(--u)); }
+}
+
+/* layar kecil */
+@media (max-width: 819px), (orientation: portrait) and (max-width: 1100px), (orientation: landscape) and (max-height: 500px) {
+  .dh { --u: 1px; }
+  .dh-bar { height: 52px; padding: 0 16px; }
+  .dh-btn { padding: 6px 11px; }
+  .dh-divnav b { display: none; }
+  .dh-divnav .dh-btn { justify-content: center; width: 36px; padding: 0; font-size: 18px !important; }
+  .dh-hint { top: 62px; right: 16px; bottom: auto; left: 16px; text-align: left; }
+  .dh-caption { right: 14px; bottom: 90px; left: 14px; }
+  .dh .dh-title {
+    max-width: 117%;
+    font-size: min(19vw, 17vh);
+    white-space: normal;
+  }
+  .dh-headline { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .dh-link { margin: 0; }
+  .dh-arrows { top: auto; bottom: 24px; left: 16px; flex-direction: row; gap: 10px; }
+  .dh-arrows button { width: 44px; height: 44px; }
+  .dh-toggle { right: 16px; bottom: 30px; }
+  .dh-toggle button { height: 28px; padding: 0 12px; }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .dh-hint { display: none; }
+  .dh-caption { right: 130px; bottom: 16px; }
+  .dh .dh-title { font-size: min(10vw, 18vh); white-space: nowrap; }
+  .dh-headline { flex-direction: row; align-items: flex-end; flex-wrap: wrap; }
+  .dh-arrows { right: 16px; bottom: 16px; left: auto; }
+  .dh-toggle { top: 56px; right: 16px; bottom: auto; }
+  .dh-list { padding-top: 60px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dh,
+  .dh * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

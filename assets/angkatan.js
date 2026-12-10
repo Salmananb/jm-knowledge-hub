@@ -1505,15 +1505,19 @@
       dom.memberEmpty.innerHTML = `<b>Tidak ada anggota yang cocok</b><p>Coba kata kunci lain atau pilih divisi yang berbeda.</p>`;
       return;
     }
-    dom.memberGrid.innerHTML = members
-      .map((member) => {
-        const division = divisionOf(cohort, member);
-        const position = primaryPosition(cohort, member);
-        const badgeClass =
-          position === "Ketua Angkatan" ? " is-ketua" : position === "Wakil Ketua" ? " is-wakil" : "";
-        return `<button type="button" class="member-card" data-member="${esc(member.id)}" aria-label="Buka profil ${esc(
-          member.name
-        )}">
+    dom.memberGrid.innerHTML = members.map((member) => memberCardMarkup(cohort, member)).join("");
+    fadeInPhotos(dom.memberGrid);
+  }
+
+  // Shared by the directory and the division hall's list view.
+  function memberCardMarkup(cohort, member) {
+    const division = divisionOf(cohort, member);
+    const position = primaryPosition(cohort, member);
+    const badgeClass =
+      position === "Ketua Angkatan" ? " is-ketua" : position === "Wakil Ketua" ? " is-wakil" : "";
+    return `<button type="button" class="member-card" data-member="${esc(member.id)}" aria-label="Buka profil ${esc(
+      member.name
+    )}">
           <span class="member-card-photo">
             ${photoMarkup(member)}
             ${position !== "Anggota" ? `<span class="member-badge${badgeClass}">${esc(position)}</span>` : ""}
@@ -1526,9 +1530,10 @@
               : ""
           }<span>${esc(member.idJetro || "")}</span></small></span>
         </button>`;
-      })
-      .join("");
-    $$(".member-card-photo img", dom.memberGrid).forEach((image) => {
+  }
+
+  function fadeInPhotos(root) {
+    $$(".member-card-photo img", root).forEach((image) => {
       if (image.complete) return;
       image.classList.add("is-loading");
       const reveal = () => image.classList.remove("is-loading");
@@ -2183,6 +2188,10 @@
       selectDivision,
       openDivisionDialog,
       photoSrc: (member) => mediaUrlFor(member, true),
+      divisionMembers: (id) => membersOfDivision(getCohort(), getDivision(getCohort(), id)),
+      positionOf: (member) => primaryPosition(getCohort(), member),
+      memberCardMarkup: (member) => memberCardMarkup(getCohort(), member),
+      fadeInPhotos,
       closeDivisionDialog,
       openMember,
       closeMember,
