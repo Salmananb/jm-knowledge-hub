@@ -1372,42 +1372,108 @@
     const cohort = getCohort();
     if (!dom.divisionGrid) return;
     if (!cohort || !cohort.available) {
-      dom.divisionGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><b>Belum ada divisi</b><p>Data struktur angkatan ini belum diisi.</p></div>`;
+      dom.divisionGrid.innerHTML = `<div class="empty-state" style="flex:1 0 100%"><b>Belum ada divisi</b><p>Data struktur angkatan ini belum diisi.</p></div>`;
       return;
     }
     dom.divisionGrid.innerHTML = cohort.divisions
-      .map((division) => {
+      .map((division, index) => {
         const members = membersOfDivision(cohort, division);
         const lead = division.leadId ? getMember(cohort, division.leadId) : null;
-        const preview = members.slice(0, 5);
+        const preview = members.slice(0, 3);
         const extra = members.length - preview.length;
-        return `<article class="division-card" style="--accent:${safeColor(division.color)}">
-          <button type="button" class="division-open" data-division="${esc(division.id)}" aria-label="Buka detail divisi ${esc(
-          division.name
-        )}">
-            <span class="division-mark" aria-hidden="true"></span>
-            <span class="division-copy"><h3>${esc(division.name)}</h3><small>${members.length} anggota${
-          lead ? ` · ${esc(lead.name)}` : " · koordinator belum tercatat"
-        }</small></span>
-            <span class="division-arrow" aria-hidden="true">›</span>
-          </button>
-          <div class="division-preview">
+        const spotlight = members[0] || null;
+        return `<article class="division-card" data-division-card="${esc(division.id)}" style="--accent:${safeColor(division.color)}">
+          <div class="division-card-top">
+            <span class="division-index">${String(index + 1).padStart(2, "0")}</span>
+            <span class="division-count-pill">${members.length} anggota</span>
+          </div>
+          <div class="division-title-block">
+            <h3>${esc(division.name)}</h3>
+            <p>${lead ? `Koordinator · ${esc(lead.name)}` : "Koordinator · belum tercatat"}</p>
+          </div>
+          <div class="division-portraits">
             ${preview
               .map(
                 (member) =>
-                  `<button type="button" data-member="${esc(member.id)}" aria-label="Buka profil ${esc(
+                  `<button type="button" class="division-portrait" data-member="${esc(member.id)}" aria-label="Buka profil ${esc(
                     member.name
-                  )}">${photoMarkup(member)}</button>`
+                  )}" title="${esc(member.name)}">${photoMarkup(member)}</button>`
               )
               .join("")}
-            ${extra > 0 ? `<span class="division-more">+${extra}</span>` : ""}
+            ${
+              extra > 0
+                ? `<button type="button" class="division-more-tile" data-explore-division="${esc(
+                    division.id
+                  )}" aria-label="Lihat semua ${members.length} anggota divisi ${esc(division.name)}"><b>+${extra}</b><small>anggota</small></button>`
+                : ""
+            }
           </div>
-          <div class="division-foot"><span>Pimpinan divisi</span><b>${esc(
-            lead ? lead.name : "Belum tercatat"
-          )}</b></div>
+          <div class="division-spotlight">
+            <span class="eyebrow">Sorotan</span>
+            <b>${esc(spotlight ? spotlight.name : "Belum ada anggota")}</b>
+            <small>${members.length ? `${members.length} anggota terdaftar` : "Menunggu data"}</small>
+          </div>
+          <div class="division-actions">
+            <button type="button" class="division-explore" data-explore-division="${esc(division.id)}" aria-label="Jelajahi divisi ${esc(
+          division.name
+        )} di direktori">Jelajahi divisi <span aria-hidden="true">→</span></button>
+            <button type="button" class="division-map" data-division="${esc(division.id)}" aria-label="Lihat divisi ${esc(
+          division.name
+        )} di peta" title="Lihat di peta">⌖</button>
+          </div>
         </article>`;
       })
       .join("");
+    dom.divisionGrid.scrollLeft = 0;
+    updateRailControls();
+  }
+
+  function updateRailControls() {
+    const track = dom.divisionGrid;
+    if (!track) return;
+    const max = Math.max(0, track.scrollWidth - track.clientWidth - 2);
+    const left = track.scrollLeft;
+    if (dom.divisionPrev) dom.divisionPrev.disabled = left <= 2;
+    if (dom.divisionNext) dom.divisionNext.disabled = left >= max;
+    if (dom.divisionProgress) {
+      dom.divisionProgress.style.width = max > 0 ? `${Math.min(100, (left / max) * 100)}%` : "100%";
+    }
+  }
+
+  function scrollDivisionRail(direction) {
+    const track = dom.divisionGrid;
+    if (!track) return;
+    const card = track.querySelector(".division-card");
+    const gap = 16;
+    const delta = (card ? card.getBoundingClientRect().width : 320) + gap;
+    track.scrollBy({ left: direction * delta, behavior: smoothBehavior() });
+  }
+
+  function exploreDivision(id) {
+    const cohort = getCohort();
+    const division = getDivision(cohort, id);
+    if (!cohort || !division) return;
+    state.filter = id;
+    state.query = "";
+    state.selectedDivisionId = id;
+    if (dom.memberSearch) dom.memberSearch.value = "";
+    renderPanel();
+    if (renderer) renderer.setSelectedDivision(id);
+    if (state.view === "2d") {
+      $$("[data-division-card]", dom.org2d).forEach((card) => {
+        card.classList.toggle("is-selected", card.dataset.divisionCard === id);
+      });
+    }
+    renderDirectory();
+    const sourceCard = dom.divisionGrid?.querySelector(`[data-division-card="${cssEscape(id)}"]`);
+    sourceCard?.classList.add("is-exploring");
+    window.setTimeout(() => sourceCard?.classList.remove("is-exploring"), 1200);
+    dom.membersSection?.scrollIntoView({ behavior: smoothBehavior(), block: "start" });
+    requestAnimationFrame(() => {
+      const chip = dom.memberFilterChips?.querySelector(`[data-filter="${cssEscape(id)}"]`);
+      chip?.scrollIntoView({ behavior: smoothBehavior(), block: "nearest", inline: "center" });
+    });
+    toast(`Menampilkan ${division.memberIds.length} anggota Divisi ${division.name}.`);
   }
 
   function memberMatchesQuery(cohort, member, query) {
@@ -1452,6 +1518,10 @@
       return;
     }
     if (dom.memberSearch) dom.memberSearch.disabled = false;
+    if (dom.membersTitle) {
+      const filteredDivision = state.filter !== "all" ? getDivision(cohort, state.filter) : null;
+      dom.membersTitle.textContent = filteredDivision ? `Anggota ${filteredDivision.name}` : "Semua anggota";
+    }
     if (dom.memberFilterChips) {
       const chips = [
         `<button type="button" class="filter-chip" data-filter="all" aria-pressed="${
@@ -1846,6 +1916,10 @@
       "org2d",
       "divisionPanel",
       "divisionGrid",
+      "divisionPrev",
+      "divisionNext",
+      "divisionProgress",
+      "membersTitle",
       "memberSearch",
       "memberFilterChips",
       "memberGrid",
@@ -1920,14 +1994,26 @@
     });
 
     dom.divisionGrid?.addEventListener("click", (event) => {
+      const exploreButton = event.target.closest("[data-explore-division]");
+      if (exploreButton) {
+        exploreDivision(exploreButton.dataset.exploreDivision);
+        return;
+      }
       const memberButton = event.target.closest("[data-member]");
       if (memberButton) {
-        openMember(memberButton.dataset.member);
+        const cohort = getCohort();
+        const card = memberButton.closest("[data-division-card]");
+        const division = card ? getDivision(cohort, card.dataset.divisionCard) : null;
+        openMember(memberButton.dataset.member, division ? division.memberIds : []);
         return;
       }
       const divisionButton = event.target.closest("[data-division]");
       if (divisionButton) selectDivision(divisionButton.dataset.division, { scrollMap: true });
     });
+
+    dom.divisionPrev?.addEventListener("click", () => scrollDivisionRail(-1));
+    dom.divisionNext?.addEventListener("click", () => scrollDivisionRail(1));
+    dom.divisionGrid?.addEventListener("scroll", updateRailControls, { passive: true });
 
     dom.divisionPanel?.addEventListener("click", (event) => {
       const memberButton = event.target.closest("[data-member]");
@@ -2065,6 +2151,7 @@
 
     window.addEventListener("resize", () => {
       if (renderer && state.view === "3d") renderer.resize();
+      updateRailControls();
     });
   }
 

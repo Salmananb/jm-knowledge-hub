@@ -470,15 +470,27 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
       </section>
 
       <section class="division-explorer" id="divisionsSection" aria-labelledby="divisionsTitle">
-        <div class="section-head">
+        <div class="section-head division-head">
           <div>
-            <div class="eyebrow">Divisi</div>
+            <div class="eyebrow">Divisi · Angkatan 2026</div>
             <h2 id="divisionsTitle">Jelajahi per divisi</h2>
-            <p class="map-sub">Setiap divisi punya komposisi anggotanya sendiri. Buka kartu untuk melihat detail di inspector.</p>
+            <p class="map-sub">Sembilan ruang kerja, satu angkatan. Pilih divisi untuk langsung membuka direktori anggotanya.</p>
           </div>
-          <div class="small" id="divisionSummary">9 divisi · 87 anggota</div>
+          <div class="division-tools">
+            <div class="division-summary-copy">
+              <span class="small" id="divisionSummary">9 divisi · 87 anggota</span>
+              <span class="rail-hint">Geser atau gunakan panah</span>
+            </div>
+            <div class="rail-controls" role="group" aria-label="Navigasi kartu divisi">
+              <button type="button" id="divisionPrev" class="rail-arrow" aria-label="Divisi sebelumnya" title="Divisi sebelumnya">←</button>
+              <button type="button" id="divisionNext" class="rail-arrow" aria-label="Divisi berikutnya" title="Divisi berikutnya">→</button>
+            </div>
+          </div>
         </div>
-        <div class="division-grid" id="divisionGrid"></div>
+        <div class="division-rail">
+          <div class="division-rail-track" id="divisionGrid" role="region" aria-label="Daftar divisi Angkatan 2026 Batch 2" tabindex="0"></div>
+          <div class="division-progress" aria-hidden="true"><i id="divisionProgress"></i></div>
+        </div>
       </section>
 
       <section class="directory" id="membersSection" aria-labelledby="membersTitle">
