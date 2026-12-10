@@ -359,6 +359,7 @@ node scripts/local_server.mjs --reset
   node tests/local-server-check.mjs
   node tests/agenda-calendar-check.mjs
   node tests/bingo-check.mjs
+  node tests/org-map-check.mjs
   node tests/xss-check.js
   python tests/publish-materi-check.py
   ```
