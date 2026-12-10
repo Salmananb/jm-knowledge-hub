@@ -4,7 +4,7 @@
 .jx-story {
   --jx-bg: #F3EFEA;
   --jx-ink: #0B2A5B;
-  --jx-muted: #938B90;
+  --jx-muted: #756A72;
   --jx-sub: #5B5A62;
   --jx-top: 63px;
   position: relative;
@@ -151,7 +151,6 @@
 
 .jx-w {
   display: inline-block;
-  filter: blur(6px);
   opacity: 0;
   transform: translateY(.35em);
 }
@@ -203,13 +202,12 @@
 .is-revealed .jx-w,
 .is-revealed .jx-sub,
 .is-revealed .jx-cta {
-  filter: none;
   opacity: 1;
   transform: none;
 }
 
 .is-revealed .jx-w {
-  transition: opacity .55s ease-out var(--d), transform .55s ease-out var(--d), filter .55s ease-out var(--d);
+  transition: opacity .55s ease-out var(--d), transform .55s ease-out var(--d);
 }
 
 .is-revealed .jx-sub {
@@ -512,4 +510,11 @@
   .jx-wheel-hint {
     transition: none;
   }
+}
+
+/* Seamless hand-off from the motion hero into the archive ---------------- */
+.page-bridge {
+  width: 100%;
+  height: clamp(64px, 9vh, 110px);
+  background: var(--bg);
 }

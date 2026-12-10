@@ -16,8 +16,8 @@
 :root{
   --navy:#0b2a5b;--navy-2:#123a78;--navy-3:#081d40;--yellow:#f5c400;--yellow-soft:#fff4c2;
   --teal:#0f766e;--teal-soft:#e6f6f2;
-  --bg:#f4f6f9;--panel:#fff;--panel-2:#eef2f7;--text:#172033;--muted:#647084;
-  --line:#e1e6ef;--line-2:#cfd6e3;--ok:#0e7a4f;--ok-soft:#e6f6ee;--warn:#9a6400;--warn-soft:#fff4df;
+  --bg:#F3EFEA;--panel:#FFF9EF;--panel-2:#F4EBDF;--text:#172033;--muted:#6E6670;
+  --line:#E4D7C7;--line-2:#D2C2AD;--ok:#3F6B4F;--ok-soft:#EAF2E6;--warn:#7A5A00;--warn-soft:#F7E9C6;
   --shadow:0 1px 2px rgba(16,24,40,.05),0 12px 32px rgba(16,24,40,.07);
   --radius:16px;--sidebar:272px;--font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
 }
@@ -77,12 +77,37 @@ button{font-family:inherit}
 .crumb b{color:var(--text)}
 .top-actions{margin-left:auto;display:flex;align-items:center;gap:9px}
 .env{font-size:10.5px;font-weight:700;letter-spacing:.35px;color:var(--warn);background:var(--warn-soft);border-radius:999px;padding:4px 10px;white-space:nowrap}
-.cohort-picker{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:1px solid #ead9a3;border-radius:999px;background:var(--warn-soft);color:#7a5a00;font-size:10.5px;font-weight:700;letter-spacing:.35px;white-space:nowrap}
+.cohort-picker{position:relative;display:inline-flex;align-items:center;gap:5px;padding:0;border:1px solid #ead9a3;border-radius:999px;background:var(--warn-soft);color:#7a5a00;font-size:10.5px;font-weight:700;letter-spacing:.35px;white-space:nowrap}
 .cohort-picker-label{font-size:8.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;opacity:.62}
-.cohort-picker select{appearance:none;max-width:148px;padding:0 13px 0 0;border:0;background:transparent;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 7px) 54%,calc(100% - 3px) 54%;background-size:4px 4px;background-repeat:no-repeat}
-.cohort-picker select:focus-visible{outline:2px solid var(--navy);outline-offset:3px;border-radius:4px}
-.cohort-add{display:grid;place-items:center;width:28px;height:28px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--panel);color:var(--navy);font-size:18px;line-height:1;cursor:pointer}
-.cohort-add:hover{border-color:var(--line-2);background:var(--panel-2)}
+.cohort-trigger{display:inline-flex;align-items:center;gap:5px;min-width:0;min-height:26px;padding:4px 8px;border:0;border-radius:999px;background:transparent;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer}
+.cohort-trigger-value{max-width:148px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cohort-chevron{font-size:10px;line-height:1;opacity:.65;transition:transform .18s ease}
+.cohort-trigger[aria-expanded="true"] .cohort-chevron{transform:rotate(180deg)}
+.cohort-trigger:focus-visible{outline:2px solid var(--navy);outline-offset:3px;border-radius:999px}
+.cohort-menu{position:fixed;z-index:80;display:flex;flex-direction:column;width:min(340px,calc(100vw - 24px));max-height:min(430px,calc(100vh - 72px));padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--text);box-shadow:0 24px 60px rgba(11,42,91,.22);overflow:hidden}
+.cohort-menu[hidden]{display:none}
+.cohort-menu-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 5px 8px}
+.cohort-menu-head b{font-size:10.5px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted)}
+.cohort-menu-close{display:grid;place-items:center;width:26px;height:26px;border:0;border-radius:50%;background:var(--panel-2);color:var(--muted);font-size:15px;line-height:1;cursor:pointer}
+.cohort-menu-close:hover{color:var(--navy)}
+.cohort-search{display:flex;align-items:center;gap:7px;margin:0 3px 7px;padding:0 9px;border:1px solid var(--line);border-radius:9px;background:var(--panel-2)}
+.cohort-search:focus-within{border-color:var(--navy);box-shadow:0 0 0 3px rgba(11,42,91,.09)}
+.cohort-search span{color:var(--muted);font-size:13px}
+.cohort-search input{width:100%;height:34px;padding:0;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:12px}
+.cohort-options{display:flex;flex-direction:column;gap:2px;max-height:250px;overflow:auto;padding:0 3px}
+.cohort-option{display:flex;align-items:center;gap:9px;width:100%;padding:8px 9px;border:0;border-radius:9px;background:transparent;color:var(--text);text-align:left;cursor:pointer}
+.cohort-option:hover,.cohort-option:focus-visible{background:var(--panel-2);outline:none}
+.cohort-option.is-current{background:var(--warn-soft)}
+.cohort-option-year{display:grid;place-items:center;flex:0 0 auto;width:38px;height:32px;border-radius:8px;background:var(--navy);color:#fff;font-size:10px;font-weight:800;letter-spacing:.3px}
+.cohort-option-copy{min-width:0;flex:1}
+.cohort-option-copy b{display:block;font-size:12.5px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cohort-option-copy small{display:block;margin-top:1px;font-size:10px;color:var(--muted)}
+.cohort-option-check{flex:0 0 auto;color:var(--teal);font-size:12px;font-weight:800;opacity:0}
+.cohort-option.is-current .cohort-option-check{opacity:1}
+.cohort-menu-empty{margin:10px 8px;color:var(--muted);font-size:11px}
+.cohort-menu-empty[hidden]{display:none}
+.cohort-add{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;margin-top:6px;padding:9px 8px;border:1px solid var(--line);border-radius:9px;background:var(--panel-2);color:var(--navy);font-size:11px;font-weight:700;cursor:pointer}
+.cohort-add:hover{border-color:var(--line-2);background:var(--panel)}
 .cohort-add[hidden]{display:none}
 .icon-btn{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);cursor:pointer;font-size:15px;display:grid;place-items:center}
 .icon-btn:hover{border-color:var(--line-2);background:var(--panel-2)}
@@ -280,10 +305,11 @@ button{font-family:inherit}
   .section-tab .ico{font-size:12px}
   .user-copy{display:none}
   .env{display:none}
-  .cohort-picker{padding:4px 7px}
+  .cohort-picker{padding:0}
   .cohort-picker-label{display:none}
-  .cohort-picker select{max-width:104px}
-  .cohort-add{display:none}
+  .cohort-trigger{padding:4px 7px}
+  .cohort-trigger-value{max-width:104px}
+  .cohort-search input{font-size:16px}
   .crumb span{display:none}
   .crumb i{display:none}
   .batch-grid{grid-template-columns:1fr}
@@ -391,13 +417,26 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
         <div class="crumb"><span>Jetro Hub</span><i>/</i><b>Angkatan</b></div>
         <div class="top-actions">
           <a class="icon-btn app-switch" href="index.html?apps=1" title="Pilih aplikasi" aria-label="Pilih aplikasi">▦</a>
-          <label class="cohort-picker">
-            <span class="cohort-picker-label">Angkatan</span>
-            <select id="cohortSelect" aria-label="Pilih angkatan">
-              <option value="2026-b2">2026 · Batch 2</option>
-            </select>
-          </label>
-          <button class="cohort-add" type="button" id="cohortAddBtn" title="Tambah angkatan" aria-label="Tambah angkatan" hidden>+</button>
+          <div class="cohort-picker" id="cohortPicker">
+            <button type="button" class="cohort-trigger" id="cohortTrigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="cohortMenu">
+              <span class="cohort-picker-label">Angkatan</span>
+              <span class="cohort-trigger-value" id="cohortTriggerValue">2026 · Batch 2</span>
+              <span class="cohort-chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div class="cohort-menu" id="cohortMenu" role="dialog" aria-label="Pilih angkatan" hidden>
+              <div class="cohort-menu-head">
+                <b>Pilih angkatan</b>
+                <button type="button" class="cohort-menu-close" id="cohortMenuClose" aria-label="Tutup">×</button>
+              </div>
+              <label class="cohort-search">
+                <span aria-hidden="true">⌕</span>
+                <input type="search" id="cohortSearch" placeholder="Cari angkatan..." autocomplete="off" aria-label="Cari angkatan">
+              </label>
+              <div class="cohort-options" id="cohortOptions" role="listbox" aria-label="Daftar angkatan"></div>
+              <p class="cohort-menu-empty" id="cohortMenuEmpty" hidden>Tidak ada angkatan yang cocok.</p>
+              <button type="button" class="cohort-add" id="cohortAddBtn" hidden>+ Angkatan baru</button>
+            </div>
+          </div>
           <button class="icon-btn" type="button" data-soon="Notifikasi" aria-label="Notifikasi">🔔</button>
           <button class="icon-btn" type="button" id="jhLogoutTop" title="Keluar" aria-label="Keluar">⎋</button>
           <div class="user">
@@ -440,6 +479,8 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
         <div class="jx-cards" id="jxCards" role="group" aria-label="Kartu divisi"></div>
       </div>
     </section>
+
+    <div class="page-bridge" aria-hidden="true"></div>
 
     <main class="content">
       <section class="batch-section" aria-labelledby="cohortTitle">
@@ -1146,8 +1187,8 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
       const travel=Math.max(1,story.offsetHeight-(stage?.clientHeight||window.innerHeight));
       const rect=story.getBoundingClientRect();
       const progress=Math.max(0,Math.min(1,(topbarH-rect.top)/travel));
-      if(rect.bottom>line&&progress<0.12){setActiveNav("angkatan");return}
-      setActiveNav("divisi");
+      if(rect.bottom>line&&progress>=0.12){setActiveNav("divisi");return}
+      setActiveNav("angkatan");
       return;
     }
     setActiveNav("angkatan");

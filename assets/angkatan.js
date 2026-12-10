@@ -941,24 +941,95 @@
       .join("");
   }
 
-  function renderCohortPicker() {
-    const select = dom.cohortSelect;
-    if (!select) return;
-    const cohorts = DATA.cohorts
+  let cohortSearchQuery = "";
+  let cohortMenuOpen = false;
+
+  function cohortList() {
+    return DATA.cohorts
       .slice()
       .sort((a, b) => (a.year || 0) - (b.year || 0) || (a.batch || 0) - (b.batch || 0));
-    select.innerHTML =
-      cohorts
-        .map(
-          (cohort) =>
-            `<option value="${esc(cohort.id)}">${esc(cohort.year)} · ${esc(cohort.name)}${
-              cohort.available ? "" : " · data menyusul"
-            }</option>`
-        )
-        .join("") + (canEdit() ? '<option value="__new">+ Angkatan baru</option>' : "");
-    const current = cohorts.find((cohort) => cohort.id === state.cohortId) || cohorts[0];
-    select.value = current ? current.id : "";
+  }
+
+  function renderCohortOptions() {
+    if (!dom.cohortOptions) return;
+    const query = cohortSearchQuery.trim().toLowerCase();
+    const cohorts = cohortList().filter((cohort) => {
+      if (!query) return true;
+      return `${cohort.id} ${cohort.year} ${cohort.batch || ""} ${cohort.name || ""} ${cohort.title || ""} ${cohort.period || ""} ${
+        cohort.statusLabel || ""
+      }`
+        .toLowerCase()
+        .includes(query);
+    });
+    dom.cohortOptions.innerHTML = cohorts
+      .map(
+        (cohort) =>
+          `<button type="button" class="cohort-option${cohort.id === state.cohortId ? " is-current" : ""}" role="option" aria-selected="${
+            cohort.id === state.cohortId ? "true" : "false"
+          }" data-cohort-option="${esc(cohort.id)}">
+            <span class="cohort-option-year">${esc(cohort.year)}</span>
+            <span class="cohort-option-copy"><b>${esc(cohort.name)}</b><small>${
+              cohort.available
+                ? `${(cohort.members || []).length} anggota · ${(cohort.divisions || []).length} divisi`
+                : "Data menyusul"
+            }</small></span>
+            <span class="cohort-option-check" aria-hidden="true">✓</span>
+          </button>`
+      )
+      .join("");
+    if (dom.cohortMenuEmpty) dom.cohortMenuEmpty.hidden = cohorts.length > 0;
+  }
+
+  function renderCohortPicker() {
+    const current = cohortList().find((cohort) => cohort.id === state.cohortId);
+    if (dom.cohortTriggerValue) {
+      dom.cohortTriggerValue.textContent = current ? `${current.year} · ${current.name}` : "Pilih angkatan";
+    }
     if (dom.cohortAddBtn) dom.cohortAddBtn.hidden = !canEdit();
+    renderCohortOptions();
+  }
+
+  function positionCohortMenu() {
+    if (!dom.cohortMenu || !dom.cohortTrigger) return;
+    const rect = dom.cohortTrigger.getBoundingClientRect();
+    const topbar = document.querySelector(".topbar");
+    const width = Math.min(340, window.innerWidth - 24);
+    const left = Math.max(12, Math.min(window.innerWidth - width - 12, rect.left + rect.width / 2 - width / 2));
+    const top = Math.max(rect.bottom, topbar?.getBoundingClientRect().bottom || 0) + 8;
+    dom.cohortMenu.style.width = `${width}px`;
+    dom.cohortMenu.style.left = `${left}px`;
+    dom.cohortMenu.style.top = `${top}px`;
+  }
+
+  function openCohortMenu() {
+    if (!dom.cohortMenu || !dom.cohortTrigger) return;
+    cohortMenuOpen = true;
+    dom.cohortMenu.hidden = false;
+    dom.cohortTrigger.setAttribute("aria-expanded", "true");
+    cohortSearchQuery = "";
+    if (dom.cohortSearch) dom.cohortSearch.value = "";
+    renderCohortOptions();
+    positionCohortMenu();
+    window.requestAnimationFrame(() => dom.cohortSearch?.focus());
+  }
+
+  function closeCohortMenu(returnFocus = true) {
+    if (!cohortMenuOpen || !dom.cohortMenu) return;
+    cohortMenuOpen = false;
+    dom.cohortMenu.hidden = true;
+    dom.cohortTrigger?.setAttribute("aria-expanded", "false");
+    if (returnFocus) dom.cohortTrigger?.focus();
+  }
+
+  function chooseCohort(cohortId) {
+    if (!cohortId) return;
+    closeCohortMenu();
+    if (cohortId !== state.cohortId) setCohort(cohortId);
+  }
+
+  function openNewCohort() {
+    closeCohortMenu();
+    if (canEdit()) window.JetroAngkatanEditor?.open?.({ tab: "cohort", newCohort: true });
   }
 
   function renderHero() {
@@ -1900,8 +1971,15 @@
   function cacheDom() {
     const ids = [
       "cohortGrid",
-      "cohortSelect",
+      "cohortPicker",
+      "cohortTrigger",
+      "cohortTriggerValue",
+      "cohortMenu",
+      "cohortSearch",
+      "cohortOptions",
+      "cohortMenuEmpty",
       "cohortAddBtn",
+      "cohortMenuClose",
       "mapSection",
       "mapTitle",
       "mapSubtitle",
@@ -1974,19 +2052,73 @@
       setCohort(button.dataset.cohort);
     });
 
-    dom.cohortSelect?.addEventListener("change", () => {
-      const value = dom.cohortSelect.value;
-      if (value === "__new") {
-        renderCohortPicker();
-        if (canEdit()) window.JetroAngkatanEditor?.open?.({ tab: "cohort", newCohort: true });
-        return;
-      }
-      if (value) setCohort(value);
+    dom.cohortTrigger?.addEventListener("click", () => {
+      if (cohortMenuOpen) closeCohortMenu();
+      else openCohortMenu();
     });
 
-    dom.cohortAddBtn?.addEventListener("click", () => {
-      if (!canEdit()) return;
-      window.JetroAngkatanEditor?.open?.({ tab: "cohort", newCohort: true });
+    dom.cohortTrigger?.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        openCohortMenu();
+      }
+    });
+
+    dom.cohortMenuClose?.addEventListener("click", () => closeCohortMenu());
+    dom.cohortAddBtn?.addEventListener("click", openNewCohort);
+
+    dom.cohortSearch?.addEventListener("input", () => {
+      cohortSearchQuery = dom.cohortSearch.value;
+      renderCohortOptions();
+    });
+
+    dom.cohortSearch?.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeCohortMenu();
+        return;
+      }
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        const options = [...dom.cohortOptions.querySelectorAll(".cohort-option")];
+        if (options.length) options[event.key === "ArrowDown" ? 0 : options.length - 1].focus();
+        return;
+      }
+      if (event.key === "Enter") {
+        event.preventDefault();
+        dom.cohortOptions.querySelector(".cohort-option")?.click();
+      }
+    });
+
+    dom.cohortOptions?.addEventListener("click", (event) => {
+      const option = event.target.closest("[data-cohort-option]");
+      if (option) chooseCohort(option.dataset.cohortOption);
+    });
+
+    dom.cohortOptions?.addEventListener("keydown", (event) => {
+      const option = event.target.closest(".cohort-option");
+      if (!option) return;
+      const options = [...dom.cohortOptions.querySelectorAll(".cohort-option")];
+      const index = options.indexOf(option);
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        options[(index + (event.key === "ArrowDown" ? 1 : -1) + options.length) % options.length]?.focus();
+      } else if (event.key === "Escape") {
+        event.preventDefault();
+        closeCohortMenu();
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (cohortMenuOpen && !event.target.closest("#cohortPicker")) closeCohortMenu(false);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && cohortMenuOpen) closeCohortMenu();
+    });
+
+    window.addEventListener("resize", () => {
+      if (cohortMenuOpen) positionCohortMenu();
     });
 
     dom.viewSwitch?.addEventListener("click", (event) => {
