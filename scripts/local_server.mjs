@@ -621,6 +621,74 @@ export function createLocalServer(options = {}) {
       }
     }
 
+    if (subPath === "/agenda_events") {
+      if (!isApprovedMember(user)) {
+        return sendError(res, 403, "Akses agenda ditolak (RLS simulation): akun belum disetujui.");
+      }
+      if (!Array.isArray(db.agenda_events)) db.agenda_events = [];
+      const idFilter = urlObj.searchParams.get("id") || "";
+      const id = idFilter.startsWith("eq.") ? idFilter.slice(3) : "";
+      if (req.method === "GET") {
+        const rows = [...db.agenda_events]
+          .filter((row) => !id || row.id === id)
+          .sort((a, b) => String(a.event_date).localeCompare(String(b.event_date))
+            || String(a.event_time || "").localeCompare(String(b.event_time || "")));
+        return sendJson(res, 200, rows);
+      }
+      if (!isEditor(user)) {
+        return sendError(res, 403, "Viewer tidak diizinkan mengubah agenda (RLS simulation).");
+      }
+      if (req.method === "POST") {
+        const body = await readJsonBody(req);
+        const rows = Array.isArray(body) ? body : [body];
+        const created = [];
+        for (const row of rows) {
+          const rec = {
+            id: crypto.randomUUID(),
+            title: String(row.title || "").trim(),
+            event_date: String(row.event_date || "").slice(0, 10),
+            event_time: String(row.event_time || ""),
+            category: String(row.category || "Kegiatan"),
+            location: String(row.location || ""),
+            notes: String(row.notes || ""),
+            created_by: user.id,
+            updated_by: user.id,
+            created_at: new Date().toISOString(),
+            updated_at: new Date().toISOString(),
+          };
+          if (!rec.title || !rec.event_date) {
+            return sendError(res, 400, "title dan event_date wajib diisi.");
+          }
+          db.agenda_events.push(rec);
+          created.push(rec);
+        }
+        store.save();
+        return sendJson(res, 201, created);
+      }
+      if (req.method === "PATCH") {
+        if (!id) return sendError(res, 400, "Filter id wajib untuk PATCH agenda.");
+        const row = db.agenda_events.find((x) => x.id === id);
+        if (!row) return sendError(res, 404, "Agenda tidak ditemukan.");
+        const body = await readJsonBody(req);
+        for (const key of ["title", "event_date", "event_time", "category", "location", "notes"]) {
+          if (body[key] !== undefined) row[key] = String(body[key]);
+        }
+        row.updated_by = user.id;
+        row.updated_at = new Date().toISOString();
+        store.save();
+        return sendJson(res, 200, [row]);
+      }
+      if (req.method === "DELETE") {
+        if (!id) return sendError(res, 400, "Filter id wajib untuk DELETE agenda.");
+        const before = db.agenda_events.length;
+        db.agenda_events = db.agenda_events.filter((x) => x.id !== id);
+        if (db.agenda_events.length === before) return sendError(res, 404, "Agenda tidak ditemukan.");
+        store.save();
+        return sendJson(res, 200, []);
+      }
+      return sendError(res, 405, "Method not allowed");
+    }
+
     if (subPath === "/devices") {
       if (!user) return sendError(res, 401, "Unauthorized");
       if (req.method === "POST") {

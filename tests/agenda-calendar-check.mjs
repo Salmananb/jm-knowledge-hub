@@ -1,4 +1,6 @@
-// Verify Jetro Hub Agenda & Calendar module (real calendar up to 2099 + 2026/2027 SKB holidays).
+// Verify the Jetro Hub Agenda module: real calendar math through 2099,
+// dynamic holiday normalization (no hardcoded yearly list), DB-backed events,
+// and jh.html wiring for Realtime + the public holiday API.
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -15,21 +17,45 @@ vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets", "agenda-calendar.js
 
 const cal = ctx.JHCalendar;
 assert.ok(cal, "JHCalendar should be exported");
+assert.equal(cal.MIN_YEAR, 2020);
 assert.equal(cal.MAX_YEAR, 2099);
+assert.equal(cal.HOLIDAY_API, "https://rust.am/data/libur.json");
 
-// 1. Official 2026 holidays: 17 Libur Nasional + 8 Cuti Bersama
-const entries2026 = Object.entries(cal.OFFICIAL_HOLIDAYS).filter(([d]) => d.startsWith("2026-"));
-const libur2026 = entries2026.flatMap(([, list]) => list).filter((h) => h.type === "libur");
-const cuti2026 = entries2026.flatMap(([, list]) => list).filter((h) => h.type === "cuti");
-assert.equal(libur2026.length, 17, "2026 should have 17 Libur Nasional");
-assert.equal(cuti2026.length, 8, "2026 should have 8 Cuti Bersama");
+// 1. Holiday payload normalization (the same shape returned by the public API)
+const sample = {
+  tahun: {
+    2026: {
+      jumlah: { libur_nasional: 17, cuti_bersama: 8 },
+      dasar_hukum: "SKB 3 Menteri 2026",
+      diperiksa: "2026-10-03",
+      hari: [
+        { tanggal: "2026-01-01", jenis: "libur_nasional", nama: "Tahun Baru 2026 Masehi" },
+        { tanggal: "2026-02-16", jenis: "cuti_bersama", nama: "Cuti Bersama Tahun Baru Imlek" },
+      ],
+    },
+  },
+};
+const norm = cal.normalizeHolidayPayload(sample);
+assert.equal(norm.index["2026-01-01"][0].type, "libur");
+assert.equal(norm.index["2026-01-01"][0].title, "Tahun Baru 2026 Masehi");
+assert.equal(norm.index["2026-02-16"][0].type, "cuti");
+assert.equal(norm.years["2026"].counts.libur_nasional, 17);
+assert.equal(norm.years["2026"].legal, "SKB 3 Menteri 2026");
 
-// 2. Official 2027 holidays: 18 Libur Nasional + 8 Cuti Bersama
-const entries2027 = Object.entries(cal.OFFICIAL_HOLIDAYS).filter(([d]) => d.startsWith("2027-"));
-const libur2027 = entries2027.flatMap(([, list]) => list).filter((h) => h.type === "libur");
-const cuti2027 = entries2027.flatMap(([, list]) => list).filter((h) => h.type === "cuti");
-assert.equal(libur2027.length, 18, "2027 should have 18 Libur Nasional");
-assert.equal(cuti2027.length, 8, "2027 should have 8 Cuti Bersama");
+// 2. Event records coming from Supabase are normalized to the calendar shape
+const ev = cal.normalizeEventRow({
+  id: "abc",
+  title: "Rapat",
+  event_date: "2026-12-10",
+  event_time: "09:00",
+  category: "Rapat",
+  location: "JMTC",
+  notes: "Test",
+});
+assert.deepEqual(
+  { id: ev.id, date: ev.date, time: ev.time, title: ev.title },
+  { id: "abc", date: "2026-12-10", time: "09:00", title: "Rapat" }
+);
 
 // 3. Real Gregorian calendar through 2099 (leap years & weekday accuracy)
 const feb2028 = cal.buildMonthMatrix(2028, 1).filter((c) => c.inMonth);
@@ -43,17 +69,30 @@ assert.equal(dec2099[dec2099.length - 1].date, "2099-12-31");
 assert.equal(dec2099[dec2099.length - 1].weekday, new Date(2099, 11, 31).getDay());
 assert.equal(cal.clampYear(2150), 2099);
 
-// 4. Fixed national holiday projection in 2099
-const aug17_2099 = cal.getHolidaysForDate("2099-08-17");
-assert.equal(aug17_2099.length, 1);
-assert.equal(aug17_2099[0].type, "libur");
+// 4. No hardcoded holiday fallback: without a loaded API payload there are none
+assert.equal(cal.getHolidaysForDate("2099-08-17").length, 0);
 
-// 5. jh.html wiring (dedicated tab for Agenda & Calendar)
+// 5. jh.html wiring: agenda tab, DB events, Realtime and holiday API
 const jh = fs.readFileSync(path.join(ROOT, "jh.html"), "utf8");
 assert.ok(jh.includes('id="jhTabAngkatan"'), "jh.html must contain #jhTabAngkatan");
 assert.ok(jh.includes('id="jhTabAgenda"'), "jh.html must contain #jhTabAgenda");
 assert.ok(jh.includes('id="agendaSection"'), "jh.html must contain #agendaSection");
 assert.ok(jh.includes('id="agendaDialog"'), "jh.html must contain #agendaDialog");
-assert.ok(jh.includes('assets/agenda-calendar.js'), "jh.html must load assets/agenda-calendar.js");
+assert.ok(jh.includes('id="agendaLiveBadge"'), "jh.html must contain the live badge");
+assert.ok(jh.includes("assets/agenda-calendar.js"), "jh.html must load assets/agenda-calendar.js");
+assert.ok(jh.includes("JH_SUPABASE.authFetch"), "jh.html must expose an authenticated fetch helper");
+assert.ok(jh.includes("https://rust.am"), "jh.html CSP must allow the holiday API");
+assert.ok(jh.includes("wss://*.supabase.co"), "jh.html CSP must allow Supabase Realtime");
 
-console.log("Agenda calendar check OK: 2020-2099 real calendar, 2026 (17+8) & 2027 (18+8) official holidays verified.");
+// 6. Migration: shared agenda table with RLS + Realtime publication
+const sql = fs.readFileSync(path.join(ROOT, "migration", "22_agenda_events.sql"), "utf8");
+assert.ok(sql.includes("create table if not exists public.agenda_events"), "migration must create agenda_events");
+assert.ok(sql.includes("enable row level security"), "agenda_events must use RLS");
+assert.ok(sql.includes("supabase_realtime"), "agenda_events must be published to Realtime");
+assert.ok(sql.includes("public.is_hub_editor()"), "only hub editors may write agenda events");
+
+// 7. The local simulator serves the agenda table so local mode keeps working
+const server = fs.readFileSync(path.join(ROOT, "scripts", "local_server.mjs"), "utf8");
+assert.ok(server.includes('subPath === "/agenda_events"'), "local server must simulate /rest/v1/agenda_events");
+
+console.log("Agenda calendar check OK: calendar math, dynamic holidays, DB events, Realtime wiring verified.");

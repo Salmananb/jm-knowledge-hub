@@ -35,6 +35,11 @@ the picker or **Kelola angkatan**, then switch to it instantly.
   per-division gallery overlay (`#divisi/<id>`): a curved WebGL corridor of
   member portraits with a list view fallback. Loaded on first open.
 - `assets/angkatan.css` / `assets/angkatan-editor.css` — presentation.
+- `assets/agenda-calendar.js` — Agenda & Kalender tab. Shared events live in
+  `public.agenda_events` (migration 22), update live through Supabase Realtime,
+  and fall back to polling when the socket is unavailable. National holidays
+  and cuti bersama are fetched from the public `rust.am` JSON API instead of
+  being hardcoded in the repository.
 - `assets/angkatan-editor.js` — owner/admin/maintainer editor: add/edit cohort,
   divisions, members, leadership, positions, searchable selects, and photo
   upload (single or bulk by filename).
