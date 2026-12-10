@@ -894,7 +894,7 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
   $("#bingoStart")?.addEventListener("click",async()=>{
     const button=$("#bingoStart"),status=$("#bingoStatus");
     button.disabled=true;
-    status.textContent="Memuat foto peserta dari Supabase…";
+    status.textContent="Memuat foto peserta Angkatan 2026 — Batch 2…";
     try{
       bingo.participants=await loadBingoParticipants();
       bingo.board=shuffle(bingo.participants).slice(0,25);
@@ -908,7 +908,7 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
       prompt.textContent="Pilih foto pada papan untuk mulai menebak namanya.";
       bingoQuestion.append(prompt);
       updateBingoScore();
-      status.textContent=`Papan siap · ${bingo.participants.length} foto dari Angkatan aktif.`;
+      status.textContent=`Papan siap · ${bingo.participants.length} foto dari Angkatan 2026 — Batch 2.`;
     }catch(error){
       console.error("Bingo Perkenalan gagal dimulai:",error);
       status.textContent=error.message||"Foto gagal dimuat dari Supabase. Coba lagi.";
