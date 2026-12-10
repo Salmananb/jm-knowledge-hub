@@ -1,9 +1,13 @@
 (function (global) {
   "use strict";
 
-  const STORAGE_KEY = "jmhub.jh.agenda.events";
   const MIN_YEAR = 2020;
   const MAX_YEAR = 2099;
+  const HOLIDAY_API = "https://rust.am/data/libur.json";
+  const HOLIDAY_CACHE_KEY = "jmhub.jh.agenda.holidays.v2";
+  const HOLIDAY_CACHE_MS = 6 * 60 * 60 * 1000;
+  const EVENTS_POLL_MS = 10000;
+  const REALTIME_TOPIC = "realtime:public:agenda_events";
 
   const MONTHS_ID = [
     "Januari", "Februari", "Maret", "April", "Mei", "Juni",
@@ -12,99 +16,13 @@
   const DAYS_ID = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
   const DAYS_FULL_ID = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
 
-  // Sumber resmi:
-  // - 2026: SKB 3 Menteri No. 1497/2025, No. 2/2025, No. 5/2025 (17 Libur Nasional + 8 Cuti Bersama)
-  // - 2027: SKB 3 Menteri No. 1205/2026, No. 3/2026, No. 2/2026 (18 Libur Nasional + 8 Cuti Bersama)
-  const OFFICIAL_HOLIDAYS = {
-    // --- 2026: Hari Libur Nasional ---
-    "2026-01-01": [{ type: "libur", title: "Tahun Baru 2026 Masehi", source: "SKB 3 Menteri 2026" }],
-    "2026-01-16": [{ type: "libur", title: "Isra Mikraj Nabi Muhammad SAW", source: "SKB 3 Menteri 2026" }],
-    "2026-02-17": [{ type: "libur", title: "Tahun Baru Imlek 2577 Kongzili", source: "SKB 3 Menteri 2026" }],
-    "2026-03-19": [{ type: "libur", title: "Hari Suci Nyepi (Tahun Baru Saka 1948)", source: "SKB 3 Menteri 2026" }],
-    "2026-03-21": [{ type: "libur", title: "Hari Raya Idulfitri 1447 Hijriah", source: "SKB 3 Menteri 2026" }],
-    "2026-03-22": [{ type: "libur", title: "Hari Raya Idulfitri 1447 Hijriah", source: "SKB 3 Menteri 2026" }],
-    "2026-04-03": [{ type: "libur", title: "Wafat Yesus Kristus (Jumat Agung)", source: "SKB 3 Menteri 2026" }],
-    "2026-04-05": [{ type: "libur", title: "Kebangkitan Yesus Kristus (Paskah)", source: "SKB 3 Menteri 2026" }],
-    "2026-05-01": [{ type: "libur", title: "Hari Buruh Internasional", source: "SKB 3 Menteri 2026" }],
-    "2026-05-14": [{ type: "libur", title: "Kenaikan Yesus Kristus", source: "SKB 3 Menteri 2026" }],
-    "2026-05-27": [{ type: "libur", title: "Hari Raya Iduladha 1447 Hijriah", source: "SKB 3 Menteri 2026" }],
-    "2026-05-31": [{ type: "libur", title: "Hari Raya Waisak 2570 BE", source: "SKB 3 Menteri 2026" }],
-    "2026-06-01": [{ type: "libur", title: "Hari Lahir Pancasila", source: "SKB 3 Menteri 2026" }],
-    "2026-06-16": [{ type: "libur", title: "1 Muharam Tahun Baru Islam 1448 H", source: "SKB 3 Menteri 2026" }],
-    "2026-08-17": [{ type: "libur", title: "Proklamasi Kemerdekaan RI", source: "SKB 3 Menteri 2026" }],
-    "2026-08-25": [{ type: "libur", title: "Maulid Nabi Muhammad SAW", source: "SKB 3 Menteri 2026" }],
-    "2026-12-25": [{ type: "libur", title: "Kelahiran Yesus Kristus (Natal)", source: "SKB 3 Menteri 2026" }],
-
-    // --- 2026: Cuti Bersama ---
-    "2026-02-16": [{ type: "cuti", title: "Cuti Bersama Tahun Baru Imlek 2577", source: "SKB 3 Menteri 2026" }],
-    "2026-03-18": [{ type: "cuti", title: "Cuti Bersama Hari Suci Nyepi 1948", source: "SKB 3 Menteri 2026" }],
-    "2026-03-20": [{ type: "cuti", title: "Cuti Bersama Idulfitri 1447 H", source: "SKB 3 Menteri 2026" }],
-    "2026-03-23": [{ type: "cuti", title: "Cuti Bersama Idulfitri 1447 H", source: "SKB 3 Menteri 2026" }],
-    "2026-03-24": [{ type: "cuti", title: "Cuti Bersama Idulfitri 1447 H", source: "SKB 3 Menteri 2026" }],
-    "2026-05-15": [{ type: "cuti", title: "Cuti Bersama Kenaikan Yesus Kristus", source: "SKB 3 Menteri 2026" }],
-    "2026-05-28": [{ type: "cuti", title: "Cuti Bersama Iduladha 1447 H", source: "SKB 3 Menteri 2026" }],
-    "2026-12-24": [{ type: "cuti", title: "Cuti Bersama Natal", source: "SKB 3 Menteri 2026" }],
-
-    // --- 2027: Hari Libur Nasional ---
-    "2027-01-01": [{ type: "libur", title: "Tahun Baru 2027 Masehi", source: "SKB 3 Menteri 2027" }],
-    "2027-01-05": [{ type: "libur", title: "Isra Mikraj Nabi Muhammad SAW 1448 H", source: "SKB 3 Menteri 2027" }],
-    "2027-02-06": [{ type: "libur", title: "Tahun Baru Imlek 2578 Kongzili", source: "SKB 3 Menteri 2027" }],
-    "2027-03-08": [{ type: "libur", title: "Hari Suci Nyepi (Tahun Baru Saka 1949)", source: "SKB 3 Menteri 2027" }],
-    "2027-03-10": [{ type: "libur", title: "Hari Raya Idulfitri 1448 Hijriah", source: "SKB 3 Menteri 2027" }],
-    "2027-03-11": [{ type: "libur", title: "Hari Raya Idulfitri 1448 Hijriah", source: "SKB 3 Menteri 2027" }],
-    "2027-03-26": [{ type: "libur", title: "Wafat Yesus Kristus (Jumat Agung)", source: "SKB 3 Menteri 2027" }],
-    "2027-03-28": [{ type: "libur", title: "Kebangkitan Yesus Kristus (Paskah)", source: "SKB 3 Menteri 2027" }],
-    "2027-05-01": [{ type: "libur", title: "Hari Buruh Internasional", source: "SKB 3 Menteri 2027" }],
-    "2027-05-06": [{ type: "libur", title: "Kenaikan Yesus Kristus", source: "SKB 3 Menteri 2027" }],
-    "2027-05-17": [{ type: "libur", title: "Hari Raya Iduladha 1448 Hijriah", source: "SKB 3 Menteri 2027" }],
-    "2027-05-20": [{ type: "libur", title: "Hari Raya Waisak 2571 BE", source: "SKB 3 Menteri 2027" }],
-    "2027-06-01": [{ type: "libur", title: "Hari Lahir Pancasila", source: "SKB 3 Menteri 2027" }],
-    "2027-06-06": [{ type: "libur", title: "1 Muharam Tahun Baru Islam 1449 H", source: "SKB 3 Menteri 2027" }],
-    "2027-08-15": [{ type: "libur", title: "Maulid Nabi Muhammad SAW 1449 H", source: "SKB 3 Menteri 2027" }],
-    "2027-08-17": [{ type: "libur", title: "Proklamasi Kemerdekaan RI", source: "SKB 3 Menteri 2027" }],
-    "2027-12-25": [{ type: "libur", title: "Kelahiran Yesus Kristus (Natal)", source: "SKB 3 Menteri 2027" }],
-    "2027-12-26": [{ type: "libur", title: "Isra Mikraj Nabi Muhammad SAW 1449 H", source: "SKB 3 Menteri 2027" }],
-
-    // --- 2027: Cuti Bersama ---
-    "2027-02-05": [{ type: "cuti", title: "Cuti Bersama Tahun Baru Imlek 2578", source: "SKB 3 Menteri 2027" }],
-    "2027-03-09": [{ type: "cuti", title: "Cuti Bersama Idulfitri 1448 H", source: "SKB 3 Menteri 2027" }],
-    "2027-03-12": [{ type: "cuti", title: "Cuti Bersama Idulfitri 1448 H", source: "SKB 3 Menteri 2027" }],
-    "2027-03-15": [{ type: "cuti", title: "Cuti Bersama Idulfitri 1448 H", source: "SKB 3 Menteri 2027" }],
-    "2027-03-25": [{ type: "cuti", title: "Cuti Bersama Wafat Yesus Kristus", source: "SKB 3 Menteri 2027" }],
-    "2027-05-18": [{ type: "cuti", title: "Cuti Bersama Iduladha 1448 H", source: "SKB 3 Menteri 2027" }],
-    "2027-05-19": [{ type: "cuti", title: "Cuti Bersama Hari Raya Waisak 2571 BE", source: "SKB 3 Menteri 2027" }],
-    "2027-12-24": [{ type: "cuti", title: "Cuti Bersama Natal", source: "SKB 3 Menteri 2027" }],
-  };
-
-  // Hari libur nasional berulang tetap (tanggal masehi tetap) untuk tahun selain 2026-2027 (s.d. 2099)
-  const FIXED_NATIONAL_HOLIDAYS = [
-    { mmdd: "01-01", title: "Tahun Baru Masehi" },
-    { mmdd: "05-01", title: "Hari Buruh Internasional" },
-    { mmdd: "06-01", title: "Hari Lahir Pancasila" },
-    { mmdd: "08-17", title: "Proklamasi Kemerdekaan RI" },
-    { mmdd: "12-25", title: "Kelahiran Yesus Kristus (Natal)" },
-  ];
-
-  const DEFAULT_EVENTS = [
-    {
-      id: "ev-demo-1",
-      date: "2026-12-10",
-      time: "09:00 - 11:00",
-      title: "Koordinasi Akhir Tahun Angkatan Batch 2",
-      category: "Rapat",
-      location: "Ruang Rapat Utama / Hybrid",
-      notes: "Review agenda penutupan tahun dan persiapan 2027.",
-    },
-    {
-      id: "ev-demo-2",
-      date: "2026-12-18",
-      time: "13:30 - 15:30",
-      title: "Sharing Session & Evaluasi Divisi",
-      category: "Pelatihan",
-      location: "JMTC / Online",
-      notes: "Presentasi capaian tiap divisi angkatan.",
-    },
-  ];
+  // Holiday data is loaded from a public API and cached in localStorage. No
+  // yearly holiday list is hardcoded here; unavailable years show a note.
+  let holidayIndex = null;
+  let holidayMeta = null;
+  let holidayError = "";
+  let holidayLoading = false;
+  let holidayPromise = null;
 
   function pad2(n) {
     return String(n).padStart(2, "0");
@@ -120,19 +38,118 @@
     return Math.max(MIN_YEAR, Math.min(MAX_YEAR, Math.trunc(n)));
   }
 
-  function getHolidaysForDate(isoDate) {
-    if (OFFICIAL_HOLIDAYS[isoDate]) {
-      return OFFICIAL_HOLIDAYS[isoDate];
-    }
-    const year = Number(isoDate.slice(0, 4));
-    if (year >= MIN_YEAR && year <= MAX_YEAR && year !== 2026 && year !== 2027) {
-      const mmdd = isoDate.slice(5);
-      const fixed = FIXED_NATIONAL_HOLIDAYS.find((h) => h.mmdd === mmdd);
-      if (fixed) {
-        return [{ type: "libur", title: fixed.title, source: "Hari Libur Tetap (Menunggu SKB tahunan)" }];
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+    }[c]));
+  }
+
+  function formatReadableDate(iso) {
+    const [y, m, d] = iso.split("-").map(Number);
+    const dt = new Date(y, m - 1, d);
+    return `${DAYS_FULL_ID[dt.getDay()]}, ${d} ${MONTHS_ID[m - 1]} ${y}`;
+  }
+
+  function normalizeHolidayPayload(payload) {
+    const index = {};
+    const years = {};
+    const sourceLabel = "Data Terbuka Libur Nasional Indonesia (rust.am, CC0)";
+    const source = payload && payload.tahun && typeof payload.tahun === "object" ? payload.tahun : {};
+    for (const [year, info] of Object.entries(source)) {
+      if (!info || !Array.isArray(info.hari)) continue;
+      const legal = String(info.dasar_hukum || "");
+      years[year] = {
+        legal,
+        checked: String(info.diperiksa || ""),
+        counts: info.jumlah || null,
+        source: Array.isArray(info.sumber) ? String(info.sumber[0] || "") : "",
+      };
+      for (const h of info.hari) {
+        const date = String((h && h.tanggal) || "").slice(0, 10);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+        const type = h.jenis === "cuti_bersama" ? "cuti" : "libur";
+        (index[date] || (index[date] = [])).push({
+          type,
+          title: String(h.nama || "Hari Libur"),
+          source: legal || sourceLabel,
+        });
       }
     }
-    return [];
+    return { index, years, sourceLabel, fetchedAt: Date.now() };
+  }
+
+  function normalizeEventRow(row) {
+    return {
+      id: String((row && row.id) || ""),
+      title: String((row && row.title) || ""),
+      date: String((row && row.event_date) || ""),
+      time: String((row && row.event_time) || ""),
+      category: String((row && row.category) || "Kegiatan"),
+      location: String((row && row.location) || ""),
+      notes: String((row && row.notes) || ""),
+      updatedAt: String((row && row.updated_at) || ""),
+    };
+  }
+
+  function readHolidayCache() {
+    try {
+      const raw = global.localStorage && global.localStorage.getItem(HOLIDAY_CACHE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || !parsed.index || !parsed.meta) return null;
+      return parsed;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function saveHolidayCache(meta) {
+    try {
+      if (!global.localStorage) return;
+      global.localStorage.setItem(HOLIDAY_CACHE_KEY, JSON.stringify({
+        index: holidayIndex,
+        meta: { years: meta.years, sourceLabel: meta.sourceLabel, fetchedAt: meta.fetchedAt },
+        fetchedAt: meta.fetchedAt || Date.now(),
+      }));
+    } catch (e) {}
+  }
+
+  function loadHolidays(force) {
+    if (holidayPromise && !force) return holidayPromise;
+    holidayPromise = (async () => {
+      const cached = readHolidayCache();
+      if (cached && !force) {
+        holidayIndex = cached.index;
+        holidayMeta = cached.meta;
+        holidayError = "";
+        if (Date.now() - Number(cached.fetchedAt || cached.meta.fetchedAt || 0) < HOLIDAY_CACHE_MS) {
+          return;
+        }
+      }
+      holidayLoading = true;
+      try {
+        const res = await global.fetch(HOLIDAY_API, { cache: "no-cache" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const payload = await res.json();
+        const data = normalizeHolidayPayload(payload);
+        holidayIndex = data.index;
+        holidayMeta = data;
+        holidayError = "";
+        saveHolidayCache(data);
+      } catch (e) {
+        if (!holidayIndex) {
+          holidayError = "Data hari libur dari API belum bisa dimuat. Kalender tetap menampilkan kegiatan.";
+        }
+      } finally {
+        holidayLoading = false;
+      }
+    })();
+    return holidayPromise;
+  }
+
+  function getHolidaysForDate(isoDate) {
+    if (!holidayIndex) return [];
+    return holidayIndex[isoDate] || [];
   }
 
   function buildMonthMatrix(year, monthZeroBased) {
@@ -166,38 +183,13 @@
     return cells;
   }
 
-  function esc(v) {
-    return String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
-    }[c]));
-  }
-
-  function formatReadableDate(iso) {
-    const [y, m, d] = iso.split("-").map(Number);
-    const dt = new Date(y, m - 1, d);
-    return `${DAYS_FULL_ID[dt.getDay()]}, ${d} ${MONTHS_ID[m - 1]} ${y}`;
-  }
-
-  function loadEvents() {
-    try {
-      const raw = global.localStorage?.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) return parsed;
-      }
-    } catch {}
-    return DEFAULT_EVENTS.map((e) => ({ ...e }));
-  }
-
-  function saveEvents(list) {
-    try {
-      global.localStorage?.setItem(STORAGE_KEY, JSON.stringify(list));
-    } catch {}
-  }
-
   function initAgendaCalendar() {
     const root = document.getElementById("agendaSection");
-    if (!root) return;
+    if (!root || root.dataset.agendaReady === "1") return;
+    const bridge = global.JH_SUPABASE;
+    const sess = bridge && typeof bridge.getSession === "function" ? bridge.getSession() : null;
+    if (!sess || !sess.access_token) return;
+    root.dataset.agendaReady = "1";
 
     const now = new Date();
     const todayIso = toIsoDate(now.getFullYear(), now.getMonth(), now.getDate());
@@ -205,8 +197,11 @@
       year: clampYear(now.getFullYear()),
       month: now.getMonth(),
       selectedDate: todayIso,
-      events: loadEvents(),
+      events: [],
       editingId: null,
+      canEdit: ["owner", "admin", "maintainer"].includes(String(sess.role || "")),
+      saving: false,
+      eventsLoaded: false,
     };
 
     const monthSel = document.getElementById("calMonth");
@@ -216,6 +211,8 @@
     const detailEl = document.getElementById("calDetail");
     const monthListEl = document.getElementById("calMonthList");
     const sourceNoteEl = document.getElementById("calSourceNote");
+    const liveBadge = document.getElementById("agendaLiveBadge");
+    const addBtn = document.getElementById("calAddBtn");
     const dialog = document.getElementById("agendaDialog");
     const form = document.getElementById("agendaForm");
 
@@ -223,11 +220,50 @@
 
     monthSel.innerHTML = MONTHS_ID.map((name, idx) => `<option value="${idx}">${name}</option>`).join("");
     weekdaysEl.innerHTML = DAYS_ID.map((d, idx) => `<div class="${idx === 0 ? "sun" : ""}">${d}</div>`).join("");
+    if (addBtn) addBtn.hidden = !state.canEdit;
 
     function eventsOnDate(iso) {
       return state.events
         .filter((e) => e.date === iso)
         .sort((a, b) => String(a.time || "").localeCompare(String(b.time || "")));
+    }
+
+    function sortEvents(list) {
+      list.sort((a, b) => String(a.date || "").localeCompare(String(b.date || ""))
+        || String(a.time || "").localeCompare(String(b.time || "")));
+    }
+
+    function setLiveBadge(mode) {
+      if (!liveBadge) return;
+      liveBadge.hidden = false;
+      liveBadge.classList.toggle("on", mode === "live");
+      if (mode === "live") {
+        liveBadge.textContent = "LIVE";
+        liveBadge.title = "Terhubung ke Supabase Realtime — perubahan langsung tampil.";
+      } else {
+        liveBadge.textContent = "AUTO";
+        liveBadge.title = "Sinkron otomatis setiap " + (EVENTS_POLL_MS / 1000) + " detik.";
+      }
+    }
+
+    function sourceNoteText() {
+      const yearInfo = holidayMeta && holidayMeta.years ? holidayMeta.years[String(state.year)] : null;
+      const sourceName = (holidayMeta && holidayMeta.sourceLabel) || "API hari libur publik";
+      if (holidayLoading && !holidayIndex) {
+        return "Memuat hari libur nasional & cuti bersama dari API…";
+      }
+      if (yearInfo) {
+        const counts = yearInfo.counts
+          ? `${yearInfo.counts.libur_nasional || 0} libur nasional & ${yearInfo.counts.cuti_bersama || 0} cuti bersama`
+          : "";
+        const checked = yearInfo.checked ? ` · diperiksa ${yearInfo.checked}` : "";
+        const legal = yearInfo.legal ? ` — ${yearInfo.legal}` : "";
+        return `Sumber: ${sourceName}${legal}. ${counts}${checked}.`;
+      }
+      if (holidayIndex) {
+        return `Data hari libur resmi tahun ${state.year} belum tersedia di ${sourceName}. Kalender tetap menampilkan kegiatan.`;
+      }
+      return holidayError || "Data hari libur belum tersedia. Kalender tetap menampilkan kegiatan.";
     }
 
     function render() {
@@ -261,14 +297,7 @@
         </button>`;
       }).join("");
 
-      if (sourceNoteEl) {
-        sourceNoteEl.textContent =
-          state.year === 2026
-            ? "Data resmi SKB 3 Menteri Tahun 2026 (17 Libur Nasional & 8 Cuti Bersama)."
-            : state.year === 2027
-              ? "Data resmi SKB 3 Menteri Tahun 2027 (18 Libur Nasional & 8 Cuti Bersama)."
-              : `Kalender tahun ${state.year} (rentang aktif ${MIN_YEAR}–${MAX_YEAR}). Menampilkan hari libur tetap nasional; hari libur keagamaan & cuti bersama mengikuti SKB tahunan pemerintah.`;
-      }
+      if (sourceNoteEl) sourceNoteEl.textContent = sourceNoteText();
 
       renderDetail();
       renderMonthSummary();
@@ -297,10 +326,10 @@
               <b>${esc(e.title)}</b>
               <div class="cal-meta">${esc(e.category || "Kegiatan")}${e.time ? " · " + esc(e.time) : ""}${e.location ? " · " + esc(e.location) : ""}</div>
             </div>
-            <div class="cal-item-actions">
+            ${state.canEdit ? `<div class="cal-item-actions">
               <button type="button" class="btn-mini" data-ev-edit="${esc(e.id)}">Edit</button>
               <button type="button" class="btn-mini danger" data-ev-del="${esc(e.id)}">Hapus</button>
-            </div>
+            </div>` : ""}
           </div>
           ${e.notes ? `<div class="cal-meta">${esc(e.notes)}</div>` : ""}
         </div>
@@ -312,7 +341,7 @@
             <div class="eyebrow">Detail Tanggal</div>
             <h3>${esc(formatReadableDate(iso))}</h3>
           </div>
-          <button type="button" class="btn-soft primary" id="calAddOnDay">+ Tambah</button>
+          ${state.canEdit ? '<button type="button" class="btn-soft primary" id="calAddOnDay">+ Tambah</button>' : ""}
         </div>
         <div class="cal-list">
           ${holidayHtml}
@@ -349,7 +378,7 @@
     }
 
     function openModal(eventObj, defaultDate) {
-      if (!dialog || !form) return;
+      if (!state.canEdit || !dialog || !form) return;
       state.editingId = eventObj ? eventObj.id : null;
       document.getElementById("agendaDialogTitle").textContent = eventObj ? "Edit Data Kegiatan" : "Tambah Data Kegiatan";
       document.getElementById("evTitle").value = eventObj ? eventObj.title : "";
@@ -367,6 +396,196 @@
       if (typeof dialog.close === "function") dialog.close();
       else dialog.removeAttribute("open");
     }
+
+    function toast(msg) {
+      if (typeof global.JHToast === "function") global.JHToast(msg);
+    }
+
+    function friendlyError(text) {
+      try {
+        const j = JSON.parse(text);
+        return j.message || j.error_description || j.msg || text;
+      } catch (e) {
+        return String(text || "").slice(0, 240);
+      }
+    }
+
+    async function request(path, opts) {
+      if (!bridge || typeof bridge.authFetch !== "function") {
+        throw new Error("Sesi Supabase tidak tersedia.");
+      }
+      return bridge.authFetch(path, opts);
+    }
+
+    async function fetchEvents() {
+      const res = await request("/rest/v1/agenda_events?select=id,title,event_date,event_time,category,location,notes,created_at,updated_at&order=event_date.asc,event_time.asc", { method: "GET" });
+      if (!res.ok) throw new Error(friendlyError(await res.text()));
+      const rows = await res.json();
+      return Array.isArray(rows) ? rows.map(normalizeEventRow) : [];
+    }
+
+    let fetchBusy = false;
+    async function refreshEvents(showError) {
+      if (fetchBusy) return false;
+      fetchBusy = true;
+      try {
+        state.events = await fetchEvents();
+        sortEvents(state.events);
+        state.eventsLoaded = true;
+        render();
+        return true;
+      } catch (e) {
+        if (showError) toast("Gagal memuat agenda: " + e.message);
+        return false;
+      } finally {
+        fetchBusy = false;
+      }
+    }
+
+    function applyRealtimeChange(payload) {
+      const data = payload && payload.data ? payload.data : (payload || {});
+      const type = String(data.type || data.eventType || "").toUpperCase();
+      const record = data.record || data.new || null;
+      const old = data.old_record || data.old || null;
+      if ((type === "INSERT" || type === "UPDATE") && record) {
+        const ev = normalizeEventRow(record);
+        if (!ev.id) return;
+        const idx = state.events.findIndex((x) => x.id === ev.id);
+        if (idx >= 0) state.events[idx] = ev;
+        else state.events.push(ev);
+        sortEvents(state.events);
+        render();
+      } else if (type === "DELETE" && old && old.id) {
+        state.events = state.events.filter((x) => x.id !== old.id);
+        render();
+      }
+    }
+
+    // --- Supabase Realtime (Phoenix) with polling fallback --------------------
+    let ws = null;
+    let wsJoined = false;
+    let wsGen = 0;
+    let refSeq = 0;
+    let hbTimer = 0;
+    let retryTimer = 0;
+    let retryCount = 0;
+
+    function wsEndpoint() {
+      const url = new URL(bridge.url);
+      const proto = url.protocol === "https:" ? "wss:" : "ws:";
+      return `${proto}//${url.host}/realtime/v1/websocket?apikey=${encodeURIComponent(bridge.key || "")}&vsn=1.0.0`;
+    }
+
+    function rtSend(msg) {
+      try {
+        if (ws && ws.readyState === 1) ws.send(JSON.stringify(msg));
+      } catch (e) {}
+    }
+
+    function rtRef() {
+      return String(++refSeq);
+    }
+
+    function clearRealtimeTimers() {
+      clearInterval(hbTimer);
+      hbTimer = 0;
+      clearTimeout(retryTimer);
+      retryTimer = 0;
+    }
+
+    function scheduleReconnect() {
+      clearTimeout(retryTimer);
+      const delay = Math.min(30000, 2000 * Math.pow(2, Math.min(retryCount++, 4)));
+      retryTimer = setTimeout(connectRealtime, delay + Math.floor(Math.random() * 800));
+    }
+
+    function connectRealtime() {
+      if (!global.WebSocket || typeof bridge.url !== "string" || !bridge.url) return;
+      const gen = ++wsGen;
+      if (ws) {
+        try { ws.close(); } catch (e) {}
+        ws = null;
+      }
+      wsJoined = false;
+      let socket;
+      try { socket = new WebSocket(wsEndpoint()); } catch (e) { setLiveBadge("auto"); scheduleReconnect(); return; }
+      ws = socket;
+
+      socket.addEventListener("open", () => {
+        if (gen !== wsGen) return;
+        const current = (typeof bridge.getSession === "function" && bridge.getSession()) || {};
+        rtSend({
+          topic: REALTIME_TOPIC,
+          event: "phx_join",
+          payload: {
+            config: {
+              broadcast: { ack: false, self: false },
+              presence: { key: "" },
+              postgres_changes: [{ event: "*", schema: "public", table: "agenda_events" }],
+            },
+            access_token: current.access_token || "",
+          },
+          ref: rtRef(),
+        });
+        clearInterval(hbTimer);
+        hbTimer = setInterval(() => {
+          rtSend({ topic: "phoenix", event: "heartbeat", payload: {}, ref: rtRef() });
+          const s = (typeof bridge.getSession === "function" && bridge.getSession()) || {};
+          if (wsJoined && s.access_token) {
+            rtSend({ topic: REALTIME_TOPIC, event: "access_token", payload: { access_token: s.access_token }, ref: rtRef() });
+          }
+        }, 25000);
+      });
+
+      socket.addEventListener("message", (ev) => {
+        if (gen !== wsGen) return;
+        let msg;
+        try { msg = JSON.parse(ev.data); } catch (e) { return; }
+        if (msg.event === "phx_reply" && msg.topic === REALTIME_TOPIC) {
+          if (msg.payload && msg.payload.status === "ok") {
+            wsJoined = true;
+            retryCount = 0;
+            setLiveBadge("live");
+            const s = (typeof bridge.getSession === "function" && bridge.getSession()) || {};
+            if (s.access_token) {
+              rtSend({ topic: REALTIME_TOPIC, event: "access_token", payload: { access_token: s.access_token }, ref: rtRef() });
+            }
+            refreshEvents(false);
+          } else {
+            wsJoined = false;
+            setLiveBadge("auto");
+            scheduleReconnect();
+          }
+          return;
+        }
+        if (msg.event === "postgres_changes") {
+          applyRealtimeChange(msg.payload);
+        }
+      });
+
+      socket.addEventListener("close", () => {
+        if (gen !== wsGen) return;
+        clearInterval(hbTimer);
+        hbTimer = 0;
+        wsJoined = false;
+        setLiveBadge("auto");
+        scheduleReconnect();
+      });
+
+      socket.addEventListener("error", () => {
+        try { socket.close(); } catch (e) {}
+      });
+    }
+
+    function startPolling() {
+      setInterval(() => {
+        if (!document.hidden) refreshEvents(false);
+      }, EVENTS_POLL_MS);
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) refreshEvents(false);
+    });
 
     document.getElementById("calPrev")?.addEventListener("click", () => {
       if (state.month === 0) {
@@ -404,7 +623,7 @@
       render();
     });
 
-    document.getElementById("calAddBtn")?.addEventListener("click", () => openModal(null, state.selectedDate));
+    addBtn?.addEventListener("click", () => openModal(null, state.selectedDate));
     document.getElementById("agendaDialogClose")?.addEventListener("click", closeModal);
     document.getElementById("agendaCancelBtn")?.addEventListener("click", closeModal);
 
@@ -431,16 +650,27 @@
         return;
       }
       const delBtn = e.target.closest("[data-ev-del]");
-      if (delBtn) {
-        state.events = state.events.filter((ev) => ev.id !== delBtn.dataset.evDel);
-        saveEvents(state.events);
-        render();
-        if (typeof global.JHToast === "function") global.JHToast("Kegiatan dihapus.");
-      }
+      if (delBtn) deleteEvent(delBtn.dataset.evDel);
     });
 
-    form?.addEventListener("submit", (e) => {
+    async function deleteEvent(id) {
+      if (!state.canEdit) return;
+      if (!global.confirm("Hapus kegiatan ini untuk semua pengguna?")) return;
+      try {
+        const res = await request("/rest/v1/agenda_events?id=eq." + encodeURIComponent(id), { method: "DELETE" });
+        if (!res.ok) throw new Error(friendlyError(await res.text()));
+        state.events = state.events.filter((ev) => ev.id !== id);
+        render();
+        toast("Kegiatan dihapus.");
+        refreshEvents(false);
+      } catch (e) {
+        toast("Gagal menghapus: " + e.message);
+      }
+    }
+
+    form?.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!state.canEdit || state.saving) return;
       const title = document.getElementById("evTitle").value.trim();
       const date = document.getElementById("evDate").value;
       const time = document.getElementById("evTime").value.trim();
@@ -452,39 +682,72 @@
       const y = Number(date.slice(0, 4));
       if (y < MIN_YEAR || y > MAX_YEAR) return;
 
-      if (state.editingId) {
-        const idx = state.events.findIndex((ev) => ev.id === state.editingId);
-        if (idx >= 0) {
-          state.events[idx] = { ...state.events[idx], title, date, time, category, location, notes };
-        }
-      } else {
-        state.events.push({
-          id: "ev-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6),
-          title, date, time, category, location, notes,
+      const payload = { title, event_date: date, event_time: time, category, location, notes };
+      const editingId = state.editingId;
+      const path = editingId
+        ? "/rest/v1/agenda_events?id=eq." + encodeURIComponent(editingId)
+        : "/rest/v1/agenda_events";
+      const submitBtn = form.querySelector('button[type="submit"]');
+      state.saving = true;
+      if (submitBtn) submitBtn.disabled = true;
+      try {
+        const res = await request(path, {
+          method: editingId ? "PATCH" : "POST",
+          headers: { "Content-Type": "application/json", Prefer: "return=representation" },
+          body: JSON.stringify(payload),
         });
+        if (!res.ok) throw new Error(friendlyError(await res.text()));
+        const rows = await res.json().catch(() => []);
+        const saved = Array.isArray(rows) && rows.length ? normalizeEventRow(rows[0]) : null;
+        if (saved) {
+          const idx = state.events.findIndex((ev) => ev.id === saved.id);
+          if (idx >= 0) state.events[idx] = saved;
+          else state.events.push(saved);
+          sortEvents(state.events);
+        }
+        state.selectedDate = date;
+        state.year = clampYear(y);
+        state.month = Number(date.slice(5, 7)) - 1;
+        closeModal();
+        render();
+        toast(editingId ? "Kegiatan diperbarui untuk semua pengguna." : "Kegiatan ditambahkan untuk semua pengguna.");
+        refreshEvents(false);
+      } catch (err) {
+        toast("Gagal menyimpan: " + err.message);
+      } finally {
+        state.saving = false;
+        if (submitBtn) submitBtn.disabled = false;
       }
-      saveEvents(state.events);
-      state.selectedDate = date;
-      state.year = clampYear(y);
-      state.month = Number(date.slice(5, 7)) - 1;
-      closeModal();
-      render();
-      if (typeof global.JHToast === "function") global.JHToast(state.editingId ? "Kegiatan diperbarui." : "Kegiatan ditambahkan.");
     });
 
+    setLiveBadge("auto");
+    loadHolidays().then(render);
     render();
+    refreshEvents(true);
+    startPolling();
+    const env = (global.__JM_ENV__ && global.__JM_ENV__.env) || "";
+    if (env !== "local") connectRealtime();
   }
 
   global.JHCalendar = {
     MIN_YEAR,
     MAX_YEAR,
-    OFFICIAL_HOLIDAYS,
-    getHolidaysForDate,
+    HOLIDAY_API,
     buildMonthMatrix,
     clampYear,
+    normalizeHolidayPayload,
+    normalizeEventRow,
+    getHolidaysForDate,
   };
 
   if (typeof document !== "undefined") {
-    document.addEventListener("DOMContentLoaded", initAgendaCalendar);
+    const start = () => initAgendaCalendar();
+    // The session object in localStorage can exist before jh.html validates it
+    // and adds the profile role. Only initialize after the app is unlocked.
+    document.addEventListener("DOMContentLoaded", () => {
+      if (document.body && document.body.classList.contains("jh-ready")) start();
+    });
+    document.addEventListener("jh:unlocked", start);
+    if (document.body && document.body.classList.contains("jh-ready")) start();
   }
 })(typeof window !== "undefined" ? window : globalThis);

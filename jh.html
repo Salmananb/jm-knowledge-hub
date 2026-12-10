@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://*.supabase.co http://127.0.0.1:* http://localhost:*; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://rust.am wss://*.supabase.co http://127.0.0.1:* http://localhost:* ws://127.0.0.1:* ws://localhost:*; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Jetro Hub — Arsip Angkatan</title>
 <meta name="description" content="Jetro Hub — arsip angkatan Jetroadster: peta organisasi 3D/2D, divisi, profil anggota, dan pengelolaan data angkatan.">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
@@ -330,6 +330,10 @@ button{font-family:inherit}
 /* Agenda & Kalender (s.d. 2099) */
 .agenda-section{margin-top:0;scroll-margin-top:76px}
 .agenda-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.cal-live{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;margin-left:8px;padding:3px 9px;border-radius:999px;background:var(--panel-2);color:var(--muted);font-size:9.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
+.cal-live::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.75}
+.cal-live.on{background:var(--ok-soft);color:var(--ok)}
+.cal-live[hidden]{display:none}
 .cal-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:10px 0 12px}
 .cal-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .cal-nav select,.cal-nav input[type="number"],.cal-btn{padding:7px 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);font:600 13px var(--font);cursor:pointer}
@@ -731,7 +735,7 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
         <div class="agenda-head">
           <div>
             <div class="eyebrow">Kalender &amp; Agenda · 2020–2099</div>
-            <h2 id="agendaTitle">Agenda &amp; Hari Libur Nasional</h2>
+            <h2 id="agendaTitle">Agenda &amp; Hari Libur Nasional <span class="cal-live" id="agendaLiveBadge" hidden>AUTO</span></h2>
           </div>
           <button type="button" class="btn-soft primary" id="calAddBtn">+ Tambah kegiatan</button>
         </div>
@@ -1029,17 +1033,18 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
   }
   async function memberApi(path,opts={}){
     const sess=readAuth();
-    if(!sess||!sess.access_token)throw new Error("Sign in to play Bingo.");
+    if(!sess||!sess.access_token)throw new Error("Sesi berakhir. Silakan masuk lagi.");
     if(Number(sess.expires_at||0)<=Date.now()+30000&&!await refreshAuth(sess)){
-      throw new Error("Your session expired. Sign in again to play Bingo.");
+      throw new Error("Sesi berakhir. Silakan masuk lagi.");
     }
     let response=await api(path,opts,sess.access_token);
     if(response.status===401){
-      if(!sess.refresh_token||!await refreshAuth(sess))throw new Error("Your session expired. Sign in again to play Bingo.");
+      if(!sess.refresh_token||!await refreshAuth(sess))throw new Error("Sesi berakhir. Silakan masuk lagi.");
       response=await api(path,opts,sess.access_token);
     }
     return response;
   }
+  window.JH_SUPABASE.authFetch=memberApi;
   async function loadProfile(sess){
     const r=await api("/rest/v1/profiles?id=eq."+encodeURIComponent(sess.uid)+"&select=email,role,status,active,display_name",{},sess.access_token);
     if(!r.ok)return null;

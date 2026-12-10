@@ -6,6 +6,9 @@
   const SB_URL = String(ENV_CFG.supabaseUrl || "").replace(/\/+$/, "");
   const SB_KEY = String(ENV_CFG.supabaseKey || "");
   const AUTH_KEY = "jmhub.auth";
+  const TAB_KEY = "jmhub.admin.tab";
+  const TABS = ["overview", "users", "changes", "analytics", "data", "apps"];
+  const USERS_LIVE_MS = 5000;
 
   function isLocalHostUrl(url) {
     try {
@@ -51,6 +54,11 @@
     tab: "overview", loading: true
   };
 
+  let usersTimer = 0;
+  let usersBusy = false;
+  let usersSig = "";
+  let usersUpdated = null;
+
   function deviceLabel(ua) {
     ua = ua || "";
     const b = /Edg\//.test(ua) ? "Edge" : /Chrome\//.test(ua) ? "Chrome" : /Firefox\//.test(ua) ? "Firefox" : /Safari\//.test(ua) ? "Safari" : "Browser";
@@ -66,6 +74,31 @@
   }
   function clearAuth() {
     try { localStorage.removeItem(AUTH_KEY); } catch (e) {}
+  }
+
+  function validTab(tab) {
+    return TABS.includes(tab) ? tab : "";
+  }
+  function tabFromHash() {
+    const raw = String(location.hash || "").replace(/^#\/?/, "").trim().toLowerCase();
+    return validTab(raw);
+  }
+  function preferredTab() {
+    const fromHash = tabFromHash();
+    if (fromHash) return fromHash;
+    try {
+      const saved = validTab(localStorage.getItem(TAB_KEY) || "");
+      if (saved) return saved;
+    } catch (e) {}
+    return "overview";
+  }
+  function persistTab(tab) {
+    try { localStorage.setItem(TAB_KEY, tab); } catch (e) {}
+    const hash = "#" + tab;
+    if (location.hash !== hash) {
+      try { history.replaceState(null, "", hash); }
+      catch (e) { location.hash = tab; }
+    }
   }
 
   function api(path, opts = {}, token) {
@@ -203,6 +236,7 @@
     }
     state.sess = sess;
     state.profile = profile;
+    state.tab = preferredTab();
     const flags = await rpc("get_app_flags", {}).catch(() => ({}));
     const adminFlag = flags.admin_app || { enabled: true, roles: ["owner", "admin"] };
     if (!Array.isArray(adminFlag.roles) || !adminFlag.roles.includes(profile.role)) {
@@ -230,6 +264,8 @@
       state.live = Array.isArray(live) ? live : [];
       state.recent = Array.isArray(recent) ? recent : [];
       state.users = Array.isArray(users) ? users : [];
+      usersSig = JSON.stringify(state.users);
+      usersUpdated = new Date();
       state.flags = flags || {};
       if (hubRes && hubRes.ok) {
         const rows = await hubRes.json();
@@ -252,12 +288,15 @@
   }
 
   function switchTab(tab, render = true) {
+    if (!validTab(tab)) tab = "overview";
     state.tab = tab;
+    persistTab(tab);
     $$("#adminNav button").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
     $$(".tab-panel").forEach((p) => { p.hidden = p.id !== "tab-" + tab; });
     const titles = { overview: "Ringkasan", users: "Pengguna", changes: "Modul berubah", analytics: "Analitik", data: "Data", apps: "Apps" };
     $("#pageTitle").textContent = titles[tab] || "Admin";
     if (render) renderAll();
+    if (tab === "users") startUsersLive(); else stopUsersLive();
   }
 
   function notice(msg, kind) {
@@ -290,8 +329,6 @@
   }
 
   function renderUsers() {
-    const rows = state.users || [];
-    const pending = rows.filter((u) => u.status === "pending").length;
     const owner = state.profile?.role === "owner";
     const roleOpts = ["viewer", "maintainer", "admin", "owner"].map((r) => `<option value="${r}" ${(!owner && (r === "admin" || r === "owner")) ? "disabled" : ""}>${roleLabel(r)}</option>`).join("");
     $("#tab-users").innerHTML = `
@@ -304,7 +341,19 @@
         </div>
         <div class="actions" style="margin-top:10px"><button class="btn primary" data-act="create-user">Buat akun</button><span class="small muted" style="align-self:center">Akun langsung disetujui. Tanpa email jika Confirm email OFF.</span></div>
       </div>
-      <div class="card"><h2>Pengguna ${pending ? `<span class="chip warn">${pending} menunggu</span>` : ""}</h2>
+      <div id="usersCardHost"></div>`;
+    renderUserTable();
+  }
+
+  function renderUserTable() {
+    const host = $("#usersCardHost");
+    if (!host) return;
+    const rows = state.users || [];
+    const pending = rows.filter((u) => u.status === "pending").length;
+    const owner = state.profile?.role === "owner";
+    host.innerHTML = `
+      <div class="card"><h2>Pengguna ${pending ? `<span class="chip warn">${pending} menunggu</span>` : ""} <span class="chip ok" title="Diperbarui otomatis setiap ${USERS_LIVE_MS / 1000} detik">live</span></h2>
+        <p class="small muted" id="usersLiveTime" style="margin:0 0 10px">${usersUpdated ? "Diperbarui " + usersUpdated.toLocaleTimeString("id-ID") : "Menunggu pembaruan otomatis…"}</p>
         <div class="table-wrap" style="box-shadow:none"><table><thead><tr><th>Nama / email</th><th>Role</th><th>Status</th><th>Aktif</th><th>Aksi</th></tr></thead><tbody>
         ${rows.length ? rows.map((u) => {
           const self = state.sess && state.sess.uid === u.id;
@@ -327,6 +376,47 @@
         </tbody></table></div>
         <p class="small muted" style="margin:10px 0 0">Admin tidak dapat mengubah owner/admin lain. Hanya owner yang dapat memberi role admin/owner. Reset password mengirim email dari Supabase.</p>
       </div>`;
+  }
+
+  function updateUsersLiveStamp() {
+    const el = $("#usersLiveTime");
+    if (el && usersUpdated) el.textContent = "Diperbarui " + usersUpdated.toLocaleTimeString("id-ID");
+  }
+
+  async function refreshUsersLive() {
+    if (usersBusy || document.hidden || !state.profile) return;
+    const host = $("#usersCardHost");
+    if (!host || host.contains(document.activeElement)) return;
+    usersBusy = true;
+    try {
+      const users = await rpc("admin_list_users", {});
+      if (!Array.isArray(users)) return;
+      usersUpdated = new Date();
+      const sig = JSON.stringify(users);
+      if (sig !== usersSig) {
+        usersSig = sig;
+        state.users = users;
+        renderUserTable();
+      } else {
+        updateUsersLiveStamp();
+      }
+    } catch (e) {
+      // Keep the last good list; the next tick retries.
+    } finally {
+      usersBusy = false;
+    }
+  }
+
+  function startUsersLive() {
+    if (usersTimer) return;
+    refreshUsersLive();
+    usersTimer = setInterval(refreshUsersLive, USERS_LIVE_MS);
+  }
+
+  function stopUsersLive() {
+    if (!usersTimer) return;
+    clearInterval(usersTimer);
+    usersTimer = 0;
   }
 
   function renderChanges() {
@@ -513,5 +603,18 @@
 
   $("#logoutBtn")?.addEventListener("click", logout);
   $("#deniedLogout")?.addEventListener("click", logout);
+
+  window.addEventListener("hashchange", () => {
+    if (!state.profile) return;
+    const tab = tabFromHash();
+    if (tab && tab !== state.tab) switchTab(tab);
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && state.profile && state.tab === "users") refreshUsersLive();
+  });
+  window.addEventListener("focus", () => {
+    if (state.profile && state.tab === "users") refreshUsersLive();
+  });
+
   document.addEventListener("DOMContentLoaded", boot);
 })();
