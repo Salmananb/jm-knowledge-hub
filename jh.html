@@ -28,7 +28,7 @@ img{max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit}
 ::selection{background:var(--yellow);color:#111}
-.app{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);min-height:100vh}
+.app{display:grid;grid-template-columns:minmax(0,1fr);min-height:100vh}
 
 /* sidebar */
 .sidebar{position:sticky;top:0;height:100vh;overflow:auto;background:linear-gradient(180deg,var(--navy-3),var(--navy) 42%,#0d3269);color:#eaf0fa;padding:20px 16px 16px;display:flex;flex-direction:column;gap:16px;z-index:50}
@@ -58,10 +58,20 @@ button{font-family:inherit}
 .switch-link{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:700;font-size:12px;width:max-content;padding:6px 9px;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:rgba(255,255,255,.06)}
 .switch-link:hover{background:rgba(255,255,255,.14)}
 
+.app > .sidebar{display:none}
+
 /* main */
 .main{min-width:0;display:flex;flex-direction:column}
-.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:12px 30px;background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar{position:sticky;top:0;z-index:30;display:block;padding:0;background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-main{display:flex;align-items:center;gap:14px;padding:12px 30px}
 .menu-btn{display:none;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:16px;color:var(--text);cursor:pointer}
+.section-tabs{display:flex;align-items:center;gap:6px;padding:0 30px 10px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.section-tabs::-webkit-scrollbar{display:none}
+.section-tab{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;padding:7px 12px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--muted);font-size:11.5px;font-weight:700;white-space:nowrap;cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease;scroll-snap-align:center}
+.section-tab .ico{font-size:13px;line-height:1;opacity:.82}
+.section-tab:hover{background:var(--panel-2);color:var(--navy)}
+.section-tab.active{border-color:#e5b800;background:var(--yellow);color:#14213c}
+.section-tab.active .ico{opacity:1}
 .crumb{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted);white-space:nowrap;min-width:0}
 .crumb i{opacity:.5;font-style:normal}
 .crumb b{color:var(--text)}
@@ -81,7 +91,7 @@ button{font-family:inherit}
 .user-copy{line-height:1.2}
 .user-copy b{display:block;font-size:12.5px}
 .user-copy small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
-.content{width:100%;max-width:1220px;margin:0 auto;padding:28px 30px 40px;flex:1}
+.content{width:100%;max-width:1320px;margin:0 auto;padding:28px 30px 40px;flex:1}
 
 /* hero */
 .eyebrow{color:var(--yellow)}
@@ -230,7 +240,7 @@ button{font-family:inherit}
 .ice-btn{background:var(--teal);color:#fff;border:0;border-radius:9px;padding:9px 13px;font-size:11.5px;font-weight:700;cursor:pointer;transition:background .12s}
 .ice-btn:hover{background:#0b5f58}
 .ice-count{font-size:10px;color:var(--muted);margin-left:auto}
-.games-anchor{scroll-margin-top:80px}
+.games-anchor{scroll-margin-top:112px}
 
 /* status & quick */
 .checklist{display:flex;flex-direction:column;gap:9px}
@@ -261,9 +271,13 @@ button{font-family:inherit}
   .app{display:block}
   .sidebar{position:fixed;left:0;top:0;bottom:0;width:min(286px,88vw);transform:translateX(-105%);transition:transform .2s ease;box-shadow:0 20px 60px rgba(0,0,0,.28)}
   .sidebar.open{transform:none}
-  .menu-btn{display:block}
+  .menu-btn{display:none}
   .content{padding:20px 16px 34px}
-  .topbar{padding:10px 16px}
+  .topbar{padding:0}
+  .topbar-main{padding:10px 16px;gap:10px}
+  .section-tabs{padding:0 16px 8px;gap:5px}
+  .section-tab{padding:6px 10px;font-size:10.5px}
+  .section-tab .ico{font-size:12px}
   .user-copy{display:none}
   .env{display:none}
   .cohort-picker{padding:4px 7px}
@@ -283,6 +297,7 @@ button{font-family:inherit}
   .bingo-board{gap:4px}
   .bingo-question{min-height:0}
   .top-actions .icon-btn{display:none}
+  .top-actions .app-switch{display:grid}
   .page-foot{flex-direction:column}
 }
 
@@ -372,24 +387,32 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
 
   <div class="main">
     <header class="topbar">
-      <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-controls="sidebar" aria-expanded="false">☰</button>
-      <div class="crumb"><span>Jetro Hub</span><i>/</i><b>Angkatan</b></div>
-      <div class="top-actions">
-        <a class="icon-btn" href="index.html?apps=1" title="Pilih aplikasi" aria-label="Pilih aplikasi">▦</a>
-        <label class="cohort-picker">
-          <span class="cohort-picker-label">Angkatan</span>
-          <select id="cohortSelect" aria-label="Pilih angkatan">
-            <option value="2026-b2">2026 · Batch 2</option>
-          </select>
-        </label>
-        <button class="cohort-add" type="button" id="cohortAddBtn" title="Tambah angkatan" aria-label="Tambah angkatan" hidden>+</button>
-        <button class="icon-btn" type="button" data-soon="Notifikasi" aria-label="Notifikasi">🔔</button>
-        <button class="icon-btn" type="button" id="jhLogoutTop" title="Keluar" aria-label="Keluar">⎋</button>
-        <div class="user">
-          <span class="avatar" id="jhAvatar">JH</span>
-          <span class="user-copy"><b id="jhUserName">Jetro User</b><small id="jhUserRole">Akses terbatas</small></span>
+      <div class="topbar-main">
+        <div class="crumb"><span>Jetro Hub</span><i>/</i><b>Angkatan</b></div>
+        <div class="top-actions">
+          <a class="icon-btn app-switch" href="index.html?apps=1" title="Pilih aplikasi" aria-label="Pilih aplikasi">▦</a>
+          <label class="cohort-picker">
+            <span class="cohort-picker-label">Angkatan</span>
+            <select id="cohortSelect" aria-label="Pilih angkatan">
+              <option value="2026-b2">2026 · Batch 2</option>
+            </select>
+          </label>
+          <button class="cohort-add" type="button" id="cohortAddBtn" title="Tambah angkatan" aria-label="Tambah angkatan" hidden>+</button>
+          <button class="icon-btn" type="button" data-soon="Notifikasi" aria-label="Notifikasi">🔔</button>
+          <button class="icon-btn" type="button" id="jhLogoutTop" title="Keluar" aria-label="Keluar">⎋</button>
+          <div class="user">
+            <span class="avatar" id="jhAvatar">JH</span>
+            <span class="user-copy"><b id="jhUserName">Jetro User</b><small id="jhUserRole">Akses terbatas</small></span>
+          </div>
         </div>
       </div>
+      <nav class="section-tabs" id="sectionTabs" aria-label="Navigasi bagian arsip">
+        <button class="section-tab active" type="button" data-nav="angkatan" data-goto="angkatanTop" aria-current="page"><span class="ico" aria-hidden="true">▤</span>Angkatan</button>
+        <button class="section-tab" type="button" data-nav="divisi" data-goto="angkatanTop" data-jump="division"><span class="ico" aria-hidden="true">◫</span>Divisi</button>
+        <button class="section-tab" type="button" data-nav="struktur" data-goto="mapSection"><span class="ico" aria-hidden="true">⌘</span>Struktur Organisasi</button>
+        <button class="section-tab" type="button" data-nav="peserta" data-goto="membersSection"><span class="ico" aria-hidden="true">◉</span>Peserta</button>
+        <button class="section-tab" type="button" data-nav="games" data-goto="gamesSection"><span class="ico" aria-hidden="true">✦</span>Games</button>
+      </nav>
     </header>
 
     <section class="jx-story" id="angkatanTop" aria-labelledby="jxTitle">
@@ -1062,13 +1085,28 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
 
   const navButtons=Array.from(document.querySelectorAll("[data-nav]"));
   const topbarEl=document.querySelector(".topbar");
+  let activeNavKey="";
   function setActiveNav(key){
+    if(key===activeNavKey)return;
+    activeNavKey=key;
     navButtons.forEach(button=>{
       const active=button.dataset.nav===key;
       button.classList.toggle("active",active);
       if(active)button.setAttribute("aria-current","page");
       else button.removeAttribute("aria-current");
     });
+    const row=document.getElementById("sectionTabs");
+    const tab=row?.querySelector(`[data-nav="${key}"]`);
+    if(row&&tab&&row.clientWidth){
+      const rowBox=row.getBoundingClientRect();
+      const tabBox=tab.getBoundingClientRect();
+      if(tabBox.left<rowBox.left+6||tabBox.right>rowBox.right-6){
+        row.scrollTo({
+          left:Math.max(0,row.scrollLeft+tabBox.left-rowBox.left-(row.clientWidth-tabBox.width)/2),
+          behavior:"smooth"
+        });
+      }
+    }
   }
   let navLockKey="",navLockTimer=0;
   function lockNav(key){

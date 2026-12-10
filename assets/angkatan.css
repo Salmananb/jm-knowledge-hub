@@ -155,7 +155,7 @@
 /* Map shell -------------------------------------------------------------- */
 .angk-map {
   margin-top: 28px;
-  scroll-margin-top: 82px;
+  scroll-margin-top: 112px;
 }
 
 .map-head {
@@ -1311,7 +1311,7 @@
 /* Directory -------------------------------------------------------------- */
 .directory {
   margin-top: 28px;
-  scroll-margin-top: 82px;
+  scroll-margin-top: 112px;
 }
 
 .directory-head {
