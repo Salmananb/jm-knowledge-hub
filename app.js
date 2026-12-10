@@ -155,6 +155,123 @@ function blocksToText(bs){
     return "";
   }).join("\n");
 }
+// Daftar bernomor yang tersimpan sebagai blok terpisah (mis. latihan modul) tetap bernomor 1, 2, 3.
+function joinLists(bs){
+  const joined=[];
+  (bs||[]).forEach(b=>{
+    const last=joined[joined.length-1];
+    if(b&&b.type==="ol"&&last&&last.type==="ol")joined[joined.length-1]={type:"ol",items:[...(last.items||[]),...(b.items||[])]};
+    else if(b)joined.push(b);
+  });
+  return joined;
+}
+
+/* ---------- ekspor sesi (.md / .txt) ---------- */
+const txt=v=>v==null?"":String(v);
+const oneLine=v=>txt(v).replace(/\s*\n\s*/g," ").trim();
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const prefixLines=(text,pre)=>txt(text).split("\n").map(l=>pre+l).join("\n");
+// Nama file aman: huruf kecil, ASCII, dipisah "-".
+const fileSlug=(v,max=80)=>txt(v).normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/&/g," ").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,max).replace(/-+$/,"")||"sesi";
+const sessionFileName=(s,fmt)=>fileSlug(dayLabel(s)+" "+shortTitle(s))+"."+fmt;
+function exportTable(headers,rows,md){
+  const n=Math.max(headers.length,...rows.map(len),0);
+  if(!n)return "";
+  const cell=c=>md?oneLine(c).replace(/\\/g,"\\\\").replace(/\|/g,"\\|"):oneLine(c);
+  const line=r=>{const cs=Array.from({length:n},(_,i)=>cell(r[i]));return md?`| ${cs.join(" | ")} |`:cs.join(" | ")};
+  const out=[];
+  if(md)out.push(line(headers),`|${" --- |".repeat(n)}`);
+  else if(headers.length)out.push(line(headers),"-".repeat(Math.max(3,line(headers).length)));
+  rows.forEach(r=>out.push(line(r||[])));
+  return out.join("\n");
+}
+function exportOrg(b,md){
+  const nodes=(b.nodes||[]).filter(Boolean);
+  if(!nodes.length)return "";
+  const byParent={};nodes.forEach(n=>(byParent[n.parent||"root"]=byParent[n.parent||"root"]||[]).push(n));
+  const seen=new Set(),out=[];
+  const walk=(n,d)=>{
+    if(seen.has(n))return;seen.add(n);
+    const label=md?`**${oneLine(n.label)}**`:oneLine(n.label);
+    out.push(`${"  ".repeat(d)}- ${label}${n.sub?(md?" — ":" (")+oneLine(n.sub)+(md?"":")"):""}`);
+    (byParent[n.id]||[]).forEach(c=>walk(c,d+1));
+  };
+  (byParent.root||[nodes[0]]).forEach(n=>walk(n,0));
+  const title=b.label?(md?`**${oneLine(b.label)}**`:oneLine(b.label)):"";
+  return [title,out.join("\n")].filter(Boolean).join("\n\n");
+}
+function exportChart(b,md){
+  const kind=b.kind||"bar",unit=b.unit?` (${oneLine(b.unit)})`:"";
+  let table;
+  if(kind==="grouped-bar")table=exportTable(["Grup",...(b.series||[])],(b.groups||[]).map(g=>[g.label,...(g.values||[])]),md);
+  else if(kind==="heatmap")table=exportTable(["",...(b.xLabels||[])],(b.rows||[]).map((r,i)=>[(b.yLabels||[])[i],...(r||[])]),md);
+  else table=exportTable(["Label","Nilai"+unit],(b.values||[]).map((v,i)=>[(b.labels||[])[i],v]),md);
+  const title=oneLine(b.title||"Grafik")+(kind==="grouped-bar"||kind==="heatmap"?unit:"");
+  const markers=(b.markers||[]).map(m=>`- ${oneLine(m.label)}: ${oneLine(m.value)}`).join("\n");
+  return [md?`**Grafik: ${title}**`:`Grafik: ${title}`,table,markers,b.note?(md?`*${oneLine(b.note)}*`:oneLine(b.note)):""].filter(Boolean).join("\n\n");
+}
+function exportBlock(b,md){
+  const t=b.type;
+  if(t==="p")return txt(b.text);
+  if(t==="ul")return (b.items||[]).map(i=>"- "+oneLine(i)).join("\n");
+  if(t==="ol")return (b.items||[]).map((i,k)=>`${k+1}. ${oneLine(i)}`).join("\n");
+  if(t==="quote")return prefixLines(b.text,"> ");
+  if(t==="callout")return md?prefixLines("**Catatan:** "+txt(b.text),"> "):"Catatan: "+txt(b.text);
+  if(t==="code"){
+    if(!md)return prefixLines(b.text,"    ");
+    const ticks=Math.max(3,...(txt(b.text).match(/`+/g)||[]).map(x=>x.length+1));
+    const fence="`".repeat(ticks);
+    return `${fence}${oneLine(b.lang)}\n${txt(b.text)}\n${fence}`;
+  }
+  if(t==="flow")return (b.steps||[]).map(oneLine).join(md?" → ":" -> ");
+  if(t==="table")return exportTable(b.headers||[],b.rows||[],md);
+  if(t==="org")return exportOrg(b,md);
+  if(t==="chart")return exportChart(b,md);
+  if(t==="image"){
+    const label=oneLine(b.label),cap=oneLine(b.caption);
+    if(md)return [`![${label.replace(/[\[\]]/g,"\\$&")||"Gambar"}](${txt(b.src).replace(/[()\s]/g,c=>"%"+c.charCodeAt(0).toString(16).toUpperCase().padStart(2,"0"))})`,cap?`*${cap}*`:""].filter(Boolean).join("\n");
+    return [`[Gambar${label?": "+label:""}] ${txt(b.src)}`.trim(),cap].filter(Boolean).join("\n");
+  }
+  return "";
+}
+const exportBlocks=(bs,md)=>joinLists(bs).map(b=>exportBlock(b,md).replace(/[ \t]+$/gm,"")).filter(x=>x.trim()).join("\n\n");
+// Isi satu sesi sebagai Markdown ("md") atau teks biasa ("txt").
+function sessionExport(s,fmt,now=new Date()){
+  const md=fmt==="md";
+  const head=(text,level)=>{
+    const t=oneLine(text);
+    if(md)return "#".repeat(level)+" "+t;
+    const ch=level===1?"=":level===2?"-":"~";
+    return t+"\n"+ch.repeat(Math.max(3,[...t].length));
+  };
+  const field=(k,v)=>v?(md?`- **${k}:** ${oneLine(v)}`:`${k}: ${oneLine(v)}`):"";
+  const parts=[head(s.title,1),[
+    field("Sesi",dayLabel(s)),field("Kategori",s.category),
+    field("Narasumber",[s.speaker,s.role].filter(Boolean).join(" · ")),field("Tanggal",s.date)
+  ].filter(Boolean).join("\n")];
+  if(len(s.objectives))parts.push(head("Tujuan pembelajaran",2),s.objectives.map(o=>"- "+oneLine(o)).join("\n"));
+  const overview=len(s.overviewBlocks)?exportBlocks(s.overviewBlocks,md):txt(s.overview).trim();
+  if(overview)parts.push(head("Ringkasan",2),overview);
+  parts.push(head("Materi",2));
+  (s.topics||[]).forEach((t,i)=>{
+    parts.push(head(`${i+1}. ${t.title}`,3),exportBlocks(t.blocks,md));
+    (t.children||[]).forEach((c,j)=>parts.push(head(`${i+1}.${j+1} ${c.title}`,4),exportBlocks(c.blocks,md)));
+  });
+  const take=takeawaysOf(s);
+  if(take.length)parts.push(head("Key takeaways",2),take.map(x=>"- "+oneLine(x)).join("\n"));
+  parts.push(md?"---":"-".repeat(40),[
+    `Sumber: ${oneLine(s.sourceFile||s.sourceLabel||"-")}${s.date?" · "+oneLine(s.date):""}`,
+    `Diekspor dari Jetro Knowledge Hub pada ${ymd(now)}`
+  ].join(md?"\n\n":"\n"));
+  return parts.filter(x=>x&&x.trim()).join("\n\n").replace(/[ \t]+$/gm,"").replace(/\n{3,}/g,"\n\n")+"\n";
+}
+function allSessionsExport(fmt,now=new Date()){
+  const md=fmt==="md";
+  const list=learningOrder().map(sessionById).filter(Boolean);
+  const title=md?`# Jetro Knowledge Hub: semua sesi\n\n${list.length} sesi · diekspor ${ymd(now)}`:`JETRO KNOWLEDGE HUB: SEMUA SESI\n${list.length} sesi · diekspor ${ymd(now)}`;
+  const sep=md?"\n---\n\n":"\n"+"=".repeat(60)+"\n\n";
+  return [title+"\n",...list.map(s=>sessionExport(s,fmt,now))].join(sep);
+}
 function copyBtn(text){
   return `<button class="mini-btn copy-btn" data-copy="${esc(text)}" title="Salin">Copy</button>`;
 }
@@ -170,14 +287,7 @@ function renderCodeBlock(b){
 }
 function renderBlocks(bs){
   if(!bs||!bs.length)return `<p class="muted">Belum ada konten.</p>`;
-  // Daftar bernomor yang tersimpan sebagai blok terpisah (mis. latihan modul) tetap bernomor 1, 2, 3.
-  const joined=[];
-  bs.forEach(b=>{
-    const last=joined[joined.length-1];
-    if(b.type==="ol"&&last&&last.type==="ol")joined[joined.length-1]={type:"ol",items:[...(last.items||[]),...(b.items||[])]};
-    else joined.push(b);
-  });
-  return joined.map(b=>{
+  return joinLists(bs).map(b=>{
     if(b.type==="p")return `<p class="${b.pre?"pre":""}">${linkTerms(esc(b.text))}</p>`;
     if(b.type==="ul")return `<ul>${(b.items||[]).map(i=>`<li>${linkTerms(esc(i))}</li>`).join("")}</ul>`;
     if(b.type==="ol")return `<ol>${(b.items||[]).map(i=>`<li>${linkTerms(esc(i))}</li>`).join("")}</ol>`;
@@ -1271,6 +1381,10 @@ function shelfIndexHTML(list){
   <p class="si-empty muted" hidden>Tidak ada sesi yang cocok.</p>
 </section>`;
 }
+// Menu unduh: <details> native, tampil untuk semua akun yang bisa membaca.
+function dlMenu(act,attrs,label){
+  return `<details class="dl-menu"><summary class="btn">⤓ ${label}</summary><div class="dl-pop"><button type="button" class="dl-item" data-act="${act}" ${attrs} data-fmt="md">Markdown (.md)</button><button type="button" class="dl-item" data-act="${act}" ${attrs} data-fmt="txt">Teks (.txt)</button></div></details>`;
+}
 function viewSessions(q){
   const filter=Object.prototype.hasOwnProperty.call(STATUS,q.get("status"))?q.get("status"):"";
   const count=k=>sessions().filter(s=>statusOf(s.id)===k).length;
@@ -1279,7 +1393,7 @@ function viewSessions(q){
   const days=new Set(shown.map(s=>s.day));
   const copies=shown.length>=8?3:1;
   let tapes="";for(let c=0;c<copies;c++)shown.forEach((s,i)=>{tapes+=tapeHTML(s,c*shown.length+i,copies===1?1:c)});
-  return `<div class="breadcrumb">Knowledge Hub / Semua sesi</div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h1 style="margin:0">Semua sesi</h1><button class="btn primary" data-act="new-session">+ Sesi baru</button></div>
+  return `<div class="breadcrumb">Knowledge Hub / Semua sesi</div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h1 style="margin:0">Semua sesi</h1><button class="btn primary" data-act="new-session">+ Sesi baru</button>${sessions().length?dlMenu("dl-all","","Download semua sesi"):""}</div>
   <p class="muted">${sessions().length} sesi dari Day 1 sampai Day 5 plus Pelatihan Microsoft Office, diperkaya pendalaman Modul JET Roadster 2026. Geser rak atau pakai indeks di bawah, lalu buka sampul untuk materi lengkap.</p>
   <nav class="chips filters" aria-label="Filter status">${tab("","Semua",sessions().length)}${Object.entries(STATUS).map(([k,l])=>tab(k,l,count(k))).join("")}</nav>
   ${shown.length?`<div class="shelf" id="shelf" data-n="${shown.length}" data-copies="${copies}">
@@ -1509,6 +1623,7 @@ function viewSession(s,path){
       <button class="btn edit-only" data-act="edit-session" data-sid="${esc(s.id)}">Edit sesi</button>
       <button class="btn edit-only" data-act="add-topic" data-sid="${esc(s.id)}">Tambah topik</button>`:""}
       <a class="btn" href="#/cheatsheet/cs-${esc(s.id)}">Cheat sheet</a>
+      ${dlMenu("dl-session",`data-sid="${esc(s.id)}"`,"Download")}
     </div>
   </section>
   ${resume?`<button class="btn resume" data-act="resume" data-target="topic-${esc(resume.id)}">↓ Lanjut dari: ${esc(short(resume.title,60))}</button>`:""}
@@ -2223,7 +2338,14 @@ async function copyText(text){
     }catch(x){toast("Gagal menyalin")}
   }
 }
+// Menu unduh yang terbuka dekat tepi kanan layar dibuka ke kiri.
+document.addEventListener("toggle",e=>{
+  const d=e.target;if(!d.classList||!d.classList.contains("dl-menu")||!d.open)return;
+  d.classList.remove("dl-right");const pop=d.querySelector(".dl-pop");
+  if(pop&&pop.getBoundingClientRect().right>document.documentElement.clientWidth-8)d.classList.add("dl-right");
+},true);
 document.addEventListener("click",e=>{
+  document.querySelectorAll("details.dl-menu[open]").forEach(d=>{if(!d.contains(e.target))d.open=false});
   if($("#sidebar").classList.contains("open")&&!e.target.closest("#sidebar,#menuBtn"))setSidebar(false);
   const toc=e.target.closest("a[data-toc]");
   if(toc){
@@ -2279,6 +2401,11 @@ function handleAction(el){
   if(a==="edit-subtopic"){openTopicForm(sid,el.dataset.tid,el.dataset.parent);return}
   if(a==="del-subtopic"){if(confirm("Hapus subtopik ini?")){const s=sessionById(sid);s.topics.forEach(t=>t.children=t.children.filter(c=>c.id!==el.dataset.tid));s.updatedAt=new Date().toISOString();s.updatedBy=authDisplay();commit();route()}return}
   if(a==="move-topic"){moveTopic(sid,el.dataset.tid,Number(el.dataset.dir));return}
+  if(a==="dl-session"||a==="dl-all"){
+    const fmt=el.dataset.fmt==="txt"?"txt":"md",menu=el.closest("details");if(menu)menu.open=false;
+    if(a==="dl-all"){downloadText(`jetro-knowledge-hub-semua-sesi-${ymd(new Date())}.${fmt}`,allSessionsExport(fmt),fmt);toast("Semua sesi diunduh");return}
+    const s=sessionById(sid);if(!s)return;
+    downloadText(sessionFileName(s,fmt),sessionExport(s,fmt),fmt);toast("Sesi diunduh");return}
   if(a==="export"){exportData();return}
   if(a==="backup"){exportData(true);return}
   if(a==="import"){pickImport();return}
@@ -2389,7 +2516,7 @@ function openModal(html,ctx){
 }
 function closeModal(){const m=$("#modalBack");if(m)m.remove();state.modal=null;state.draft=null}
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"){closeModal();setSidebar(false);if(e.target.classList?.contains("term"))e.target.blur()}
+  if(e.key==="Escape"){closeModal();setSidebar(false);document.querySelectorAll("details.dl-menu[open]").forEach(d=>d.open=false);if(e.target.classList?.contains("term"))e.target.blur()}
   if(e.key==="/"&&!e.target.matches("input,textarea,select")){e.preventDefault();$("#globalSearch")?.focus()}
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();saveNow();toast("Data disimpan")}
 });
@@ -3047,9 +3174,11 @@ async function sendUserReset(email){
 }
 
 /* ---------- import / export ---------- */
-function download(name,obj){
-  const blob=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+const MIME={json:"application/json",md:"text/markdown;charset=utf-8",txt:"text/plain;charset=utf-8"};
+function downloadText(name,text,type){
+  const blob=new Blob([text],{type:MIME[type]||type||MIME.txt});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
 }
+function download(name,obj){downloadText(name,JSON.stringify(obj,null,2),"json")}
 function exportData(backup){
   const d=clone(state.data);d.exportedAt=new Date().toISOString();d.exportedBy="Jetro Knowledge Hub";d.progress=state.progress;
   const stamp=new Date().toISOString().slice(0,10);
@@ -3324,6 +3453,6 @@ async function init(){
     }
   },10*60*1000);
 }
-window.JMHub={state,sessions,sessionById,openTopicForm,renderBlockList,sbPush,sbPull,learningOrder,nextUnfinished,continueTarget,takeawaysOf,viewCheatsheet,appEnv,validateRuntimeEnv,publicIP,loadContributors};
+window.JMHub={state,sessionExport,allSessionsExport,sessionFileName,sessions,sessionById,openTopicForm,renderBlockList,sbPush,sbPull,learningOrder,nextUnfinished,continueTarget,takeawaysOf,viewCheatsheet,appEnv,validateRuntimeEnv,publicIP,loadContributors};
 document.addEventListener("DOMContentLoaded",init);
 })();
