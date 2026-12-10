@@ -22,6 +22,7 @@
     <nav id="adminNav" aria-label="Navigasi admin">
       <button type="button" data-tab="overview" class="active">Ringkasan</button>
       <button type="button" data-tab="users">Pengguna</button>
+      <button type="button" data-tab="points">Poin Game</button>
       <button type="button" data-tab="changes">Modul berubah</button>
       <button type="button" data-tab="analytics">Analitik</button>
       <button type="button" data-tab="data">Data</button>
@@ -47,12 +48,43 @@
     <div id="notice" class="notice" hidden></div>
     <section id="tab-overview" class="tab-panel"></section>
     <section id="tab-users" class="tab-panel" hidden></section>
+    <section id="tab-points" class="tab-panel" hidden></section>
     <section id="tab-changes" class="tab-panel" hidden></section>
     <section id="tab-analytics" class="tab-panel" hidden></section>
     <section id="tab-data" class="tab-panel" hidden></section>
     <section id="tab-apps" class="tab-panel" hidden></section>
   </main>
 </div>
+
+<dialog class="points-dialog" id="pointsDialog" aria-labelledby="pointsDialogTitle">
+  <form id="pointsForm">
+    <div class="points-dialog-head">
+      <div><div class="eyebrow">Poin Game</div><h2 id="pointsDialogTitle">Tambah poin</h2></div>
+      <button type="button" class="points-dialog-close" id="pointsDialogClose" aria-label="Tutup">×</button>
+    </div>
+    <p class="points-dialog-user" id="pointsDialogUser">-</p>
+    <div class="field">
+      <label for="pointsAmount">Jumlah poin (bisa negatif)</label>
+      <input id="pointsAmount" type="number" step="1" min="-100000" max="100000" value="10" required>
+    </div>
+    <div class="points-presets" aria-label="Pilihan cepat">
+      <button type="button" data-points-preset="10">+10</button>
+      <button type="button" data-points-preset="25">+25</button>
+      <button type="button" data-points-preset="50">+50</button>
+      <button type="button" data-points-preset="100">+100</button>
+      <button type="button" data-points-preset="-10">−10</button>
+    </div>
+    <div class="field">
+      <label for="pointsReason">Alasan (opsional)</label>
+      <input id="pointsReason" type="text" maxlength="120" placeholder="Bonus event, koreksi, hadiah...">
+    </div>
+    <p class="small muted" id="pointsDialogHint">Poin ditambahkan ke total pemain. Total tidak akan turun di bawah 0.</p>
+    <div class="actions">
+      <button type="button" class="btn ghost" id="pointsCancel">Batal</button>
+      <button type="submit" class="btn primary" id="pointsSubmit">Simpan poin</button>
+    </div>
+  </form>
+</dialog>
 
 <div id="gate" class="gate">
   <section class="gate-card" id="loginCard">

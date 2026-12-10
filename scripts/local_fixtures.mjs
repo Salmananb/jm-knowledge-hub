@@ -526,6 +526,8 @@ export function createInitialDb() {
     flags,
     agenda_events: [],
     bingo_scores: {},
+    game_scores: { bingo_perkenalan: {} },
+    game_point_adjustments: [],
     quiz_questions: quizQuestions,
     quiz_attempts: [],
     quiz_certificates: quizCertificates,

@@ -43,7 +43,8 @@ the picker or **Kelola angkatan**, then switch to it instantly.
 - `assets/bingo.js` / `assets/bingo.css` - Bingo Perkenalan modal with 4x4 and
   6x6 boards. Correct answers earn 10 base points plus up to 20 speed points;
   a completed line adds 50. Points are stored per logged-in user in
-  `public.bingo_scores` (migration 24) and shown on the leaderboard.
+  `public.game_scores` (migration 25) and shown on the leaderboard; admins can
+  adjust them from the **Poin Game** tab.
 - `assets/angkatan-editor.js` — owner/admin/maintainer editor: add/edit cohort,
   divisions, members, leadership, positions, searchable selects, and photo
   upload (single or bulk by filename).
@@ -113,6 +114,9 @@ Tabs:
 - **Ringkasan** — active users now and visit totals.
 - **Pengguna** — approve/reject, roles, activate/deactivate, send password
   reset, and **Tambah akun** (name/email/temporary password/role).
+- **Poin Game** — per-player game points (currently Bingo Perkenalan):
+  add a custom positive/negative amount with a reason, reset one player, or
+  reset all. Changes are audited in `public.game_point_adjustments`.
 - **Modul berubah** — recent content edits with editor name.
 - **Analitik** — account, name, role, page, device, and masked IP history.
 - **Data** — export a JSON backup.

@@ -444,6 +444,124 @@ export function createLocalServer(options = {}) {
       return sendJson(res, 200, buildAdminDashboard(db));
     }
 
+    if (rpcName === "admin_list_game_scores") {
+      if (!isAdmin(user)) return sendError(res, 403, "Admin only");
+      const gameKey = String(body.p_game_key || "bingo_perkenalan");
+      if (gameKey !== "bingo_perkenalan") return sendError(res, 400, "Game tidak dikenal.");
+      const bucket = (db.game_scores && db.game_scores[gameKey]) || {};
+      const rows = db.users.map((u) => {
+        const score = bucket[u.id] || {};
+        return {
+          user_id: u.id,
+          display_name: u.display_name || u.nickname || String(u.email || "").split("@")[0] || "Anggota",
+          email: u.email,
+          role: u.role,
+          status: u.status,
+          active: u.active !== false,
+          points: Number(score.points || 0),
+          correct: Number(score.correct || 0),
+          bingos: Number(score.bingos || 0),
+          games: Number(score.games || 0),
+          updated_at: score.updated_at || null,
+        };
+      }).sort((a, b) => b.points - a.points || String(a.display_name).localeCompare(String(b.display_name)));
+      return sendJson(res, 200, rows);
+    }
+
+    if (rpcName === "admin_adjust_game_points") {
+      if (!isAdmin(user)) return sendError(res, 403, "Admin only");
+      const gameKey = String(body.p_game_key || "bingo_perkenalan");
+      if (gameKey !== "bingo_perkenalan") return sendError(res, 400, "Game tidak dikenal.");
+      const target = db.users.find((u) => u.id === body.p_user_id);
+      if (!target) return sendError(res, 404, "Pengguna tidak ditemukan.");
+      const delta = Math.trunc(Number(body.p_delta));
+      if (!Number.isFinite(delta) || delta === 0 || Math.abs(delta) > 100000) {
+        return sendError(res, 400, "Jumlah poin harus antara -100000 dan 100000 dan tidak nol.");
+      }
+      if (!db.game_scores) db.game_scores = {};
+      if (!db.game_scores[gameKey]) db.game_scores[gameKey] = {};
+      const bucket = db.game_scores[gameKey];
+      const row = bucket[target.id] || { points: 0, correct: 0, bingos: 0, games: 0 };
+      const before = Number(row.points || 0);
+      const after = Math.max(0, before + delta);
+      bucket[target.id] = {
+        points: after,
+        correct: Number(row.correct || 0),
+        bingos: Number(row.bingos || 0),
+        games: Number(row.games || 0),
+        updated_at: new Date().toISOString(),
+      };
+      if (!Array.isArray(db.game_point_adjustments)) db.game_point_adjustments = [];
+      db.game_point_adjustments.push({
+        id: crypto.randomUUID(),
+        admin_id: user.id,
+        user_id: target.id,
+        game_key: gameKey,
+        delta,
+        points_after: after,
+        reason: String(body.p_reason || "").slice(0, 200),
+        created_at: new Date().toISOString(),
+      });
+      store.save();
+      return sendJson(res, 200, { points: after, before, delta });
+    }
+
+    if (rpcName === "admin_reset_game_points") {
+      if (!isAdmin(user)) return sendError(res, 403, "Admin only");
+      const gameKey = String(body.p_game_key || "bingo_perkenalan");
+      if (gameKey !== "bingo_perkenalan") return sendError(res, 400, "Game tidak dikenal.");
+      const target = db.users.find((u) => u.id === body.p_user_id);
+      if (!target) return sendError(res, 404, "Pengguna tidak ditemukan.");
+      if (!db.game_scores) db.game_scores = {};
+      if (!db.game_scores[gameKey]) db.game_scores[gameKey] = {};
+      const bucket = db.game_scores[gameKey];
+      const before = Number((bucket[target.id] || {}).points || 0);
+      bucket[target.id] = { points: 0, correct: 0, bingos: 0, games: 0, updated_at: new Date().toISOString() };
+      if (!Array.isArray(db.game_point_adjustments)) db.game_point_adjustments = [];
+      db.game_point_adjustments.push({
+        id: crypto.randomUUID(),
+        admin_id: user.id,
+        user_id: target.id,
+        game_key: gameKey,
+        delta: -before,
+        points_after: 0,
+        reason: "reset oleh admin",
+        created_at: new Date().toISOString(),
+      });
+      store.save();
+      return sendJson(res, 200, { points: 0, before });
+    }
+
+    if (rpcName === "admin_reset_all_game_points") {
+      if (!isAdmin(user)) return sendError(res, 403, "Admin only");
+      const gameKey = String(body.p_game_key || "bingo_perkenalan");
+      if (gameKey !== "bingo_perkenalan") return sendError(res, 400, "Game tidak dikenal.");
+      if (!db.game_scores) db.game_scores = {};
+      if (!db.game_scores[gameKey]) db.game_scores[gameKey] = {};
+      const bucket = db.game_scores[gameKey];
+      if (!Array.isArray(db.game_point_adjustments)) db.game_point_adjustments = [];
+      let reset = 0;
+      for (const [uid, row] of Object.entries(bucket)) {
+        const before = Number(row.points || 0);
+        if (before !== 0) {
+          db.game_point_adjustments.push({
+            id: crypto.randomUUID(),
+            admin_id: user.id,
+            user_id: uid,
+            game_key: gameKey,
+            delta: -before,
+            points_after: 0,
+            reason: "reset semua oleh admin",
+            created_at: new Date().toISOString(),
+          });
+          reset++;
+        }
+        bucket[uid] = { points: 0, correct: 0, bingos: 0, games: 0, updated_at: new Date().toISOString() };
+      }
+      store.save();
+      return sendJson(res, 200, { reset });
+    }
+
     if (rpcName === "get_hub_live_users") {
       if (!isAdmin(user)) return sendError(res, 403, "Admin only");
       const cutoff = Date.now() - 120_000;
@@ -496,14 +614,16 @@ export function createLocalServer(options = {}) {
       const bingo = !!body.p_bingo;
       const finish = !!body.p_finish;
       const awarded = correct * (10 + speed) + (bingo ? 50 : 0);
-      if (!db.bingo_scores) db.bingo_scores = {};
-      const row = db.bingo_scores[user.id] || { points: 0, correct: 0, bingos: 0, games: 0, updated_at: new Date().toISOString() };
+      if (!db.game_scores) db.game_scores = {};
+      if (!db.game_scores.bingo_perkenalan) db.game_scores.bingo_perkenalan = {};
+      const bucket = db.game_scores.bingo_perkenalan;
+      const row = bucket[user.id] || { points: 0, correct: 0, bingos: 0, games: 0, updated_at: new Date().toISOString() };
       row.points = Number(row.points || 0) + awarded;
       row.correct = Number(row.correct || 0) + correct;
       row.bingos = Number(row.bingos || 0) + (bingo ? 1 : 0);
       row.games = Number(row.games || 0) + (finish ? 1 : 0);
       row.updated_at = new Date().toISOString();
-      db.bingo_scores[user.id] = row;
+      bucket[user.id] = row;
       store.save();
       return sendJson(res, 200, {
         awarded,
@@ -517,7 +637,8 @@ export function createLocalServer(options = {}) {
 
     if (rpcName === "bingo_leaderboard") {
       const limit = Math.max(1, Math.min(50, Number(body.p_limit) || 10));
-      const ranked = Object.entries(db.bingo_scores || {}).map(([uid, row]) => {
+      const bucket = (db.game_scores && db.game_scores.bingo_perkenalan) || {};
+      const ranked = Object.entries(bucket).map(([uid, row]) => {
         const profile = db.users.find((u) => u.id === uid);
         const name = profile
           ? (profile.display_name || profile.nickname || String(profile.email || "").split("@")[0] || "Anggota")

@@ -7,9 +7,13 @@
   const SB_KEY = String(ENV_CFG.supabaseKey || "");
   const AUTH_KEY = "jmhub.auth";
   const TAB_KEY = "jmhub.admin.tab";
-  const TABS = ["overview", "users", "changes", "analytics", "data", "apps"];
+  const TABS = ["overview", "users", "points", "changes", "analytics", "data", "apps"];
   const USERS_LIVE_MS = 5000;
   const DASHBOARD_POLL_MS = 15000;
+  const POINTS_LIVE_MS = 10000;
+  const GAMES = [
+    { key: "bingo_perkenalan", name: "Bingo Perkenalan" },
+  ];
 
   function isLocalHostUrl(url) {
     try {
@@ -52,6 +56,7 @@
   const state = {
     sess: null, profile: null,
     stats: null, dashboard: null, live: [], recent: [], users: [], hub: null, hubUpdated: null, flags: null,
+    gameKey: "bingo_perkenalan", gameScores: [], gameUpdated: null, pointsFilter: "", pointsTarget: null,
     tab: "overview", loading: true
   };
 
@@ -64,6 +69,9 @@
   let dashboardSig = "";
   let liveSig = "";
   let overviewUpdated = null;
+  let pointsTimer = 0;
+  let pointsBusy = false;
+  let pointsSig = "";
 
   function deviceLabel(ua) {
     ua = ua || "";
@@ -258,25 +266,29 @@
   async function loadAll() {
     state.loading = true;
     try {
-      const [stats, dashboard, live, recent, users, flags, hubRes] = await Promise.all([
+      const [stats, dashboard, live, recent, users, flags, hubRes, gameScores] = await Promise.all([
         rpc("get_hub_stats", {}).catch(() => null),
         rpc("admin_get_dashboard", {}).catch(() => null),
         rpc("get_hub_live_users", {}).catch(() => []),
         rpc("get_hub_recent_users", {}).catch(() => []),
         rpc("admin_list_users", {}).catch(() => []),
         rpc("get_app_flags", {}).catch(() => null),
-        authFetch("/rest/v1/hub_state?id=eq.main&select=data,updated_at").catch(() => null)
+        authFetch("/rest/v1/hub_state?id=eq.main&select=data,updated_at").catch(() => null),
+        rpc("admin_list_game_scores", { p_game_key: state.gameKey }).catch(() => [])
       ]);
       state.stats = stats;
       state.dashboard = dashboard || null;
       state.live = Array.isArray(live) ? live : [];
       state.recent = Array.isArray(recent) ? recent : [];
       state.users = Array.isArray(users) ? users : [];
+      state.gameScores = Array.isArray(gameScores) ? gameScores : [];
       usersSig = JSON.stringify(state.users);
       usersUpdated = new Date();
       dashboardSig = JSON.stringify(state.dashboard);
       liveSig = JSON.stringify(state.live);
       overviewUpdated = new Date();
+      pointsSig = JSON.stringify(state.gameScores);
+      state.gameUpdated = new Date();
       state.flags = flags || {};
       if (hubRes && hubRes.ok) {
         const rows = await hubRes.json();
@@ -291,6 +303,7 @@
   function renderAll() {
     renderOverview();
     renderUsers();
+    renderPoints();
     renderChanges();
     renderAnalytics();
     renderData();
@@ -304,11 +317,12 @@
     persistTab(tab);
     $$("#adminNav button").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
     $$(".tab-panel").forEach((p) => { p.hidden = p.id !== "tab-" + tab; });
-    const titles = { overview: "Ringkasan", users: "Pengguna", changes: "Modul berubah", analytics: "Analitik", data: "Data", apps: "Apps" };
+    const titles = { overview: "Ringkasan", users: "Pengguna", points: "Poin Game", changes: "Modul berubah", analytics: "Analitik", data: "Data", apps: "Apps" };
     $("#pageTitle").textContent = titles[tab] || "Admin";
     if (render) renderAll();
     if (tab === "overview") startOverviewLive(); else stopOverviewLive();
     if (tab === "users") startUsersLive(); else stopUsersLive();
+    if (tab === "points") startPointsLive(); else stopPointsLive();
   }
 
   function notice(msg, kind) {
@@ -690,6 +704,173 @@
     usersTimer = 0;
   }
 
+  function gameLabel(key) {
+    const game = GAMES.find((item) => item.key === key);
+    return game ? game.name : key;
+  }
+
+  function updatePointsStamp() {
+    const el = $("#pointsUpdatedAt");
+    if (el && state.gameUpdated) {
+      el.textContent = "Diperbarui " + state.gameUpdated.toLocaleTimeString("id-ID") + " · otomatis tiap " + (POINTS_LIVE_MS / 1000) + " detik";
+    }
+  }
+
+  function renderPoints() {
+    const options = GAMES.map((game) => `<option value="${esc(game.key)}" ${game.key === state.gameKey ? "selected" : ""}>${esc(game.name)}</option>`).join("");
+    $("#tab-points").innerHTML = `
+      <div class="points-toolbar">
+        <div class="left">
+          <label for="gameSelect">Game</label>
+          <select id="gameSelect">${options}</select>
+        </div>
+        <div class="left">
+          <input id="pointsSearch" class="points-search" type="search" placeholder="Cari nama / email..." value="${esc(state.pointsFilter)}">
+          <button class="btn ghost sm" type="button" data-act="points-refresh">Refresh</button>
+          <button class="btn danger sm" type="button" data-act="points-reset-all">Reset semua</button>
+        </div>
+      </div>
+      <div class="points-summary" id="pointsSummary"></div>
+      <div class="card">
+        <h2>Poin pemain <span class="chip ok" title="Diperbarui otomatis setiap ${POINTS_LIVE_MS / 1000} detik">live</span></h2>
+        <p class="small muted" id="pointsUpdatedAt">${state.gameUpdated ? "Diperbarui " + state.gameUpdated.toLocaleTimeString("id-ID") : "Memuat…"}</p>
+        <div class="table-wrap" style="box-shadow:none"><table>
+          <thead><tr><th>Pemain</th><th>Role</th><th>Poin</th><th>Benar</th><th>Bingo</th><th>Game</th><th>Terakhir</th><th>Aksi</th></tr></thead>
+          <tbody id="pointsTableBody"></tbody>
+        </table></div>
+      </div>`;
+    renderPointsTable();
+  }
+
+  function renderPointsTable() {
+    const summary = $("#pointsSummary");
+    const body = $("#pointsTableBody");
+    if (!summary || !body) return;
+    const all = state.gameScores || [];
+    const query = state.pointsFilter.trim().toLowerCase();
+    const rows = query
+      ? all.filter((row) => `${row.display_name || ""} ${row.email || ""}`.toLowerCase().includes(query))
+      : all;
+    const totalPoints = all.reduce((total, row) => total + Number(row.points || 0), 0);
+    const totalCorrect = all.reduce((total, row) => total + Number(row.correct || 0), 0);
+    const totalBingos = all.reduce((total, row) => total + Number(row.bingos || 0), 0);
+    const players = all.filter((row) => Number(row.points || 0) > 0).length;
+
+    summary.innerHTML = `
+      <div class="card"><div class="label">Pemain dengan poin</div><div class="value">${n(players)}</div></div>
+      <div class="card"><div class="label">Total poin</div><div class="value">${n(totalPoints)}</div></div>
+      <div class="card"><div class="label">Jawaban benar</div><div class="value">${n(totalCorrect)}</div></div>
+      <div class="card"><div class="label">Bingo</div><div class="value">${n(totalBingos)}</div></div>`;
+
+    if (!rows.length) {
+      body.innerHTML = `<tr><td colspan="8" class="muted">${query ? "Tidak ada pemain yang cocok." : "Belum ada pemain."}</td></tr>`;
+      updatePointsStamp();
+      return;
+    }
+
+    body.innerHTML = rows.map((row) => {
+      const points = Number(row.points || 0);
+      const name = row.display_name || row.email || "-";
+      return `<tr>
+        <td><b>${esc(name)}</b><div class="small muted">${esc(row.email || "")}</div></td>
+        <td>${esc(roleLabel(row.role))}<div class="small muted" style="margin-top:3px">${statusChip(row.status)} ${row.active === false ? '<span class="chip warn">Nonaktif</span>' : ""}</div></td>
+        <td><span class="points-value ${points === 0 ? "zero" : ""}">${n(points)}</span></td>
+        <td>${n(row.correct)}</td>
+        <td>${n(row.bingos)}</td>
+        <td>${n(row.games)}</td>
+        <td>${row.updated_at ? fmt(row.updated_at) : "-"}</td>
+        <td><div class="actions">
+          <button class="btn sm primary" type="button" data-act="points-add" data-uid="${esc(row.user_id)}" data-name="${esc(name)}">Tambah poin</button>
+          <button class="btn sm ghost" type="button" data-act="points-reset" data-uid="${esc(row.user_id)}" data-name="${esc(name)}">Reset</button>
+        </div></td>
+      </tr>`;
+    }).join("");
+    updatePointsStamp();
+  }
+
+  async function loadGameScores(showError) {
+    if (pointsBusy) return false;
+    pointsBusy = true;
+    try {
+      const rows = await rpc("admin_list_game_scores", { p_game_key: state.gameKey });
+      const list = Array.isArray(rows) ? rows : [];
+      const signature = JSON.stringify(list);
+      state.gameScores = list;
+      state.gameUpdated = new Date();
+      if (signature !== pointsSig) {
+        pointsSig = signature;
+        renderPointsTable();
+      } else {
+        updatePointsStamp();
+      }
+      return true;
+    } catch (error) {
+      if (showError) notice("Gagal memuat poin: " + error.message, "danger");
+      return false;
+    } finally {
+      pointsBusy = false;
+    }
+  }
+
+  function startPointsLive() {
+    if (pointsTimer) return;
+    loadGameScores();
+    pointsTimer = setInterval(() => {
+      if (!document.hidden) loadGameScores();
+    }, POINTS_LIVE_MS);
+  }
+
+  function stopPointsLive() {
+    if (!pointsTimer) return;
+    clearInterval(pointsTimer);
+    pointsTimer = 0;
+  }
+
+  function openPointsDialog(uid, name) {
+    state.pointsTarget = { uid, name };
+    const dialog = $("#pointsDialog");
+    if (!dialog) return;
+    const user = $("#pointsDialogUser");
+    if (user) user.textContent = `${name} · ${gameLabel(state.gameKey)}`;
+    $("#pointsAmount").value = "10";
+    $("#pointsReason").value = "";
+    $("#pointsDialogHint").textContent = "Poin ditambahkan ke total pemain. Total tidak akan turun di bawah 0.";
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
+    setTimeout(() => $("#pointsAmount")?.focus(), 50);
+  }
+
+  function closePointsDialog() {
+    const dialog = $("#pointsDialog");
+    if (!dialog) return;
+    if (typeof dialog.close === "function") dialog.close();
+    else dialog.removeAttribute("open");
+    state.pointsTarget = null;
+  }
+
+  async function resetGamePoints(uid, name) {
+    if (!globalThis.confirm(`Reset poin ${name} ke 0?`)) return;
+    try {
+      const result = await rpc("admin_reset_game_points", { p_user_id: uid, p_game_key: state.gameKey });
+      await loadGameScores(true);
+      notice(`Poin ${name} direset dari ${n(result.before)} ke 0.`, "ok");
+    } catch (error) {
+      notice("Gagal mereset poin: " + error.message, "danger");
+    }
+  }
+
+  async function resetAllGamePoints() {
+    const label = gameLabel(state.gameKey);
+    if (!globalThis.confirm(`Reset semua poin ${label}? Tindakan ini tidak bisa dibatalkan.`)) return;
+    try {
+      const result = await rpc("admin_reset_all_game_points", { p_game_key: state.gameKey });
+      await loadGameScores(true);
+      notice(`${n(result.reset)} pemain direset.`, "ok");
+    } catch (error) {
+      notice("Gagal mereset semua poin: " + error.message, "danger");
+    }
+  }
+
   function renderChanges() {
     const sessions = Array.isArray(state.hub?.sessions) ? state.hub.sessions : [];
     const changed = [...sessions].filter((s) => s.updatedAt).sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt))).slice(0, 30);
@@ -824,6 +1005,12 @@
   document.addEventListener("click", (e) => {
     const tab = e.target.closest("[data-tab]");
     if (tab) { switchTab(tab.dataset.tab); return; }
+    const preset = e.target.closest("[data-points-preset]");
+    if (preset) {
+      const amount = $("#pointsAmount");
+      if (amount) amount.value = preset.dataset.pointsPreset;
+      return;
+    }
     const b = e.target.closest("[data-act]");
     if (!b) return;
     const a = b.dataset.act;
@@ -835,9 +1022,21 @@
     if (a === "create-user") { createUser(); return; }
     if (a === "export") { exportData(); return; }
     if (a === "save-app") { saveApp(b.dataset.key); return; }
+    if (a === "points-add") { openPointsDialog(b.dataset.uid, b.dataset.name); return; }
+    if (a === "points-reset") { resetGamePoints(b.dataset.uid, b.dataset.name); return; }
+    if (a === "points-reset-all") { resetAllGamePoints(); return; }
+    if (a === "points-refresh") { loadGameScores(true); return; }
   });
 
   document.addEventListener("change", (e) => {
+    if (e.target.id === "gameSelect") {
+      state.gameKey = e.target.value;
+      state.pointsFilter = "";
+      const search = $("#pointsSearch");
+      if (search) search.value = "";
+      loadGameScores(true);
+      return;
+    }
     if (e.target.matches("[data-app-all]")) {
       const card = e.target.closest("[data-app-card]");
       if (card) card.querySelectorAll("[data-app-role]").forEach((x) => { x.checked = e.target.checked; });
@@ -875,6 +1074,44 @@
   $("#logoutBtn")?.addEventListener("click", logout);
   $("#deniedLogout")?.addEventListener("click", logout);
 
+  $("#pointsDialogClose")?.addEventListener("click", closePointsDialog);
+  $("#pointsCancel")?.addEventListener("click", closePointsDialog);
+  $("#pointsForm")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const target = state.pointsTarget;
+    if (!target) return;
+    const amount = Math.trunc(Number($("#pointsAmount")?.value));
+    if (!Number.isFinite(amount) || amount === 0) {
+      notice("Masukkan jumlah poin selain 0.", "danger");
+      return;
+    }
+    const reason = $("#pointsReason")?.value.trim() || "";
+    const button = $("#pointsSubmit");
+    if (button) { button.disabled = true; button.textContent = "Menyimpan…"; }
+    try {
+      const result = await rpc("admin_adjust_game_points", {
+        p_user_id: target.uid,
+        p_game_key: state.gameKey,
+        p_delta: amount,
+        p_reason: reason,
+      });
+      closePointsDialog();
+      await loadGameScores(true);
+      notice(`Poin ${target.name} sekarang ${n(result.points)} (${amount > 0 ? "+" : ""}${n(amount)}).`, "ok");
+    } catch (error) {
+      notice("Gagal menyimpan poin: " + error.message, "danger");
+    } finally {
+      if (button) { button.disabled = false; button.textContent = "Simpan poin"; }
+    }
+  });
+
+  document.addEventListener("input", (e) => {
+    if (e.target.id === "pointsSearch") {
+      state.pointsFilter = e.target.value;
+      renderPointsTable();
+    }
+  });
+
   window.addEventListener("hashchange", () => {
     if (!state.profile) return;
     const tab = tabFromHash();
@@ -884,11 +1121,13 @@
     if (document.hidden || !state.profile) return;
     if (state.tab === "users") refreshUsersLive();
     if (state.tab === "overview") refreshOverviewLive();
+    if (state.tab === "points") loadGameScores();
   });
   window.addEventListener("focus", () => {
     if (!state.profile) return;
     if (state.tab === "users") refreshUsersLive();
     if (state.tab === "overview") refreshOverviewLive();
+    if (state.tab === "points") loadGameScores();
   });
 
   document.addEventListener("DOMContentLoaded", boot);
