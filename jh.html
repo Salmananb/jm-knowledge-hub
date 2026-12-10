@@ -479,7 +479,7 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
           <div class="division-tools">
             <div class="division-summary-copy">
               <span class="small" id="divisionSummary">9 divisi · 87 anggota</span>
-              <span class="rail-hint">Geser atau gunakan panah</span>
+              <span class="rail-hint">Klik kartu untuk melihat anggota</span>
             </div>
             <div class="rail-controls" role="group" aria-label="Navigasi kartu divisi">
               <button type="button" id="divisionPrev" class="rail-arrow" aria-label="Divisi sebelumnya" title="Divisi sebelumnya">←</button>
@@ -488,7 +488,7 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
           </div>
         </div>
         <div class="division-rail">
-          <div class="division-rail-track" id="divisionGrid" role="region" aria-label="Daftar divisi Angkatan 2026 Batch 2" tabindex="0"></div>
+          <div class="division-fan" id="divisionGrid" role="region" aria-label="Daftar divisi Angkatan 2026 Batch 2" tabindex="0"></div>
           <div class="division-progress" aria-hidden="true"><i id="divisionProgress"></i></div>
         </div>
       </section>
@@ -644,6 +644,34 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
     <button type="button" data-modal-nav="prev">← Sebelumnya</button>
     <span id="modalIndex"></span>
     <button type="button" data-modal-nav="next">Berikutnya →</button>
+  </div>
+</dialog>
+
+<dialog class="division-dialog" id="divisionDialog" aria-labelledby="divisionDialogTitle">
+  <div class="division-dialog-shell">
+    <header class="division-dialog-head" id="divisionDialogHead">
+      <button class="dialog-close division-dialog-close" type="button" data-division-close aria-label="Tutup divisi">×</button>
+      <div class="division-dialog-kicker"><span id="divisionDialogIndex">01</span><span>Divisi</span><span id="divisionDialogScope">Angkatan 2026 · Batch 2</span></div>
+      <h2 id="divisionDialogTitle">Divisi</h2>
+      <p id="divisionDialogMeta"></p>
+      <p id="divisionDialogLead"></p>
+      <p id="divisionDialogDescription"></p>
+    </header>
+    <div class="division-dialog-body">
+      <div class="division-dialog-section-head">
+        <div><span class="eyebrow">Anggota divisi</span><h3>Profil anggota</h3></div>
+        <span id="divisionDialogCount"></span>
+      </div>
+      <div class="division-dialog-members" id="divisionDialogMembers"></div>
+    </div>
+    <footer class="division-dialog-foot">
+      <span>Klik potret untuk membuka profil lengkap.</span>
+      <div>
+        <button type="button" class="btn-soft" data-division-directory>Jelajahi di direktori →</button>
+        <button type="button" class="btn-soft ghost" data-division-map>Lihat di peta</button>
+        <button type="button" class="btn-soft ghost" data-division-close>Tutup</button>
+      </div>
+    </footer>
   </div>
 </dialog>
 

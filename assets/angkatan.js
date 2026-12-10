@@ -29,6 +29,8 @@
     cohortId: "",
     view: "3d",
     selectedDivisionId: null,
+    activeDivisionId: null,
+    fanStart: 0,
     filter: "all",
     query: "",
     visibleMemberIds: [],
@@ -77,6 +79,21 @@
 
   const safeColor = (value) =>
     /^#[0-9a-f]{3,8}$/i.test(String(value || "")) ? value : "#0f766e";
+
+  const divisionGradientPartners = {
+    bisnis: "#7da3bb",
+    "bisnis-support": "#7da3bb",
+    finance: "#ddad95",
+    risk: "#bf9fa5",
+    it: "#b0aec6",
+    operation: "#bad9e6",
+    engineering: "#ebc9ae",
+    hukum: "#b0aec6",
+    marcomm: "#efcebe",
+  };
+
+  const divisionGradient2 = (division) =>
+    safeColor(divisionGradientPartners[division?.id] || "#b0aec6");
 
   const initials = (name) => {
     const parts = String(name || "")
@@ -1380,57 +1397,173 @@
         const members = membersOfDivision(cohort, division);
         const lead = division.leadId ? getMember(cohort, division.leadId) : null;
         const preview = members.slice(0, 3);
-        const extra = members.length - preview.length;
         const spotlight = members[0] || null;
-        return `<article class="division-card" data-division-card="${esc(division.id)}" style="--accent:${safeColor(division.color)}">
-          <div class="division-card-top">
-            <span class="division-index">${String(index + 1).padStart(2, "0")}</span>
-            <span class="division-count-pill">${members.length} anggota</span>
+        return `<article class="division-card" data-division-card="${esc(division.id)}" style="--accent:${safeColor(
+          division.color
+        )};--accent-2:${divisionGradient2(division)}">
+          <div class="fan-art" aria-hidden="true">${
+            spotlight ? photoMarkup(spotlight, { alt: "" }) : ""
+          }</div>
+          <div class="fan-shade" aria-hidden="true"></div>
+          <div class="fan-watermark" aria-hidden="true">${String(index + 1).padStart(2, "0")}</div>
+          <div class="fan-card-top">
+            <span class="fan-index">${String(index + 1).padStart(2, "0")}</span>
+            <span class="fan-count">${members.length} anggota</span>
           </div>
-          <div class="division-title-block">
+          <div class="fan-card-copy">
             <h3>${esc(division.name)}</h3>
             <p>${lead ? `Koordinator · ${esc(lead.name)}` : "Koordinator · belum tercatat"}</p>
           </div>
-          <div class="division-portraits">
-            ${preview
+          <div class="fan-card-bottom">
+            <div class="fan-thumbs">${preview
               .map(
                 (member) =>
-                  `<button type="button" class="division-portrait" data-member="${esc(member.id)}" aria-label="Buka profil ${esc(
+                  `<button type="button" class="fan-thumb" data-member="${esc(member.id)}" aria-label="Buka profil ${esc(
                     member.name
                   )}" title="${esc(member.name)}">${photoMarkup(member)}</button>`
               )
-              .join("")}
-            ${
-              extra > 0
-                ? `<button type="button" class="division-more-tile" data-explore-division="${esc(
-                    division.id
-                  )}" aria-label="Lihat semua ${members.length} anggota divisi ${esc(division.name)}"><b>+${extra}</b><small>anggota</small></button>`
-                : ""
-            }
-          </div>
-          <div class="division-spotlight">
-            <span class="eyebrow">Sorotan</span>
-            <b>${esc(spotlight ? spotlight.name : "Belum ada anggota")}</b>
-            <small>${members.length ? `${members.length} anggota terdaftar` : "Menunggu data"}</small>
-          </div>
-          <div class="division-actions">
-            <button type="button" class="division-explore" data-explore-division="${esc(division.id)}" aria-label="Jelajahi divisi ${esc(
+              .join("")}</div>
+            <button type="button" class="fan-open" data-open-division="${esc(division.id)}" aria-label="Buka anggota divisi ${esc(
           division.name
-        )} di direktori">Jelajahi divisi <span aria-hidden="true">→</span></button>
-            <button type="button" class="division-map" data-division="${esc(division.id)}" aria-label="Lihat divisi ${esc(
-          division.name
-        )} di peta" title="Lihat di peta">⌖</button>
+        )}">Jelajahi <span aria-hidden="true">→</span></button>
           </div>
         </article>`;
       })
       .join("");
     dom.divisionGrid.scrollLeft = 0;
+    layoutDivisionFan();
     updateRailControls();
+  }
+
+  function fanVisibleCount() {
+    const fan = dom.divisionGrid;
+    if (!fan) return 0;
+    const width = fan.clientWidth;
+    if (width < 700) return 3;
+    if (width < 980) return 4;
+    if (width < 1150) return 5;
+    return 6;
+  }
+
+  function layoutDivisionFan() {
+    const fan = dom.divisionGrid;
+    if (!fan) return;
+    const cards = $$(".division-card", fan);
+    if (!cards.length) return;
+    const isMobile = window.matchMedia("(max-width: 900px)").matches;
+    if (isMobile) {
+      cards.forEach((card) => {
+        card.style.removeProperty("--fan-w");
+        card.style.removeProperty("--fan-x");
+        card.style.removeProperty("--fan-r");
+        card.style.removeProperty("--fan-y");
+        card.style.removeProperty("--fan-z");
+        card.classList.remove("is-fanned-out");
+      });
+      return;
+    }
+    const count = cards.length;
+    const visible = Math.min(fanVisibleCount(), count);
+    const maxStart = Math.max(0, count - visible);
+    state.fanStart = clamp(state.fanStart, 0, maxStart);
+    const available = Math.max(520, fan.clientWidth - 100);
+    const cardW = clamp(180, available / (visible * 0.92), 236);
+    const spacing = visible > 1 ? Math.max(96, (available - cardW) / (visible - 1)) : 0;
+    const center = (visible - 1) / 2;
+    const angleStep = visible <= 5 ? 8 : 7;
+    cards.forEach((card, index) => {
+      const inWindow = index >= state.fanStart && index < state.fanStart + visible;
+      card.classList.toggle("is-fanned-out", !inWindow);
+      if (!inWindow) return;
+      const slot = index - state.fanStart;
+      const offset = slot - center;
+      card.style.setProperty("--fan-w", `${cardW}px`);
+      card.style.setProperty("--fan-x", `${offset * spacing}px`);
+      card.style.setProperty("--fan-r", `${offset * angleStep}deg`);
+      card.style.setProperty("--fan-y", `${Math.abs(offset) * 7}px`);
+      card.style.setProperty("--fan-z", String(30 - Math.abs(offset) * 3));
+    });
+  }
+
+  function openDivisionDialog(divisionId) {
+    const cohort = getCohort();
+    const division = getDivision(cohort, divisionId);
+    if (!cohort || !division || !dom.divisionDialog) return;
+    const members = membersOfDivision(cohort, division);
+    const lead = division.leadId ? getMember(cohort, division.leadId) : null;
+    const index = cohort.divisions.findIndex((item) => item.id === divisionId) + 1;
+    state.activeDivisionId = divisionId;
+    if (dom.divisionDialog) {
+      dom.divisionDialog.style.setProperty("--accent", safeColor(division.color));
+      dom.divisionDialog.style.setProperty("--accent-2", divisionGradient2(division));
+    }
+    dom.divisionDialogHead?.style.setProperty("--accent", safeColor(division.color));
+    dom.divisionDialogHead?.style.setProperty("--accent-2", divisionGradient2(division));
+    const set = (selector, value) => {
+      const element = $(selector);
+      if (element) element.textContent = value;
+    };
+    set("#divisionDialogIndex", String(Math.max(1, index)).padStart(2, "0"));
+    set("#divisionDialogScope", `Angkatan ${cohort.year} · ${cohort.name}`);
+    set("#divisionDialogTitle", division.name);
+    set("#divisionDialogMeta", `${members.length} anggota · Angkatan ${cohort.year} — ${cohort.name}`);
+    set("#divisionDialogLead", lead ? `Koordinator · ${lead.name}` : "Koordinator · belum tercatat");
+    set(
+      "#divisionDialogDescription",
+      division.description || "Deskripsi dan tanggung jawab divisi belum dicantumkan di sumber angkatan."
+    );
+    set("#divisionDialogCount", `${members.length} anggota`);
+    if (dom.divisionDialogMembers) {
+      dom.divisionDialogMembers.innerHTML = members.length
+        ? members
+            .map(
+              (member) => `<button type="button" class="division-dialog-member" data-member="${esc(
+                member.id
+              )}" aria-label="Buka profil ${esc(member.name)}">
+                ${photoMarkup(member)}
+                <span class="ddm-copy"><b>${esc(member.name)}</b><small>${esc(
+                primaryPosition(cohort, member)
+              )} · ${esc(member.idJetro || "")}</small></span>
+              </button>`
+            )
+            .join("")
+        : '<div class="division-dialog-empty">Belum ada anggota di divisi ini.</div>';
+    }
+    $$("[data-division-card]", dom.divisionGrid).forEach((card) => {
+      card.classList.toggle("is-active", card.dataset.divisionCard === divisionId);
+    });
+    if (typeof dom.divisionDialog.showModal === "function" && !dom.divisionDialog.open) {
+      dom.divisionDialog.showModal();
+    } else if (!dom.divisionDialog.open) {
+      dom.divisionDialog.setAttribute("open", "");
+    }
+  }
+
+  function closeDivisionDialog() {
+    if (!dom.divisionDialog) return;
+    if (dom.divisionDialog.open) dom.divisionDialog.close();
+    else dom.divisionDialog.removeAttribute("open");
+    state.activeDivisionId = null;
+    $$("[data-division-card]", dom.divisionGrid).forEach((card) => card.classList.remove("is-active"));
   }
 
   function updateRailControls() {
     const track = dom.divisionGrid;
     if (!track) return;
+    const desktop = window.matchMedia("(min-width: 901px)").matches;
+    if (desktop) {
+      const count = track.querySelectorAll(".division-card").length;
+      const visible = Math.min(fanVisibleCount(), count);
+      const maxStart = Math.max(0, count - visible);
+      state.fanStart = clamp(state.fanStart, 0, maxStart);
+      if (dom.divisionPrev) dom.divisionPrev.disabled = state.fanStart <= 0;
+      if (dom.divisionNext) dom.divisionNext.disabled = state.fanStart >= maxStart;
+      if (dom.divisionProgress) {
+        dom.divisionProgress.style.width =
+          maxStart > 0 ? `${Math.min(100, (state.fanStart / maxStart) * 100)}%` : "100%";
+      }
+      return;
+    }
     const max = Math.max(0, track.scrollWidth - track.clientWidth - 2);
     const left = track.scrollLeft;
     if (dom.divisionPrev) dom.divisionPrev.disabled = left <= 2;
@@ -1441,6 +1574,20 @@
   }
 
   function scrollDivisionRail(direction) {
+    if (window.matchMedia("(min-width: 901px)").matches) {
+      const track = dom.divisionGrid;
+      if (!track) return;
+      const count = track.querySelectorAll(".division-card").length;
+      const visible = Math.min(fanVisibleCount(), count);
+      const maxStart = Math.max(0, count - visible);
+      const next = clamp(state.fanStart + direction, 0, maxStart);
+      if (next !== state.fanStart) {
+        state.fanStart = next;
+        layoutDivisionFan();
+        updateRailControls();
+      }
+      return;
+    }
     const track = dom.divisionGrid;
     if (!track) return;
     const card = track.querySelector(".division-card");
@@ -1831,9 +1978,12 @@
   function setCohort(cohortId, options = {}) {
     const cohort = DATA.cohorts.find((item) => item.id === cohortId);
     if (!cohort) return;
+    if (dom.divisionDialog?.open) closeDivisionDialog();
     const changed = state.cohortId !== cohortId;
     state.cohortId = cohortId;
     state.selectedDivisionId = null;
+    state.activeDivisionId = null;
+    state.fanStart = 0;
     state.filter = "all";
     state.query = "";
     state.modalList = [];
@@ -1919,6 +2069,16 @@
       "divisionPrev",
       "divisionNext",
       "divisionProgress",
+      "divisionDialog",
+      "divisionDialogHead",
+      "divisionDialogIndex",
+      "divisionDialogScope",
+      "divisionDialogTitle",
+      "divisionDialogMeta",
+      "divisionDialogLead",
+      "divisionDialogDescription",
+      "divisionDialogCount",
+      "divisionDialogMembers",
       "membersTitle",
       "memberSearch",
       "memberFilterChips",
@@ -1994,11 +2154,6 @@
     });
 
     dom.divisionGrid?.addEventListener("click", (event) => {
-      const exploreButton = event.target.closest("[data-explore-division]");
-      if (exploreButton) {
-        exploreDivision(exploreButton.dataset.exploreDivision);
-        return;
-      }
       const memberButton = event.target.closest("[data-member]");
       if (memberButton) {
         const cohort = getCohort();
@@ -2007,13 +2162,56 @@
         openMember(memberButton.dataset.member, division ? division.memberIds : []);
         return;
       }
+      const openButton = event.target.closest("[data-open-division]");
+      if (openButton) {
+        openDivisionDialog(openButton.dataset.openDivision);
+        return;
+      }
       const divisionButton = event.target.closest("[data-division]");
-      if (divisionButton) selectDivision(divisionButton.dataset.division, { scrollMap: true });
+      if (divisionButton) {
+        selectDivision(divisionButton.dataset.division, { scrollMap: true });
+        return;
+      }
+      const card = event.target.closest("[data-division-card]");
+      if (card) openDivisionDialog(card.dataset.divisionCard);
     });
 
     dom.divisionPrev?.addEventListener("click", () => scrollDivisionRail(-1));
     dom.divisionNext?.addEventListener("click", () => scrollDivisionRail(1));
     dom.divisionGrid?.addEventListener("scroll", updateRailControls, { passive: true });
+
+    dom.divisionDialog?.addEventListener("click", (event) => {
+      if (event.target === dom.divisionDialog) {
+        closeDivisionDialog();
+        return;
+      }
+      if (event.target.closest("[data-division-close]")) {
+        closeDivisionDialog();
+        return;
+      }
+      const memberButton = event.target.closest("[data-member]");
+      if (memberButton) {
+        const division = getDivision(getCohort(), state.activeDivisionId);
+        openMember(memberButton.dataset.member, division ? division.memberIds : []);
+        return;
+      }
+      if (event.target.closest("[data-division-directory]")) {
+        const divisionId = state.activeDivisionId;
+        closeDivisionDialog();
+        if (divisionId) exploreDivision(divisionId);
+        return;
+      }
+      if (event.target.closest("[data-division-map]")) {
+        const divisionId = state.activeDivisionId;
+        closeDivisionDialog();
+        if (divisionId) selectDivision(divisionId, { scrollMap: true });
+      }
+    });
+
+    dom.divisionDialog?.addEventListener("close", () => {
+      state.activeDivisionId = null;
+      $$("[data-division-card]", dom.divisionGrid).forEach((card) => card.classList.remove("is-active"));
+    });
 
     dom.divisionPanel?.addEventListener("click", (event) => {
       const memberButton = event.target.closest("[data-member]");
@@ -2151,6 +2349,7 @@
 
     window.addEventListener("resize", () => {
       if (renderer && state.view === "3d") renderer.resize();
+      layoutDivisionFan();
       updateRailControls();
     });
   }
@@ -2210,6 +2409,8 @@
       setCohort,
       setView,
       selectDivision,
+      openDivisionDialog,
+      closeDivisionDialog,
       openMember,
       closeMember,
       activate,
