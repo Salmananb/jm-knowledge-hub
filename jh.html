@@ -345,11 +345,11 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
     </div>
     <div class="nav-label">Workspace</div>
     <nav class="nav" id="nav" aria-label="Navigasi Jetro Hub">
-      <button class="nav-item active" type="button" data-goto="angkatanTop"><span class="ico">▤</span><span>Angkatan</span></button>
-      <button class="nav-item" type="button" data-goto="angkatanTop"><span class="ico">◫</span><span>Divisi</span></button>
-      <button class="nav-item" type="button" data-goto="mapSection"><span class="ico">⌘</span><span>Struktur Organisasi</span></button>
-      <button class="nav-item" type="button" data-goto="membersSection"><span class="ico">◉</span><span>Peserta</span></button>
-      <button class="nav-item" type="button" data-goto="gamesSection"><span class="ico">✦</span><span>Games</span><span class="soon">Play</span></button>
+      <button class="nav-item active" type="button" data-nav="angkatan" data-goto="angkatanTop" aria-current="page"><span class="ico">▤</span><span>Angkatan</span></button>
+      <button class="nav-item" type="button" data-nav="divisi" data-goto="angkatanTop" data-jump="division"><span class="ico">◫</span><span>Divisi</span></button>
+      <button class="nav-item" type="button" data-nav="struktur" data-goto="mapSection"><span class="ico">⌘</span><span>Struktur Organisasi</span></button>
+      <button class="nav-item" type="button" data-nav="peserta" data-goto="membersSection"><span class="ico">◉</span><span>Peserta</span></button>
+      <button class="nav-item" type="button" data-nav="games" data-goto="gamesSection"><span class="ico">✦</span><span>Games</span><span class="soon">Play</span></button>
       <button class="nav-item" type="button" data-soon="Agenda"><span class="ico">▦</span><span>Agenda</span><span class="soon">Soon</span></button>
       <button class="nav-item" type="button" data-soon="Arsip"><span class="ico">▣</span><span>Arsip</span><span class="soon">Soon</span></button>
       <button class="nav-item" type="button" data-soon="Pengaturan"><span class="ico">⚙</span><span>Pengaturan</span><span class="soon">Soon</span></button>
@@ -1059,11 +1059,80 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
     sidebar.classList.toggle("open",open);
     menu.setAttribute("aria-expanded",String(open));
   });
+
+  const navButtons=Array.from(document.querySelectorAll("[data-nav]"));
+  const topbarEl=document.querySelector(".topbar");
+  function setActiveNav(key){
+    navButtons.forEach(button=>{
+      const active=button.dataset.nav===key;
+      button.classList.toggle("active",active);
+      if(active)button.setAttribute("aria-current","page");
+      else button.removeAttribute("aria-current");
+    });
+  }
+  let navLockKey="",navLockTimer=0;
+  function lockNav(key){
+    navLockKey=key;
+    setActiveNav(key);
+    clearTimeout(navLockTimer);
+    navLockTimer=setTimeout(releaseNavLock,3600);
+  }
+  function releaseNavLock(){
+    if(!navLockKey)return;
+    navLockKey="";
+    clearTimeout(navLockTimer);
+    navLockTimer=0;
+    scheduleNavSpy();
+  }
+  function scrollToDivisionWheel(behavior){
+    const story=document.getElementById("angkatanTop");
+    const stage=story?.querySelector(".jx-stage");
+    if(!story||!stage)return;
+    const top=story.getBoundingClientRect().top+window.scrollY;
+    const travel=Math.max(0,story.offsetHeight-stage.clientHeight);
+    window.scrollTo({top:top+travel*0.62,behavior});
+  }
+  function updateNavFromScroll(){
+    if(navLockKey)return;
+    const topbarH=topbarEl?.offsetHeight||0;
+    const line=topbarH+Math.min(140,window.innerHeight*0.22);
+    const story=document.getElementById("angkatanTop");
+    const map=document.getElementById("mapSection");
+    const members=document.getElementById("membersSection");
+    const games=document.getElementById("gamesSection");
+    if(games&&games.getBoundingClientRect().top<=line){setActiveNav("games");return}
+    if(members&&members.getBoundingClientRect().top<=line){setActiveNav("peserta");return}
+    if(map&&map.getBoundingClientRect().top<=line){setActiveNav("struktur");return}
+    if(story){
+      const stage=story.querySelector(".jx-stage");
+      const travel=Math.max(1,story.offsetHeight-(stage?.clientHeight||window.innerHeight));
+      const rect=story.getBoundingClientRect();
+      const progress=Math.max(0,Math.min(1,(topbarH-rect.top)/travel));
+      if(rect.bottom>line&&progress<0.12){setActiveNav("angkatan");return}
+      setActiveNav("divisi");
+      return;
+    }
+    setActiveNav("angkatan");
+  }
+  let navSpyFrame=0;
+  function scheduleNavSpy(){
+    if(navSpyFrame)return;
+    navSpyFrame=requestAnimationFrame(()=>{navSpyFrame=0;updateNavFromScroll()});
+  }
+  window.addEventListener("scroll",scheduleNavSpy,{passive:true});
+  window.addEventListener("resize",scheduleNavSpy);
+  window.addEventListener("jh:angkatan-render",scheduleNavSpy);
+  window.addEventListener("scrollend",releaseNavLock);
+  document.addEventListener("scrollend",releaseNavLock);
+  scheduleNavSpy();
+
   document.addEventListener("click",e=>{
     const go=e.target.closest("[data-goto]");
     if(go){
       const behavior=matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
-      document.getElementById(go.dataset.goto)?.scrollIntoView({behavior,block:"start"});
+      if(go.dataset.nav)lockNav(go.dataset.nav);
+      if(go.dataset.jump==="division")scrollToDivisionWheel(behavior);
+      else document.getElementById(go.dataset.goto)?.scrollIntoView({behavior,block:"start"});
       sidebar.classList.remove("open");menu?.setAttribute("aria-expanded","false");
       return;
     }
