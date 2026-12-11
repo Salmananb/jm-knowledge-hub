@@ -395,7 +395,7 @@ try {
         p_allow_anonymous: true,
         p_is_open: true,
         p_moderate: true,
-        p_closes_at: null,
+        p_closes_at: "2020-01-01T00:00:00.000Z",
       }),
     }, ownerTok);
     assert.equal(save.status, 200);
@@ -413,6 +413,7 @@ try {
     assert.equal(pendingMsg.json.status, "pending");
 
     const wall = await api(base, "/rest/v1/rpc/get_whistle_public", { method: "POST", body: "{}" });
+    assert.equal(wall.json.campaign.is_open, true, "a legacy/past deadline must not close an open campaign");
     assert.ok(!wall.json.messages.some((m) => m.body.includes("Pesan moderasi dari pengujian")));
 
     const publish = await api(base, "/rest/v1/rpc/whistle_set_message_status", {

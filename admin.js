@@ -1058,14 +1058,6 @@
     }
   }
 
-  function toLocalInput(iso) {
-    if (!iso) return "";
-    const d = new Date(iso);
-    if (isNaN(d.getTime())) return "";
-    const p = (v) => String(v).padStart(2, "0");
-    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
-  }
-
   async function trimTransparentImage(file) {
     if (!file || !/^image\//.test(file.type || "")) return file;
     try {
@@ -1151,8 +1143,7 @@
           <div class="field"><label for="whOrg">Organisasi</label><input id="whOrg" type="text" maxlength="160" value="${esc(c?.organization || "")}" placeholder="PT Jasamarga (Persero) Tbk"></div>
           <div class="field full"><label for="whEvent">Nama acara / pelatihan</label><input id="whEvent" type="text" maxlength="220" value="${esc(c?.event_name || "")}" placeholder="Persuasive Communicative Training for Jet Roadster 2026 Batch 2"></div>
           <div class="field full"><label for="whDesc">Deskripsi untuk dinding</label><textarea id="whDesc" maxlength="1200" rows="3">${esc(c?.description || "")}</textarea></div>
-          <div class="field"><label for="whCloses">Tutup pengiriman (opsional)</label><input id="whCloses" type="datetime-local" value="${toLocalInput(c?.closes_at)}"></div>
-          <div class="field wh-checks">
+          <div class="field full wh-checks">
             <label class="wh-check"><input type="checkbox" id="whPublic" ${c?.public_wall !== false ? "checked" : ""}> Tampilkan pesan di dinding publik</label>
             <label class="wh-check"><input type="checkbox" id="whAnon" ${c?.allow_anonymous !== false ? "checked" : ""}> Izinkan pengirim anonim</label>
             <label class="wh-check"><input type="checkbox" id="whModerate" ${c?.moderate ? "checked" : ""}> Moderasi sebelum tayang</label>
@@ -1221,8 +1212,6 @@
       if (state.whistlePhoto?.remove) photoPath = null;
       if (state.whistlePhoto?.file) photoPath = await uploadWhistlePhoto(state.whistlePhoto.file);
 
-      const closesInput = $("#whCloses")?.value || "";
-      const closesAt = closesInput ? new Date(closesInput).toISOString() : null;
       const savedId = await rpc("whistle_save_campaign", {
         p_id: id,
         p_title: title,
@@ -1236,7 +1225,7 @@
         p_allow_anonymous: !!$("#whAnon")?.checked,
         p_is_open: !!$("#whOpen")?.checked,
         p_moderate: !!$("#whModerate")?.checked,
-        p_closes_at: closesAt
+        p_closes_at: null
       });
       if ($("#whActive")?.checked && savedId) {
         await rpc("whistle_set_active", { p_id: savedId });

@@ -134,9 +134,11 @@ Moderation and campaigns:
 
 - **Inbox** — search and filter by category, status, and campaign; open a
   message to publish, hide, or delete it; export CSV/JSON (admin).
-- **Kampanye** — create/edit a recipient, event, description, photo, close
-  date, public-wall visibility, anonymous policy, moderation, and open/closed
-  state. Only one campaign can be active at a time.
+- **Kampanye** — create/edit a recipient, event, description, photo,
+  public-wall visibility, anonymous policy, moderation, and open/closed state.
+  Campaigns are intentionally open-ended: the old close-date field is removed
+  and migration 30 clears any legacy deadline. Only one campaign can be active
+  at a time.
 - **Admin → Tautan** — lists every app entry point, including the existing
   Knowledge Hub, Jetro Hub, Admin, the Whistle inbox, the public Whistle link,
   and certificate verification. It has copy buttons and a QR code for the
@@ -337,7 +339,7 @@ KnowledgeHub/
 │  ├─ whistle-public.js / .css   public wall, shader background, compose flow
 │  └─ whistle-app.js / .css      inbox, moderation, campaign editor
 ├─ robots.txt              disallow indexing
-├─ migration/              1..29 SQL migrations
+├─ migration/              1..30 SQL migrations
 ├─ scripts/
 │  ├─ apply_migrations.py  applies pending SQL once
 │  └─ create_admin.mjs     local owner-account creator (service key stays local)

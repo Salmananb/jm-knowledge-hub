@@ -291,7 +291,7 @@
     setText("#composeRecipient", name);
     setText("#composeEvent", event);
     setText("#composeEventWrap", event ? ` · ${event}` : "");
-    setText("#eventPeriod", campaign?.closes_at ? "Tutup " + C.fmtDate(campaign.closes_at, false) : (state.accepts ? "Terbuka" : "Ditutup"));
+    setText("#eventPeriod", state.accepts ? "Terbuka · tanpa batas" : "Ditutup");
     setText("#eventVisibility", campaign?.public_wall ? "Dinding publik" : "Inbox privat");
     setText("#eventIdentity", campaign?.allow_anonymous === false ? "Nama wajib" : "Boleh anonim");
     setText("#eventModeration", campaign?.moderate ? "Sebelum tampil" : "Tanpa moderasi");

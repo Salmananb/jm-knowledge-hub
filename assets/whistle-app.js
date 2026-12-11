@@ -599,14 +599,6 @@
   }
 
   /* ---------- campaign editor ---------- */
-  function toLocalInput(iso) {
-    if (!iso) return "";
-    const d = new Date(iso);
-    if (isNaN(d.getTime())) return "";
-    const p = (n) => String(n).padStart(2, "0");
-    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
-  }
-
   function openCampaignEditor(id) {
     if (!isAdmin()) return;
     const c = id ? campaignById(id) : null;
@@ -638,8 +630,7 @@
           <div class="wa-field"><label class="wa-label" for="wcOrg">Organisasi</label><input id="wcOrg" type="text" maxlength="160" value="${esc(c?.organization || "")}" placeholder="PT Jasamarga (Persero) Tbk"></div>
           <div class="wa-field full"><label class="wa-label" for="wcEvent">Nama acara / pelatihan</label><input id="wcEvent" type="text" maxlength="220" value="${esc(c?.event_name || "")}" placeholder="Persuasive Communicative Training for Jet Roadster 2026 Batch 2"></div>
           <div class="wa-field full"><label class="wa-label" for="wcDesc">Deskripsi untuk dinding</label><textarea id="wcDesc" maxlength="1200" rows="3" placeholder="Ruang aman untuk menyampaikan apresiasi, pertanyaan, ide, dan masukan…">${esc(c?.description || "")}</textarea></div>
-          <div class="wa-field"><label class="wa-label" for="wcCloses">Tutup pengiriman (opsional)</label><input id="wcCloses" type="datetime-local" value="${toLocalInput(c?.closes_at)}"><small>Kosongkan bila tidak ada batas waktu.</small></div>
-          <div class="wa-field" style="justify-content:flex-end">
+          <div class="wa-field full" style="justify-content:flex-end">
             <label class="wa-check"><input type="checkbox" id="wcPublic" ${c?.public_wall !== false ? "checked" : ""}> Tampilkan pesan di dinding publik</label>
             <label class="wa-check"><input type="checkbox" id="wcAnon" ${c?.allow_anonymous !== false ? "checked" : ""}> Izinkan pengirim anonim</label>
             <label class="wa-check"><input type="checkbox" id="wcModerate" ${c?.moderate ? "checked" : ""}> Moderasi sebelum tayang</label>
@@ -748,8 +739,6 @@
         photoPath = await C.uploadObject(C.BUCKET, path, file, state.sess.access_token);
       }
 
-      const closesInput = $("#wcCloses")?.value || "";
-      const closesAt = closesInput ? new Date(closesInput).toISOString() : null;
       const payload = {
         p_id: id,
         p_title: title,
@@ -763,7 +752,7 @@
         p_allow_anonymous: !!$("#wcAnon")?.checked,
         p_is_open: !!$("#wcOpen")?.checked,
         p_moderate: !!$("#wcModerate")?.checked,
-        p_closes_at: closesAt
+        p_closes_at: null
       };
       const savedId = await C.memberRpc("whistle_save_campaign", payload);
       if ($("#wcActive")?.checked && savedId) {

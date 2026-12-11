@@ -155,9 +155,8 @@ function maskWhistleName(name) {
 }
 
 function campaignOpen(c) {
-  if (!c || !c.is_open) return false;
-  if (!c.closes_at) return true;
-  return new Date(c.closes_at).getTime() > Date.now();
+  // Whistle campaigns are open-ended; closing is controlled only by is_open.
+  return !!(c && c.is_open);
 }
 
 function sendError(res, status, message) {
@@ -642,7 +641,7 @@ export function createLocalServer(options = {}) {
         allow_anonymous: body.p_allow_anonymous !== false,
         is_open: body.p_is_open !== false,
         moderate: !!body.p_moderate,
-        closes_at: body.p_closes_at || null,
+        closes_at: null,
         updated_at: nowIso,
       });
       store.save();
