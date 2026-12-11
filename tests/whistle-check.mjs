@@ -92,6 +92,9 @@ const noDeadlineSql = read("migration", "30_whistle_no_deadline.sql");
 assert.ok(noDeadlineSql.includes("set closes_at = null"), "migration must clear legacy Whistle deadlines");
 assert.ok(noDeadlineSql.includes("trg_whistle_no_deadline"), "migration must prevent new Whistle deadlines");
 
+const reopenSql = read("migration", "31_whistle_reopen_active.sql");
+assert.ok(reopenSql.includes("set is_open = true"), "migration must reopen the active campaign after removing the deadline");
+
 // Database + storage security.
 assert.ok(sql.includes("create table if not exists public.whistle_campaigns"));
 assert.ok(sql.includes("create table if not exists public.whistle_messages"));
