@@ -2403,113 +2403,6 @@
   border: 0 !important;
 }
 
-/* Roadster quick lookup */
-.roadster-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px;
-  margin-top: 14px;
-  padding: 12px 14px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background:
-    radial-gradient(circle at 0 50%, rgba(245, 196, 0, .09), transparent 30%),
-    linear-gradient(90deg, #fff, #f8fafc);
-  box-shadow: 0 1px 2px rgba(16, 24, 40, .03);
-}
-
-.roadster-intro {
-  display: flex;
-  flex-direction: column;
-  min-width: 150px;
-  line-height: 1.25;
-}
-
-.roadster-intro .eyebrow {
-  font-size: 8.5px;
-  letter-spacing: 1px;
-}
-
-.roadster-intro b {
-  margin-top: 2px;
-  color: var(--navy);
-  font-size: 12.5px;
-}
-
-.roadster-intro small {
-  margin-top: 2px;
-  color: var(--muted);
-  font-size: 8.5px;
-}
-
-.roadster-lookup {
-  display: flex;
-  flex: 1 1 280px;
-  gap: 6px;
-  min-width: 240px;
-  max-width: 440px;
-}
-
-.roadster-lookup input {
-  flex: 1;
-  min-width: 0;
-  padding: 9px 11px;
-  border: 1px solid var(--line-2);
-  border-radius: 9px;
-  background: #fff;
-  color: var(--navy);
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .8px;
-  outline: none;
-}
-
-.roadster-lookup input::placeholder {
-  color: #9aa6b8;
-  font-weight: 500;
-  letter-spacing: .2px;
-}
-
-.roadster-lookup input:focus {
-  border-color: var(--navy);
-  box-shadow: 0 0 0 3px rgba(11, 42, 91, .07);
-}
-
-.roadster-lookup button {
-  padding: 8px 12px;
-  border: 1px solid var(--yellow);
-  border-radius: 9px;
-  background: var(--yellow);
-  color: #172033;
-  font-family: inherit;
-  font-size: 10px;
-  font-weight: 800;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.roadster-lookup button:hover {
-  background: #ffd21a;
-  border-color: #ffd21a;
-}
-
-.roadster-status {
-  min-width: 170px;
-  color: var(--muted);
-  font-size: 9.5px;
-  line-height: 1.45;
-}
-
-.roadster-status.is-ok {
-  color: var(--ok);
-}
-
-.roadster-status.is-error {
-  color: #b42318;
-}
-
 /* Full names: allow editorial wrapping instead of clipping. */
 .o2-member {
   align-items: flex-start;
@@ -2957,20 +2850,6 @@
     grid-column: auto;
   }
 
-  .roadster-bar {
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  .roadster-lookup {
-    flex-basis: 100%;
-    max-width: none;
-  }
-
-  .roadster-status {
-    min-width: 0;
-    width: 100%;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3437,79 +3316,6 @@
   color: var(--zw-ink-60);
   font-family: var(--zw-mono);
   font-size: 9.5px;
-}
-
-.directory .roadster-bar {
-  margin-top: 18px;
-  padding: 14px 16px;
-  border: 1px solid var(--zw-ink-15);
-  border-radius: 2px;
-  background: #FBF3E4;
-  box-shadow: none;
-}
-
-.directory .roadster-intro .eyebrow {
-  color: var(--zw-ink-60);
-  font-size: 8.5px;
-  letter-spacing: .14em;
-}
-
-.directory .roadster-intro b {
-  margin-top: 3px;
-  color: var(--zw-ink);
-  font-family: var(--zw-mono);
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-
-.directory .roadster-intro small {
-  color: var(--zw-ink-60);
-  font-family: var(--zw-serif);
-  font-size: 11px;
-}
-
-.directory .roadster-lookup input {
-  height: 38px;
-  padding: 8px 10px;
-  border: 1px solid var(--zw-ink-35);
-  border-radius: 0;
-  background: var(--zw-page);
-  color: var(--zw-ink);
-  font-family: var(--zw-mono);
-  font-size: 11px;
-  letter-spacing: .1em;
-}
-
-.directory .roadster-lookup input:focus {
-  border-color: var(--zw-ink);
-  box-shadow: none;
-}
-
-.directory .roadster-lookup button {
-  height: 38px;
-  padding: 0 16px;
-  border: 1px solid var(--zw-ink);
-  border-radius: 0;
-  background: var(--zw-ink);
-  color: var(--zw-page);
-  font-family: var(--zw-cond);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-
-.directory .roadster-lookup button:hover {
-  border-color: #2a2640;
-  background: #2a2640;
-}
-
-.directory .roadster-status {
-  color: var(--zw-ink-60);
-  font-family: var(--zw-mono);
-  font-size: 9px;
 }
 
 .directory .filter-chips {
@@ -4131,20 +3937,6 @@
 
   .directory .search-box {
     width: 100%;
-  }
-
-  .directory .roadster-bar {
-    align-items: flex-start;
-  }
-
-  .directory .roadster-lookup {
-    flex-basis: 100%;
-    max-width: none;
-  }
-
-  .directory .roadster-status {
-    width: 100%;
-    min-width: 0;
   }
 
   .member-dialog {

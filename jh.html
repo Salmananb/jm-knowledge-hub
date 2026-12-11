@@ -360,7 +360,7 @@ button{font-family:inherit}
 .btn-soft.primary{background:var(--yellow);border-color:var(--yellow);color:#14213c}
 .agenda-dialog{border:0;border-radius:16px;padding:0;width:min(460px,92vw);box-shadow:0 24px 70px rgba(0,0,0,.3)}
 .agenda-dialog::backdrop{background:rgba(8,29,64,.55);backdrop-filter:blur(4px)}
-.agenda-dialog-inner{padding:20px 22px;background:var(--panel);color:var(--text)}
+.agenda-dialog-inner{padding:20px 22px;background:var(--panel);color:var(--text);max-height:90vh;overflow:auto}
 .agenda-dialog-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .agenda-dialog-head h2{margin:0;font-size:18px;color:var(--navy)}
 .agenda-form{display:grid;gap:10px}
@@ -370,6 +370,27 @@ button{font-family:inherit}
 .agenda-form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
 @media (max-width:960px){.cal-layout{grid-template-columns:1fr}}
 @media (max-width:640px){.cal-cell{min-height:60px;padding:5px}.cal-pill{font-size:9px;padding:1px 4px}.agenda-form-row{grid-template-columns:1fr}}
+
+/* Recurring events, birthdays, and unavailable dates */
+.cal-dot.birthday{background:#d6337a}
+.cal-dot.unavailable{background:#b42318}
+.cal-cell.has-birthday{background:linear-gradient(180deg,#fff6fb,#fff);border-color:#f0b8d0}
+.cal-cell.has-birthday .cal-num{color:#a61b5a}
+.cal-cell.is-unavailable{background:#fff8f7;border-color:#f3c4c0}
+.cal-cake{font-size:14px;line-height:1;margin-left:auto;filter:drop-shadow(0 1px 1px rgba(0,0,0,.12))}
+.cal-pill.birthday{background:#ffe6f0;color:#a61b5a}
+.cal-pill.unavailable{background:#fdecea;color:#b42318}
+.cal-item.birthday{border-color:#f0b8d0;background:#fff8fb}
+.cal-item.unavailable{border-color:#f3c4c0;background:#fff8f7}
+.cal-item .cal-badges{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
+.cal-item .cal-badge{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.35px;padding:2px 6px;border-radius:999px;background:var(--panel-2);color:var(--muted)}
+.cal-item .cal-badge.birthday{background:#ffe6f0;color:#a61b5a}
+.cal-item .cal-badge.unavailable{background:#fdecea;color:#b42318}
+.agenda-form-hint{margin:0;font-size:11px;line-height:1.5;color:var(--muted);background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 20%,transparent);border-radius:8px;padding:7px 9px}
+.agenda-privacy{display:flex;gap:7px;align-items:flex-start;margin:0 0 14px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel-2);font-size:11.5px;line-height:1.55;color:var(--muted)}
+.agenda-privacy span{flex:0 0 auto}
+.agenda-dialog{width:min(520px,94vw)}
+@media (max-width:640px){.cal-cake{font-size:12px}}
 
 /* Supabase Auth gate */
 .jh-gate{position:fixed;inset:0;z-index:900;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 20% 10%,#123a78,#071c3f 55%,#050d1d);overflow-y:auto}
@@ -622,15 +643,6 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
             <span class="result-count" id="memberResultCount" aria-live="polite">87 anggota</span>
           </div>
         </div>
-        <div class="roadster-bar">
-          <div class="roadster-intro"><span class="eyebrow">Cari cepat</span><b>Nomor Roadster</b><small>Contoh: JET00280 atau 280</small></div>
-          <form class="roadster-lookup" id="roadsterLookup" novalidate>
-            <label class="sr-only" for="roadsterInput">Nomor Roadster</label>
-            <input id="roadsterInput" name="roadster" type="text" inputmode="numeric" autocomplete="off" placeholder="JET00280" aria-describedby="roadsterStatus">
-            <button type="submit">Cari anggota</button>
-          </form>
-          <span class="roadster-status" id="roadsterStatus" role="status" aria-live="polite"></span>
-        </div>
         <div class="filter-chips" id="memberFilterChips" role="group" aria-label="Filter divisi"></div>
         <div class="member-grid" id="memberGrid"></div>
         <div class="empty-state" id="memberEmpty" hidden></div>
@@ -727,9 +739,12 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
             <span><i class="cal-dot libur"></i> Libur Nasional</span>
             <span><i class="cal-dot cuti"></i> Cuti Bersama</span>
             <span><i class="cal-dot event"></i> Kegiatan</span>
+            <span><i class="cal-dot birthday"></i> Ulang Tahun</span>
+            <span><i class="cal-dot unavailable"></i> Tidak tersedia</span>
           </div>
         </div>
         <p class="cal-source-note" id="calSourceNote"></p>
+        <p class="agenda-privacy"><span aria-hidden="true">🔒</span> Agenda privat: ulang tahun, tanggal tidak tersedia, dan catatan hanya terlihat oleh anggota yang login dan disetujui. Tidak pernah tampil di halaman publik.</p>
         <div class="cal-layout">
           <div>
             <div class="cal-weekdays" id="calWeekdays"></div>
@@ -895,7 +910,7 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
     <form class="agenda-form" id="agendaForm">
       <div>
         <label for="evTitle">Judul kegiatan</label>
-        <input id="evTitle" type="text" maxlength="120" required placeholder="Contoh: Rapat Koordinasi Batch 2">
+        <input id="evTitle" type="text" maxlength="120" placeholder="Contoh: Rapat Koordinasi Batch 2 — atau kosongkan untuk tanggal tidak tersedia">
       </div>
       <div class="agenda-form-row">
         <div>
@@ -915,6 +930,7 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
             <option value="Pelatihan">Pelatihan</option>
             <option value="Kunjungan">Kunjungan</option>
             <option value="Deadline">Deadline</option>
+            <option value="Ulang Tahun">🎂 Ulang Tahun</option>
             <option value="Lainnya">Lainnya</option>
           </select>
         </div>
@@ -923,6 +939,36 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
           <input id="evLocation" type="text" maxlength="100" placeholder="Ruang Rapat / Online">
         </div>
       </div>
+      <div class="agenda-form-row">
+        <div>
+          <label for="evRecurrence">Pengulangan</label>
+          <select id="evRecurrence">
+            <option value="none">Tidak berulang</option>
+            <option value="weekly">Setiap minggu</option>
+            <option value="monthly">Setiap bulan</option>
+            <option value="yearly">Setiap tahun (ulang tahun)</option>
+            <option value="daily">Setiap hari</option>
+          </select>
+        </div>
+        <div id="evUntilWrap" hidden>
+          <label for="evRecurrenceUntil">Ulangi sampai (opsional)</label>
+          <input id="evRecurrenceUntil" type="date" min="2020-01-01" max="2099-12-31">
+        </div>
+      </div>
+      <div class="agenda-form-row">
+        <div>
+          <label for="evAvailability">Ketersediaan</label>
+          <select id="evAvailability">
+            <option value="available">Tersedia</option>
+            <option value="unavailable">Tidak tersedia</option>
+          </select>
+        </div>
+        <div id="evReasonWrap" hidden>
+          <label for="evUnavailableReason">Alasan (opsional)</label>
+          <input id="evUnavailableReason" type="text" maxlength="300" placeholder="Contoh: cuti, dinas luar…">
+        </div>
+      </div>
+      <p class="agenda-form-hint" id="evBirthdayHint" hidden>🎂 Ulang tahun otomatis berulang setiap tahun.</p>
       <div>
         <label for="evNotes">Catatan</label>
         <textarea id="evNotes" rows="2" maxlength="300" placeholder="Catatan singkat kegiatan..."></textarea>
@@ -1176,6 +1222,10 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
     try{localStorage.removeItem(AUTH_KEY)}catch(e){}
     location.href="index.html?apps=1";
   }
+  // Never show cached agenda/birthday content from bfcache after a logout.
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) location.reload();
+  });
   $("#jhLoginForm")?.addEventListener("submit",async e=>{
     e.preventDefault();
     const email=$("#jhEmail")?.value.trim(),pass=$("#jhPass")?.value||"",err=$("#jhError"),btn=$("#jhSubmit");

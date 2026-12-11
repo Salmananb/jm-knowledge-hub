@@ -547,6 +547,86 @@ try {
     assert.ok(!desktop.includes('"whistle.html"'), "app runtime must not link the public wall");
   });
 
+  await test("agenda is private to approved members and supports recurring birthdays + availability", async () => {
+    assert.equal((await api(base, "/rest/v1/agenda_events")).status, 403, "anonymous must not read the private agenda");
+    const pendingTok = await login(base, "pending@local.test");
+    assert.equal((await api(base, "/rest/v1/agenda_events", {}, pendingTok)).status, 403);
+    assert.equal((await api(base, "/rest/v1/agenda_events", {
+      method: "POST",
+      body: JSON.stringify({ title: "Pending event", event_date: "2026-05-10" }),
+    }, pendingTok)).status, 403);
+
+    const viewerTok = await login(base, "viewer@local.test");
+    const ownerTok = await login(base, "owner@local.test");
+    const maintainerTok = await login(base, "maintainer@local.test");
+
+    const birthday = await api(base, "/rest/v1/agenda_events", {
+      method: "POST",
+      body: JSON.stringify({
+        title: "Ulang tahun Dewi",
+        event_date: "2026-05-10",
+        category: "Ulang Tahun",
+        recurrence: "yearly",
+        availability: "available",
+        notes: "Private birthday",
+      }),
+    }, viewerTok);
+    assert.equal(birthday.status, 201);
+    const birthdayRow = birthday.json[0];
+    assert.equal(birthdayRow.recurrence, "yearly");
+    assert.equal(birthdayRow.availability, "available");
+    assert.ok(birthdayRow.created_by, "creator id must be stored");
+
+    const unavailable = await api(base, "/rest/v1/agenda_events", {
+      method: "POST",
+      body: JSON.stringify({
+        title: "Dinas luar",
+        event_date: "2026-05-11",
+        availability: "unavailable",
+        unavailable_reason: "Cuti tahunan",
+        recurrence: "yearly",
+      }),
+    }, viewerTok);
+    assert.equal(unavailable.status, 201);
+    assert.equal(unavailable.json[0].unavailable_reason, "Cuti tahunan");
+
+    const ownPatch = await api(base, "/rest/v1/agenda_events?id=eq." + encodeURIComponent(birthdayRow.id), {
+      method: "PATCH",
+      body: JSON.stringify({ notes: "Diperbarui sendiri", availability: "unavailable", unavailable_reason: "Cuti" }),
+    }, viewerTok);
+    assert.equal(ownPatch.status, 200);
+    assert.equal(ownPatch.json[0].availability, "unavailable");
+    assert.equal(ownPatch.json[0].unavailable_reason, "Cuti");
+
+    const ownerEvent = await api(base, "/rest/v1/agenda_events", {
+      method: "POST",
+      body: JSON.stringify({ title: "Rapat owner", event_date: "2026-06-01", category: "Rapat" }),
+    }, ownerTok);
+    assert.equal(ownerEvent.status, 201);
+    const ownerRow = ownerEvent.json[0];
+
+    const otherViewerPatch = await api(base, "/rest/v1/agenda_events?id=eq." + encodeURIComponent(ownerRow.id), {
+      method: "PATCH",
+      body: JSON.stringify({ title: "Hijacked" }),
+    }, viewerTok);
+    assert.equal(otherViewerPatch.status, 403, "a member cannot edit another member's agenda entry");
+
+    const editorPatch = await api(base, "/rest/v1/agenda_events?id=eq." + encodeURIComponent(ownerRow.id), {
+      method: "PATCH",
+      body: JSON.stringify({ title: "Rapat owner (edited)" }),
+    }, maintainerTok);
+    assert.equal(editorPatch.status, 200, "editors may edit any agenda entry");
+
+    const otherViewerDelete = await api(base, "/rest/v1/agenda_events?id=eq." + encodeURIComponent(ownerRow.id), {
+      method: "DELETE",
+    }, viewerTok);
+    assert.equal(otherViewerDelete.status, 403);
+    const ownDelete = await api(base, "/rest/v1/agenda_events?id=eq." + encodeURIComponent(birthdayRow.id), {
+      method: "DELETE",
+    }, viewerTok);
+    assert.equal(ownDelete.status, 200);
+  });
+
   await test("store.reset() restores clean initial fixtures", async () => {
     const resetDb = store.reset();
     assert.equal(resetDb.users.length, 6);

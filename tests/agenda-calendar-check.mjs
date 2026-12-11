@@ -51,11 +51,50 @@ const ev = cal.normalizeEventRow({
   category: "Rapat",
   location: "JMTC",
   notes: "Test",
+  recurrence: "weekly",
+  recurrence_until: "2027-01-10",
+  availability: "unavailable",
+  unavailable_reason: "Dinas luar",
+  created_by: "user-1",
 });
 assert.deepEqual(
   { id: ev.id, date: ev.date, time: ev.time, title: ev.title },
   { id: "abc", date: "2026-12-10", time: "09:00", title: "Rapat" }
 );
+assert.equal(ev.recurrence, "weekly");
+assert.equal(ev.recurrenceUntil, "2027-01-10");
+assert.equal(ev.availability, "unavailable");
+assert.equal(ev.unavailableReason, "Dinas luar");
+assert.equal(ev.createdBy, "user-1");
+assert.equal(ev.isBirthday, false);
+
+const birthday = cal.normalizeEventRow({
+  id: "b1",
+  title: "Ulang tahun Rafi",
+  event_date: "2026-05-10",
+  category: "Ulang Tahun",
+  recurrence: "yearly",
+});
+assert.equal(birthday.isBirthday, true);
+assert.equal(birthday.recurrence, "yearly");
+assert.equal(cal.eventOccursOn(birthday, "2026-05-10"), true, "birthday occurs on its original date");
+assert.equal(cal.eventOccursOn(birthday, "2027-05-10"), true, "birthday repeats every year");
+assert.equal(cal.eventOccursOn(birthday, "2027-05-11"), false);
+assert.equal(cal.eventOccursOn({ ...birthday, recurrenceUntil: "2026-12-31" }, "2027-05-10"), false);
+
+const weekly = cal.normalizeEventRow({
+  id: "w1", title: "Weekly", event_date: "2026-12-10", recurrence: "weekly",
+});
+assert.equal(cal.eventOccursOn(weekly, "2026-12-17"), true);
+assert.equal(cal.eventOccursOn(weekly, "2026-12-18"), false);
+const monthly = cal.normalizeEventRow({
+  id: "m1", title: "Monthly", event_date: "2027-01-31", recurrence: "monthly",
+});
+assert.equal(cal.eventOccursOn(monthly, "2027-02-28"), true, "monthly 31st clamps to the short month's last day");
+const leap = cal.normalizeEventRow({
+  id: "l1", title: "Leap", event_date: "2028-02-29", recurrence: "yearly",
+});
+assert.equal(cal.eventOccursOn(leap, "2029-02-28"), true, "Feb 29 birthday clamps in a non-leap year");
 
 // 3. Real Gregorian calendar through 2099 (leap years & weekday accuracy)
 const feb2028 = cal.buildMonthMatrix(2028, 1).filter((c) => c.inMonth);
@@ -83,16 +122,34 @@ assert.ok(jh.includes("assets/agenda-calendar.js"), "jh.html must load assets/ag
 assert.ok(jh.includes("JH_SUPABASE.authFetch"), "jh.html must expose an authenticated fetch helper");
 assert.ok(jh.includes("https://rust.am"), "jh.html CSP must allow the holiday API");
 assert.ok(jh.includes("wss://*.supabase.co"), "jh.html CSP must allow Supabase Realtime");
+assert.ok(jh.includes('id="evRecurrence"'), "the agenda form needs a recurrence field");
+assert.ok(jh.includes('id="evAvailability"'), "the agenda form needs an availability field");
+assert.ok(jh.includes('id="evUnavailableReason"'), "the agenda form needs an optional unavailable reason");
+assert.ok(jh.includes("🎂 Ulang Tahun"), "birthday category must be available");
+assert.ok(jh.includes("Agenda privat"), "agenda must explain that it is private to authenticated members");
+assert.ok(!jh.includes("Cari cepat"), "the Roadster quick-search section must be removed");
+assert.ok(!jh.includes("roadsterLookup"), "the Roadster quick-search wiring must be removed");
 
 // 6. Migration: shared agenda table with RLS + Realtime publication
 const sql = fs.readFileSync(path.join(ROOT, "migration", "22_agenda_events.sql"), "utf8");
 assert.ok(sql.includes("create table if not exists public.agenda_events"), "migration must create agenda_events");
 assert.ok(sql.includes("enable row level security"), "agenda_events must use RLS");
 assert.ok(sql.includes("supabase_realtime"), "agenda_events must be published to Realtime");
-assert.ok(sql.includes("public.is_hub_editor()"), "only hub editors may write agenda events");
+assert.ok(sql.includes("public.is_hub_editor()"), "legacy agenda migration must require editors");
+
+const recurrenceSql = fs.readFileSync(path.join(ROOT, "migration", "28_agenda_recurrence.sql"), "utf8");
+assert.ok(recurrenceSql.includes("recurrence"), "migration must add recurrence columns");
+assert.ok(recurrenceSql.includes("availability"), "migration must add availability columns");
+assert.ok(recurrenceSql.includes("unavailable_reason"), "migration must add the optional reason");
+assert.ok(recurrenceSql.includes("public.can_access_hub()"), "approved members may create agenda entries");
+assert.ok(recurrenceSql.includes("created_by = auth.uid()"), "members may manage their own agenda entries");
+assert.ok(recurrenceSql.includes("public.is_hub_editor()"), "editors may manage every agenda entry");
+assert.ok(recurrenceSql.includes("to authenticated"), "agenda remains authenticated-only");
 
 // 7. The local simulator serves the agenda table so local mode keeps working
 const server = fs.readFileSync(path.join(ROOT, "scripts", "local_server.mjs"), "utf8");
 assert.ok(server.includes('subPath === "/agenda_events"'), "local server must simulate /rest/v1/agenda_events");
+assert.ok(server.includes("agendaFields"), "local server must handle recurrence/availability fields");
+assert.ok(server.includes("row.created_by !== user.id"), "local server must enforce creator-or-editor writes");
 
-console.log("Agenda calendar check OK: calendar math, dynamic holidays, DB events, Realtime wiring verified.");
+console.log("Agenda calendar check OK: calendar math, recurring birthdays, availability, dynamic holidays, DB events, and Realtime wiring verified.");

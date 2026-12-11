@@ -387,40 +387,6 @@
     );
   }
 
-  function lookupRoadster(value) {
-    const cohort = getCohort();
-    const status = dom.roadsterStatus;
-    if (!cohort || !cohort.available) {
-      if (status) {
-        status.textContent = "Data angkatan belum tersedia.";
-        status.className = "roadster-status is-error";
-      }
-      return null;
-    }
-    const normalized = normalizeRoadster(value);
-    if (!normalized) {
-      if (status) {
-        status.textContent = "Masukkan nomor Roadster yang valid, misalnya JET00280 atau 280.";
-        status.className = "roadster-status is-error";
-      }
-      return null;
-    }
-    const member = findMemberByRoadster(cohort, normalized);
-    if (!member) {
-      if (status) {
-        status.textContent = `Nomor ${normalized} tidak ditemukan di Angkatan ${cohort.year} — ${cohort.name}.`;
-        status.className = "roadster-status is-error";
-      }
-      return null;
-    }
-    if (status) {
-      status.textContent = `${normalized} · ${member.name}`;
-      status.className = "roadster-status is-ok";
-    }
-    openMember(member.id);
-    return member;
-  }
-
   function activityScope(cohort = getCohort()) {
     if (!cohort) return null;
     return {
@@ -1983,11 +1949,6 @@
     state.mediaError = false;
     state.mediaReady = false;
     if (dom.memberSearch) dom.memberSearch.value = "";
-    if (dom.roadsterInput) dom.roadsterInput.value = "";
-    if (dom.roadsterStatus) {
-      dom.roadsterStatus.textContent = "";
-      dom.roadsterStatus.className = "roadster-status";
-    }
     if (changed || options.force) writeStore(COHORT_KEY, cohortId);
     refreshAll();
     if (state.active && cohort.available) {
@@ -2084,9 +2045,6 @@
       "memberGrid",
       "memberEmpty",
       "memberResultCount",
-      "roadsterLookup",
-      "roadsterInput",
-      "roadsterStatus",
       "sourcePill",
       "sourceNote",
       "sourceList",
@@ -2331,17 +2289,6 @@
       }, 90);
     });
 
-    dom.roadsterLookup?.addEventListener("submit", (event) => {
-      event.preventDefault();
-      lookupRoadster(dom.roadsterInput?.value || "");
-    });
-
-    dom.roadsterInput?.addEventListener("input", () => {
-      if (!dom.roadsterStatus) return;
-      dom.roadsterStatus.textContent = "";
-      dom.roadsterStatus.className = "roadster-status";
-    });
-
     dom.modalEditBtn?.addEventListener("click", () => {
       const cohort = getCohort();
       const member = getMember(cohort, state.modalMemberId);
@@ -2458,7 +2405,6 @@
       findMemberByFilename,
       normalizeRoadster,
       findMemberByRoadster,
-      lookupRoadster,
       activityScope,
       setCohort,
       setView,

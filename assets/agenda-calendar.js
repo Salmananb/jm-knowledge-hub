@@ -9,6 +9,22 @@
   const EVENTS_POLL_MS = 10000;
   const REALTIME_TOPIC = "realtime:public:agenda_events";
 
+  const RECURRENCE_LABELS = {
+    none: "",
+    daily: "Berulang setiap hari",
+    weekly: "Berulang setiap minggu",
+    monthly: "Berulang setiap bulan",
+    yearly: "Berulang setiap tahun",
+  };
+  const RECURRENCE_SHORT = {
+    none: "Sekali",
+    daily: "Harian",
+    weekly: "Mingguan",
+    monthly: "Bulanan",
+    yearly: "Tahunan",
+  };
+  const RECURRENCE_VALUES = Object.keys(RECURRENCE_LABELS);
+
   const MONTHS_ID = [
     "Januari", "Februari", "Maret", "April", "Mei", "Juni",
     "Juli", "Agustus", "September", "Oktober", "November", "Desember",
@@ -78,17 +94,79 @@
     return { index, years, sourceLabel, fetchedAt: Date.now() };
   }
 
+  function isBirthdayCategory(category) {
+    const value = String(category || "").toLowerCase();
+    return value.includes("ulang tahun") || value.includes("birthday") || value.includes("lahir");
+  }
+
   function normalizeEventRow(row) {
+    const recurrence = RECURRENCE_VALUES.includes(String((row && row.recurrence) || ""))
+      ? String(row.recurrence)
+      : "none";
+    const availability = String((row && row.availability) || "") === "unavailable"
+      ? "unavailable"
+      : "available";
+    const category = String((row && row.category) || "Kegiatan");
     return {
       id: String((row && row.id) || ""),
       title: String((row && row.title) || ""),
       date: String((row && row.event_date) || ""),
       time: String((row && row.event_time) || ""),
-      category: String((row && row.category) || "Kegiatan"),
+      category,
       location: String((row && row.location) || ""),
       notes: String((row && row.notes) || ""),
+      recurrence,
+      recurrenceUntil: String((row && row.recurrence_until) || "").slice(0, 10),
+      availability,
+      unavailableReason: String((row && row.unavailable_reason) || ""),
+      createdBy: String((row && row.created_by) || ""),
+      isBirthday: isBirthdayCategory(category),
       updatedAt: String((row && row.updated_at) || ""),
     };
+  }
+
+  // Expands a recurring row virtually for the displayed month. Recurrence is
+  // inclusive of the original date and stops at recurrence_until when set.
+  function eventOccursOn(event, iso) {
+    if (!event || !event.date || !iso) return false;
+    if (iso === event.date) return true;
+    const recurrence = RECURRENCE_VALUES.includes(event.recurrence) ? event.recurrence : "none";
+    if (recurrence === "none" || iso < event.date) return false;
+    if (event.recurrenceUntil && iso > event.recurrenceUntil) return false;
+
+    const [startYear, startMonth, startDay] = event.date.split("-").map(Number);
+    const [year, month, day] = iso.split("-").map(Number);
+    if (!startYear || !startMonth || !startDay || !year || !month || !day) return false;
+
+    if (recurrence === "daily") return true;
+    if (recurrence === "weekly") {
+      const diff = Math.round(
+        (Date.UTC(year, month - 1, day) - Date.UTC(startYear, startMonth - 1, startDay)) / 86400000
+      );
+      return diff >= 0 && diff % 7 === 0;
+    }
+    if (recurrence === "monthly") {
+      const lastDay = new Date(year, month, 0).getDate();
+      return day === Math.min(startDay, lastDay);
+    }
+    if (recurrence === "yearly") {
+      if (month !== startMonth) return false;
+      if (startDay === 29 && startMonth === 2) {
+        const lastDay = new Date(year, 2, 0).getDate();
+        return day === Math.min(29, lastDay);
+      }
+      return day === startDay;
+    }
+    return false;
+  }
+
+  function recurrenceDescription(event) {
+    const label = RECURRENCE_LABELS[event && event.recurrence] || "";
+    if (!label) return "";
+    const until = event && event.recurrenceUntil
+      ? ` · sampai ${formatReadableDate(event.recurrenceUntil)}`
+      : "";
+    return label + until;
   }
 
   function readHolidayCache() {
@@ -193,6 +271,7 @@
 
     const now = new Date();
     const todayIso = toIsoDate(now.getFullYear(), now.getMonth(), now.getDate());
+    const uid = String(sess.uid || "");
     const state = {
       year: clampYear(now.getFullYear()),
       month: now.getMonth(),
@@ -200,6 +279,8 @@
       events: [],
       editingId: null,
       canEdit: ["owner", "admin", "maintainer"].includes(String(sess.role || "")),
+      canCreate: true,
+      uid,
       saving: false,
       eventsLoaded: false,
     };
@@ -220,12 +301,17 @@
 
     monthSel.innerHTML = MONTHS_ID.map((name, idx) => `<option value="${idx}">${name}</option>`).join("");
     weekdaysEl.innerHTML = DAYS_ID.map((d, idx) => `<div class="${idx === 0 ? "sun" : ""}">${d}</div>`).join("");
-    if (addBtn) addBtn.hidden = !state.canEdit;
+    if (addBtn) addBtn.hidden = !state.canCreate;
+
+    function canManageEvent(event) {
+      return state.canEdit || !!(event && event.createdBy && event.createdBy === state.uid);
+    }
 
     function eventsOnDate(iso) {
       return state.events
-        .filter((e) => e.date === iso)
-        .sort((a, b) => String(a.time || "").localeCompare(String(b.time || "")));
+        .filter((e) => eventOccursOn(e, iso))
+        .sort((a, b) => String(a.time || "").localeCompare(String(b.time || ""))
+          || String(a.title || "").localeCompare(String(b.title || "")));
     }
 
     function sortEvents(list) {
@@ -276,6 +362,8 @@
         const evs = eventsOnDate(cell.date);
         const hasLibur = holidays.some((h) => h.type === "libur");
         const hasCuti = holidays.some((h) => h.type === "cuti");
+        const hasBirthday = evs.some((e) => e.isBirthday);
+        const hasUnavailable = evs.some((e) => e.availability === "unavailable");
         const cls = [
           "cal-cell",
           cell.inMonth ? "" : "other",
@@ -283,16 +371,28 @@
           cell.date === todayIso ? "today" : "",
           cell.date === state.selectedDate ? "selected" : "",
           hasLibur ? "is-libur" : hasCuti ? "is-cuti" : "",
+          hasBirthday ? "has-birthday" : "",
+          hasUnavailable ? "is-unavailable" : "",
         ].filter(Boolean).join(" ");
 
         const pills = [
           ...holidays.map((h) => `<div class="cal-pill ${h.type}" title="${esc(h.title)}">${esc(h.title)}</div>`),
-          ...evs.slice(0, 2).map((e) => `<div class="cal-pill event" title="${esc(e.title)}">${e.time ? esc(e.time.split(" ")[0]) + " " : ""}${esc(e.title)}</div>`),
-          evs.length > 2 ? `<div class="cal-pill event">+${evs.length - 2} kegiatan lagi</div>` : "",
+          ...evs.slice(0, 2).map((e) => {
+            if (e.availability === "unavailable") {
+              const label = e.unavailableReason ? `${e.title} · ${e.unavailableReason}` : e.title;
+              return `<div class="cal-pill unavailable" title="${esc(label)}">⊘ ${esc(e.title)}</div>`;
+            }
+            if (e.isBirthday) {
+              return `<div class="cal-pill birthday" title="${esc(e.title)}">🎂 ${esc(e.title)}</div>`;
+            }
+            return `<div class="cal-pill event" title="${esc(e.title)}">${e.time ? esc(e.time.split(" ")[0]) + " " : ""}${esc(e.title)}</div>`;
+          }),
+          evs.length > 2 ? `<div class="cal-pill event">+${evs.length - 2} agenda lagi</div>` : "",
         ].join("");
 
+        const cake = hasBirthday ? '<span class="cal-cake" aria-label="Ada ulang tahun">🎂</span>' : "";
         return `<button type="button" class="${cls}" data-cal-date="${cell.date}" aria-label="${esc(formatReadableDate(cell.date))}">
-          <div class="cal-day-row"><span class="cal-num">${cell.day}</span>${cell.date === todayIso ? '<span class="cal-today-tag">Hari ini</span>' : ""}</div>
+          <div class="cal-day-row"><span class="cal-num">${cell.day}</span>${cell.date === todayIso ? '<span class="cal-today-tag">Hari ini</span>' : ""}${cake}</div>
           <div class="cal-pills">${pills}</div>
         </button>`;
       }).join("");
@@ -319,21 +419,32 @@
         </div>
       `).join("");
 
-      const eventsHtml = evs.map((e) => `
-        <div class="cal-item">
+      const eventsHtml = evs.map((e) => {
+        const birthday = e.isBirthday;
+        const unavailable = e.availability === "unavailable";
+        const manage = canManageEvent(e);
+        const badges = [];
+        if (birthday) badges.push('<span class="cal-badge birthday">🎂 Ulang Tahun</span>');
+        if (unavailable) badges.push('<span class="cal-badge unavailable">⊘ Tidak tersedia</span>');
+        if (e.recurrence && e.recurrence !== "none") badges.push(`<span class="cal-badge">${esc(RECURRENCE_SHORT[e.recurrence] || "Berulang")}</span>`);
+        const recurrence = recurrenceDescription(e);
+        return `<div class="cal-item${birthday ? " birthday" : ""}${unavailable ? " unavailable" : ""}">
           <div class="cal-item-head">
             <div>
-              <b>${esc(e.title)}</b>
+              <b>${birthday ? "🎂 " : ""}${esc(e.title)}</b>
               <div class="cal-meta">${esc(e.category || "Kegiatan")}${e.time ? " · " + esc(e.time) : ""}${e.location ? " · " + esc(e.location) : ""}</div>
+              ${badges.length ? `<div class="cal-badges">${badges.join("")}</div>` : ""}
+              ${recurrence ? `<div class="cal-meta">${esc(recurrence)}${e.date !== iso ? ` · mulai ${esc(formatReadableDate(e.date))}` : ""}</div>` : ""}
             </div>
-            ${state.canEdit ? `<div class="cal-item-actions">
+            ${manage ? `<div class="cal-item-actions">
               <button type="button" class="btn-mini" data-ev-edit="${esc(e.id)}">Edit</button>
               <button type="button" class="btn-mini danger" data-ev-del="${esc(e.id)}">Hapus</button>
             </div>` : ""}
           </div>
+          ${unavailable && e.unavailableReason ? `<div class="cal-meta"><b>Alasan:</b> ${esc(e.unavailableReason)}</div>` : ""}
           ${e.notes ? `<div class="cal-meta">${esc(e.notes)}</div>` : ""}
-        </div>
-      `).join("");
+        </div>`;
+      }).join("");
 
       detailEl.innerHTML = `
         <div class="cal-detail-head">
@@ -341,12 +452,12 @@
             <div class="eyebrow">Detail Tanggal</div>
             <h3>${esc(formatReadableDate(iso))}</h3>
           </div>
-          ${state.canEdit ? '<button type="button" class="btn-soft primary" id="calAddOnDay">+ Tambah</button>' : ""}
+          ${state.canCreate ? '<button type="button" class="btn-soft primary" id="calAddOnDay">+ Tambah</button>' : ""}
         </div>
         <div class="cal-list">
           ${holidayHtml}
           ${eventsHtml}
-          ${!holidayHtml && !eventsHtml ? '<p class="cal-empty">Belum ada hari libur atau kegiatan di tanggal ini.</p>' : ""}
+          ${!holidayHtml && !eventsHtml ? '<p class="cal-empty">Belum ada hari libur, kegiatan, atau tanggal tidak tersedia di hari ini.</p>' : ""}
         </div>
       `;
 
@@ -361,7 +472,18 @@
       for (let d = 1; d <= daysInMonth; d++) {
         const iso = prefix + pad2(d);
         getHolidaysForDate(iso).forEach((h) => items.push({ date: iso, kind: h.type, title: h.title, sub: h.type === "cuti" ? "Cuti Bersama" : "Libur Nasional" }));
-        eventsOnDate(iso).forEach((e) => items.push({ date: iso, kind: "event", title: e.title, sub: [e.category, e.time].filter(Boolean).join(" · ") || "Kegiatan" }));
+        eventsOnDate(iso).forEach((e) => {
+          const kind = e.isBirthday ? "birthday" : e.availability === "unavailable" ? "unavailable" : "event";
+          const sub = e.availability === "unavailable"
+            ? ["Tidak tersedia", e.unavailableReason, e.time].filter(Boolean).join(" · ")
+            : [e.category, e.time, e.recurrence && e.recurrence !== "none" ? RECURRENCE_SHORT[e.recurrence] : ""].filter(Boolean).join(" · ") || "Kegiatan";
+          items.push({
+            date: iso,
+            kind,
+            title: `${e.isBirthday ? "🎂 " : e.availability === "unavailable" ? "⊘ " : ""}${e.title}`,
+            sub,
+          });
+        });
       }
       monthListEl.innerHTML = `
         <div class="eyebrow">Agenda ${MONTHS_ID[state.month]} ${state.year}</div>
@@ -377,8 +499,36 @@
       `;
     }
 
+    function syncRecurrenceUi() {
+      const recurrence = document.getElementById("evRecurrence")?.value || "none";
+      const untilWrap = document.getElementById("evUntilWrap");
+      if (untilWrap) untilWrap.hidden = recurrence === "none";
+      const date = document.getElementById("evDate")?.value || "";
+      const until = document.getElementById("evRecurrenceUntil");
+      if (until && date) until.min = date;
+    }
+
+    function syncAvailabilityUi() {
+      const availability = document.getElementById("evAvailability")?.value || "available";
+      const reasonWrap = document.getElementById("evReasonWrap");
+      if (reasonWrap) reasonWrap.hidden = availability !== "unavailable";
+    }
+
+    function syncBirthdayUi() {
+      const birthday = isBirthdayCategory(document.getElementById("evCategory")?.value);
+      const hint = document.getElementById("evBirthdayHint");
+      if (hint) hint.hidden = !birthday;
+      if (birthday) {
+        const recurrence = document.getElementById("evRecurrence");
+        if (recurrence && recurrence.value === "none") recurrence.value = "yearly";
+        syncRecurrenceUi();
+      }
+    }
+
     function openModal(eventObj, defaultDate) {
-      if (!state.canEdit || !dialog || !form) return;
+      if (!dialog || !form) return;
+      if (eventObj && !canManageEvent(eventObj)) return;
+      if (!eventObj && !state.canCreate) return;
       state.editingId = eventObj ? eventObj.id : null;
       document.getElementById("agendaDialogTitle").textContent = eventObj ? "Edit Data Kegiatan" : "Tambah Data Kegiatan";
       document.getElementById("evTitle").value = eventObj ? eventObj.title : "";
@@ -387,6 +537,13 @@
       document.getElementById("evCategory").value = eventObj ? (eventObj.category || "Rapat") : "Rapat";
       document.getElementById("evLocation").value = eventObj ? (eventObj.location || "") : "";
       document.getElementById("evNotes").value = eventObj ? (eventObj.notes || "") : "";
+      document.getElementById("evRecurrence").value = eventObj ? (eventObj.recurrence || "none") : "none";
+      document.getElementById("evRecurrenceUntil").value = eventObj ? (eventObj.recurrenceUntil || "") : "";
+      document.getElementById("evAvailability").value = eventObj ? (eventObj.availability || "available") : "available";
+      document.getElementById("evUnavailableReason").value = eventObj ? (eventObj.unavailableReason || "") : "";
+      syncRecurrenceUi();
+      syncAvailabilityUi();
+      syncBirthdayUi();
       if (typeof dialog.showModal === "function") dialog.showModal();
       else dialog.setAttribute("open", "");
     }
@@ -418,7 +575,7 @@
     }
 
     async function fetchEvents() {
-      const res = await request("/rest/v1/agenda_events?select=id,title,event_date,event_time,category,location,notes,created_at,updated_at&order=event_date.asc,event_time.asc", { method: "GET" });
+      const res = await request("/rest/v1/agenda_events?select=id,title,event_date,event_time,category,location,notes,recurrence,recurrence_until,availability,unavailable_reason,created_by,created_at,updated_at&order=event_date.asc,event_time.asc", { method: "GET" });
       if (!res.ok) throw new Error(friendlyError(await res.text()));
       const rows = await res.json();
       return Array.isArray(rows) ? rows.map(normalizeEventRow) : [];
@@ -626,6 +783,10 @@
     addBtn?.addEventListener("click", () => openModal(null, state.selectedDate));
     document.getElementById("agendaDialogClose")?.addEventListener("click", closeModal);
     document.getElementById("agendaCancelBtn")?.addEventListener("click", closeModal);
+    document.getElementById("evRecurrence")?.addEventListener("change", syncRecurrenceUi);
+    document.getElementById("evAvailability")?.addEventListener("change", syncAvailabilityUi);
+    document.getElementById("evCategory")?.addEventListener("change", syncBirthdayUi);
+    document.getElementById("evDate")?.addEventListener("change", syncRecurrenceUi);
 
     root.addEventListener("click", (e) => {
       const cell = e.target.closest("[data-cal-date]");
@@ -654,8 +815,12 @@
     });
 
     async function deleteEvent(id) {
-      if (!state.canEdit) return;
-      if (!global.confirm("Hapus kegiatan ini untuk semua pengguna?")) return;
+      const event = state.events.find((ev) => ev.id === id);
+      if (!event || !canManageEvent(event)) return;
+      const message = event.recurrence && event.recurrence !== "none"
+        ? "Hapus seluruh rangkaian agenda berulang ini untuk semua pengguna?"
+        : "Hapus kegiatan ini untuk semua pengguna?";
+      if (!global.confirm(message)) return;
       try {
         const res = await request("/rest/v1/agenda_events?id=eq." + encodeURIComponent(id), { method: "DELETE" });
         if (!res.ok) throw new Error(friendlyError(await res.text()));
@@ -670,20 +835,55 @@
 
     form?.addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!state.canEdit || state.saving) return;
-      const title = document.getElementById("evTitle").value.trim();
+      if (state.saving) return;
+      const editingId = state.editingId;
+      const editingEvent = editingId ? state.events.find((ev) => ev.id === editingId) : null;
+      if (editingId && !editingEvent) return;
+      if (editingEvent && !canManageEvent(editingEvent)) return;
+      if (!editingId && !state.canCreate) return;
+
+      let title = document.getElementById("evTitle").value.trim();
       const date = document.getElementById("evDate").value;
       const time = document.getElementById("evTime").value.trim();
       const category = document.getElementById("evCategory").value;
       const location = document.getElementById("evLocation").value.trim();
       const notes = document.getElementById("evNotes").value.trim();
-      if (!title || !date) return;
+      let recurrence = document.getElementById("evRecurrence").value;
+      let recurrenceUntil = document.getElementById("evRecurrenceUntil").value;
+      const availability = document.getElementById("evAvailability").value;
+      let unavailableReason = document.getElementById("evUnavailableReason").value.trim();
+      if (!title && availability === "unavailable") title = "Tidak tersedia";
+      if (!title) { toast("Isi judul kegiatan atau pilih status tidak tersedia."); return; }
+      if (!date) return;
 
       const y = Number(date.slice(0, 4));
       if (y < MIN_YEAR || y > MAX_YEAR) return;
 
-      const payload = { title, event_date: date, event_time: time, category, location, notes };
-      const editingId = state.editingId;
+      if (isBirthdayCategory(category) && recurrence === "none") recurrence = "yearly";
+      if (!RECURRENCE_VALUES.includes(recurrence)) recurrence = "none";
+      if (recurrence === "none") recurrenceUntil = "";
+      if (recurrenceUntil && recurrenceUntil < date) {
+        toast("Tanggal akhir pengulangan harus setelah tanggal mulai.");
+        return;
+      }
+      if (availability !== "unavailable") unavailableReason = "";
+      if (unavailableReason.length > 300) {
+        toast("Alasan maksimal 300 karakter.");
+        return;
+      }
+
+      const payload = {
+        title,
+        event_date: date,
+        event_time: time,
+        category,
+        location,
+        notes,
+        recurrence,
+        recurrence_until: recurrenceUntil || null,
+        availability: availability === "unavailable" ? "unavailable" : "available",
+        unavailable_reason: unavailableReason,
+      };
       const path = editingId
         ? "/rest/v1/agenda_events?id=eq." + encodeURIComponent(editingId)
         : "/rest/v1/agenda_events";
@@ -733,10 +933,15 @@
     MIN_YEAR,
     MAX_YEAR,
     HOLIDAY_API,
+    RECURRENCE_LABELS,
+    RECURRENCE_SHORT,
     buildMonthMatrix,
     clampYear,
     normalizeHolidayPayload,
     normalizeEventRow,
+    eventOccursOn,
+    recurrenceDescription,
+    isBirthdayCategory,
     getHolidaysForDate,
   };
 

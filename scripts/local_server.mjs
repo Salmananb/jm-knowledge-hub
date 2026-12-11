@@ -1169,22 +1169,47 @@ export function createLocalServer(options = {}) {
             || String(a.event_time || "").localeCompare(String(b.event_time || "")));
         return sendJson(res, 200, rows);
       }
-      if (!isEditor(user)) {
-        return sendError(res, 403, "Viewer tidak diizinkan mengubah agenda (RLS simulation).");
+      const recurrenceValues = ["none", "daily", "weekly", "monthly", "yearly"];
+      function agendaFields(row) {
+        const recurrence = recurrenceValues.includes(String(row.recurrence || "none"))
+          ? String(row.recurrence || "none")
+          : "none";
+        const availability = String(row.availability || "available") === "unavailable"
+          ? "unavailable"
+          : "available";
+        const eventDate = String(row.event_date || "").slice(0, 10);
+        const recurrenceUntil = recurrence === "none"
+          ? null
+          : (String(row.recurrence_until || "").slice(0, 10) || null);
+        return {
+          event_date: eventDate,
+          recurrence,
+          recurrence_until: recurrenceUntil,
+          availability,
+          unavailable_reason: availability === "unavailable"
+            ? String(row.unavailable_reason || "").slice(0, 300)
+            : "",
+        };
       }
+
       if (req.method === "POST") {
         const body = await readJsonBody(req);
         const rows = Array.isArray(body) ? body : [body];
         const created = [];
         for (const row of rows) {
+          const extra = agendaFields(row);
           const rec = {
             id: crypto.randomUUID(),
             title: String(row.title || "").trim(),
-            event_date: String(row.event_date || "").slice(0, 10),
+            event_date: extra.event_date,
             event_time: String(row.event_time || ""),
             category: String(row.category || "Kegiatan"),
             location: String(row.location || ""),
             notes: String(row.notes || ""),
+            recurrence: extra.recurrence,
+            recurrence_until: extra.recurrence_until,
+            availability: extra.availability,
+            unavailable_reason: extra.unavailable_reason,
             created_by: user.id,
             updated_by: user.id,
             created_at: new Date().toISOString(),
@@ -1192,6 +1217,10 @@ export function createLocalServer(options = {}) {
           };
           if (!rec.title || !rec.event_date) {
             return sendError(res, 400, "title dan event_date wajib diisi.");
+          }
+          if (rec.title.length > 200) return sendError(res, 400, "Judul agenda maksimal 200 karakter.");
+          if (rec.recurrence_until && rec.recurrence_until < rec.event_date) {
+            return sendError(res, 400, "Tanggal akhir pengulangan harus setelah tanggal mulai.");
           }
           db.agenda_events.push(rec);
           created.push(rec);
@@ -1203,9 +1232,28 @@ export function createLocalServer(options = {}) {
         if (!id) return sendError(res, 400, "Filter id wajib untuk PATCH agenda.");
         const row = db.agenda_events.find((x) => x.id === id);
         if (!row) return sendError(res, 404, "Agenda tidak ditemukan.");
+        if (!isEditor(user) && row.created_by !== user.id) {
+          return sendError(res, 403, "Hanya pembuat agenda atau editor yang dapat mengubah entri ini (RLS simulation).");
+        }
         const body = await readJsonBody(req);
-        for (const key of ["title", "event_date", "event_time", "category", "location", "notes"]) {
+        if (body.availability !== undefined || body.recurrence !== undefined ||
+            body.recurrence_until !== undefined || body.unavailable_reason !== undefined ||
+            body.event_date !== undefined) {
+          const extra = agendaFields({ ...row, ...body });
+          row.event_date = extra.event_date;
+          row.recurrence = extra.recurrence;
+          row.recurrence_until = extra.recurrence_until;
+          row.availability = extra.availability;
+          row.unavailable_reason = extra.unavailable_reason;
+        }
+        for (const key of ["title", "event_time", "category", "location", "notes"]) {
           if (body[key] !== undefined) row[key] = String(body[key]);
+        }
+        if (String(row.title || "").trim().length > 200) {
+          return sendError(res, 400, "Judul agenda maksimal 200 karakter.");
+        }
+        if (row.recurrence_until && row.recurrence_until < row.event_date) {
+          return sendError(res, 400, "Tanggal akhir pengulangan harus setelah tanggal mulai.");
         }
         row.updated_by = user.id;
         row.updated_at = new Date().toISOString();
@@ -1214,9 +1262,12 @@ export function createLocalServer(options = {}) {
       }
       if (req.method === "DELETE") {
         if (!id) return sendError(res, 400, "Filter id wajib untuk DELETE agenda.");
-        const before = db.agenda_events.length;
+        const row = db.agenda_events.find((x) => x.id === id);
+        if (!row) return sendError(res, 404, "Agenda tidak ditemukan.");
+        if (!isEditor(user) && row.created_by !== user.id) {
+          return sendError(res, 403, "Hanya pembuat agenda atau editor yang dapat menghapus entri ini (RLS simulation).");
+        }
         db.agenda_events = db.agenda_events.filter((x) => x.id !== id);
-        if (db.agenda_events.length === before) return sendError(res, 404, "Agenda tidak ditemukan.");
         store.save();
         return sendJson(res, 200, []);
       }

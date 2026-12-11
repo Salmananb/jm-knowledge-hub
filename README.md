@@ -27,7 +27,7 @@ the picker or **Kelola angkatan**, then switch to it instantly.
 
 - `assets/angkatan-data.js` — seed/fallback data, one object per cohort.
 - `assets/angkatan.js` — 3D canvas map, 2D hierarchy, division inspector,
-  directory, Roadster lookup, and profile modal.
+  directory and profile modal.
 - `assets/jetro-hero.js` / `.css` — the "Jetro in Motion" hero; the nine
   division cards form a wheel that can be dragged or stepped left/right, and
   each card opens its division.
@@ -36,10 +36,16 @@ the picker or **Kelola angkatan**, then switch to it instantly.
   member portraits with a list view fallback. Loaded on first open.
 - `assets/angkatan.css` / `assets/angkatan-editor.css` — presentation.
 - `assets/agenda-calendar.js` - Agenda & Kalender tab. Shared events live in
-  `public.agenda_events` (migration 22), update live through Supabase Realtime,
-  and fall back to polling when the socket is unavailable. National holidays
-  and cuti bersama are fetched from the public `rust.am` JSON API instead of
-  being hardcoded in the repository.
+  `public.agenda_events` (migration 22, extended by migration 28), update live
+  through Supabase Realtime, and fall back to polling when the socket is
+  unavailable. Every approved member can create an event and manage their own
+  entries; editors manage all entries. Events support recurrence
+  (`daily`/`weekly`/`monthly`/`yearly`), an optional recurrence end date,
+  birthday styling (🎂), and an available/unavailable state with an optional
+  reason. National holidays and cuti bersama are fetched from the public
+  `rust.am` JSON API instead of being hardcoded in the repository.
+  **The agenda is private:** RLS only allows approved authenticated members to
+  read it, and birthdays/unavailable dates are never exposed on public pages.
 - `assets/bingo.js` / `assets/bingo.css` - Bingo Perkenalan modal with 4x4 and
   6x6 boards. Correct answers earn 10 base points plus up to 20 speed points;
   a completed line adds 50. Points are stored per logged-in user in
@@ -72,11 +78,12 @@ All editor dropdowns are searchable. Changes are saved to
 Knowledge Hub quiz system is intentionally untouched — the new Jetro Hub games
 module is a separate future integration.
 
-#### Roadster lookup
+#### Roadster numbers
 
-Every member has a verified `JETRO Roadster` number from the source deck.
-The directory exposes a quick lookup that accepts `JET00280` or `280`. Invalid
-numbers show a not-found state; numbers are never reassigned automatically.
+Every member has a verified `JETRO Roadster` number from the source deck. The
+number remains visible in the member profile and in `activityScope()`; the old
+directory quick-search bar has been removed. Numbers are never reassigned
+automatically.
 
 #### Future games isolation
 
@@ -328,7 +335,7 @@ KnowledgeHub/
 │  ├─ whistle-public.js / .css   public wall, shader background, compose flow
 │  └─ whistle-app.js / .css      inbox, moderation, campaign editor
 ├─ robots.txt              disallow indexing
-├─ migration/              1..27 SQL migrations
+├─ migration/              1..28 SQL migrations
 ├─ scripts/
 │  ├─ apply_migrations.py  applies pending SQL once
 │  └─ create_admin.mjs     local owner-account creator (service key stays local)
@@ -341,7 +348,8 @@ KnowledgeHub/
 
 Protected: knowledge content, quiz bank/answer keys, participant results,
 certificates (except public QR verification), analytics, user list, role
-changes, Whistle contacts, and unpublished/hidden Whistle messages.
+changes, Whistle contacts, unpublished/hidden Whistle messages, and the private
+Jetro Hub agenda (including birthdays and unavailable dates).
 
 Not protected: the fact that the site exists, the application JavaScript, the
 logo, the login/registration UI, and the Whistle campaign fields/messages that
