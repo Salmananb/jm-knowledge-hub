@@ -519,16 +519,24 @@
   background: var(--bg);
 }
 
-/* Soft bottom edge so the wheel blends into the archive surface ---------- */
+/* Let the spinning cards bleed into the archive surface with a long,
+   gradual bottom fade instead of a hard cut at the stage edge. */
 .jx-stage::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
-  height: 34px;
+  bottom: -1px;
+  height: clamp(110px, 26vh, 300px);
   z-index: 25;
-  background: linear-gradient(180deg, rgba(243, 239, 234, 0) 0%, #F3EFEA 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(243, 239, 234, 0) 0%,
+    rgba(243, 239, 234, .10) 34%,
+    rgba(243, 239, 234, .42) 62%,
+    rgba(243, 239, 234, .82) 84%,
+    #F3EFEA 100%
+  );
   pointer-events: none;
 }
 
