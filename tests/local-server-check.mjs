@@ -533,12 +533,21 @@ try {
     }, ownerTok);
   });
 
-  await test("Whistle app flag is exposed and public page is link-only", async () => {
+  await test("Whistle app flag is exposed, owner is never locked out, and public page is link-only", async () => {
     const tok = await login(base, "viewer@local.test");
     const flags = await api(base, "/rest/v1/rpc/get_app_flags", { method: "POST", body: "{}" }, tok);
     assert.equal(flags.status, 200);
     assert.ok(flags.json.whistle_app, "whistle_app flag must be present");
     assert.ok(Array.isArray(flags.json.whistle_app.roles));
+
+    const ownerTok = await login(base, "owner@local.test");
+    const saved = await api(base, "/rest/v1/rpc/set_app_flag", {
+      method: "POST",
+      body: JSON.stringify({ p_key: "whistle_app", p_value: { enabled: true, wip: false, roles: ["admin"] } }),
+    }, ownerTok);
+    assert.equal(saved.status, 200);
+    assert.ok(saved.json.roles.includes("owner"), "saving Whistle roles must always retain owner");
+    assert.ok(saved.json.roles.includes("admin"));
 
     const template = fs.readFileSync(path.join(ROOT, "template.html"), "utf8");
     const desktop = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");

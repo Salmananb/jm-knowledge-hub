@@ -871,7 +871,15 @@ export function createLocalServer(options = {}) {
     if (rpcName === "set_app_flag") {
       if (!isAdmin(user)) return sendError(res, 403, "Admin only");
       if (!body.p_key || !body.p_value) return sendError(res, 400, "Missing flag key/value");
-      db.flags[body.p_key] = body.p_value;
+      const value = { ...body.p_value };
+      let roles = Array.isArray(value.roles) ? [...value.roles] : [];
+      if (body.p_key === "admin_app") {
+        value.enabled = true;
+        if (!roles.includes("owner")) roles.push("owner");
+      }
+      if (body.p_key === "whistle_app" && !roles.includes("owner")) roles.push("owner");
+      value.roles = [...new Set(roles)];
+      db.flags[body.p_key] = value;
       store.save();
       return sendJson(res, 200, db.flags[body.p_key]);
     }

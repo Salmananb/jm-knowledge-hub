@@ -75,6 +75,15 @@ assert.ok(adminJs.includes("function openWhistleEditor"));
 assert.ok(adminJs.includes("whistle_save_campaign"));
 assert.ok(adminJs.includes("whistle_set_active"));
 assert.ok(adminJs.includes("function uploadWhistlePhoto"));
+assert.ok(adminJs.includes("ownerLocked"), "Admin UI must lock owner into Whistle app access");
+assert.ok(adminJs.includes('key === "whistle_app" && !roles.includes("owner")'), "saving Whistle access must keep owner");
+assert.ok(appShell.includes('if(role==="owner")return true'), "owner must bypass app-picker role restrictions");
+assert.ok(appJs.includes('profile.role !== "owner"'), "owner must bypass Whistle Inbox role restrictions");
+
+const ownerSql = read("migration", "29_whistle_owner_access.sql");
+assert.ok(ownerSql.includes("update public.app_flags"), "migration must repair existing Whistle roles");
+assert.ok(ownerSql.includes("'whistle_app'"));
+assert.ok(ownerSql.includes("'owner'"));
 
 // Database + storage security.
 assert.ok(sql.includes("create table if not exists public.whistle_campaigns"));

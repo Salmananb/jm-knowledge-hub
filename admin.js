@@ -1386,6 +1386,7 @@
       const f = { ...defaultFlag(app.key), ...(state.flags?.[app.key] || {}) };
       const selected = Array.isArray(f.roles) ? f.roles : [];
       const roleList = app.key === "admin_app" ? ["owner", "admin"] : ALL_ROLES;
+      const ownerLocked = app.key === "admin_app" || app.key === "whistle_app";
       const all = roleList.every((r) => selected.includes(r));
       return `<div class="card" data-app-card="${app.key}" style="margin-bottom:12px">
         <h2>${esc(app.name)} ${app.locked ? '<span class="chip">selalu tersedia</span>' : ""}</h2>
@@ -1395,10 +1396,10 @@
         <div style="border-top:1px solid var(--line);margin:8px 0 10px"></div>
         <label style="display:flex;align-items:center;gap:8px;font-weight:700"><input type="checkbox" data-app-all ${all ? "checked" : ""}> Semua role</label>
         <div style="display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 14px">
-          ${roleList.map((r) => `<label style="display:flex;align-items:center;gap:7px"><input type="checkbox" data-app-role data-role="${r}" ${selected.includes(r) || (app.key === "admin_app" && r === "owner") ? "checked" : ""} ${app.key === "admin_app" && r === "owner" ? "disabled" : ""}> ${roleLabel(r)}</label>`).join("")}
+          ${roleList.map((r) => `<label style="display:flex;align-items:center;gap:7px"><input type="checkbox" data-app-role data-role="${r}" ${selected.includes(r) || (ownerLocked && r === "owner") ? "checked" : ""} ${ownerLocked && r === "owner" ? "disabled" : ""}> ${roleLabel(r)}</label>`).join("")}
         </div>
         <div class="actions"><button class="btn primary" data-act="save-app" data-key="${app.key}">Simpan ${esc(app.name)}</button></div>
-        <p class="small muted" style="margin-top:10px">Role yang dicentang adalah daftar yang boleh masuk. WIP hanya label status. Minimal satu role harus dipilih. Admin tidak bisa dimatikan.</p>
+        <p class="small muted" style="margin-top:10px">Role yang dicentang adalah daftar yang boleh masuk. WIP hanya label status. Minimal satu role harus dipilih. Admin tidak bisa dimatikan. Owner selalu punya akses ke Whistle Inbox.</p>
       </div>`;
     }).join("");
   }
@@ -1412,6 +1413,7 @@
     let roles = [...card.querySelectorAll("[data-app-role]:checked")].map((x) => x.dataset.role);
     if (card.querySelector("[data-app-all]")?.checked) roles = ALL_ROLES;
     roles = [...new Set(roles)];
+    if (key === "whistle_app" && !roles.includes("owner")) roles.push("owner");
     if (!roles.length) { notice("Pilih minimal satu role.", "danger"); return; }
     try {
       await rpc("set_app_flag", { p_key: key, p_value: { enabled, wip, roles } });

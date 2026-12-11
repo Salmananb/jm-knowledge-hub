@@ -143,8 +143,10 @@ Moderation and campaigns:
   public Whistle link.
 
 App access is controlled by the `whistle_app` flag (enabled / WIP / allowed
-roles) in **Admin → Apps**. Local development adds a simulated storage bucket
-under `.local-storage/` (gitignored) so photo upload can be tested offline.
+roles) in **Admin → Apps**. The owner role is always retained for Whistle
+Inbox, so an admin cannot accidentally lock the recovery account out. Local
+development adds a simulated storage bucket under `.local-storage/`
+(gitignored) so photo upload can be tested offline.
 
 ## Access model
 
@@ -335,7 +337,7 @@ KnowledgeHub/
 │  ├─ whistle-public.js / .css   public wall, shader background, compose flow
 │  └─ whistle-app.js / .css      inbox, moderation, campaign editor
 ├─ robots.txt              disallow indexing
-├─ migration/              1..28 SQL migrations
+├─ migration/              1..29 SQL migrations
 ├─ scripts/
 │  ├─ apply_migrations.py  applies pending SQL once
 │  └─ create_admin.mjs     local owner-account creator (service key stays local)

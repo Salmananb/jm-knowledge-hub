@@ -2782,7 +2782,9 @@ function appFlag(key){
 }
 function appAllowed(key){
   const c=appFlag(key),role=authRole();
-  return c.enabled!==false&&Array.isArray(c.roles)&&c.roles.includes(role);
+  if(c.enabled===false)return false;
+  if(role==="owner")return true;
+  return Array.isArray(c.roles)&&c.roles.includes(role);
 }
 function updateAppPickerFlags(){
   const apply=(key,card,badge,note,text)=>{

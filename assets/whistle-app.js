@@ -142,7 +142,7 @@
       showPending("Whistle dinonaktifkan", "Admin sedang menonaktifkan aplikasi Whistle. Coba lagi nanti.");
       return false;
     }
-    if (!Array.isArray(flag.roles) || !flag.roles.includes(profile.role)) {
+    if (profile.role !== "owner" && (!Array.isArray(flag.roles) || !flag.roles.includes(profile.role))) {
       showPending("Belum dibuka untuk role kamu", `${flag.wip ? "Whistle masih WIP. " : ""}Akses dibuka untuk: ${(flag.roles || []).map(C.roleLabel).join(", ") || "belum ada role"}.`);
       return false;
     }
