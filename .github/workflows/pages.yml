@@ -34,6 +34,8 @@ jobs:
         run: node tests/org-map-check.mjs
       - name: Check Whistle wiring
         run: node tests/whistle-check.mjs
+      - name: Check Meet Our Leaders
+        run: node tests/leaders-check.mjs
       - name: Check local server simulation
         run: node tests/local-server-check.mjs
       - name: Verify build output
@@ -53,6 +55,12 @@ jobs:
           test -f assets/whistle-public.css
           test -f assets/whistle-app.js
           test -f assets/whistle-app.css
+          test -f assets/leaders-story.js
+          test -f assets/leaders-story.css
+          test -f assets/leaders/group.webp
+          test -f assets/leaders/leader-01.webp
+          test -f assets/leaders/leader-02.webp
+          test -f assets/leaders/leader-03.webp
           test -f assets/angkatan-data.js
           test -f assets/angkatan.js
           test -f assets/angkatan-editor.js

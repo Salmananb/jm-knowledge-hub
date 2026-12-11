@@ -31,6 +31,16 @@ the picker or **Kelola angkatan**, then switch to it instantly.
 - `assets/jetro-hero.js` / `.css` — the "Jetro in Motion" hero; the nine
   division cards form a wheel that can be dragged or stepped left/right, and
   each card opens its division.
+- `assets/leaders-story.js` / `.css` — the **Meet Our Leaders** cinematic
+  section immediately after Jetro in Motion. It opens with the group cutout on
+  a half-height panel, then scroll-reveals Ketua Angkatan and the two Wakil
+  Ketua through a soft directional wipe. The four-stage progress rail includes
+  GROUP, 01, 02, and 03. Everyone sees the current archive state live (15s
+  polling); owner/admin can edit names, roles, quotes, biodata, and group/
+  portrait images directly from the page. Edits are stored in
+  `angkatan_state.leadershipPresentation`; uploaded images go to the private
+  `jetro-angkatan` bucket. Mobile uses a stacked readable layout, and reduced
+  motion shows a static version.
 - `assets/division-hall.js` / `.css` and `assets/three.module.min.js` — the
   per-division gallery overlay (`#divisi/<id>`): a curved WebGL corridor of
   member portraits with a list view fallback. Loaded on first open.
@@ -336,6 +346,8 @@ KnowledgeHub/
 ├─ admin.html / admin.css / admin.js   separate Admin app (owner/admin only)
 ├─ assets/
 │  ├─ logo.png / fonts / qrcode.js
+│  ├─ leaders/             optimized group + three leadership portraits
+│  ├─ leaders-story.js / .css   Meet Our Leaders cinematic section + editor
 │  ├─ whistle-core.js      shared env guard, RPC/auth, storage, formatting
 │  ├─ whistle-public.js / .css   public wall, shader background, compose flow
 │  └─ whistle-app.js / .css      inbox, moderation, campaign editor
@@ -443,6 +455,7 @@ node scripts/local_server.mjs --reset
   node tests/bingo-check.mjs
   node tests/org-map-check.mjs
   node tests/whistle-check.mjs
+  node tests/leaders-check.mjs
   node tests/xss-check.js
   python tests/publish-materi-check.py
   ```

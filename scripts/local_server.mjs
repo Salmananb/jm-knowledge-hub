@@ -1281,6 +1281,32 @@ export function createLocalServer(options = {}) {
       return sendError(res, 405, "Method not allowed");
     }
 
+    if (subPath === "/angkatan_state") {
+      if (!isApprovedMember(user)) {
+        return sendError(res, 403, "Akses angkatan_state ditolak (RLS simulation).");
+      }
+      if (req.method === "GET") {
+        if (!db.angkatan_state) return sendJson(res, 200, []);
+        return sendJson(res, 200, [db.angkatan_state]);
+      }
+      if (!isEditor(user)) {
+        return sendError(res, 403, "Hanya owner/admin/maintainer yang dapat menyimpan data angkatan.");
+      }
+      if (req.method === "POST" || req.method === "PATCH") {
+        const body = await readJsonBody(req);
+        const row = Array.isArray(body) ? body[0] : body;
+        db.angkatan_state = {
+          id: "main",
+          data: row.data,
+          updated_at: row.updated_at || new Date().toISOString(),
+          updated_by: user.id,
+        };
+        store.save();
+        return sendJson(res, 200, [{ id: "main", updated_at: db.angkatan_state.updated_at }]);
+      }
+      return sendError(res, 405, "Method not allowed");
+    }
+
     if (subPath === "/devices") {
       if (!user) return sendError(res, 401, "Unauthorized");
       if (req.method === "POST") {
@@ -1342,7 +1368,9 @@ export function createLocalServer(options = {}) {
     const bucket = decodeURIComponent(rest.slice(0, slash));
     const parts = safeStorageParts(rest.slice(slash + 1));
     if (!bucket || !parts || !parts.length) return sendError(res, 400, "Path storage tidak valid.");
-    if (bucket !== "jetro-whistle") return sendError(res, 404, "Bucket lokal tidak dikenal.");
+    if (!["jetro-whistle", "jetro-angkatan"].includes(bucket)) {
+      return sendError(res, 404, "Bucket lokal tidak dikenal.");
+    }
 
     const target = path.resolve(LOCAL_STORAGE, bucket, ...parts);
     const root = path.resolve(LOCAL_STORAGE, bucket);
@@ -1363,7 +1391,12 @@ export function createLocalServer(options = {}) {
     }
 
     const user = authUserFromReq(req);
-    if (!isAdmin(user)) return sendError(res, 403, "Upload foto hanya untuk owner/admin (RLS simulation).");
+    if (bucket === "jetro-whistle" && !isAdmin(user)) {
+      return sendError(res, 403, "Upload foto Whistle hanya untuk owner/admin (RLS simulation).");
+    }
+    if (bucket === "jetro-angkatan" && !isEditor(user)) {
+      return sendError(res, 403, "Upload foto angkatan hanya untuk owner/admin/maintainer (RLS simulation).");
+    }
 
     if (req.method === "POST" || req.method === "PUT") {
       const buffer = await readBodyBuffer(req);

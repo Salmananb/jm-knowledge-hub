@@ -426,6 +426,7 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
 <link rel="stylesheet" href="assets/angkatan.css">
 <link rel="stylesheet" href="assets/angkatan-editor.css">
 <link rel="stylesheet" href="assets/jetro-hero.css">
+<link rel="stylesheet" href="assets/leaders-story.css">
 <link rel="stylesheet" href="assets/division-hall.css">
 <link rel="stylesheet" href="assets/bingo.css">
 </head>
@@ -562,6 +563,32 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
     </section>
 
     <div class="page-bridge" aria-hidden="true"></div>
+
+    <section class="lz-story" id="leadersSection" aria-labelledby="leadersTitle">
+      <div class="lz-stage" id="lzStage">
+        <div class="lz-backdrop" aria-hidden="true"><span>LEADERS</span></div>
+        <div class="lz-grain" aria-hidden="true"></div>
+        <div class="lz-wash" id="lzWash" aria-hidden="true"></div>
+        <header class="lz-head">
+          <div>
+            <div class="lz-eyebrow">Jetro Hub · Angkatan 2026–2027</div>
+            <h2 class="lz-title" id="leadersTitle">MEET OUR <em>LEADERS</em></h2>
+          </div>
+          <div class="lz-head-meta">
+            <span>03 LEADERS</span>
+            <span>2026 / 2027</span>
+          </div>
+          <button type="button" class="lz-edit-btn" id="lzEditBtn" hidden>✎ Edit leaders</button>
+        </header>
+        <div class="lz-track" id="lzTrack"></div>
+        <aside class="lz-progress" id="lzProgress" aria-label="Tahapan Meet Our Leaders">
+          <span class="lz-progress-rail" aria-hidden="true"><i id="lzProgressFill"></i></span>
+          <ol id="lzProgressList"></ol>
+        </aside>
+        <div class="lz-cue" id="lzCue" aria-hidden="true"><span>SCROLL TO MEET THEM</span><i>↓</i></div>
+      </div>
+    </section>
+    <div class="lz-bridge" aria-hidden="true"></div>
 
     <main class="content">
       <section class="batch-section" aria-labelledby="cohortTitle">
@@ -1097,6 +1124,7 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
 <script src="assets/angkatan.js" defer></script>
 <script src="assets/angkatan-editor.js" defer></script>
 <script src="assets/jetro-hero.js" defer></script>
+<script src="assets/leaders-story.js" defer></script>
 <script src="assets/agenda-calendar.js" defer></script>
 <script src="assets/bingo.js" defer></script>
 <script>
