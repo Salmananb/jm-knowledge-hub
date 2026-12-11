@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#04070d">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://*.supabase.co http://127.0.0.1:* http://localhost:*; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Whistle — Berani bersuara, tanpa takut.</title>
+<meta name="description" content="Whistle adalah dinding pesan publik untuk menyampaikan apresiasi, pertanyaan, ide, dan masukan kepada penerima yang sedang aktif.">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="assets/whistle-public.css">
+</head>
+<body>
+<canvas class="w-bg" id="wBg" aria-hidden="true"></canvas>
+<div class="w-aurora" aria-hidden="true"></div>
+<div class="w-grain" aria-hidden="true"></div>
+<div class="w-cursor" id="wCursor" aria-hidden="true"></div>
+
+<header class="w-header" id="wHeader">
+  <a class="w-brand" href="whistle.html" aria-label="Whistle, beranda">
+    <span class="w-mark" aria-hidden="true">
+      <svg viewBox="0 0 48 48" fill="none"><path d="M24 4v40M24 4c6.5 0 10 5 10 11s-4.5 10-10 10M24 4c-6.5 0-10 5-10 11s4.5 10 10 10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="34" r="10" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="34" r="3.4" fill="currentColor"/></svg>
+    </span>
+    <span class="w-brand-copy"><b>WHISTLE</b><small>by Jetro</small></span>
+  </a>
+  <nav class="w-nav" aria-label="Navigasi utama">
+    <a href="#wall">Dinding</a>
+    <a href="#penerima">Penerima</a>
+    <a href="#cara-kerja">Cara kerja</a>
+  </nav>
+  <div class="w-head-actions">
+    <span class="w-env" id="wEnv" hidden title="Mode pengembangan lokal terisolasi">LOCAL</span>
+    <a class="w-btn ghost hide-sm" href="whistle-app.html">Masuk</a>
+    <button class="w-btn gold" type="button" data-open-compose>Kirim pesan <span aria-hidden="true">↗</span></button>
+  </div>
+  <button class="w-menu" id="wMenu" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="wMobileNav">☰</button>
+  <div class="w-mobile-nav" id="wMobileNav" hidden>
+    <a href="#wall">Dinding</a>
+    <a href="#penerima">Penerima</a>
+    <a href="#cara-kerja">Cara kerja</a>
+    <a href="whistle-app.html">Masuk ke inbox</a>
+  </div>
+</header>
+
+<main>
+  <section class="w-hero" id="beranda">
+    <div class="w-hero-inner">
+      <div class="w-hero-copy">
+        <div class="w-kicker w-reveal">
+          <span class="w-pulse" aria-hidden="true"></span>
+          <span>LIVE WALL</span>
+          <span class="w-kicker-sep">/</span>
+          <span id="heroCampaignLabel">Memuat kampanye…</span>
+        </div>
+        <h1 class="w-title">
+          <span class="w-line w-reveal">Berani</span>
+          <span class="w-line w-reveal" style="--d:.08s">bersuara<span class="w-dot">.</span></span>
+          <span class="w-line w-serif w-reveal" style="--d:.16s">Tanpa takut.</span>
+        </h1>
+        <p class="w-lede w-reveal" style="--d:.24s">
+          Ruang aman untuk menyampaikan apresiasi, pertanyaan, ide, dan masukan.
+          Pilih anonim — nama tidak ditampilkan, dan pesanmu langsung sampai ke penerima.
+        </p>
+        <div class="w-hero-actions w-reveal" style="--d:.3s">
+          <button class="w-btn gold big" type="button" data-open-compose>Tulis pesan <span aria-hidden="true">↗</span></button>
+          <a class="w-btn ghost big" href="#wall">Lihat dinding <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="w-trust w-reveal" style="--d:.36s">
+          <span><i>◎</i> Anonim</span>
+          <span><i>⚡</i> Tanpa login</span>
+          <span><i>✦</i> Langsung ke penerima</span>
+        </div>
+        <div class="w-hero-stats w-reveal" style="--d:.42s">
+          <div><b id="statTotal">0</b><span>pesan masuk</span></div>
+          <div><b id="statAnonymous">0</b><span>anonim</span></div>
+          <div><b id="statToday">0</b><span>24 jam terakhir</span></div>
+        </div>
+      </div>
+
+      <div class="w-stage" id="wStage">
+        <div class="w-stage-glow" aria-hidden="true"></div>
+        <div class="w-orbit o1" aria-hidden="true"></div>
+        <div class="w-orbit o2" aria-hidden="true"></div>
+        <div class="w-orbit o3" aria-hidden="true"></div>
+        <article class="w-portrait" id="wPortrait">
+          <div class="w-portrait-top">
+            <span class="w-chip">PENERIMA PESAN</span>
+            <span class="w-status"><i aria-hidden="true"></i> <span id="heroOpenLabel">Aktif</span></span>
+          </div>
+          <div class="w-photo" id="heroPhotoWrap">
+            <img id="heroPhoto" alt="Foto penerima pesan" loading="eager">
+            <div class="w-monogram" id="heroMonogram" aria-hidden="true"></div>
+            <div class="w-photo-shine" aria-hidden="true"></div>
+            <div class="w-photo-fade" aria-hidden="true"></div>
+          </div>
+          <div class="w-portrait-meta">
+            <div class="w-eyebrow">PESAN UNTUK</div>
+            <h2 id="heroRecipientName">Jemmy Darusman</h2>
+            <p id="heroRecipientRole">Trainer &amp; Fasilitator</p>
+            <p class="w-recipient-event" id="heroEvent">Persuasive Communicative Training for Jet Roadster 2026 Batch 2</p>
+          </div>
+          <div class="w-portrait-foot">
+            <span id="heroDeck">Dinding pesan terbuka</span>
+            <span class="w-counter" id="heroCounter">0 pesan</span>
+          </div>
+        </article>
+        <div class="w-float f-a">
+          <span class="w-float-ico" aria-hidden="true">◎</span>
+          <div><b>Anonim</b><small>Nama tidak ditampilkan</small></div>
+        </div>
+        <div class="w-float f-b">
+          <span class="w-float-ico" aria-hidden="true">↗</span>
+          <div><b id="floatStat">0 pesan</b><small>sudah didengar</small></div>
+        </div>
+        <div class="w-float f-c">
+          <span class="w-float-ico" aria-hidden="true">✦</span>
+          <div><b>Langsung</b><small>tanpa perantara</small></div>
+        </div>
+        <div class="w-scroll-cue" aria-hidden="true"><span></span> SCROLL</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="w-marquee" aria-hidden="true">
+    <div class="w-marquee-track" id="wMarquee">
+      <span>SPEAK UP</span><i>✦</i><span>WE LISTEN</span><i>✦</i><span>NO FEAR</span><i>✦</i><span>ONE VOICE</span><i>✦</i>
+      <span>SPEAK UP</span><i>✦</i><span>WE LISTEN</span><i>✦</i><span>NO FEAR</span><i>✦</i><span>ONE VOICE</span><i>✦</i>
+    </div>
+  </div>
+
+  <section class="w-section w-recipient" id="penerima">
+    <div class="w-section-head w-reveal">
+      <div>
+        <div class="w-eyebrow">KAMPANYE AKTIF</div>
+        <h2>Yang sedang<br><em>mendengarkan.</em></h2>
+      </div>
+      <p class="w-section-note">Satu penerima aktif pada satu waktu. Admin dapat mengganti kampanye kapan saja — dinding ini selalu menampilkan yang paling relevan.</p>
+    </div>
+    <div class="w-recipient-grid">
+      <article class="w-recipient-card w-reveal">
+        <div class="w-rc-photo" id="eventPhotoWrap">
+          <img id="eventPhoto" alt="Foto penerima" loading="lazy">
+          <div class="w-monogram" id="eventMonogram" aria-hidden="true"></div>
+          <span class="w-rc-badge" id="eventStatus">Menerima pesan</span>
+        </div>
+        <div class="w-rc-body">
+          <div class="w-eyebrow" id="eventKicker">PENERIMA PESAN</div>
+          <h3 id="eventRecipient">Jemmy Darusman</h3>
+          <p class="w-rc-role" id="eventRole">Trainer &amp; Fasilitator</p>
+          <p class="w-rc-desc" id="eventDesc">Ruang aman untuk menyampaikan apresiasi, pertanyaan, ide, dan masukan selama pelatihan.</p>
+          <div class="w-rc-divider"></div>
+          <div class="w-rc-event">
+            <span class="w-eyebrow">UNTUK KAMPANYE</span>
+            <b id="eventTitle">Persuasive Communicative Training for Jet Roadster 2026 Batch 2</b>
+            <span id="eventOrg">PT Jasamarga (Persero) Tbk</span>
+          </div>
+          <button class="w-btn gold wide" type="button" data-open-compose>Kirim pesan untuk <span id="eventButtonName">Jemmy</span> <span aria-hidden="true">↗</span></button>
+        </div>
+      </article>
+
+      <div class="w-recipient-side">
+        <div class="w-quote w-reveal">
+          <span class="w-quote-mark" aria-hidden="true">“</span>
+          <p id="eventQuote">Keberanian kecil untuk berbicara hari ini bisa menjadi perubahan besar untuk semua orang besok.</p>
+          <span class="w-quote-src" id="eventQuoteSrc">— Whistle by Jetro</span>
+        </div>
+        <div class="w-mini-info w-reveal">
+          <div class="w-mini-row"><span>Periode</span><b id="eventPeriod">Terbuka</b></div>
+          <div class="w-mini-row"><span>Visibilitas</span><b id="eventVisibility">Dinding publik</b></div>
+          <div class="w-mini-row"><span>Identitas</span><b id="eventIdentity">Boleh anonim</b></div>
+          <div class="w-mini-row"><span>Moderasi</span><b id="eventModeration">Tanpa moderasi</b></div>
+        </div>
+        <div class="w-live-note w-reveal">
+          <span class="w-pulse" aria-hidden="true"></span>
+          <div><b>Dinding ini hidup.</b><p>Pesan baru muncul otomatis. Tidak perlu muat ulang halaman.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="w-section w-wall-section" id="wall">
+    <div class="w-section-head w-reveal">
+      <div>
+        <div class="w-eyebrow"><span class="w-pulse small" aria-hidden="true"></span> DINDING PESAN</div>
+        <h2>Suara yang<br><em>sudah didengar.</em></h2>
+      </div>
+      <div class="w-wall-tools">
+        <div class="w-wall-count"><b id="wallCount">0</b> pesan<span id="wallLiveLabel"> · live</span></div>
+        <label class="w-search" for="wallSearch">
+          <span aria-hidden="true">⌕</span>
+          <input id="wallSearch" type="search" placeholder="Cari pesan…" autocomplete="off">
+        </label>
+      </div>
+    </div>
+    <div class="w-filter-row" id="wallFilters" aria-label="Filter jenis pesan">
+      <button type="button" class="active" data-filter="all">Semua <span id="filterAllCount">0</span></button>
+      <button type="button" data-filter="Apresiasi">Apresiasi</button>
+      <button type="button" data-filter="Saran">Saran</button>
+      <button type="button" data-filter="Pertanyaan">Pertanyaan</button>
+      <button type="button" data-filter="Ide">Ide</button>
+      <button type="button" data-filter="Keluhan">Keluhan</button>
+      <button type="button" data-filter="Lainnya">Lainnya</button>
+    </div>
+    <div class="w-wall-grid" id="wallGrid"></div>
+    <div class="w-empty" id="wallEmpty" hidden>
+      <div class="w-empty-orb" aria-hidden="true"></div>
+      <h3>Belum ada pesan yang tampil.</h3>
+      <p>Jadilah yang pertama membuka percakapan. Pesanmu bisa membuat orang lain ikut bersuara.</p>
+      <button class="w-btn gold" type="button" data-open-compose>Tulis pesan pertama</button>
+    </div>
+    <div class="w-wall-foot">
+      <span id="wallFootNote">Pesan ditampilkan sesuai urutan terbaru.</span>
+      <button class="w-btn ghost" type="button" data-open-compose>Ikut bersuara <span aria-hidden="true">↗</span></button>
+    </div>
+  </section>
+
+  <section class="w-section w-how" id="cara-kerja">
+    <div class="w-section-head w-reveal">
+      <div>
+        <div class="w-eyebrow">CARA KERJA</div>
+        <h2>Tiga langkah.<br><em>Nol kerumitan.</em></h2>
+      </div>
+      <p class="w-section-note">Tanpa akun, tanpa formulir panjang. Hanya kamu dan pesan yang ingin disampaikan.</p>
+    </div>
+    <div class="w-steps">
+      <article class="w-step w-reveal">
+        <span class="w-step-num">01</span>
+        <div class="w-step-ico" aria-hidden="true">✎</div>
+        <h3>Tulis dengan jujur</h3>
+        <p>Pilih jenis pesan dan tulis apa yang ingin kamu sampaikan. Bisa apresiasi, pertanyaan, ide, atau masukan.</p>
+      </article>
+      <article class="w-step w-reveal">
+        <span class="w-step-num">02</span>
+        <div class="w-step-ico" aria-hidden="true">◎</div>
+        <h3>Pilih anonim</h3>
+        <p>Nama tidak wajib. Kalau ingin dikenal, isi namamu. Kalau tidak, pesan tetap sampai tanpa identitas.</p>
+      </article>
+      <article class="w-step w-reveal">
+        <span class="w-step-num">03</span>
+        <div class="w-step-ico" aria-hidden="true">↗</div>
+        <h3>Biarkan didengar</h3>
+        <p>Pesan tampil di dinding publik dan masuk ke inbox penerima. Suara kecilmu jadi bagian dari percakapan besar.</p>
+      </article>
+    </div>
+    <div class="w-cta-band w-reveal">
+      <div>
+        <div class="w-eyebrow">SIAP BERSUARA?</div>
+        <h2>Ruang ini menunggu<br><em>kata-katamu.</em></h2>
+      </div>
+      <button class="w-btn gold big" type="button" data-open-compose>Kirim pesan sekarang <span aria-hidden="true">↗</span></button>
+    </div>
+  </section>
+</main>
+
+<footer class="w-footer">
+  <div class="w-footer-top">
+    <a class="w-brand" href="whistle.html" aria-label="Whistle">
+      <span class="w-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none"><path d="M24 4v40M24 4c6.5 0 10 5 10 11s-4.5 10-10 10M24 4c-6.5 0-10 5-10 11s4.5 10 10 10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="34" r="10" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="34" r="3.4" fill="currentColor"/></svg>
+      </span>
+      <span class="w-brand-copy"><b>WHISTLE</b><small>by Jetro</small></span>
+    </a>
+    <p>Dinding pesan publik untuk belajar, mendengar, dan tumbuh bersama.</p>
+    <div class="w-footer-links">
+      <a href="#wall">Dinding</a>
+      <a href="#penerima">Penerima</a>
+      <a href="whistle-app.html">Inbox</a>
+      <a href="index.html?apps=1">Jetro apps</a>
+    </div>
+  </div>
+  <div class="w-footer-bottom">
+    <span>© <span id="year">2026</span> Whistle by Jetro. Dibuat untuk ruang belajar yang lebih terbuka.</span>
+    <span class="w-footer-note">Halaman publik. Jangan kirim data pribadi sensitif.</span>
+    <span class="w-env" id="wEnvFoot" hidden>LOCAL</span>
+  </div>
+</footer>
+
+<dialog class="w-dialog" id="composeDialog" aria-labelledby="composeTitle">
+  <div class="w-dialog-shell">
+    <button class="w-dialog-x" type="button" id="composeClose" aria-label="Tutup">×</button>
+    <div id="composeIntro">
+      <div class="w-dialog-head">
+        <div class="w-eyebrow">TULIS PESAN</div>
+        <h2 id="composeTitle">Suaramu berarti.</h2>
+        <p>Untuk <b id="composeRecipient">Jemmy Darusman</b><span id="composeEventWrap"> · <span id="composeEvent">Kampanye aktif</span></span></p>
+      </div>
+      <form id="composeForm" novalidate>
+        <div class="w-field">
+          <span class="w-label">Kamu ingin tampil sebagai</span>
+          <div class="w-seg" role="radiogroup" aria-label="Identitas pengirim">
+            <button type="button" class="active" data-identity="anon" role="radio" aria-checked="true">Anonim</button>
+            <button type="button" data-identity="name" role="radio" aria-checked="false">Dengan nama</button>
+          </div>
+        </div>
+        <div class="w-field" id="composeNameWrap" hidden>
+          <label class="w-label" for="composeName">Nama kamu</label>
+          <input id="composeName" type="text" maxlength="120" placeholder="Nama yang akan tampil di dinding" autocomplete="name">
+        </div>
+        <div class="w-field">
+          <span class="w-label">Jenis pesan</span>
+          <div class="w-cats" id="composeCategories">
+            <button type="button" class="active" data-cat="Apresiasi">Apresiasi</button>
+            <button type="button" data-cat="Saran">Saran</button>
+            <button type="button" data-cat="Pertanyaan">Pertanyaan</button>
+            <button type="button" data-cat="Ide">Ide</button>
+            <button type="button" data-cat="Keluhan">Keluhan</button>
+            <button type="button" data-cat="Lainnya">Lainnya</button>
+          </div>
+        </div>
+        <div class="w-field">
+          <div class="w-label-row"><label class="w-label" for="composeMessage">Pesan</label><span id="charCount">0 / 4000</span></div>
+          <textarea id="composeMessage" maxlength="4000" rows="6" placeholder="Tulis dengan jujur. Apa yang ingin kamu sampaikan?" required></textarea>
+        </div>
+        <div class="w-field">
+          <label class="w-label" for="composeContact">Kontak (opsional)</label>
+          <input id="composeContact" type="text" maxlength="200" placeholder="Email atau WhatsApp — hanya dilihat admin" autocomplete="email">
+          <p class="w-help">Kontak tidak pernah tampil di dinding publik.</p>
+        </div>
+        <label class="w-consent">
+          <input id="composeConsent" type="checkbox">
+          <span>Saya memahami pesan yang dipublikasikan bisa dibaca siapa saja di dinding pesan.</span>
+        </label>
+        <input id="composeHp" class="w-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="w-form-error" id="composeError" role="alert"></div>
+        <button type="submit" class="w-btn gold wide" id="composeSubmit">Kirim pesan <span aria-hidden="true">↗</span></button>
+        <p class="w-fine">Dengan mengirim, kamu membantu menciptakan ruang belajar yang lebih baik. Jangan sertakan data pribadi sensitif.</p>
+      </form>
+    </div>
+    <div id="composeSuccess" class="w-success" hidden>
+      <div class="w-success-mark" aria-hidden="true"><span></span></div>
+      <div class="w-eyebrow">TERKIRIM</div>
+      <h2>Pesanmu sudah<br><em>didengar.</em></h2>
+      <p id="successText">Terima kasih sudah berani bersuara. Pesanmu sekarang masuk ke inbox penerima.</p>
+      <button class="w-btn gold" type="button" id="successClose">Lihat dinding pesan</button>
+      <button class="w-btn ghost" type="button" id="successAnother">Kirim pesan lain</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="w-toast" id="wToast" role="status" aria-live="polite"></div>
+
+<script src="env-config.js"></script>
+<script src="assets/whistle-core.js"></script>
+<script src="assets/whistle-public.js"></script>
+</body>
+</html>

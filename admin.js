@@ -7,7 +7,7 @@
   const SB_KEY = String(ENV_CFG.supabaseKey || "");
   const AUTH_KEY = "jmhub.auth";
   const TAB_KEY = "jmhub.admin.tab";
-  const TABS = ["overview", "users", "points", "changes", "analytics", "data", "apps"];
+  const TABS = ["overview", "users", "points", "changes", "analytics", "whistle", "data", "links", "apps"];
   const USERS_LIVE_MS = 5000;
   const DASHBOARD_POLL_MS = 15000;
   const POINTS_LIVE_MS = 10000;
@@ -42,11 +42,13 @@
   const APPS = [
     { key: "knowledge_hub", name: "Jetro Knowledge Hub", desc: "Materi, learning path, quiz, dan sertifikat." },
     { key: "jetro_hub", name: "Jetro Hub", desc: "Pengenalan angkatan, struktur, dan games." },
-    { key: "admin_app", name: "Admin", desc: "Akun, role, analitik, dan audit. Selalu tersedia untuk owner/admin.", locked: true }
+    { key: "whistle_app", name: "Whistle Inbox", desc: "Pesan anonim, moderasi, kampanye penerima, dan foto Supabase." },
+    { key: "admin_app", name: "Admin", desc: "Akun, role, analitik, audit, dan semua tautan aplikasi. Selalu tersedia untuk owner/admin.", locked: true }
   ];
   function defaultFlag(key) {
     if (key === "knowledge_hub") return { enabled: true, wip: false, roles: ALL_ROLES };
     if (key === "jetro_hub") return { enabled: true, wip: true, roles: ["owner", "admin"] };
+    if (key === "whistle_app") return { enabled: true, wip: false, roles: ALL_ROLES };
     return { enabled: true, wip: false, roles: ["owner", "admin"] };
   }
   const statusChip = (s) => s === "approved" ? '<span class="chip ok">Disetujui</span>' : s === "rejected" ? '<span class="chip danger">Ditolak</span>' : '<span class="chip warn">Menunggu</span>';
@@ -57,6 +59,7 @@
     sess: null, profile: null,
     stats: null, dashboard: null, live: [], recent: [], users: [], hub: null, hubUpdated: null, flags: null,
     gameKey: "bingo_perkenalan", gameScores: [], gameUpdated: null, pointsFilter: "", pointsTarget: null,
+    whistle: null, whistlePhoto: null,
     tab: "overview", loading: true
   };
 
@@ -72,6 +75,7 @@
   let pointsTimer = 0;
   let pointsBusy = false;
   let pointsSig = "";
+  let whistleTimer = 0;
 
   function deviceLabel(ua) {
     ua = ua || "";
@@ -266,7 +270,7 @@
   async function loadAll() {
     state.loading = true;
     try {
-      const [stats, dashboard, live, recent, users, flags, hubRes, gameScores] = await Promise.all([
+      const [stats, dashboard, live, recent, users, flags, hubRes, gameScores, whistle] = await Promise.all([
         rpc("get_hub_stats", {}).catch(() => null),
         rpc("admin_get_dashboard", {}).catch(() => null),
         rpc("get_hub_live_users", {}).catch(() => []),
@@ -274,7 +278,8 @@
         rpc("admin_list_users", {}).catch(() => []),
         rpc("get_app_flags", {}).catch(() => null),
         authFetch("/rest/v1/hub_state?id=eq.main&select=data,updated_at").catch(() => null),
-        rpc("admin_list_game_scores", { p_game_key: state.gameKey }).catch(() => [])
+        rpc("admin_list_game_scores", { p_game_key: state.gameKey }).catch(() => []),
+        rpc("get_whistle_inbox", {}).catch(() => null)
       ]);
       state.stats = stats;
       state.dashboard = dashboard || null;
@@ -282,6 +287,7 @@
       state.recent = Array.isArray(recent) ? recent : [];
       state.users = Array.isArray(users) ? users : [];
       state.gameScores = Array.isArray(gameScores) ? gameScores : [];
+      state.whistle = whistle || null;
       usersSig = JSON.stringify(state.users);
       usersUpdated = new Date();
       dashboardSig = JSON.stringify(state.dashboard);
@@ -306,7 +312,9 @@
     renderPoints();
     renderChanges();
     renderAnalytics();
+    renderWhistle();
     renderData();
+    renderLinks();
     renderApps();
     switchTab(state.tab, false);
   }
@@ -317,12 +325,24 @@
     persistTab(tab);
     $$("#adminNav button").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
     $$(".tab-panel").forEach((p) => { p.hidden = p.id !== "tab-" + tab; });
-    const titles = { overview: "Ringkasan", users: "Pengguna", points: "Poin Game", changes: "Modul berubah", analytics: "Analitik", data: "Data", apps: "Apps" };
+    const titles = { overview: "Ringkasan", users: "Pengguna", points: "Poin Game", changes: "Modul berubah", analytics: "Analitik", whistle: "Whistle", data: "Data", links: "Tautan", apps: "Apps" };
     $("#pageTitle").textContent = titles[tab] || "Admin";
     if (render) renderAll();
     if (tab === "overview") startOverviewLive(); else stopOverviewLive();
     if (tab === "users") startUsersLive(); else stopUsersLive();
     if (tab === "points") startPointsLive(); else stopPointsLive();
+    if (tab === "whistle") startWhistleLive(); else stopWhistleLive();
+  }
+
+  function startWhistleLive() {
+    if (whistleTimer) return;
+    whistleTimer = setInterval(() => {
+      if (!document.hidden && state.tab === "whistle" && !$("#whistleDialog")?.open) loadWhistle();
+    }, 20000);
+  }
+  function stopWhistleLive() {
+    if (whistleTimer) clearInterval(whistleTimer);
+    whistleTimer = 0;
   }
 
   function notice(msg, kind) {
@@ -905,6 +925,462 @@
     </div>`;
   }
 
+  function whistlePhotoUrl(path) {
+    if (!path) return "";
+    return SB_URL + "/storage/v1/object/public/jetro-whistle/" +
+      String(path).replace(/^\/+/, "").split("/").map(encodeURIComponent).join("/");
+  }
+
+  function renderWhistle() {
+    const panel = $("#tab-whistle");
+    if (!panel) return;
+    const w = state.whistle;
+    if (!w) {
+      panel.innerHTML = `<div class="card"><h2>Whistle</h2>
+        <p class="small muted">Data Whistle belum termuat. Pastikan migration <code>27_whistle.sql</code> sudah diterapkan, lalu muat ulang halaman.</p>
+        <button class="btn primary" data-act="whistle-reload">Muat ulang</button></div>`;
+      return;
+    }
+    const campaigns = w.campaigns || [];
+    const active = w.active || campaigns.find((c) => c.active) || null;
+    const activeRow = campaigns.find((c) => c.id === active?.id) || active;
+    const messages = w.messages || [];
+    const pending = messages.filter((m) => m.status === "pending");
+    const recent = messages.slice(0, 10);
+    const anon = messages.filter((m) => m.anonymous).length;
+    const pctAnon = messages.length ? Math.round((anon / messages.length) * 100) : 0;
+    panel.innerHTML = `
+      <div class="wh-hero">
+        <div class="wh-hero-photo">
+          <img data-wh-hero-photo alt="Foto penerima aktif">
+          <div class="wh-hero-empty">◎</div>
+        </div>
+        <div class="wh-hero-copy">
+          <div class="eyebrow">WHISTLE · PENERIMA AKTIF</div>
+          <h2>${esc(active?.recipient_name || "Belum ada kampanye aktif")}</h2>
+          <p>${esc(active?.event_name || "Buat atau aktifkan kampanye untuk menampilkan penerima di dinding publik.")}</p>
+          <div class="wh-hero-meta">
+            <span class="chip ${active?.is_open ? "ok" : "warn"}">${active?.is_open ? "Menerima pesan" : "Ditutup"}</span>
+            <span class="chip">${active?.public_wall ? "Dinding publik" : "Inbox privat"}</span>
+            <span class="chip ${active?.moderate ? "warn" : ""}">${active?.moderate ? "Moderasi aktif" : "Tanpa moderasi"}</span>
+            ${active ? `<span class="chip">${n(activeRow?.message_count || 0)} pesan</span>` : ""}
+          </div>
+        </div>
+        <div class="wh-hero-actions">
+          ${active ? `<button class="btn primary" data-act="whistle-edit" data-id="${esc(active.id)}">Kelola kampanye</button>` : `<button class="btn primary" data-act="whistle-new">Buat kampanye</button>`}
+          <button class="btn ghost" data-act="whistle-reload">Muat ulang</button>
+          <a class="btn ghost" href="whistle-app.html" target="_blank" rel="noopener">Buka inbox ↗</a>
+          <a class="btn ghost" href="whistle.html" target="_blank" rel="noopener">Dinding publik ↗</a>
+        </div>
+      </div>
+
+      <div class="cards wh-kpis">
+        <div class="card stat"><div class="n">${n(messages.length)}</div><div class="l">Pesan termuat</div></div>
+        <div class="card stat"><div class="n">${n(pending.length)}</div><div class="l">Perlu tinjauan</div></div>
+        <div class="card stat"><div class="n">${n(campaigns.length)}</div><div class="l">Kampanye</div></div>
+        <div class="card stat"><div class="n">${pctAnon}%</div><div class="l">Anonim</div></div>
+      </div>
+
+      <div class="card">
+        <div class="wh-card-head">
+          <div><h2>Kampanye &amp; penerima</h2><p class="small muted">Satu kampanye aktif pada satu waktu. Foto penerima diunggah ke Supabase Storage bucket <code>jetro-whistle</code>.</p></div>
+          <button class="btn primary" data-act="whistle-new">+ Kampanye baru</button>
+        </div>
+        ${campaigns.length ? `<div class="wh-camp-list">${campaigns.map((c) => `
+          <article class="wh-camp-row${c.active ? " active" : ""}">
+            <div class="wh-camp-thumb"><img data-wh-camp-photo="${esc(c.id)}" alt=""><span>◎</span></div>
+            <div class="wh-camp-main">
+              <div class="wh-camp-name">${esc(c.recipient_name)} ${c.active ? '<span class="chip ok">Aktif</span>' : ""}</div>
+              <div class="small muted">${esc(c.recipient_title || "Penerima")}</div>
+              <div class="wh-camp-event">${esc(c.event_name || c.title)}</div>
+              <div class="small muted">${n(c.message_count || 0)} pesan${c.pending_count ? ` · <b>${n(c.pending_count)} menunggu</b>` : ""} · ${c.public_wall ? "dinding publik" : "inbox privat"}</div>
+            </div>
+            <div class="actions wh-camp-actions">
+              ${c.active ? "" : `<button class="btn sm primary" data-act="whistle-activate" data-id="${esc(c.id)}">Aktifkan</button>`}
+              <button class="btn sm ghost" data-act="whistle-edit" data-id="${esc(c.id)}">Edit</button>
+              <button class="btn sm danger" data-act="whistle-delete" data-id="${esc(c.id)}">Hapus</button>
+            </div>
+          </article>`).join("")}</div>` : '<p class="empty">Belum ada kampanye. Buat yang pertama untuk mengaktifkan dinding publik.</p>'}
+      </div>
+
+      <div class="card">
+        <div class="wh-card-head">
+          <div><h2>Pesan terbaru</h2><p class="small muted">Tinjau pesan yang menunggu, tayangkan, sembunyikan, atau hapus. Detail lengkap ada di Whistle Inbox.</p></div>
+          <a class="btn ghost sm" href="whistle-app.html" target="_blank" rel="noopener">Semua pesan ↗</a>
+        </div>
+        ${recent.length ? `<div class="wh-msg-list">${recent.map((m) => `
+          <div class="wh-msg-row">
+            <span class="wh-cat" data-cat="${esc(m.category)}">${esc(m.category)}</span>
+            <div class="wh-msg-copy">
+              <b>${esc(m.body.length > 180 ? m.body.slice(0, 180) + "…" : m.body)}</b>
+              <small>${esc(m.anonymous ? "Anonim" : (m.submitter_name || "Tanpa nama"))} · ${esc(m.campaign_title || "Kampanye")} · ${fmt(m.created_at)}</small>
+            </div>
+            <span class="chip ${m.status === "published" ? "ok" : m.status === "pending" ? "warn" : "danger"}">${m.status === "published" ? "Tayang" : m.status === "pending" ? "Menunggu" : "Disembunyikan"}</span>
+            <div class="actions wh-msg-actions">
+              ${m.status === "published"
+                ? `<button class="btn sm ghost" data-act="whistle-hide" data-id="${esc(m.id)}">Sembunyikan</button>`
+                : `<button class="btn sm primary" data-act="whistle-publish" data-id="${esc(m.id)}">Tayangkan</button>`}
+              <button class="btn sm danger" data-act="whistle-delete-msg" data-id="${esc(m.id)}">Hapus</button>
+            </div>
+          </div>`).join("")}</div>` : '<p class="empty">Belum ada pesan masuk.</p>'}
+      </div>`;
+
+    const heroImg = panel.querySelector("[data-wh-hero-photo]");
+    if (heroImg && active) {
+      if (active.photo_path) {
+        heroImg.src = whistlePhotoUrl(active.photo_path);
+        heroImg.onerror = () => heroImg.classList.add("is-missing");
+        heroImg.classList.remove("is-missing");
+      } else {
+        heroImg.classList.add("is-missing");
+      }
+    } else if (heroImg) {
+      heroImg.classList.add("is-missing");
+    }
+    campaigns.forEach((c) => {
+      const img = panel.querySelector(`[data-wh-camp-photo="${c.id}"]`);
+      if (!img) return;
+      if (c.photo_path) {
+        img.src = whistlePhotoUrl(c.photo_path);
+        img.onerror = () => img.classList.add("is-missing");
+      } else {
+        img.classList.add("is-missing");
+      }
+    });
+  }
+
+  async function loadWhistle() {
+    try {
+      state.whistle = await rpc("get_whistle_inbox", {});
+      renderWhistle();
+    } catch (e) {
+      notice("Gagal memuat Whistle: " + e.message, "danger");
+    }
+  }
+
+  function toLocalInput(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    const p = (v) => String(v).padStart(2, "0");
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+  }
+
+  async function trimTransparentImage(file) {
+    if (!file || !/^image\//.test(file.type || "")) return file;
+    try {
+      const bitmap = await createImageBitmap(file);
+      const canvas = document.createElement("canvas");
+      canvas.width = bitmap.width;
+      canvas.height = bitmap.height;
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      ctx.drawImage(bitmap, 0, 0);
+      const data = ctx.getImageData(0, 0, bitmap.width, bitmap.height).data;
+      let left = bitmap.width, top = bitmap.height, right = -1, bottom = -1;
+      for (let y = 0; y < bitmap.height; y++) {
+        for (let x = 0; x < bitmap.width; x++) {
+          if (data[(y * bitmap.width + x) * 4 + 3] > 8) {
+            if (x < left) left = x;
+            if (x > right) right = x;
+            if (y < top) top = y;
+            if (y > bottom) bottom = y;
+          }
+        }
+      }
+      if (right < left || bottom < top) return file;
+      if (left === 0 && top === 0 && right === bitmap.width - 1 && bottom === bitmap.height - 1) return file;
+      const pad = Math.round(Math.max(right - left, bottom - top) * 0.035);
+      left = Math.max(0, left - pad);
+      top = Math.max(0, top - pad);
+      right = Math.min(bitmap.width - 1, right + pad);
+      bottom = Math.min(bitmap.height - 1, bottom + pad);
+      const w = right - left + 1;
+      const h = bottom - top + 1;
+      canvas.width = w;
+      canvas.height = h;
+      const out = canvas.getContext("2d");
+      out.clearRect(0, 0, w, h);
+      out.drawImage(bitmap, left, top, w, h, 0, 0, w, h);
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+      return blob || file;
+    } catch (e) {
+      return file;
+    }
+  }
+
+  async function uploadWhistlePhoto(file) {
+    const clean = await trimTransparentImage(file);
+    const ext = clean.type === "image/png" ? "png" : clean.type === "image/webp" ? "webp" : clean.type === "image/avif" ? "avif" : "jpg";
+    const path = `campaigns/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+    const r = await authFetch("/storage/v1/object/jetro-whistle/" + path, {
+      method: "POST",
+      headers: { "Content-Type": clean.type || "image/png", "cache-control": "max-age=31536000", "x-upsert": "true" },
+      body: clean
+    });
+    if (!r.ok) throw new Error("Upload foto gagal (" + r.status + ").");
+    return path;
+  }
+
+  function openWhistleEditor(id) {
+    const w = state.whistle;
+    if (!w) return;
+    const c = id ? (w.campaigns || []).find((x) => x.id === id) : null;
+    state.whistlePhoto = { file: null, url: null, remove: false };
+    const body = $("#whistleDialogBody");
+    body.innerHTML = `
+      <button type="button" class="link-dialog-close" data-whistle-close aria-label="Tutup">×</button>
+      <div class="eyebrow">${c ? "EDIT KAMPANYE" : "KAMPANYE BARU"}</div>
+      <h2 id="whistleDialogTitle">${c ? "Perbarui penerima" : "Penerima baru"}</h2>
+      <form id="whForm" class="wh-form">
+        <div class="wh-photo-picker">
+          <div class="wh-photo-preview"><img id="whPreview" alt=""><span>◎</span></div>
+          <div class="wh-photo-copy">
+            <b>Foto penerima</b>
+            <small>PNG/JPG/WebP/AVIF, maks 5 MB. Otomatis diunggah ke bucket <code>jetro-whistle</code>; margin transparan dirapikan.</small>
+            <div class="actions" style="margin-top:6px">
+              <button class="btn sm ghost" type="button" id="whPick">Pilih foto</button>
+              <button class="btn sm ghost" type="button" id="whClear" ${c?.photo_path ? "" : "hidden"}>Hapus foto</button>
+            </div>
+            <input type="file" id="whFile" accept="image/png,image/jpeg,image/webp,image/avif" hidden>
+          </div>
+        </div>
+        <div class="form-grid wh-form-grid">
+          <div class="field"><label for="whTitle">Judul kampanye</label><input id="whTitle" type="text" maxlength="140" value="${esc(c?.title || "")}" placeholder="Pesan untuk Jemmy Darusman"></div>
+          <div class="field"><label for="whRecipient">Nama penerima</label><input id="whRecipient" type="text" maxlength="120" value="${esc(c?.recipient_name || "")}" placeholder="Jemmy Darusman"></div>
+          <div class="field"><label for="whRole">Jabatan / peran</label><input id="whRole" type="text" maxlength="140" value="${esc(c?.recipient_title || "")}" placeholder="Trainer & Fasilitator"></div>
+          <div class="field"><label for="whOrg">Organisasi</label><input id="whOrg" type="text" maxlength="160" value="${esc(c?.organization || "")}" placeholder="PT Jasamarga (Persero) Tbk"></div>
+          <div class="field full"><label for="whEvent">Nama acara / pelatihan</label><input id="whEvent" type="text" maxlength="220" value="${esc(c?.event_name || "")}" placeholder="Persuasive Communicative Training for Jet Roadster 2026 Batch 2"></div>
+          <div class="field full"><label for="whDesc">Deskripsi untuk dinding</label><textarea id="whDesc" maxlength="1200" rows="3">${esc(c?.description || "")}</textarea></div>
+          <div class="field"><label for="whCloses">Tutup pengiriman (opsional)</label><input id="whCloses" type="datetime-local" value="${toLocalInput(c?.closes_at)}"></div>
+          <div class="field wh-checks">
+            <label class="wh-check"><input type="checkbox" id="whPublic" ${c?.public_wall !== false ? "checked" : ""}> Tampilkan pesan di dinding publik</label>
+            <label class="wh-check"><input type="checkbox" id="whAnon" ${c?.allow_anonymous !== false ? "checked" : ""}> Izinkan pengirim anonim</label>
+            <label class="wh-check"><input type="checkbox" id="whModerate" ${c?.moderate ? "checked" : ""}> Moderasi sebelum tayang</label>
+            <label class="wh-check"><input type="checkbox" id="whOpen" ${c?.is_open !== false ? "checked" : ""}> Buka pengiriman pesan</label>
+            <label class="wh-check"><input type="checkbox" id="whActive" ${c?.active ? "checked disabled" : ""}> ${c?.active ? "Kampanye ini aktif" : "Jadikan kampanye aktif"}</label>
+          </div>
+        </div>
+        <div class="msg" id="whError"></div>
+        <div class="actions wh-form-foot">
+          ${c ? `<button class="btn danger" type="button" id="whDelete">Hapus kampanye</button>` : ""}
+          <button class="btn ghost" type="button" data-whistle-close>Batal</button>
+          <button class="btn primary" type="submit" id="whSave">${c ? "Simpan perubahan" : "Buat kampanye"}</button>
+        </div>
+      </form>`;
+
+    const img = $("#whPreview"), holder = img?.parentElement;
+    const setPreview = (url) => {
+      if (!img || !holder) return;
+      if (!url) { img.removeAttribute("src"); img.classList.add("is-missing"); return; }
+      img.src = url;
+      img.classList.remove("is-missing");
+      img.onerror = () => img.classList.add("is-missing");
+    };
+    setPreview(c?.photo_path ? whistlePhotoUrl(c.photo_path) : "");
+    if (c?.photo_path) $("#whClear").hidden = false;
+
+    $("#whPick")?.addEventListener("click", () => $("#whFile")?.click());
+    $("#whClear")?.addEventListener("click", () => {
+      state.whistlePhoto = { file: null, url: null, remove: true };
+      setPreview("");
+      $("#whClear").hidden = true;
+    });
+    $("#whFile")?.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (!["image/png", "image/jpeg", "image/webp", "image/avif"].includes(file.type)) {
+        $("#whError").textContent = "Format foto harus PNG, JPG, WebP, atau AVIF."; return;
+      }
+      if (file.size > 5 * 1024 * 1024) { $("#whError").textContent = "Ukuran foto maksimal 5 MB."; return; }
+      if (state.whistlePhoto?.url) URL.revokeObjectURL(state.whistlePhoto.url);
+      const url = URL.createObjectURL(file);
+      state.whistlePhoto = { file, url, remove: false };
+      setPreview(url);
+      $("#whClear").hidden = false;
+      $("#whError").textContent = "";
+    });
+    $("#whForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await saveWhistleCampaign(c?.id || null);
+    });
+    $("#whDelete")?.addEventListener("click", () => { if (c) deleteWhistleCampaign(c.id); });
+
+    $("#whistleDialog").showModal();
+  }
+
+  async function saveWhistleCampaign(id) {
+    const err = $("#whError"), btn = $("#whSave");
+    const title = ($("#whTitle")?.value || "").trim();
+    const recipient = ($("#whRecipient")?.value || "").trim();
+    if (err) err.textContent = "";
+    if (!title) { if (err) err.textContent = "Judul kampanye wajib diisi."; return; }
+    if (!recipient) { if (err) err.textContent = "Nama penerima wajib diisi."; return; }
+    if (btn) { btn.disabled = true; btn.textContent = "Menyimpan…"; }
+    try {
+      let photoPath = id ? (state.whistle?.campaigns || []).find((c) => c.id === id)?.photo_path || null : null;
+      if (state.whistlePhoto?.remove) photoPath = null;
+      if (state.whistlePhoto?.file) photoPath = await uploadWhistlePhoto(state.whistlePhoto.file);
+
+      const closesInput = $("#whCloses")?.value || "";
+      const closesAt = closesInput ? new Date(closesInput).toISOString() : null;
+      const savedId = await rpc("whistle_save_campaign", {
+        p_id: id,
+        p_title: title,
+        p_recipient_name: recipient,
+        p_recipient_title: ($("#whRole")?.value || "").trim() || null,
+        p_event_name: ($("#whEvent")?.value || "").trim() || null,
+        p_organization: ($("#whOrg")?.value || "").trim() || null,
+        p_description: ($("#whDesc")?.value || "").trim() || null,
+        p_photo_path: photoPath,
+        p_public_wall: !!$("#whPublic")?.checked,
+        p_allow_anonymous: !!$("#whAnon")?.checked,
+        p_is_open: !!$("#whOpen")?.checked,
+        p_moderate: !!$("#whModerate")?.checked,
+        p_closes_at: closesAt
+      });
+      if ($("#whActive")?.checked && savedId) {
+        await rpc("whistle_set_active", { p_id: savedId });
+      }
+      if (state.whistlePhoto?.url) URL.revokeObjectURL(state.whistlePhoto.url);
+      state.whistlePhoto = null;
+      $("#whistleDialog").close();
+      await loadWhistle();
+      notice("Kampanye Whistle disimpan.", "ok");
+    } catch (e) {
+      if (err) err.textContent = e.message || "Gagal menyimpan kampanye.";
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = id ? "Simpan perubahan" : "Buat kampanye"; }
+    }
+  }
+
+  async function activateWhistle(id) {
+    try {
+      await rpc("whistle_set_active", { p_id: id });
+      await loadWhistle();
+      notice("Kampanye Whistle diaktifkan.", "ok");
+    } catch (e) { notice("Gagal: " + e.message, "danger"); }
+  }
+
+  async function deleteWhistleCampaign(id) {
+    const c = (state.whistle?.campaigns || []).find((x) => x.id === id);
+    if (!confirm(`Hapus kampanye “${c?.recipient_name || "ini"}” beserta semua pesannya?`)) return;
+    try {
+      await rpc("whistle_delete_campaign", { p_id: id });
+      if ($("#whistleDialog")?.open) $("#whistleDialog").close();
+      await loadWhistle();
+      notice("Kampanye Whistle dihapus.", "ok");
+    } catch (e) { notice("Gagal: " + e.message, "danger"); }
+  }
+
+  async function setWhistleStatus(id, status) {
+    try {
+      await rpc("whistle_set_message_status", { p_id: id, p_status: status });
+      await loadWhistle();
+      notice(status === "published" ? "Pesan ditayangkan." : "Pesan disembunyikan.", "ok");
+    } catch (e) { notice("Gagal: " + e.message, "danger"); }
+  }
+
+  async function deleteWhistleMessage(id) {
+    if (!confirm("Hapus pesan Whistle ini permanen?")) return;
+    try {
+      await rpc("whistle_delete_message", { p_id: id });
+      await loadWhistle();
+      notice("Pesan dihapus.", "ok");
+    } catch (e) { notice("Gagal: " + e.message, "danger"); }
+  }
+
+  function appBaseUrl() {
+    return new URL(".", location.href).href;
+  }
+
+  function renderLinks() {
+    const base = appBaseUrl();
+    const links = [
+      { icon: "▦", name: "App picker", desc: "Pemilihan aplikasi setelah login.", file: "index.html?apps=1", tag: "Login", tone: "" },
+      { icon: "JK", name: "Jetro Knowledge Hub", desc: "Materi, quiz, sertifikat, dan profil.", file: "index.html", tag: "Login", tone: "" },
+      { icon: "JH", name: "Jetro Hub", desc: "Arsip angkatan, struktur organisasi, agenda, dan games.", file: "jh.html", tag: "Login", tone: "" },
+      { icon: "W", name: "Whistle Inbox", desc: "Inbox pesan, moderasi, dan pengaturan kampanye.", file: "whistle-app.html", tag: "Login", tone: "" },
+      { icon: "AD", name: "Admin", desc: "Halaman ini — akun, role, analitik, audit, dan tautan.", file: "admin.html", tag: "Owner/Admin", tone: "" },
+      { icon: "◎", name: "Admin — Whistle", desc: "Pengaturan penerima aktif, foto, kampanye, dan moderasi pesan.", file: "admin.html#whistle", tag: "Owner/Admin", tone: "" },
+      { icon: "AD", name: "Admin — Tautan", desc: "Daftar seluruh tautan aplikasi dan QR code publik.", file: "admin.html#links", tag: "Owner/Admin", tone: "" },
+      { icon: "◎", name: "Whistle — Dinding publik", desc: "Halaman publik tanpa login. Hanya bagikan lewat tautan; tidak muncul di UI aplikasi lain.", file: "whistle.html", tag: "Publik · tautan saja", tone: "warn" },
+      { icon: "✓", name: "Verifikasi sertifikat", desc: "Halaman publik untuk memeriksa keaslian sertifikat.", file: "index.html#/verify", tag: "Publik", tone: "ok" }
+    ];
+    $("#tab-links").innerHTML = `
+      <div class="card">
+        <h2>Tautan aplikasi</h2>
+        <p class="small muted" style="margin:0">Semua pintu masuk yang mungkin dipakai — termasuk aplikasi yang sudah ada. Tautan publik Whistle <b>tidak ditampilkan</b> di app picker atau aplikasi lain; bagikan hanya dari halaman admin ini.</p>
+      </div>
+      <div class="link-grid">
+        ${links.map((l) => {
+          const url = base + l.file;
+          return `<article class="link-card">
+            <div class="link-card-top">
+              <span class="link-ico">${esc(l.icon)}</span>
+              <span class="link-tag ${l.tone}">${esc(l.tag)}</span>
+            </div>
+            <h3>${esc(l.name)}</h3>
+            <p>${esc(l.desc)}</p>
+            <code class="link-url" title="${esc(url)}">${esc(url)}</code>
+            <div class="link-actions">
+              <a class="btn sm primary" href="${esc(url)}" target="_blank" rel="noopener">Buka ↗</a>
+              <button type="button" class="btn sm ghost" data-act="copy-link" data-url="${esc(url)}">Salin tautan</button>
+              ${l.file === "whistle.html" ? `<button type="button" class="btn sm ghost" data-act="qr-link" data-url="${esc(url)}" data-label="${esc(l.name)}">QR code</button>` : ""}
+            </div>
+          </article>`;
+        }).join("")}
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h2 style="font-size:14px">Catatan keamanan</h2>
+        <p class="small muted" style="margin:0">Halaman publik Whistle bersifat terbuka bagi siapa pun yang memiliki tautan. Jangan pernah membagikan tautan admin, inbox, atau akun ke peserta. Dinding publik hanya menampilkan pesan berstatus tayang dan tidak pernah menampilkan kontak pengirim.</p>
+      </div>`;
+  }
+
+  async function copyLink(url) {
+    try {
+      await navigator.clipboard.writeText(url);
+      notice("Tautan disalin: " + url, "ok");
+    } catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = url;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); notice("Tautan disalin: " + url, "ok"); }
+      catch (x) { notice("Gagal menyalin. Salin manual dari kotak tautan.", "danger"); }
+      ta.remove();
+    }
+  }
+
+  function showLinkQr(url, label) {
+    const body = $("#linkDialogBody");
+    const dialog = $("#linkDialog");
+    if (!body || !dialog) return;
+    let svg = "";
+    try {
+      const bytes = new TextEncoder().encode(url).length;
+      const type = bytes <= 80 ? 6 : bytes <= 120 ? 8 : bytes <= 180 ? 10 : 12;
+      const qr = qrcode(type, "M");
+      qr.addData(url);
+      qr.make();
+      svg = qr.createSvgTag(5, 2, "QR " + label, "QR " + label);
+    } catch (e) {
+      svg = '<p class="small muted">QR tidak dapat dibuat. Salin tautan manual.</p>';
+    }
+    body.innerHTML = `<button type="button" class="link-dialog-close" data-close-link aria-label="Tutup">×</button>
+      <div class="eyebrow">BAGIKAN TAUTAN</div>
+      <h2 id="linkDialogTitle">${esc(label)}</h2>
+      <div class="link-qr">${svg}</div>
+      <code class="link-url">${esc(url)}</code>
+      <div class="actions" style="justify-content:center;margin-top:14px">
+        <button type="button" class="btn primary" data-act="copy-link" data-url="${esc(url)}">Salin tautan</button>
+        <button type="button" class="btn ghost" data-close-link>Tutup</button>
+      </div>
+      <p class="small muted" style="text-align:center;margin:12px 0 0">Tautan publik ini tidak memerlukan login.</p>`;
+    dialog.showModal();
+  }
+
   function renderApps() {
     $("#tab-apps").innerHTML = APPS.map((app) => {
       const f = { ...defaultFlag(app.key), ...(state.flags?.[app.key] || {}) };
@@ -1021,6 +1497,17 @@
     if (a === "user-reset") { sendReset(b.dataset.email); return; }
     if (a === "create-user") { createUser(); return; }
     if (a === "export") { exportData(); return; }
+    if (a === "copy-link") { copyLink(b.dataset.url); return; }
+    if (a === "qr-link") { showLinkQr(b.dataset.url, b.dataset.label); return; }
+    if (a === "close-link") { $("#linkDialog")?.close(); return; }
+    if (a === "whistle-reload") { loadWhistle(); return; }
+    if (a === "whistle-new") { openWhistleEditor(null); return; }
+    if (a === "whistle-edit") { openWhistleEditor(b.dataset.id); return; }
+    if (a === "whistle-activate") { activateWhistle(b.dataset.id); return; }
+    if (a === "whistle-delete") { deleteWhistleCampaign(b.dataset.id); return; }
+    if (a === "whistle-publish") { setWhistleStatus(b.dataset.id, "published"); return; }
+    if (a === "whistle-hide") { setWhistleStatus(b.dataset.id, "hidden"); return; }
+    if (a === "whistle-delete-msg") { deleteWhistleMessage(b.dataset.id); return; }
     if (a === "save-app") { saveApp(b.dataset.key); return; }
     if (a === "points-add") { openPointsDialog(b.dataset.uid, b.dataset.name); return; }
     if (a === "points-reset") { resetGamePoints(b.dataset.uid, b.dataset.name); return; }
@@ -1074,6 +1561,20 @@
   $("#logoutBtn")?.addEventListener("click", logout);
   $("#deniedLogout")?.addEventListener("click", logout);
 
+  $("#linkDialog")?.addEventListener("click", (e) => {
+    if (e.target.id === "linkDialog") $("#linkDialog").close();
+  });
+
+  $("#whistleDialog")?.addEventListener("click", (e) => {
+    if (e.target.id === "whistleDialog" || e.target.closest("[data-whistle-close]")) {
+      $("#whistleDialog").close();
+    }
+  });
+  $("#whistleDialog")?.addEventListener("close", () => {
+    if (state.whistlePhoto?.url) URL.revokeObjectURL(state.whistlePhoto.url);
+    state.whistlePhoto = null;
+  });
+
   $("#pointsDialogClose")?.addEventListener("click", closePointsDialog);
   $("#pointsCancel")?.addEventListener("click", closePointsDialog);
   $("#pointsForm")?.addEventListener("submit", async (e) => {
@@ -1122,12 +1623,14 @@
     if (state.tab === "users") refreshUsersLive();
     if (state.tab === "overview") refreshOverviewLive();
     if (state.tab === "points") loadGameScores();
+    if (state.tab === "whistle" && !$("#whistleDialog")?.open) loadWhistle();
   });
   window.addEventListener("focus", () => {
     if (!state.profile) return;
     if (state.tab === "users") refreshUsersLive();
     if (state.tab === "overview") refreshOverviewLive();
     if (state.tab === "points") loadGameScores();
+    if (state.tab === "whistle" && !$("#whistleDialog")?.open) loadWhistle();
   });
 
   document.addEventListener("DOMContentLoaded", boot);

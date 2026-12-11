@@ -32,6 +32,10 @@ jobs:
         run: node tests/angkatan-check.js
       - name: Check organization map
         run: node tests/org-map-check.mjs
+      - name: Check Whistle wiring
+        run: node tests/whistle-check.mjs
+      - name: Check local server simulation
+        run: node tests/local-server-check.mjs
       - name: Verify build output
         run: |
           test -f index.html
@@ -40,6 +44,15 @@ jobs:
           grep -q "Jetro Knowledge Hub" index.html
           grep -q "Jetro Hub" jh.html
           grep -q "Admin Module" admin.html
+          test -f whistle.html
+          test -f whistle-app.html
+          grep -q "Whistle" whistle.html
+          grep -q "Whistle Inbox" whistle-app.html
+          test -f assets/whistle-core.js
+          test -f assets/whistle-public.js
+          test -f assets/whistle-public.css
+          test -f assets/whistle-app.js
+          test -f assets/whistle-app.css
           test -f assets/angkatan-data.js
           test -f assets/angkatan.js
           test -f assets/angkatan-editor.js
@@ -61,6 +74,8 @@ jobs:
           cp admin.html dist/
           cp admin.css dist/
           cp admin.js dist/
+          cp whistle.html dist/
+          cp whistle-app.html dist/
           cp robots.txt dist/
           cp -r assets dist/
           test ! -e dist/assets/games/participants

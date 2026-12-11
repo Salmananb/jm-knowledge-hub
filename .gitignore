@@ -23,6 +23,7 @@ dist/
 env-config.js
 .local-db.json
 .local-db.json.bak
+.local-storage/
 
 # content must live in Supabase only, never in the public repo
 knowledge.json

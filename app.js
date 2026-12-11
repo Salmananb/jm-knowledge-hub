@@ -2775,6 +2775,7 @@ function appFlag(key){
   const defaults={
     knowledge_hub:{enabled:true,wip:false,roles:["owner","admin","maintainer","viewer"]},
     jetro_hub:{enabled:true,wip:true,roles:["owner","admin"]},
+    whistle_app:{enabled:true,wip:false,roles:["owner","admin","maintainer","viewer"]},
     admin_app:{enabled:true,wip:false,roles:["owner","admin"]}
   };
   return {...(defaults[key]||{enabled:true,wip:false,roles:["owner","admin","maintainer","viewer"]}),...(state.flags&&state.flags[key]||{})};
@@ -2793,7 +2794,8 @@ function updateAppPickerFlags(){
     card.classList.toggle("disabled",!allowed);
     card.setAttribute("aria-disabled",String(!allowed));
     if(card.tagName==="A"){
-      if(allowed)card.setAttribute("href",key==="admin_app"?"admin.html":"jh.html");
+      const href=key==="admin_app"?"admin.html":key==="whistle_app"?"whistle-app.html":"jh.html";
+      if(allowed)card.setAttribute("href",href);
       else card.removeAttribute("href");
     }else{
       card.disabled=!allowed;
@@ -2803,6 +2805,7 @@ function updateAppPickerFlags(){
   };
   apply("knowledge_hub",$("#chooseKnowledge"),$("#khBadge"),$("#khNote"),"Jetro learning & knowledge base");
   apply("jetro_hub",$("#chooseJetro"),$("#jhBadge"),$("#jhNote"),"Pengenalan angkatan, struktur & games");
+  apply("whistle_app",$("#chooseWhistle"),$("#whBadge"),$("#whNote"),"Pesan anonim, moderasi & kampanye");
   apply("admin_app",$("#chooseAdmin"),$("#adminBadge"),$("#adminNote"),"Akun, role, analitik & audit");
 }
 function openAuthModal(){

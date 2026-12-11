@@ -19,6 +19,7 @@ import { createInitialDb } from "./local_fixtures.mjs";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.dirname(__dirname);
 const DEFAULT_DB_PATH = path.join(ROOT, ".local-db.json");
+const LOCAL_STORAGE = path.join(ROOT, ".local-storage");
 
 const MIME_TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -29,6 +30,8 @@ const MIME_TYPES = {
   ".png": "image/png",
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
+  ".avif": "image/avif",
   ".svg": "image/svg+xml",
   ".ico": "image/x-icon",
   ".txt": "text/plain; charset=utf-8",
@@ -128,6 +131,35 @@ function sendJson(res, status, data) {
   res.end(body);
 }
 
+function readBodyBuffer(req) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    req.on("data", (c) => chunks.push(c));
+    req.on("end", () => resolve(Buffer.concat(chunks)));
+    req.on("error", reject);
+  });
+}
+
+function safeStorageParts(encodedPath) {
+  const raw = decodeURIComponent(encodedPath);
+  if (!raw || raw.includes("\\") || raw.split("/").some((p) => p === "..")) return null;
+  return raw.split("/").filter(Boolean);
+}
+
+function maskWhistleName(name) {
+  const s = String(name || "").trim();
+  if (!s) return null;
+  const parts = s.split(/\s+/);
+  if (parts.length === 1) return parts[0];
+  return parts[0] + " " + parts[1].charAt(0) + ".";
+}
+
+function campaignOpen(c) {
+  if (!c || !c.is_open) return false;
+  if (!c.closes_at) return true;
+  return new Date(c.closes_at).getTime() > Date.now();
+}
+
 function sendError(res, status, message) {
   sendJson(res, status, { error: message, message, msg: message });
 }
@@ -136,6 +168,14 @@ export function createLocalServer(options = {}) {
   const dbPath = options.dbPath || DEFAULT_DB_PATH;
   const staticRoot = options.root || ROOT;
   const store = createLocalStore(dbPath);
+  fs.mkdirSync(LOCAL_STORAGE, { recursive: true });
+  const db0 = store.get();
+  if (!Array.isArray(db0.whistle_campaigns)) db0.whistle_campaigns = [];
+  if (!Array.isArray(db0.whistle_messages)) db0.whistle_messages = [];
+  if (!db0.flags) db0.flags = {};
+  if (!db0.flags.whistle_app) {
+    db0.flags.whistle_app = { enabled: true, wip: false, roles: ["owner", "admin", "maintainer", "viewer"] };
+  }
 
   function authUserFromReq(req) {
     const auth = req.headers["authorization"] || "";
@@ -419,9 +459,238 @@ export function createLocalServer(options = {}) {
       return sendJson(res, 200, { ok: true });
     }
 
+    // Whistle public RPCs (no login)
+    if (rpcName === "get_whistle_public") {
+      if (!Array.isArray(db.whistle_campaigns)) db.whistle_campaigns = [];
+      if (!Array.isArray(db.whistle_messages)) db.whistle_messages = [];
+      const campaign = db.whistle_campaigns.find((c) => c.active) || null;
+      if (!campaign) {
+        return sendJson(res, 200, {
+          campaign: null,
+          messages: [],
+          stats: { total: 0, anonymous: 0, last24h: 0, categories: {} },
+        });
+      }
+      const limit = Math.max(1, Math.min(500, Number(body.p_limit) || 300));
+      const published = db.whistle_messages
+        .filter((m) => m.campaign_id === campaign.id && m.status === "published")
+        .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+      const categories = {};
+      for (const m of published) categories[m.category] = (categories[m.category] || 0) + 1;
+      const rows = published.slice(0, limit).map((m) => ({
+        id: m.id,
+        category: m.category,
+        body: m.message,
+        anonymous: m.anonymous !== false,
+        display_name: m.anonymous !== false ? null : maskWhistleName(m.submitter_name),
+        created_at: m.created_at,
+      }));
+      return sendJson(res, 200, {
+        campaign: {
+          id: campaign.id,
+          title: campaign.title,
+          recipient_name: campaign.recipient_name,
+          recipient_title: campaign.recipient_title || null,
+          event_name: campaign.event_name || null,
+          organization: campaign.organization || null,
+          description: campaign.description || null,
+          photo_path: campaign.photo_path || null,
+          public_wall: campaign.public_wall !== false,
+          allow_anonymous: campaign.allow_anonymous !== false,
+          is_open: campaignOpen(campaign),
+          closes_at: campaign.closes_at || null,
+          moderate: !!campaign.moderate,
+        },
+        messages: campaign.public_wall !== false ? rows : [],
+        stats: {
+          total: published.length,
+          anonymous: published.filter((m) => m.anonymous !== false).length,
+          last24h: published.filter((m) => Date.now() - new Date(m.created_at).getTime() <= 86_400_000).length,
+          categories,
+        },
+      });
+    }
+
+    if (rpcName === "submit_whistle_message") {
+      if (!Array.isArray(db.whistle_campaigns)) db.whistle_campaigns = [];
+      if (!Array.isArray(db.whistle_messages)) db.whistle_messages = [];
+      const campaign = db.whistle_campaigns.find((c) => c.id === body.p_campaign_id && c.active);
+      if (!campaign) return sendError(res, 400, "Kampanye tidak aktif. Muat ulang halaman.");
+      if (!campaignOpen(campaign)) return sendError(res, 400, "Periode pengiriman pesan sudah ditutup.");
+      if (String(body.p_hp || "").trim()) return sendError(res, 400, "Pesan tidak dapat dikirim.");
+      const message = String(body.p_message || "").trim();
+      if (message.length < 3) return sendError(res, 400, "Pesan terlalu pendek.");
+      if (message.length > 4000) return sendError(res, 400, "Pesan maksimal 4.000 karakter.");
+      const allowed = ["Apresiasi", "Saran", "Pertanyaan", "Keluhan", "Ide", "Lainnya"];
+      const category = allowed.includes(body.p_category) ? body.p_category : "Lainnya";
+      const anonymous = body.p_anonymous !== false;
+      const name = String(body.p_name || "").trim();
+      if (name.length > 120) return sendError(res, 400, "Nama maksimal 120 karakter.");
+      if (!anonymous && !name) return sendError(res, 400, "Isi nama atau pilih anonim.");
+      if (anonymous && campaign.allow_anonymous === false) {
+        return sendError(res, 400, "Kampanye ini mewajibkan nama pengirim.");
+      }
+      const contact = String(body.p_contact || "").trim();
+      if (contact.length > 200) return sendError(res, 400, "Kontak maksimal 200 karakter.");
+      const nowIso = new Date().toISOString();
+      const status = campaign.moderate ? "pending" : "published";
+      const rec = {
+        id: "wm-local-" + crypto.randomUUID().slice(0, 8),
+        campaign_id: campaign.id,
+        message,
+        category,
+        submitter_name: anonymous ? null : name,
+        anonymous,
+        contact: contact || null,
+        status,
+        ip_hash: "local",
+        user_agent: String(body.p_ua || "").slice(0, 300),
+        created_at: nowIso,
+      };
+      db.whistle_messages.unshift(rec);
+      store.save();
+      return sendJson(res, 200, {
+        ok: true,
+        id: rec.id,
+        status,
+        moderated: !!campaign.moderate,
+        public_wall: campaign.public_wall !== false,
+      });
+    }
+
     // All remaining RPCs require an approved, active member
     if (!isApprovedMember(user)) {
       return sendError(res, 403, "Akses ditolak: akun belum disetujui atau belum login.");
+    }
+
+    // Whistle member inbox + admin management
+    if (rpcName === "get_whistle_inbox") {
+      if (!Array.isArray(db.whistle_campaigns)) db.whistle_campaigns = [];
+      if (!Array.isArray(db.whistle_messages)) db.whistle_messages = [];
+      const admin = isAdmin(user);
+      const campaigns = [...db.whistle_campaigns]
+        .sort((a, b) => Number(b.active) - Number(a.active) || String(b.updated_at).localeCompare(String(a.updated_at)))
+        .map((c) => ({
+          ...c,
+          message_count: db.whistle_messages.filter((m) => m.campaign_id === c.id).length,
+          pending_count: db.whistle_messages.filter((m) => m.campaign_id === c.id && m.status === "pending").length,
+        }));
+      const active = campaigns.find((c) => c.active) || null;
+      const messages = [...db.whistle_messages]
+        .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))
+        .slice(0, 1000)
+        .map((m) => {
+          const cp = db.whistle_campaigns.find((c) => c.id === m.campaign_id);
+          return {
+            id: m.id,
+            campaign_id: m.campaign_id,
+            campaign_title: cp ? cp.title : "",
+            body: m.message,
+            category: m.category,
+            submitter_name: m.submitter_name || null,
+            anonymous: m.anonymous !== false,
+            contact: admin ? (m.contact || null) : null,
+            status: m.status,
+            created_at: m.created_at,
+          };
+        });
+      return sendJson(res, 200, {
+        campaigns,
+        messages,
+        active,
+        is_admin: admin,
+        stats: {
+          total: db.whistle_messages.length,
+          pending: db.whistle_messages.filter((m) => m.status === "pending").length,
+          last24h: db.whistle_messages.filter((m) => Date.now() - new Date(m.created_at).getTime() <= 86_400_000).length,
+        },
+      });
+    }
+
+    if (rpcName === "whistle_save_campaign") {
+      if (!isAdmin(user)) return sendError(res, 403, "Hanya admin yang dapat mengelola kampanye Whistle.");
+      if (!Array.isArray(db.whistle_campaigns)) db.whistle_campaigns = [];
+      const title = String(body.p_title || "").trim();
+      const recipient = String(body.p_recipient_name || "").trim();
+      if (!title) return sendError(res, 400, "Judul kampanye wajib diisi.");
+      if (!recipient) return sendError(res, 400, "Nama penerima wajib diisi.");
+      const photo = String(body.p_photo_path || "").trim() || null;
+      if (photo && (!/^[A-Za-z0-9][A-Za-z0-9._/-]{0,220}$/.test(photo) || photo.includes(".."))) {
+        return sendError(res, 400, "Path foto tidak valid.");
+      }
+      const nowIso = new Date().toISOString();
+      let target = body.p_id ? db.whistle_campaigns.find((c) => c.id === body.p_id) : null;
+      if (body.p_id && !target) return sendError(res, 404, "Kampanye tidak ditemukan.");
+      if (!target) {
+        target = {
+          id: "wc-local-" + crypto.randomUUID().slice(0, 8),
+          active: db.whistle_campaigns.length === 0,
+          created_at: nowIso,
+          updated_at: nowIso,
+        };
+        db.whistle_campaigns.push(target);
+      }
+      Object.assign(target, {
+        title,
+        recipient_name: recipient,
+        recipient_title: String(body.p_recipient_title || "").trim() || null,
+        event_name: String(body.p_event_name || "").trim() || null,
+        organization: String(body.p_organization || "").trim() || null,
+        description: String(body.p_description || "").trim() || null,
+        photo_path: photo,
+        public_wall: body.p_public_wall !== false,
+        allow_anonymous: body.p_allow_anonymous !== false,
+        is_open: body.p_is_open !== false,
+        moderate: !!body.p_moderate,
+        closes_at: body.p_closes_at || null,
+        updated_at: nowIso,
+      });
+      store.save();
+      return sendJson(res, 200, target.id);
+    }
+
+    if (rpcName === "whistle_set_active") {
+      if (!isAdmin(user)) return sendError(res, 403, "Hanya admin yang dapat mengaktifkan kampanye.");
+      const target = db.whistle_campaigns.find((c) => c.id === body.p_id);
+      if (!target) return sendError(res, 404, "Kampanye tidak ditemukan.");
+      db.whistle_campaigns.forEach((c) => { c.active = c.id === target.id; });
+      target.updated_at = new Date().toISOString();
+      store.save();
+      return sendJson(res, 200, { ok: true, active_id: target.id });
+    }
+
+    if (rpcName === "whistle_delete_campaign") {
+      if (!isAdmin(user)) return sendError(res, 403, "Hanya admin yang dapat menghapus kampanye.");
+      const before = db.whistle_campaigns.length;
+      db.whistle_campaigns = db.whistle_campaigns.filter((c) => c.id !== body.p_id);
+      db.whistle_messages = db.whistle_messages.filter((m) => m.campaign_id !== body.p_id);
+      if (db.whistle_campaigns.length === before) return sendError(res, 404, "Kampanye tidak ditemukan.");
+      if (!db.whistle_campaigns.some((c) => c.active) && db.whistle_campaigns.length) {
+        db.whistle_campaigns[db.whistle_campaigns.length - 1].active = true;
+      }
+      store.save();
+      return sendJson(res, 200, { ok: true });
+    }
+
+    if (rpcName === "whistle_set_message_status") {
+      if (!isAdmin(user)) return sendError(res, 403, "Hanya admin yang dapat memoderasi pesan.");
+      if (!["pending", "published", "hidden"].includes(body.p_status)) {
+        return sendError(res, 400, "Status tidak valid.");
+      }
+      const msg = db.whistle_messages.find((m) => m.id === body.p_id);
+      if (!msg) return sendError(res, 404, "Pesan tidak ditemukan.");
+      msg.status = body.p_status;
+      store.save();
+      return sendJson(res, 200, { ok: true, status: msg.status });
+    }
+
+    if (rpcName === "whistle_delete_message") {
+      if (!isAdmin(user)) return sendError(res, 403, "Hanya admin yang dapat menghapus pesan.");
+      const before = db.whistle_messages.length;
+      db.whistle_messages = db.whistle_messages.filter((m) => m.id !== body.p_id);
+      if (db.whistle_messages.length === before) return sendError(res, 404, "Pesan tidak ditemukan.");
+      store.save();
+      return sendJson(res, 200, { ok: true });
     }
 
     // Admin RPCs
@@ -1002,9 +1271,66 @@ export function createLocalServer(options = {}) {
     return sendError(res, 404, "Unknown local REST endpoint: " + subPath);
   }
 
+  async function handleStorage(req, res, urlObj) {
+    const pubPrefix = "/storage/v1/object/public/";
+    const objPrefix = "/storage/v1/object/";
+    const isPublic = urlObj.pathname.startsWith(pubPrefix);
+    const prefix = isPublic ? pubPrefix : objPrefix;
+    if (!urlObj.pathname.startsWith(prefix)) return sendError(res, 404, "Unknown storage endpoint");
+
+    const rest = urlObj.pathname.slice(prefix.length);
+    const slash = rest.indexOf("/");
+    if (slash < 0) return sendError(res, 400, "Bucket dan path wajib diisi.");
+    const bucket = decodeURIComponent(rest.slice(0, slash));
+    const parts = safeStorageParts(rest.slice(slash + 1));
+    if (!bucket || !parts || !parts.length) return sendError(res, 400, "Path storage tidak valid.");
+    if (bucket !== "jetro-whistle") return sendError(res, 404, "Bucket lokal tidak dikenal.");
+
+    const target = path.resolve(LOCAL_STORAGE, bucket, ...parts);
+    const root = path.resolve(LOCAL_STORAGE, bucket);
+    if (!target.startsWith(root + path.sep)) return sendError(res, 403, "Path storage tidak valid.");
+
+    if (isPublic) {
+      if (req.method !== "GET" && req.method !== "HEAD") return sendError(res, 405, "Method not allowed");
+      if (!fs.existsSync(target) || fs.statSync(target).isDirectory()) {
+        return sendError(res, 404, "Objek tidak ditemukan.");
+      }
+      const ext = path.extname(target).toLowerCase();
+      res.writeHead(200, {
+        "Content-Type": MIME_TYPES[ext] || "application/octet-stream",
+        "Cache-Control": "public, max-age=60",
+      });
+      if (req.method === "HEAD") return res.end();
+      return fs.createReadStream(target).pipe(res);
+    }
+
+    const user = authUserFromReq(req);
+    if (!isAdmin(user)) return sendError(res, 403, "Upload foto hanya untuk owner/admin (RLS simulation).");
+
+    if (req.method === "POST" || req.method === "PUT") {
+      const buffer = await readBodyBuffer(req);
+      if (buffer.length > 5 * 1024 * 1024) return sendError(res, 413, "Ukuran foto maksimal 5 MB.");
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.writeFileSync(target, buffer);
+      return sendJson(res, 200, {
+        Key: bucket + "/" + parts.join("/"),
+        Id: crypto.randomUUID(),
+      });
+    }
+    if (req.method === "DELETE") {
+      if (fs.existsSync(target)) fs.rmSync(target);
+      return sendJson(res, 200, { ok: true });
+    }
+    return sendError(res, 405, "Method not allowed");
+  }
+
   function serveStatic(req, res, urlObj) {
     let relPath = decodeURIComponent(urlObj.pathname);
     if (relPath === "/") relPath = "/index.html";
+    if (relPath.split("/").filter(Boolean).some((part) => part.startsWith("."))) {
+      res.writeHead(404);
+      return res.end("Not found");
+    }
     const resolved = path.resolve(staticRoot, "." + relPath);
     if (!resolved.startsWith(path.resolve(staticRoot))) {
       res.writeHead(403);
@@ -1027,6 +1353,9 @@ export function createLocalServer(options = {}) {
       }
       if (urlObj.pathname.startsWith("/rest/v1")) {
         return await handleRest(req, res, urlObj);
+      }
+      if (urlObj.pathname.startsWith("/storage/v1/")) {
+        return await handleStorage(req, res, urlObj);
       }
       return serveStatic(req, res, urlObj);
     } catch (err) {

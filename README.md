@@ -86,6 +86,59 @@ ids, full names, and Roadster numbers. The games developer must persist the same
 Supabase RLS/RPCs — not only in the browser. The current UI exposes only
 `2026-b2` and labels the games section with that scope.
 
+### Whistle — public message wall + private inbox
+
+Whistle adds two surfaces:
+
+- **`whistle.html`** — public, no login. It shows the one active recipient
+  campaign and every published message on that campaign's wall. Visitors can
+  send anonymous or named messages through a multi-step dialog. The page is
+  **link-only**: it is intentionally absent from the app picker and from every
+  other app UI. Its link is surfaced only inside the Admin Module (**Tautan**
+  and the **Whistle** tab) for owner/admin.
+- **`whistle-app.html`** — the logged-in inbox. Approved users can read and
+  search messages; owner/admin can moderate, delete, manage campaigns, upload
+  the recipient photo, and choose the single active campaign.
+
+The initial active campaign is **Jemmy Darusman — Persuasive Communicative
+Training for Jet Roadster 2026 Batch 2 PT Jasamarga (Persero) Tbk**. It is
+seeded by `migration/27_whistle.sql` without a photo; an admin uploads the photo
+once from the campaign editor.
+
+Storage and privacy:
+
+- Recipient photos live in the public Supabase Storage bucket `jetro-whistle`
+  (required because the public wall is anonymous). Upload/update/delete are
+  owner/admin only; images are never committed to Git.
+- Messages, contacts, and IP hashes live in `public.whistle_messages`. The
+  tables have RLS enabled and no direct PostgREST grants; all access goes
+  through security-definer RPCs.
+- `get_whistle_public()` returns only the active campaign's safe fields and
+  published messages. It masks named senders to `First L.` and never returns
+  contact details or raw IPs.
+- `submit_whistle_message()` is the only anonymous write path. It validates the
+  active campaign, length, category, a honeypot field, and a hashed-IP flood
+  guard. New messages are `pending` when the campaign enables moderation,
+  otherwise `published`.
+- `get_whistle_inbox()` requires an approved active profile. Contact details
+  are returned only to owner/admin.
+
+Moderation and campaigns:
+
+- **Inbox** — search and filter by category, status, and campaign; open a
+  message to publish, hide, or delete it; export CSV/JSON (admin).
+- **Kampanye** — create/edit a recipient, event, description, photo, close
+  date, public-wall visibility, anonymous policy, moderation, and open/closed
+  state. Only one campaign can be active at a time.
+- **Admin → Tautan** — lists every app entry point, including the existing
+  Knowledge Hub, Jetro Hub, Admin, the Whistle inbox, the public Whistle link,
+  and certificate verification. It has copy buttons and a QR code for the
+  public Whistle link.
+
+App access is controlled by the `whistle_app` flag (enabled / WIP / allowed
+roles) in **Admin → Apps**. Local development adds a simulated storage bucket
+under `.local-storage/` (gitignored) so photo upload can be tested offline.
+
 ## Access model
 
 | Role | Capabilities |
@@ -266,25 +319,34 @@ KnowledgeHub/
 ├─ app.css / app.js        UI and application logic
 ├─ build.py                shell builder (fails without Supabase config)
 ├─ jh.html                 Jetro Hub shell + shared Supabase session
+├─ whistle.html            public message wall (link-only, no login)
+├─ whistle-app.html        logged-in Whistle inbox (shared Supabase session)
 ├─ admin.html / admin.css / admin.js   separate Admin app (owner/admin only)
+├─ assets/
+│  ├─ logo.png / fonts / qrcode.js
+│  ├─ whistle-core.js      shared env guard, RPC/auth, storage, formatting
+│  ├─ whistle-public.js / .css   public wall, shader background, compose flow
+│  └─ whistle-app.js / .css      inbox, moderation, campaign editor
 ├─ robots.txt              disallow indexing
-├─ assets/                 logo and QR helper
-├─ migration/              1..17 SQL migrations
+├─ migration/              1..27 SQL migrations
 ├─ scripts/
 │  ├─ apply_migrations.py  applies pending SQL once
 │  └─ create_admin.mjs     local owner-account creator (service key stays local)
 ├─ tests/                  dependency-free checks
+│  └─ whistle-check.mjs    Whistle static/security checks
 └─ .github/workflows/      pages.yml, migrate.yml
 ```
 
 ## Threat model notes
 
 Protected: knowledge content, quiz bank/answer keys, participant results,
-certificates (except public QR verification), analytics, user list, and role
-changes.
+certificates (except public QR verification), analytics, user list, role
+changes, Whistle contacts, and unpublished/hidden Whistle messages.
 
 Not protected: the fact that the site exists, the application JavaScript, the
-logo, and the login/registration UI. GitHub Pages always serves these publicly.
+logo, the login/registration UI, and the Whistle campaign fields/messages that
+an admin explicitly published to the public wall. GitHub Pages always serves
+these publicly.
 
 If you need the **page itself** hidden (not just the data), put the site behind
 an identity-aware proxy such as Cloudflare Access, or host it on a platform with
@@ -315,6 +377,13 @@ This automatically builds `index.html` and `env-config.js` in `local` mode and s
 - **Knowledge Hub:** `http://127.0.0.1:4173/index.html`
 - **Jetro Hub:** `http://127.0.0.1:4173/jh.html`
 - **Admin:** `http://127.0.0.1:4173/admin.html`
+- **Whistle inbox:** `http://127.0.0.1:4173/whistle-app.html`
+- **Whistle public (link-only):** `http://127.0.0.1:4173/whistle.html`
+
+Local photo uploads are written to `.local-storage/jetro-whistle/` (gitignored)
+and served through the simulated `/storage/v1/object/public/jetro-whistle/...`
+endpoint. In this workspace the provided portrait is seeded there for local
+testing; a fresh clone can upload it from **Admin → Whistle → Kelola kampanye**.
 
 Seeded local test accounts (password for all: `localdev123`):
 
@@ -360,6 +429,7 @@ node scripts/local_server.mjs --reset
   node tests/agenda-calendar-check.mjs
   node tests/bingo-check.mjs
   node tests/org-map-check.mjs
+  node tests/whistle-check.mjs
   node tests/xss-check.js
   python tests/publish-materi-check.py
   ```

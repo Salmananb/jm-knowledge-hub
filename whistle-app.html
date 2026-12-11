@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050910">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://*.supabase.co http://127.0.0.1:* http://localhost:*; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Whistle Inbox — Jetro</title>
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="assets/whistle-app.css">
+</head>
+<body class="wa-locked">
+
+<div class="wa-app" id="waApp" inert aria-hidden="true">
+  <aside class="wa-side">
+    <a class="wa-brand" href="whistle-app.html" aria-label="Whistle Inbox">
+      <span class="wa-brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none"><path d="M24 4v40M24 4c6.5 0 10 5 10 11s-4.5 10-10 10M24 4c-6.5 0-10 5-10 11s4.5 10 10 10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="34" r="10" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="34" r="3.4" fill="currentColor"/></svg>
+      </span>
+      <span class="wa-brand-copy"><b>WHISTLE</b><small>Inbox · by Jetro</small></span>
+    </a>
+
+    <div class="wa-workspace">
+      <span class="wa-workspace-label">Workspace</span>
+      <b>Jetro Knowledge Hub</b>
+    </div>
+
+    <nav class="wa-nav" aria-label="Navigasi Whistle">
+      <button type="button" data-view="inbox" class="active"><span class="wa-nav-ico">▤</span> Inbox <span class="wa-nav-count" id="navInboxCount">0</span></button>
+      <button type="button" data-view="campaigns"><span class="wa-nav-ico">◎</span> Kampanye</button>
+      <button type="button" data-view="guide"><span class="wa-nav-ico">✦</span> Panduan</button>
+    </nav>
+
+    <div class="wa-active-mini" id="waActiveMini">
+      <span class="wa-active-label"><i></i> KAMPANYE AKTIF</span>
+      <b id="waActiveName">Memuat…</b>
+      <small id="waActiveEvent">—</small>
+    </div>
+
+    <div class="wa-side-foot">
+      <a href="index.html?apps=1">⇄ Pilih aplikasi</a>
+      <a href="admin.html" id="waAdminLink" hidden>⚙ Admin</a>
+      <button type="button" id="waLogout">Keluar</button>
+    </div>
+  </aside>
+
+  <main class="wa-main">
+    <header class="wa-top">
+      <button class="wa-menu" id="waMenu" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+      <div class="wa-top-title">
+        <div class="wa-eyebrow" id="waViewEyebrow">INBOX</div>
+        <h1 id="waViewTitle">Pesan masuk</h1>
+      </div>
+      <div class="wa-top-right">
+        <span class="wa-env" id="waEnv" hidden title="Mode pengembangan lokal">LOCAL</span>
+        <span class="wa-live" id="waLive"><i aria-hidden="true"></i> Live</span>
+        <div class="wa-user">
+          <span class="wa-avatar" id="waAvatar">—</span>
+          <div><b id="waUserName">—</b><small id="waUserRole">—</small></div>
+        </div>
+        <button class="wa-icon" id="waRefresh" type="button" title="Muat ulang" aria-label="Muat ulang">↻</button>
+      </div>
+    </header>
+    <div id="waNotice" class="wa-notice" hidden></div>
+    <section id="view-inbox" class="wa-view"></section>
+    <section id="view-campaigns" class="wa-view" hidden></section>
+    <section id="view-guide" class="wa-view" hidden></section>
+  </main>
+</div>
+
+<div class="wa-gate" id="waGate">
+  <div class="wa-gate-bg" aria-hidden="true"></div>
+  <div class="wa-gate-grid">
+    <section class="wa-gate-story">
+      <a class="wa-brand light" href="index.html?apps=1">
+        <span class="wa-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M24 4v40M24 4c6.5 0 10 5 10 11s-4.5 10-10 10M24 4c-6.5 0-10 5-10 11s4.5 10 10 10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="34" r="10" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="34" r="3.4" fill="currentColor"/></svg>
+        </span>
+        <span class="wa-brand-copy"><b>WHISTLE</b><small>Inbox · by Jetro</small></span>
+      </a>
+      <div class="wa-gate-copy">
+        <div class="wa-eyebrow">RUANG PENERIMA</div>
+        <h2>Setiap suara<br><em>layak didengar.</em></h2>
+        <p>Inbox ini menyimpan pesan dari dinding publik Whistle. Baca, moderasi, dan kelola kampanye penerima — semuanya di satu tempat.</p>
+        <div class="wa-gate-chips">
+          <span><i>◎</i> Anonim terlindungi</span>
+          <span><i>⚡</i> Live</span>
+          <span><i>✦</i> Satu penerima aktif</span>
+        </div>
+      </div>
+      <div class="wa-gate-foot">
+        <span>Whistle by Jetro</span>
+        <a href="index.html?apps=1">Kembali ke app picker</a>
+      </div>
+    </section>
+
+    <section class="wa-gate-card" id="waLoginCard">
+      <div class="wa-gate-card-top">
+        <span class="wa-env" id="waGateEnv" hidden>LOCAL</span>
+        <span class="wa-gate-lock" aria-hidden="true">◈</span>
+      </div>
+      <div class="wa-eyebrow">AKSES TERBATAS</div>
+      <h1>Masuk ke inbox</h1>
+      <p>Gunakan akun Jetro Knowledge Hub yang sudah disetujui admin.</p>
+      <form id="waLoginForm" autocomplete="on">
+        <label for="waEmail">Email</label>
+        <input id="waEmail" type="email" autocomplete="username" placeholder="nama@email.com">
+        <label for="waPass">Password</label>
+        <input id="waPass" type="password" autocomplete="current-password" placeholder="••••••••">
+        <button class="wa-btn gold" id="waLoginBtn" type="submit">Masuk <span aria-hidden="true">↗</span></button>
+        <div class="wa-form-error" id="waLoginError" role="alert"></div>
+      </form>
+      <a class="wa-gate-link" href="index.html">Lupa password? Buka Knowledge Hub</a>
+      <p class="wa-gate-fine">Hanya akun approved yang dapat membuka inbox. Pesan dan kontak tidak pernah tampil di halaman publik.</p>
+    </section>
+
+    <section class="wa-gate-card" id="waPendingCard" hidden>
+      <div class="wa-gate-card-top">
+        <span class="wa-env" id="waPendingEnv" hidden>LOCAL</span>
+        <span class="wa-gate-lock" aria-hidden="true">◈</span>
+      </div>
+      <div class="wa-eyebrow">AKSES DIBATASI</div>
+      <h1 id="waPendingTitle">Menunggu persetujuan</h1>
+      <p id="waPendingText">Akunmu sudah terdaftar. Admin perlu menyetujui sebelum inbox bisa dibuka.</p>
+      <div class="wa-gate-actions">
+        <button class="wa-btn gold" type="button" id="waPendingRetry">Cek lagi</button>
+        <button class="wa-btn ghost" type="button" id="waPendingLogout">Keluar</button>
+      </div>
+      <a class="wa-gate-link" href="index.html?apps=1">← Kembali ke app picker</a>
+    </section>
+  </div>
+</div>
+
+<dialog class="wa-modal" id="waModal" aria-labelledby="waModalTitle">
+  <div class="wa-modal-body" id="waModalBody"></div>
+</dialog>
+
+<div class="wa-toast" id="waToast" role="status" aria-live="polite"></div>
+
+<script src="env-config.js"></script>
+<script src="assets/whistle-core.js"></script>
+<script src="assets/whistle-app.js"></script>
+</body>
+</html>

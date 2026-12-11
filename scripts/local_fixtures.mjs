@@ -499,6 +499,127 @@ export function createInitialDb() {
     },
   ];
 
+  const whistleCampaigns = [
+    {
+      id: "wc-local-jemmy",
+      title: "Pesan untuk Jemmy Darusman",
+      recipient_name: "Jemmy Darusman",
+      recipient_title: "Trainer & Fasilitator",
+      event_name: "Persuasive Communicative Training for Jet Roadster 2026 Batch 2 PT Jasamarga (Persero) Tbk",
+      organization: "PT Jasamarga (Persero) Tbk",
+      description:
+        "Ruang aman untuk menyampaikan apresiasi, pertanyaan, ide, dan masukan selama pelatihan. Pesan anonim tetap anonim.",
+      photo_path: "campaigns/jemmy-darusman.png",
+      active: true,
+      public_wall: true,
+      allow_anonymous: true,
+      is_open: true,
+      moderate: false,
+      closes_at: null,
+      created_at: hourAgo,
+      updated_at: now,
+    },
+  ];
+
+  const whistleMessages = [
+    {
+      id: "wm-local-1",
+      campaign_id: "wc-local-jemmy",
+      message:
+        "Terima kasih Pak Jemmy. Sesi komunikasi persuasifnya mengubah cara saya mendengarkan pengguna jalan — ternyata bukan sekadar menyampaikan informasi, tapi membangun rasa percaya.",
+      category: "Apresiasi",
+      submitter_name: "Rafi Kamil",
+      anonymous: false,
+      contact: null,
+      status: "published",
+      created_at: new Date(Date.now() - 22 * 60_000).toISOString(),
+    },
+    {
+      id: "wm-local-2",
+      campaign_id: "wc-local-jemmy",
+      message:
+        "Saran untuk batch berikutnya: tambahkan simulasi role-play handling komplain dengan skenario di lapangan. Rasanya akan lebih nempel daripada teori saja.",
+      category: "Saran",
+      submitter_name: null,
+      anonymous: true,
+      contact: null,
+      status: "published",
+      created_at: new Date(Date.now() - 40 * 60_000).toISOString(),
+    },
+    {
+      id: "wm-local-3",
+      campaign_id: "wc-local-jemmy",
+      message:
+        "Kalau peserta punya gaya komunikasi yang sudah terbentuk, bagaimana cara menyeimbangkan autentisitas diri dengan tuntutan komunikasi persuasif perusahaan?",
+      category: "Pertanyaan",
+      submitter_name: "Dewi Anggraini",
+      anonymous: false,
+      contact: null,
+      status: "published",
+      created_at: new Date(Date.now() - 65 * 60_000).toISOString(),
+    },
+    {
+      id: "wm-local-4",
+      campaign_id: "wc-local-jemmy",
+      message:
+        "Ide kecil: bikin kartu refleksi satu halaman setelah setiap sesi, berisi satu hal yang ingin saya coba di pekerjaan besok. Bisa jadi ritual belajar yang ringan.",
+      category: "Ide",
+      submitter_name: null,
+      anonymous: true,
+      contact: null,
+      status: "published",
+      created_at: new Date(Date.now() - 130 * 60_000).toISOString(),
+    },
+    {
+      id: "wm-local-5",
+      campaign_id: "wc-local-jemmy",
+      message:
+        "Materi tentang jeda sebelum merespons benar-benar relevan. Saya sadar selama ini terlalu cepat memberi solusi padahal orangnya butuh didengar dulu.",
+      category: "Apresiasi",
+      submitter_name: "Budi Santoso",
+      anonymous: false,
+      contact: null,
+      status: "published",
+      created_at: new Date(Date.now() - 220 * 60_000).toISOString(),
+    },
+    {
+      id: "wm-local-6",
+      campaign_id: "wc-local-jemmy",
+      message:
+        "Semoga sesi praktiknya bisa lebih lama. Bagian menanggapi keberatan peserta paling menarik, tapi waktunya terasa cepat sekali.",
+      category: "Saran",
+      submitter_name: null,
+      anonymous: true,
+      contact: null,
+      status: "published",
+      created_at: new Date(Date.now() - 300 * 60_000).toISOString(),
+    },
+    {
+      id: "wm-local-7",
+      campaign_id: "wc-local-jemmy",
+      message:
+        "Terima kasih sudah menciptakan ruang yang aman untuk bertanya. Saya biasanya sungkan, tapi sesi ini membuat saya berani angkat tangan.",
+      category: "Apresiasi",
+      submitter_name: null,
+      anonymous: true,
+      contact: null,
+      status: "published",
+      created_at: new Date(Date.now() - 420 * 60_000).toISOString(),
+    },
+    {
+      id: "wm-local-8",
+      campaign_id: "wc-local-jemmy",
+      message:
+        "Ada tantangan saat harus menyampaikan keputusan yang tidak populer ke tim. Apakah ada frasa atau struktur percakapan yang disarankan supaya tetap empatik?",
+      category: "Pertanyaan",
+      submitter_name: "Sinta Maharani",
+      anonymous: false,
+      contact: "sinta@local.test",
+      status: "published",
+      created_at: new Date(Date.now() - 500 * 60_000).toISOString(),
+    },
+  ];
+
   const presence = {
     "sess-local-1": {
       visitor_id: "vis-local-owner",
@@ -523,11 +644,16 @@ export function createInitialDb() {
       updated_at: now,
     },
     devices: [],
-    flags,
+    flags: {
+      ...flags,
+      whistle_app: { enabled: true, wip: false, roles: ["owner", "admin", "maintainer", "viewer"] },
+    },
     agenda_events: [],
     bingo_scores: {},
     game_scores: { bingo_perkenalan: {} },
     game_point_adjustments: [],
+    whistle_campaigns: whistleCampaigns,
+    whistle_messages: whistleMessages,
     quiz_questions: quizQuestions,
     quiz_attempts: [],
     quiz_certificates: quizCertificates,

@@ -311,6 +311,242 @@ try {
     assert.equal(ip, "127.0.0.1");
   });
 
+  await test("Whistle public wall is readable without login and rejects honeypot spam", async () => {
+    const pub = await api(base, "/rest/v1/rpc/get_whistle_public", {
+      method: "POST",
+      body: JSON.stringify({ p_limit: 300 }),
+    });
+    assert.equal(pub.status, 200);
+    assert.ok(pub.json.campaign && pub.json.campaign.id, "public wall must expose the active campaign");
+    assert.ok(pub.json.messages.length >= 5, "public wall must expose published messages");
+    assert.equal(pub.json.campaign.recipient_name, "Jemmy Darusman");
+    assert.ok(!JSON.stringify(pub.json).includes("sinta@local.test"), "public payload must never expose contact details");
+
+    const spam = await api(base, "/rest/v1/rpc/submit_whistle_message", {
+      method: "POST",
+      body: JSON.stringify({
+        p_campaign_id: pub.json.campaign.id,
+        p_message: "Pesan bot yang mengisi honeypot.",
+        p_category: "Ide",
+        p_anonymous: true,
+        p_hp: "bot-filled",
+      }),
+    });
+    assert.equal(spam.status, 400, "honeypot submissions must be rejected");
+
+    const anon = await api(base, "/rest/v1/rpc/submit_whistle_message", {
+      method: "POST",
+      body: JSON.stringify({
+        p_campaign_id: pub.json.campaign.id,
+        p_message: "Pesan anonim dari pengujian integrasi Whistle.",
+        p_category: "Saran",
+        p_anonymous: true,
+      }),
+    });
+    assert.equal(anon.status, 200);
+    assert.equal(anon.json.status, "published");
+
+    const after = await api(base, "/rest/v1/rpc/get_whistle_public", {
+      method: "POST",
+      body: JSON.stringify({ p_limit: 300 }),
+    });
+    assert.ok(after.json.messages.some((m) => m.body.includes("pengujian integrasi Whistle")));
+    assert.ok(after.json.messages.every((m) => !m.contact), "public messages never carry contact fields");
+  });
+
+  await test("Whistle inbox requires approval and hides contacts from non-admin members", async () => {
+    const pendingTok = await login(base, "pending@local.test");
+    const rejectedTok = await login(base, "rejected@local.test");
+    assert.equal((await api(base, "/rest/v1/rpc/get_whistle_inbox", { method: "POST", body: "{}" }, pendingTok)).status, 403);
+    assert.equal((await api(base, "/rest/v1/rpc/get_whistle_inbox", { method: "POST", body: "{}" }, rejectedTok)).status, 403);
+
+    const viewerTok = await login(base, "viewer@local.test");
+    const viewer = await api(base, "/rest/v1/rpc/get_whistle_inbox", { method: "POST", body: "{}" }, viewerTok);
+    assert.equal(viewer.status, 200);
+    assert.equal(viewer.json.is_admin, false);
+    assert.ok(viewer.json.messages.length >= 5);
+    assert.ok(viewer.json.messages.every((m) => m.contact === null), "viewer must not receive contact details");
+
+    const ownerTok = await login(base, "owner@local.test");
+    const owner = await api(base, "/rest/v1/rpc/get_whistle_inbox", { method: "POST", body: "{}" }, ownerTok);
+    assert.equal(owner.status, 200);
+    assert.equal(owner.json.is_admin, true);
+    assert.ok(owner.json.messages.some((m) => m.contact === "sinta@local.test"), "admin must receive contact details");
+  });
+
+  await test("Whistle moderation, campaign activation, and storage policies work", async () => {
+    const ownerTok = await login(base, "owner@local.test");
+    const inbox = await api(base, "/rest/v1/rpc/get_whistle_inbox", { method: "POST", body: "{}" }, ownerTok);
+    const active = inbox.json.active;
+
+    // Turn on moderation and submit a message.
+    const save = await api(base, "/rest/v1/rpc/whistle_save_campaign", {
+      method: "POST",
+      body: JSON.stringify({
+        p_id: active.id,
+        p_title: active.title,
+        p_recipient_name: active.recipient_name,
+        p_recipient_title: active.recipient_title,
+        p_event_name: active.event_name,
+        p_organization: active.organization,
+        p_description: active.description,
+        p_photo_path: active.photo_path,
+        p_public_wall: true,
+        p_allow_anonymous: true,
+        p_is_open: true,
+        p_moderate: true,
+        p_closes_at: null,
+      }),
+    }, ownerTok);
+    assert.equal(save.status, 200);
+
+    const pendingMsg = await api(base, "/rest/v1/rpc/submit_whistle_message", {
+      method: "POST",
+      body: JSON.stringify({
+        p_campaign_id: active.id,
+        p_message: "Pesan moderasi dari pengujian integrasi.",
+        p_category: "Ide",
+        p_anonymous: true,
+      }),
+    });
+    assert.equal(pendingMsg.status, 200);
+    assert.equal(pendingMsg.json.status, "pending");
+
+    const wall = await api(base, "/rest/v1/rpc/get_whistle_public", { method: "POST", body: "{}" });
+    assert.ok(!wall.json.messages.some((m) => m.body.includes("Pesan moderasi dari pengujian")));
+
+    const publish = await api(base, "/rest/v1/rpc/whistle_set_message_status", {
+      method: "POST",
+      body: JSON.stringify({ p_id: pendingMsg.json.id, p_status: "published" }),
+    }, ownerTok);
+    assert.equal(publish.status, 200);
+    const wall2 = await api(base, "/rest/v1/rpc/get_whistle_public", { method: "POST", body: "{}" });
+    assert.ok(wall2.json.messages.some((m) => m.body.includes("Pesan moderasi dari pengujian")));
+
+    // Create and activate a second campaign.
+    const newId = await api(base, "/rest/v1/rpc/whistle_save_campaign", {
+      method: "POST",
+      body: JSON.stringify({
+        p_id: null,
+        p_title: "Kampanye uji kedua",
+        p_recipient_name: "Penerima Uji",
+        p_recipient_title: "Tester",
+        p_event_name: "Acara Uji",
+        p_organization: "PT Uji",
+        p_description: "Deskripsi uji.",
+        p_photo_path: null,
+        p_public_wall: true,
+        p_allow_anonymous: true,
+        p_is_open: true,
+        p_moderate: false,
+        p_closes_at: null,
+      }),
+    }, ownerTok);
+    assert.equal(newId.status, 200);
+    const activate = await api(base, "/rest/v1/rpc/whistle_set_active", {
+      method: "POST",
+      body: JSON.stringify({ p_id: newId.json }),
+    }, ownerTok);
+    assert.equal(activate.status, 200);
+    const wall3 = await api(base, "/rest/v1/rpc/get_whistle_public", { method: "POST", body: "{}" });
+    assert.equal(wall3.json.campaign.id, newId.json);
+    assert.equal(wall3.json.campaign.recipient_name, "Penerima Uji");
+
+    const viewerTok = await login(base, "viewer@local.test");
+    assert.equal((await api(base, "/rest/v1/rpc/whistle_set_active", {
+      method: "POST",
+      body: JSON.stringify({ p_id: active.id }),
+    }, viewerTok)).status, 403);
+
+    // Storage: viewer cannot upload, owner can, public can read.
+    const png = Buffer.from("89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000a49444154789c6360000002000100ffff03000006000557bfabd40000000049454e44ae426082", "hex");
+    const denied = await api(base, "/storage/v1/object/jetro-whistle/campaigns/check.png", {
+      method: "POST",
+      headers: { "Content-Type": "image/png" },
+      body: png,
+    }, viewerTok);
+    assert.equal(denied.status, 403);
+    const uploaded = await api(base, "/storage/v1/object/jetro-whistle/campaigns/check.png", {
+      method: "POST",
+      headers: { "Content-Type": "image/png" },
+      body: png,
+    }, ownerTok);
+    assert.equal(uploaded.status, 200);
+    const publicImg = await fetch(base + "/storage/v1/object/public/jetro-whistle/campaigns/check.png");
+    assert.equal(publicImg.status, 200);
+    assert.equal(publicImg.headers.get("content-type"), "image/png");
+
+    const del = await api(base, "/storage/v1/object/jetro-whistle/campaigns/check.png", { method: "DELETE" }, ownerTok);
+    assert.equal(del.status, 200);
+
+    await api(base, "/rest/v1/rpc/whistle_set_active", {
+      method: "POST",
+      body: JSON.stringify({ p_id: active.id }),
+    }, ownerTok);
+
+    // A campaign can require a name even though anonymous is normally allowed.
+    await api(base, "/rest/v1/rpc/whistle_save_campaign", {
+      method: "POST",
+      body: JSON.stringify({
+        p_id: active.id, p_title: active.title, p_recipient_name: active.recipient_name,
+        p_recipient_title: active.recipient_title, p_event_name: active.event_name,
+        p_organization: active.organization, p_description: active.description,
+        p_photo_path: active.photo_path, p_public_wall: true, p_allow_anonymous: false,
+        p_is_open: true, p_moderate: false, p_closes_at: null,
+      }),
+    }, ownerTok);
+    const anonForbidden = await api(base, "/rest/v1/rpc/submit_whistle_message", {
+      method: "POST",
+      body: JSON.stringify({
+        p_campaign_id: active.id, p_message: "Pesan anonim saat nama diwajibkan.",
+        p_category: "Ide", p_anonymous: true,
+      }),
+    });
+    assert.equal(anonForbidden.status, 400, "anonymous must be rejected when the campaign requires a name");
+    const namedOk = await api(base, "/rest/v1/rpc/submit_whistle_message", {
+      method: "POST",
+      body: JSON.stringify({
+        p_campaign_id: active.id, p_message: "Pesan dengan nama saat nama diwajibkan.",
+        p_category: "Ide", p_anonymous: false, p_name: "Peserta Uji",
+      }),
+    });
+    assert.equal(namedOk.status, 200);
+
+    // Restore original active campaign and moderation for later tests.
+    await api(base, "/rest/v1/rpc/whistle_save_campaign", {
+      method: "POST",
+      body: JSON.stringify({
+        p_id: active.id, p_title: active.title, p_recipient_name: active.recipient_name,
+        p_recipient_title: active.recipient_title, p_event_name: active.event_name,
+        p_organization: active.organization, p_description: active.description,
+        p_photo_path: active.photo_path, p_public_wall: true, p_allow_anonymous: true,
+        p_is_open: true, p_moderate: false, p_closes_at: null,
+      }),
+    }, ownerTok);
+    await api(base, "/rest/v1/rpc/whistle_delete_campaign", {
+      method: "POST",
+      body: JSON.stringify({ p_id: newId.json }),
+    }, ownerTok);
+    await api(base, "/rest/v1/rpc/whistle_set_active", {
+      method: "POST",
+      body: JSON.stringify({ p_id: active.id }),
+    }, ownerTok);
+  });
+
+  await test("Whistle app flag is exposed and public page is link-only", async () => {
+    const tok = await login(base, "viewer@local.test");
+    const flags = await api(base, "/rest/v1/rpc/get_app_flags", { method: "POST", body: "{}" }, tok);
+    assert.equal(flags.status, 200);
+    assert.ok(flags.json.whistle_app, "whistle_app flag must be present");
+    assert.ok(Array.isArray(flags.json.whistle_app.roles));
+
+    const template = fs.readFileSync(path.join(ROOT, "template.html"), "utf8");
+    const desktop = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
+    assert.ok(template.includes("whistle-app.html"), "app picker must link the private inbox");
+    assert.ok(!template.includes('href="whistle.html"'), "app picker must not link the public wall");
+    assert.ok(!desktop.includes('"whistle.html"'), "app runtime must not link the public wall");
+  });
+
   await test("store.reset() restores clean initial fixtures", async () => {
     const resetDb = store.reset();
     assert.equal(resetDb.users.length, 6);
