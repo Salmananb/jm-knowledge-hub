@@ -514,61 +514,141 @@
       if (reasonWrap) reasonWrap.hidden = availability !== "unavailable";
     }
 
-    function populateBirthdayPeople() {
-      const select = document.getElementById("evBirthdayPerson");
-      if (!select) return;
+    let birthdayPeople = [];
+    let birthdayPeopleCohortId = "";
+    let birthdayActiveIndex = -1;
+
+    function getBirthdayPeople() {
       const cohort = global.JetroAngkatan && global.JetroAngkatan.cohort;
-      const members = cohort && Array.isArray(cohort.members)
-        ? [...cohort.members].sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "id"))
-        : [];
-      if (!members.length) return;
+      if (!cohort || !Array.isArray(cohort.members)) {
+        birthdayPeople = [];
+        birthdayPeopleCohortId = "";
+        return birthdayPeople;
+      }
       const cohortId = String(cohort.id || "");
-      if (select.dataset.ready === "1" && select.dataset.cohortId === cohortId) return;
-      select.dataset.cohortId = cohortId;
+      if (birthdayPeopleCohortId === cohortId) return birthdayPeople;
       const divisionNames = new Map(
         (Array.isArray(cohort.divisions) ? cohort.divisions : []).map((d) => [d.id, d.name || "Anggota"])
       );
-      const groups = new Map();
-      members.forEach((member) => {
-        const division = divisionNames.get(member.divisionId) || "Anggota";
-        if (!groups.has(division)) groups.set(division, []);
-        groups.get(division).push(member);
-      });
-      const options = [...groups.entries()]
-        .sort((a, b) => a[0].localeCompare(b[0], "id"))
-        .map(([division, list]) => `<optgroup label="${esc(division)}">${list.map((member) =>
-          `<option value="${esc(member.name)}">${esc(member.name)}</option>`).join("")}</optgroup>`)
-        .join("");
-      select.innerHTML = '<option value="">Pilih anggota…</option>' + options;
-      select.dataset.ready = "1";
+      birthdayPeople = cohort.members
+        .map((member) => ({
+          name: String(member.name || "").trim(),
+          division: divisionNames.get(member.divisionId) || "Anggota",
+          roadster: String(member.idJetro || ""),
+        }))
+        .filter((member) => member.name)
+        .sort((a, b) => a.name.localeCompare(b.name, "id"));
+      birthdayPeopleCohortId = cohortId;
+      return birthdayPeople;
+    }
+
+    function closeBirthdayResults() {
+      const results = document.getElementById("evBirthdayPersonResults");
+      const input = document.getElementById("evBirthdayPersonSearch");
+      if (results) results.hidden = true;
+      if (input) input.setAttribute("aria-expanded", "false");
+      birthdayActiveIndex = -1;
+    }
+
+    function renderBirthdayResults(query) {
+      const results = document.getElementById("evBirthdayPersonResults");
+      const input = document.getElementById("evBirthdayPersonSearch");
+      if (!results) return;
+      const q = String(query || "").trim().toLowerCase();
+      const people = getBirthdayPeople().filter((person) =>
+        !q || person.name.toLowerCase().includes(q) ||
+        person.division.toLowerCase().includes(q) ||
+        person.roadster.toLowerCase().includes(q)
+      );
+      birthdayActiveIndex = -1;
+      if (!people.length) {
+        results.innerHTML = '<div class="agenda-person-empty">Tidak ada anggota yang cocok.</div>';
+      } else {
+        const groups = new Map();
+        people.forEach((person) => {
+          if (!groups.has(person.division)) groups.set(person.division, []);
+          groups.get(person.division).push(person);
+        });
+        results.innerHTML = [...groups.entries()]
+          .sort((a, b) => a[0].localeCompare(b[0], "id"))
+          .map(([division, list]) => `<div class="agenda-person-group">${esc(division)}</div>${list.map((person) =>
+            `<button type="button" class="agenda-person-option" role="option" data-person-name="${esc(person.name)}">
+              <b>${esc(person.name)}</b><small>${esc(person.roadster || "Anggota angkatan")}</small>
+            </button>`).join("")}`)
+          .join("");
+      }
+      results.hidden = false;
+      if (input) input.setAttribute("aria-expanded", "true");
+    }
+
+    function selectBirthdayPerson(name) {
+      const person = getBirthdayPeople().find((item) => item.name.toLowerCase() === String(name || "").toLowerCase());
+      if (!person) return;
+      const hidden = document.getElementById("evBirthdayPerson");
+      const search = document.getElementById("evBirthdayPersonSearch");
+      const clear = document.getElementById("evBirthdayPersonClear");
+      const title = document.getElementById("evTitle");
+      if (hidden) hidden.value = person.name;
+      if (search) search.value = person.name;
+      if (clear) clear.hidden = false;
+      if (title) title.value = `Ulang tahun ${person.name}`;
+      closeBirthdayResults();
+    }
+
+    function clearBirthdayPerson() {
+      const hidden = document.getElementById("evBirthdayPerson");
+      const search = document.getElementById("evBirthdayPersonSearch");
+      const clear = document.getElementById("evBirthdayPersonClear");
+      const title = document.getElementById("evTitle");
+      if (hidden) hidden.value = "";
+      if (search) search.value = "";
+      if (clear) clear.hidden = true;
+      if (title && /^Ulang tahun\s+/i.test(title.value)) title.value = "";
+      search?.focus();
+      renderBirthdayResults("");
     }
 
     function syncBirthdayPersonFromTitle() {
-      const select = document.getElementById("evBirthdayPerson");
-      if (!select || !isBirthdayCategory(document.getElementById("evCategory")?.value)) return;
+      const hidden = document.getElementById("evBirthdayPerson");
+      const search = document.getElementById("evBirthdayPersonSearch");
+      const clear = document.getElementById("evBirthdayPersonClear");
+      if (!hidden || !search || !isBirthdayCategory(document.getElementById("evCategory")?.value)) return;
       const title = document.getElementById("evTitle")?.value.trim() || "";
       const match = title.match(/^Ulang tahun\s+(.+)$/i);
-      if (!match) return;
+      if (!match) {
+        hidden.value = "";
+        search.value = "";
+        if (clear) clear.hidden = true;
+        return;
+      }
       const name = match[1].trim().toLowerCase();
-      const option = [...select.options].find((item) => item.value.toLowerCase() === name);
-      if (option) select.value = option.value;
+      const person = getBirthdayPeople().find((item) => item.name.toLowerCase() === name);
+      if (!person) {
+        hidden.value = "";
+        search.value = "";
+        if (clear) clear.hidden = true;
+        return;
+      }
+      hidden.value = person.name;
+      search.value = person.name;
+      if (clear) clear.hidden = false;
     }
 
     function syncBirthdayUi() {
       const birthday = isBirthdayCategory(document.getElementById("evCategory")?.value);
       const hint = document.getElementById("evBirthdayHint");
       const personWrap = document.getElementById("evBirthdayPersonWrap");
-      const personSelect = document.getElementById("evBirthdayPerson");
       if (hint) hint.hidden = !birthday;
       if (birthday) {
-        populateBirthdayPeople();
-        if (personWrap) personWrap.hidden = !(personSelect && personSelect.options.length > 1);
+        const people = getBirthdayPeople();
+        if (personWrap) personWrap.hidden = !people.length;
         const recurrence = document.getElementById("evRecurrence");
         if (recurrence && recurrence.value === "none") recurrence.value = "yearly";
         syncRecurrenceUi();
         syncBirthdayPersonFromTitle();
-      } else if (personWrap) {
-        personWrap.hidden = true;
+      } else {
+        if (personWrap) personWrap.hidden = true;
+        closeBirthdayResults();
       }
     }
 
@@ -588,6 +668,13 @@
       document.getElementById("evRecurrenceUntil").value = eventObj ? (eventObj.recurrenceUntil || "") : "";
       document.getElementById("evAvailability").value = eventObj ? (eventObj.availability || "available") : "available";
       document.getElementById("evUnavailableReason").value = eventObj ? (eventObj.unavailableReason || "") : "";
+      const birthdaySearch = document.getElementById("evBirthdayPersonSearch");
+      const birthdayHidden = document.getElementById("evBirthdayPerson");
+      const birthdayClear = document.getElementById("evBirthdayPersonClear");
+      if (birthdaySearch) birthdaySearch.value = "";
+      if (birthdayHidden) birthdayHidden.value = "";
+      if (birthdayClear) birthdayClear.hidden = true;
+      closeBirthdayResults();
       syncRecurrenceUi();
       syncAvailabilityUi();
       syncBirthdayUi();
@@ -833,7 +920,7 @@
       const category = document.getElementById("evCategory");
       if (category) category.value = "Ulang Tahun";
       syncBirthdayUi();
-      setTimeout(() => document.getElementById("evBirthdayPerson")?.focus(), 80);
+      setTimeout(() => document.getElementById("evBirthdayPersonSearch")?.focus(), 80);
     });
     document.getElementById("agendaDialogClose")?.addEventListener("click", closeModal);
     document.getElementById("agendaCancelBtn")?.addEventListener("click", closeModal);
@@ -841,10 +928,50 @@
     document.getElementById("evAvailability")?.addEventListener("change", syncAvailabilityUi);
     document.getElementById("evCategory")?.addEventListener("change", syncBirthdayUi);
     document.getElementById("evDate")?.addEventListener("change", syncRecurrenceUi);
-    document.getElementById("evBirthdayPerson")?.addEventListener("change", (event) => {
-      const name = event.target.value;
-      if (!name) return;
-      document.getElementById("evTitle").value = `Ulang tahun ${name}`;
+
+    const birthdaySearch = document.getElementById("evBirthdayPersonSearch");
+    const birthdayResults = document.getElementById("evBirthdayPersonResults");
+    const birthdayHidden = document.getElementById("evBirthdayPerson");
+    const birthdayClear = document.getElementById("evBirthdayPersonClear");
+    birthdaySearch?.addEventListener("focus", () => renderBirthdayResults(""));
+    birthdaySearch?.addEventListener("input", () => {
+      const value = birthdaySearch.value;
+      if (birthdayHidden && birthdayHidden.value && value !== birthdayHidden.value) {
+        birthdayHidden.value = "";
+        if (birthdayClear) birthdayClear.hidden = true;
+        const title = document.getElementById("evTitle");
+        if (title && /^Ulang tahun\s+/i.test(title.value)) title.value = "";
+      } else if (birthdayClear) {
+        birthdayClear.hidden = !value;
+      }
+      renderBirthdayResults(value);
+    });
+    birthdaySearch?.addEventListener("keydown", (event) => {
+      if (!birthdayResults || birthdayResults.hidden) return;
+      const options = [...birthdayResults.querySelectorAll(".agenda-person-option")];
+      if (!options.length) return;
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        const delta = event.key === "ArrowDown" ? 1 : -1;
+        birthdayActiveIndex = (birthdayActiveIndex + delta + options.length) % options.length;
+        options.forEach((option, index) => option.classList.toggle("is-active", index === birthdayActiveIndex));
+        options[birthdayActiveIndex].scrollIntoView({ block: "nearest" });
+      } else if (event.key === "Enter") {
+        event.preventDefault();
+        const target = options[birthdayActiveIndex] || options[0];
+        if (target) target.click();
+      } else if (event.key === "Escape") {
+        event.preventDefault();
+        closeBirthdayResults();
+      }
+    });
+    birthdayResults?.addEventListener("click", (event) => {
+      const option = event.target.closest("[data-person-name]");
+      if (option) selectBirthdayPerson(option.dataset.personName);
+    });
+    birthdayClear?.addEventListener("click", clearBirthdayPerson);
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest || !event.target.closest(".agenda-person-picker")) closeBirthdayResults();
     });
 
     root.addEventListener("click", (e) => {

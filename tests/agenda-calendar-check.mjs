@@ -127,6 +127,7 @@ assert.ok(jh.includes('id="evAvailability"'), "the agenda form needs an availabi
 assert.ok(jh.includes('id="evUnavailableReason"'), "the agenda form needs an optional unavailable reason");
 assert.ok(jh.includes('id="calBirthdayBtn"'), "agenda needs a quick birthday action");
 assert.ok(jh.includes('id="evBirthdayPerson"'), "birthday creation needs a member picker");
+assert.ok(jh.includes('id="evBirthdayPersonSearch"'), "birthday creation needs a searchable member input");
 assert.ok(jh.includes('id="evBirthdayPersonWrap"'), "the birthday member picker needs its wrapper");
 assert.ok(jh.includes("🎂 Ulang Tahun"), "birthday category must be available");
 assert.ok(jh.includes("Agenda privat"), "agenda must explain that it is private to authenticated members");
