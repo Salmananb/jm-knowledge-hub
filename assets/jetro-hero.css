@@ -25,6 +25,8 @@
   height: calc(100vh - var(--jx-top));
   height: calc(100svh - var(--jx-top));
   min-height: 300px;
+  /* Keep the cards clipped cleanly at the stage edge; the long gradient and
+     the archive bridge below make the hand-off read as a gradual bleed. */
   overflow: hidden;
 }
 
@@ -513,10 +515,22 @@
 }
 
 /* Seamless hand-off from the motion hero into the archive ---------------- */
+/* Pull the bridge up under the outgoing cards so the wheel visibly bleeds
+   into the next surface and dissolves instead of stopping at the hero edge. */
 .page-bridge {
+  position: relative;
+  z-index: 26;
   width: 100%;
-  height: clamp(40px, 6vh, 86px);
-  background: var(--bg);
+  height: clamp(120px, 20vh, 240px);
+  margin-top: clamp(-140px, -12vh, -70px);
+  background: linear-gradient(
+    180deg,
+    rgba(243, 239, 234, 0) 0%,
+    rgba(243, 239, 234, .35) 36%,
+    rgba(243, 239, 234, .78) 68%,
+    #F3EFEA 100%
+  );
+  pointer-events: none;
 }
 
 /* Let the spinning cards bleed into the archive surface with a long,
