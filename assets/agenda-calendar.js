@@ -514,14 +514,61 @@
       if (reasonWrap) reasonWrap.hidden = availability !== "unavailable";
     }
 
+    function populateBirthdayPeople() {
+      const select = document.getElementById("evBirthdayPerson");
+      if (!select) return;
+      const cohort = global.JetroAngkatan && global.JetroAngkatan.cohort;
+      const members = cohort && Array.isArray(cohort.members)
+        ? [...cohort.members].sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "id"))
+        : [];
+      if (!members.length) return;
+      const cohortId = String(cohort.id || "");
+      if (select.dataset.ready === "1" && select.dataset.cohortId === cohortId) return;
+      select.dataset.cohortId = cohortId;
+      const divisionNames = new Map(
+        (Array.isArray(cohort.divisions) ? cohort.divisions : []).map((d) => [d.id, d.name || "Anggota"])
+      );
+      const groups = new Map();
+      members.forEach((member) => {
+        const division = divisionNames.get(member.divisionId) || "Anggota";
+        if (!groups.has(division)) groups.set(division, []);
+        groups.get(division).push(member);
+      });
+      const options = [...groups.entries()]
+        .sort((a, b) => a[0].localeCompare(b[0], "id"))
+        .map(([division, list]) => `<optgroup label="${esc(division)}">${list.map((member) =>
+          `<option value="${esc(member.name)}">${esc(member.name)}</option>`).join("")}</optgroup>`)
+        .join("");
+      select.innerHTML = '<option value="">Pilih anggota…</option>' + options;
+      select.dataset.ready = "1";
+    }
+
+    function syncBirthdayPersonFromTitle() {
+      const select = document.getElementById("evBirthdayPerson");
+      if (!select || !isBirthdayCategory(document.getElementById("evCategory")?.value)) return;
+      const title = document.getElementById("evTitle")?.value.trim() || "";
+      const match = title.match(/^Ulang tahun\s+(.+)$/i);
+      if (!match) return;
+      const name = match[1].trim().toLowerCase();
+      const option = [...select.options].find((item) => item.value.toLowerCase() === name);
+      if (option) select.value = option.value;
+    }
+
     function syncBirthdayUi() {
       const birthday = isBirthdayCategory(document.getElementById("evCategory")?.value);
       const hint = document.getElementById("evBirthdayHint");
+      const personWrap = document.getElementById("evBirthdayPersonWrap");
+      const personSelect = document.getElementById("evBirthdayPerson");
       if (hint) hint.hidden = !birthday;
       if (birthday) {
+        populateBirthdayPeople();
+        if (personWrap) personWrap.hidden = !(personSelect && personSelect.options.length > 1);
         const recurrence = document.getElementById("evRecurrence");
         if (recurrence && recurrence.value === "none") recurrence.value = "yearly";
         syncRecurrenceUi();
+        syncBirthdayPersonFromTitle();
+      } else if (personWrap) {
+        personWrap.hidden = true;
       }
     }
 
@@ -781,12 +828,24 @@
     });
 
     addBtn?.addEventListener("click", () => openModal(null, state.selectedDate));
+    document.getElementById("calBirthdayBtn")?.addEventListener("click", () => {
+      openModal(null, state.selectedDate);
+      const category = document.getElementById("evCategory");
+      if (category) category.value = "Ulang Tahun";
+      syncBirthdayUi();
+      setTimeout(() => document.getElementById("evBirthdayPerson")?.focus(), 80);
+    });
     document.getElementById("agendaDialogClose")?.addEventListener("click", closeModal);
     document.getElementById("agendaCancelBtn")?.addEventListener("click", closeModal);
     document.getElementById("evRecurrence")?.addEventListener("change", syncRecurrenceUi);
     document.getElementById("evAvailability")?.addEventListener("change", syncAvailabilityUi);
     document.getElementById("evCategory")?.addEventListener("change", syncBirthdayUi);
     document.getElementById("evDate")?.addEventListener("change", syncRecurrenceUi);
+    document.getElementById("evBirthdayPerson")?.addEventListener("change", (event) => {
+      const name = event.target.value;
+      if (!name) return;
+      document.getElementById("evTitle").value = `Ulang tahun ${name}`;
+    });
 
     root.addEventListener("click", (e) => {
       const cell = e.target.closest("[data-cal-date]");
