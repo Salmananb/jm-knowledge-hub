@@ -99,6 +99,11 @@
     return value.includes("ulang tahun") || value.includes("birthday") || value.includes("lahir");
   }
 
+  function normalizeClock(value) {
+    const match = /^([0-2][0-9]):([0-5][0-9])/.exec(String(value || ""));
+    return match ? `${match[1]}:${match[2]}` : "";
+  }
+
   function normalizeEventRow(row) {
     const recurrence = RECURRENCE_VALUES.includes(String((row && row.recurrence) || ""))
       ? String(row.recurrence)
@@ -107,14 +112,28 @@
       ? "unavailable"
       : "available";
     const category = String((row && row.category) || "Kegiatan");
+    const storedStart = normalizeClock(row && row.start_time);
+    const storedEnd = normalizeClock(row && row.end_time);
+    const legacyTime = String((row && row.event_time) || "");
+    const legacyStart = normalizeClock(legacyTime);
+    const legacyEndMatch = /[-–]\s*([0-2][0-9]:[0-5][0-9])/.exec(legacyTime);
+    const startTime = storedStart || legacyStart;
+    const endTime = storedEnd || (legacyEndMatch ? legacyEndMatch[1] : "");
+    const status = ["upcoming", "ongoing", "completed", "cancelled"].includes(String(row && row.status))
+      ? String(row.status)
+      : "upcoming";
     return {
       id: String((row && row.id) || ""),
       title: String((row && row.title) || ""),
       date: String((row && row.event_date) || ""),
-      time: String((row && row.event_time) || ""),
+      time: startTime ? `${startTime}${endTime ? " – " + endTime : ""}` : legacyTime,
+      startTime,
+      endTime,
       category,
       location: String((row && row.location) || ""),
       notes: String((row && row.notes) || ""),
+      organizer: String((row && row.organizer) || ""),
+      status,
       recurrence,
       recurrenceUntil: String((row && row.recurrence_until) || "").slice(0, 10),
       availability,
@@ -277,10 +296,18 @@
       month: now.getMonth(),
       selectedDate: todayIso,
       events: [],
+      attendance: { total_members: 0, events: {} },
+      availability: [],
+      attendanceDetails: {},
+      attendanceOpen: new Set(),
+      rsvpSaving: new Set(),
+      dismissedConflicts: new Set(),
       editingId: null,
+      availabilityEditingId: null,
       canEdit: ["owner", "admin", "maintainer"].includes(String(sess.role || "")),
       canCreate: true,
       uid,
+      userName: String(sess.name || sess.email || "Anggota"),
       saving: false,
       eventsLoaded: false,
     };
@@ -296,6 +323,8 @@
     const addBtn = document.getElementById("calAddBtn");
     const dialog = document.getElementById("agendaDialog");
     const form = document.getElementById("agendaForm");
+    const availabilityDialog = document.getElementById("availabilityDialog");
+    const availabilityForm = document.getElementById("availabilityForm");
 
     if (!monthSel || !yearInp || !gridEl) return;
 
@@ -309,9 +338,55 @@
 
     function eventsOnDate(iso) {
       return state.events
-        .filter((e) => eventOccursOn(e, iso))
+        .filter((e) => e.availability !== "unavailable" && eventOccursOn(e, iso))
         .sort((a, b) => String(a.time || "").localeCompare(String(b.time || ""))
           || String(a.title || "").localeCompare(String(b.title || "")));
+    }
+
+    function availabilityOnDate(iso) {
+      return state.availability
+        .filter((row) => String(row.availability_date || "").slice(0, 10) === iso)
+        .sort((a, b) => String(a.start_time || "").localeCompare(String(b.start_time || ""))
+          || String(a.name || "").localeCompare(String(b.name || ""), "id"));
+    }
+
+    function formatAvailabilityTime(row) {
+      if (!row || row.availability_type === "all_day") return "Sepanjang hari";
+      const start = normalizeClock(row.start_time);
+      const end = normalizeClock(row.end_time);
+      return start && end ? `${start} – ${end}` : "Rentang waktu";
+    }
+
+    function attendanceFor(event) {
+      const total = Number(state.attendance?.total_members || 0);
+      const row = state.attendance?.events?.[event.id] || {};
+      const attending = Number(row.attending || 0);
+      const notAttending = Number(row.not_attending || 0);
+      return {
+        total,
+        attending,
+        notAttending,
+        unanswered: Math.max(0, total - attending - notAttending),
+        mine: row.mine || null,
+      };
+    }
+
+    function canViewAttendance(event) {
+      return state.canEdit || !!(event && event.createdBy && event.createdBy === state.uid);
+    }
+
+    function conflictsForEvent(event, iso) {
+      const mine = availabilityOnDate(iso || event.date).filter((row) => row.mine);
+      if (!mine.length) return [];
+      const start = normalizeClock(event.startTime);
+      const end = normalizeClock(event.endTime);
+      return mine.filter((row) => {
+        if (row.availability_type === "all_day") return true;
+        if (!start || !end) return false;
+        const avStart = normalizeClock(row.start_time);
+        const avEnd = normalizeClock(row.end_time);
+        return avStart && avEnd && avStart < end && avEnd > start;
+      });
     }
 
     function sortEvents(list) {
@@ -360,10 +435,12 @@
       gridEl.innerHTML = cells.map((cell) => {
         const holidays = getHolidaysForDate(cell.date);
         const evs = eventsOnDate(cell.date);
+        const avail = availabilityOnDate(cell.date);
+        const unavailableCount = new Set(avail.map((row) => row.member_id)).size;
         const hasLibur = holidays.some((h) => h.type === "libur");
         const hasCuti = holidays.some((h) => h.type === "cuti");
         const hasBirthday = evs.some((e) => e.isBirthday);
-        const hasUnavailable = evs.some((e) => e.availability === "unavailable");
+        const hasUnavailable = unavailableCount > 0;
         const cls = [
           "cal-cell",
           cell.inMonth ? "" : "other",
@@ -372,28 +449,32 @@
           cell.date === state.selectedDate ? "selected" : "",
           hasLibur ? "is-libur" : hasCuti ? "is-cuti" : "",
           hasBirthday ? "has-birthday" : "",
-          hasUnavailable ? "is-unavailable" : "",
+          hasUnavailable ? "has-unavailable" : "",
         ].filter(Boolean).join(" ");
 
+        const unavailableNameList = [...new Set(avail.map((row) => row.name))].join(", ");
         const pills = [
           ...holidays.map((h) => `<div class="cal-pill ${h.type}" title="${esc(h.title)}">${esc(h.title)}</div>`),
           ...evs.slice(0, 2).map((e) => {
-            if (e.availability === "unavailable") {
-              const label = e.unavailableReason ? `${e.title} · ${e.unavailableReason}` : e.title;
-              return `<div class="cal-pill unavailable" title="${esc(label)}">⊘ ${esc(e.title)}</div>`;
-            }
             if (e.isBirthday) {
               return `<div class="cal-pill birthday" title="${esc(e.title)}">🎂 ${esc(e.title)}</div>`;
             }
-            return `<div class="cal-pill event" title="${esc(e.title)}">${e.time ? esc(e.time.split(" ")[0]) + " " : ""}${esc(e.title)}</div>`;
+            const eventLabel = e.status === "cancelled" ? `⊘ ${e.title}` : e.title;
+            return `<div class="cal-pill event${e.status === "cancelled" ? " cancelled" : ""}" title="${esc(e.title)}">${e.time ? esc(e.time.split(" ")[0]) + " " : ""}${esc(eventLabel)}</div>`;
           }),
+          hasUnavailable ? `<div class="cal-pill unavailable" title="${esc(unavailableNameList)}">⊘ ${unavailableCount} tidak tersedia</div>` : "",
           evs.length > 2 ? `<div class="cal-pill event">+${evs.length - 2} agenda lagi</div>` : "",
         ].join("");
 
         const cake = hasBirthday ? '<span class="cal-cake" aria-label="Ada ulang tahun">🎂</span>' : "";
-        return `<button type="button" class="${cls}" data-cal-date="${cell.date}" aria-label="${esc(formatReadableDate(cell.date))}">
+        const marks = `<div class="cal-mobile-marks" aria-hidden="true">
+          ${evs.length ? `<span class="cal-mark event">${evs.length}</span>` : ""}
+          ${hasUnavailable ? `<span class="cal-mark unavailable">${unavailableCount}</span>` : ""}
+        </div>`;
+        return `<button type="button" class="${cls}" data-cal-date="${cell.date}" aria-label="${cell.date === todayIso ? "Hari ini, " : ""}${esc(formatReadableDate(cell.date))}${hasUnavailable ? `, ${unavailableCount} anggota tidak tersedia` : ""}">
           <div class="cal-day-row"><span class="cal-num">${cell.day}</span>${cell.date === todayIso ? '<span class="cal-today-tag">Hari ini</span>' : ""}${cake}</div>
           <div class="cal-pills">${pills}</div>
+          ${marks}
         </button>`;
       }).join("");
 
@@ -403,11 +484,75 @@
       renderMonthSummary();
     }
 
+    function attendanceDetailsHtml(rows) {
+      const groups = [
+        { key: "attending", label: "Hadir" },
+        { key: "not_attending", label: "Tidak hadir" },
+        { key: null, label: "Belum menjawab" },
+      ];
+      return groups.map((group) => {
+        const list = rows.filter((row) => (row.response || null) === group.key);
+        if (!list.length) return "";
+        return `<div class="cal-att-group"><b>${group.label} <span>${list.length}</span></b><ul>${list.map((row) =>
+          `<li>${esc(row.name)}</li>`).join("")}</ul></div>`;
+      }).join("");
+    }
+
+    function eventAttendanceHtml(event, iso) {
+      const attendance = attendanceFor(event);
+      const cancelled = event.status === "cancelled";
+      const conflictKey = `${event.id}:${iso || event.date}`;
+      const conflict = attendance.mine === "attending"
+        && conflictsForEvent(event, iso).length > 0
+        && !state.dismissedConflicts.has(conflictKey);
+      const details = state.attendanceDetails[event.id];
+      const detailsOpen = state.attendanceOpen.has(event.id);
+      const detailHtml = details
+        ? `<div class="cal-att-details" id="attendance-list-${esc(event.id)}"${detailsOpen ? "" : " hidden"}>${attendanceDetailsHtml(details)}</div>`
+        : `<div class="cal-att-details" id="attendance-list-${esc(event.id)}" hidden></div>`;
+      if (cancelled) {
+        return `<div class="cal-rsvp"><div class="cal-rsvp-summary"><b>Kegiatan dibatalkan</b></div></div>`;
+      }
+      const saving = state.rsvpSaving.has(event.id);
+      const detailLabel = detailsOpen ? "Sembunyikan daftar" : details ? "Tampilkan daftar" : "Daftar kehadiran";
+      const away = canViewAttendance(event) ? availabilityOnDate(iso || event.date) : [];
+      const awayNames = [...new Set(away.map((row) => row.name))];
+      const insightHtml = awayNames.length
+        ? `<div class="cal-event-insight">
+            <b>Tidak tersedia di tanggal ini · ${awayNames.length}</b>
+            <span>${esc(awayNames.join(", "))}</span>
+          </div>`
+        : "";
+      return `<div class="cal-rsvp">
+        <div class="cal-rsvp-head">
+          <b>Apakah kamu hadir?</b>
+          <span class="cal-rsvp-summary">${attendance.attending} hadir · ${attendance.notAttending} tidak hadir · ${attendance.unanswered} belum jawab</span>
+        </div>
+        <div class="cal-rsvp-actions">
+          <button type="button" class="cal-rsvp-btn${attendance.mine === "attending" ? " is-on attending" : ""}" data-rsvp="attending" data-event="${esc(event.id)}"${saving ? " disabled" : ""}>Hadir</button>
+          <button type="button" class="cal-rsvp-btn${attendance.mine === "not_attending" ? " is-on not-attending" : ""}" data-rsvp="not_attending" data-event="${esc(event.id)}"${saving ? " disabled" : ""}>Tidak hadir</button>
+          ${canViewAttendance(event) ? `<button type="button" class="btn-mini" data-att-details="${esc(event.id)}">${detailLabel}</button>` : ""}
+        </div>
+        ${insightHtml}
+        ${conflict ? `<div class="cal-conflict">
+          <b>Kamu sudah menandai hadir, tetapi ada jadwal tidak tersedia yang bertabrakan.</b>
+          <div>
+            <button type="button" class="btn-mini" data-conflict-dismiss="${esc(conflictKey)}">Tetap hadir</button>
+            <button type="button" class="btn-mini" data-rsvp="not_attending" data-event="${esc(event.id)}">Ubah ke tidak hadir</button>
+            <button type="button" class="btn-mini" data-av-date="${esc(iso || event.date)}">Lihat ketersediaan</button>
+          </div>
+        </div>` : ""}
+        ${detailHtml}
+      </div>`;
+    }
+
     function renderDetail() {
       if (!detailEl) return;
       const iso = state.selectedDate;
       const holidays = getHolidaysForDate(iso);
       const evs = eventsOnDate(iso);
+      const avail = availabilityOnDate(iso);
+      const unavailableMembers = new Set(avail.map((row) => row.member_id)).size;
 
       const holidayHtml = holidays.map((h) => `
         <div class="cal-item">
@@ -425,14 +570,16 @@
         const manage = canManageEvent(e);
         const badges = [];
         if (birthday) badges.push('<span class="cal-badge birthday">🎂 Ulang Tahun</span>');
-        if (unavailable) badges.push('<span class="cal-badge unavailable">⊘ Tidak tersedia</span>');
         if (e.recurrence && e.recurrence !== "none") badges.push(`<span class="cal-badge">${esc(RECURRENCE_SHORT[e.recurrence] || "Berulang")}</span>`);
+        const statusLabel = { upcoming: "Akan datang", ongoing: "Berlangsung", completed: "Selesai", cancelled: "Dibatalkan" }[e.status] || "Akan datang";
+        badges.push(`<span class="cal-badge status-${esc(e.status)}">${esc(statusLabel)}</span>`);
         const recurrence = recurrenceDescription(e);
-        return `<div class="cal-item${birthday ? " birthday" : ""}${unavailable ? " unavailable" : ""}">
+        return `<div class="cal-item${birthday ? " birthday" : ""}${unavailable ? " unavailable" : ""}${e.status === "cancelled" ? " is-cancelled" : ""}">
           <div class="cal-item-head">
             <div>
               <b>${birthday ? "🎂 " : ""}${esc(e.title)}</b>
               <div class="cal-meta">${esc(e.category || "Kegiatan")}${e.time ? " · " + esc(e.time) : ""}${e.location ? " · " + esc(e.location) : ""}</div>
+              ${e.organizer ? `<div class="cal-meta">Penyelenggara: ${esc(e.organizer)}</div>` : ""}
               ${badges.length ? `<div class="cal-badges">${badges.join("")}</div>` : ""}
               ${recurrence ? `<div class="cal-meta">${esc(recurrence)}${e.date !== iso ? ` · mulai ${esc(formatReadableDate(e.date))}` : ""}</div>` : ""}
             </div>
@@ -441,10 +588,24 @@
               <button type="button" class="btn-mini danger" data-ev-del="${esc(e.id)}">Hapus</button>
             </div>` : ""}
           </div>
-          ${unavailable && e.unavailableReason ? `<div class="cal-meta"><b>Alasan:</b> ${esc(e.unavailableReason)}</div>` : ""}
           ${e.notes ? `<div class="cal-meta">${esc(e.notes)}</div>` : ""}
+          ${eventAttendanceHtml(e, iso)}
         </div>`;
       }).join("");
+
+      const availabilityHtml = avail.length ? avail.map((row) => `
+        <div class="cal-avail-item${row.mine ? " is-mine" : ""}">
+          <div class="cal-avail-main">
+            <b>${esc(row.name)}${row.mine ? " (kamu)" : ""}</b>
+            <span>${esc(formatAvailabilityTime(row))}</span>
+          </div>
+          ${row.note ? `<div class="cal-meta">${esc(row.note)}</div>` : ""}
+          ${row.mine ? `<div class="cal-avail-actions">
+            <button type="button" class="btn-mini" data-av-edit="${esc(row.id)}">Edit</button>
+            <button type="button" class="btn-mini danger" data-av-delete="${esc(row.id)}">Hapus</button>
+          </div>` : ""}
+        </div>
+      `).join("") : '<p class="cal-empty">Belum ada anggota yang menandai tidak tersedia.</p>';
 
       detailEl.innerHTML = `
         <div class="cal-detail-head">
@@ -457,11 +618,20 @@
         <div class="cal-list">
           ${holidayHtml}
           ${eventsHtml}
-          ${!holidayHtml && !eventsHtml ? '<p class="cal-empty">Belum ada hari libur, kegiatan, atau tanggal tidak tersedia di hari ini.</p>' : ""}
+          ${!holidayHtml && !eventsHtml ? '<p class="cal-empty">Belum ada hari libur atau kegiatan di tanggal ini.</p>' : ""}
         </div>
+        <div class="cal-avail-head">
+          <div>
+            <div class="eyebrow">Ketersediaan Anggota</div>
+            <b>${unavailableMembers} anggota tidak tersedia</b>
+          </div>
+          <button type="button" class="btn-soft" id="calAddAvailability">⊘ Tandai tidak tersedia</button>
+        </div>
+        <div class="cal-avail-list">${availabilityHtml}</div>
       `;
 
       document.getElementById("calAddOnDay")?.addEventListener("click", () => openModal(null, iso));
+      document.getElementById("calAddAvailability")?.addEventListener("click", () => openAvailabilityModal(null, iso));
     }
 
     function renderMonthSummary() {
@@ -484,6 +654,16 @@
             sub,
           });
         });
+        const avail = availabilityOnDate(iso);
+        if (avail.length) {
+          const names = [...new Set(avail.map((row) => row.name))];
+          items.push({
+            date: iso,
+            kind: "unavailable",
+            title: `⊘ ${names.length} anggota tidak tersedia`,
+            sub: names.slice(0, 4).join(", ") + (names.length > 4 ? `, +${names.length - 4} lagi` : ""),
+          });
+        }
       }
       monthListEl.innerHTML = `
         <div class="eyebrow">Agenda ${MONTHS_ID[state.month]} ${state.year}</div>
@@ -508,10 +688,10 @@
       if (until && date) until.min = date;
     }
 
-    function syncAvailabilityUi() {
-      const availability = document.getElementById("evAvailability")?.value || "available";
-      const reasonWrap = document.getElementById("evReasonWrap");
-      if (reasonWrap) reasonWrap.hidden = availability !== "unavailable";
+    function syncAvailabilityTypeUi() {
+      const type = document.getElementById("avType")?.value || "all_day";
+      const timeRow = document.getElementById("avTimeRow");
+      if (timeRow) timeRow.hidden = type !== "time_range";
     }
 
     let birthdayPeople = [];
@@ -660,14 +840,15 @@
       document.getElementById("agendaDialogTitle").textContent = eventObj ? "Edit Data Kegiatan" : "Tambah Data Kegiatan";
       document.getElementById("evTitle").value = eventObj ? eventObj.title : "";
       document.getElementById("evDate").value = eventObj ? eventObj.date : (defaultDate || state.selectedDate);
-      document.getElementById("evTime").value = eventObj ? (eventObj.time || "") : "";
+      document.getElementById("evStart").value = eventObj ? (eventObj.startTime || "") : "";
+      document.getElementById("evEnd").value = eventObj ? (eventObj.endTime || "") : "";
+      document.getElementById("evStatus").value = eventObj ? (eventObj.status || "upcoming") : "upcoming";
       document.getElementById("evCategory").value = eventObj ? (eventObj.category || "Rapat") : "Rapat";
       document.getElementById("evLocation").value = eventObj ? (eventObj.location || "") : "";
+      document.getElementById("evOrganizer").value = eventObj ? (eventObj.organizer || "") : state.userName;
       document.getElementById("evNotes").value = eventObj ? (eventObj.notes || "") : "";
       document.getElementById("evRecurrence").value = eventObj ? (eventObj.recurrence || "none") : "none";
       document.getElementById("evRecurrenceUntil").value = eventObj ? (eventObj.recurrenceUntil || "") : "";
-      document.getElementById("evAvailability").value = eventObj ? (eventObj.availability || "available") : "available";
-      document.getElementById("evUnavailableReason").value = eventObj ? (eventObj.unavailableReason || "") : "";
       const birthdaySearch = document.getElementById("evBirthdayPersonSearch");
       const birthdayHidden = document.getElementById("evBirthdayPerson");
       const birthdayClear = document.getElementById("evBirthdayPersonClear");
@@ -676,7 +857,6 @@
       if (birthdayClear) birthdayClear.hidden = true;
       closeBirthdayResults();
       syncRecurrenceUi();
-      syncAvailabilityUi();
       syncBirthdayUi();
       if (typeof dialog.showModal === "function") dialog.showModal();
       else dialog.setAttribute("open", "");
@@ -686,6 +866,41 @@
       if (!dialog) return;
       if (typeof dialog.close === "function") dialog.close();
       else dialog.removeAttribute("open");
+    }
+
+    function setAvailabilityError(message) {
+      const error = document.getElementById("availabilityError");
+      if (error) error.textContent = message || "";
+    }
+
+    function openAvailabilityModal(row, defaultDate) {
+      if (!availabilityDialog || !availabilityForm) return;
+      state.availabilityEditingId = row ? String(row.id || "") : "";
+      document.getElementById("availabilityDialogTitle").textContent = row
+        ? "Edit jadwal tidak tersedia"
+        : "Tandai tidak tersedia";
+      document.getElementById("avId").value = row ? String(row.id || "") : "";
+      document.getElementById("avDate").value = row
+        ? String(row.availability_date || "").slice(0, 10)
+        : (defaultDate || state.selectedDate);
+      document.getElementById("avType").value = row && row.availability_type === "time_range"
+        ? "time_range"
+        : "all_day";
+      document.getElementById("avStart").value = row ? normalizeClock(row.start_time) : "";
+      document.getElementById("avEnd").value = row ? normalizeClock(row.end_time) : "";
+      document.getElementById("avNote").value = row ? String(row.note || "") : "";
+      setAvailabilityError("");
+      syncAvailabilityTypeUi();
+      if (typeof availabilityDialog.showModal === "function") availabilityDialog.showModal();
+      else availabilityDialog.setAttribute("open", "");
+    }
+
+    function closeAvailabilityModal() {
+      if (!availabilityDialog) return;
+      if (typeof availabilityDialog.close === "function") availabilityDialog.close();
+      else availabilityDialog.removeAttribute("open");
+      state.availabilityEditingId = "";
+      setAvailabilityError("");
     }
 
     function toast(msg) {
@@ -709,10 +924,43 @@
     }
 
     async function fetchEvents() {
-      const res = await request("/rest/v1/agenda_events?select=id,title,event_date,event_time,category,location,notes,recurrence,recurrence_until,availability,unavailable_reason,created_by,created_at,updated_at&order=event_date.asc,event_time.asc", { method: "GET" });
+      const res = await request("/rest/v1/agenda_events?select=*&order=event_date.asc,event_time.asc", { method: "GET" });
       if (!res.ok) throw new Error(friendlyError(await res.text()));
       const rows = await res.json();
       return Array.isArray(rows) ? rows.map(normalizeEventRow) : [];
+    }
+
+    async function fetchAttendance() {
+      const res = await request("/rest/v1/rpc/get_agenda_attendance", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: "{}",
+      });
+      if (!res.ok) throw new Error(friendlyError(await res.text()));
+      const data = await res.json();
+      return {
+        total_members: Number(data && data.total_members ? data.total_members : 0),
+        events: data && data.events && typeof data.events === "object" ? data.events : {},
+      };
+    }
+
+    async function fetchAvailability() {
+      const res = await request("/rest/v1/rpc/get_member_availability", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: "{}",
+      });
+      if (!res.ok) throw new Error(friendlyError(await res.text()));
+      const rows = await res.json();
+      return Array.isArray(rows)
+        ? rows.map((row) => ({
+          ...row,
+          availability_date: String(row.availability_date || "").slice(0, 10),
+          start_time: normalizeClock(row.start_time),
+          end_time: normalizeClock(row.end_time),
+          mine: row.mine === true,
+        }))
+        : [];
     }
 
     let fetchBusy = false;
@@ -720,7 +968,14 @@
       if (fetchBusy) return false;
       fetchBusy = true;
       try {
-        state.events = await fetchEvents();
+        const [events, attendance, availability] = await Promise.all([
+          fetchEvents(),
+          fetchAttendance().catch(() => null),
+          fetchAvailability().catch(() => null),
+        ]);
+        state.events = events;
+        if (attendance && !state.rsvpSaving.size) state.attendance = attendance;
+        if (availability) state.availability = availability;
         sortEvents(state.events);
         state.eventsLoaded = true;
         render();
@@ -924,8 +1179,11 @@
     });
     document.getElementById("agendaDialogClose")?.addEventListener("click", closeModal);
     document.getElementById("agendaCancelBtn")?.addEventListener("click", closeModal);
+    document.getElementById("availabilityDialogClose")?.addEventListener("click", closeAvailabilityModal);
+    document.getElementById("availabilityCancelBtn")?.addEventListener("click", closeAvailabilityModal);
+    document.getElementById("avType")?.addEventListener("change", syncAvailabilityTypeUi);
+    document.getElementById("calAddAvailabilityBtn")?.addEventListener("click", () => openAvailabilityModal(null, state.selectedDate));
     document.getElementById("evRecurrence")?.addEventListener("change", syncRecurrenceUi);
-    document.getElementById("evAvailability")?.addEventListener("change", syncAvailabilityUi);
     document.getElementById("evCategory")?.addEventListener("change", syncBirthdayUi);
     document.getElementById("evDate")?.addEventListener("change", syncRecurrenceUi);
 
@@ -997,7 +1255,43 @@
         return;
       }
       const delBtn = e.target.closest("[data-ev-del]");
-      if (delBtn) deleteEvent(delBtn.dataset.evDel);
+      if (delBtn) {
+        deleteEvent(delBtn.dataset.evDel);
+        return;
+      }
+      const rsvpBtn = e.target.closest("[data-rsvp]");
+      if (rsvpBtn) {
+        setRsvp(rsvpBtn.dataset.event, rsvpBtn.dataset.rsvp);
+        return;
+      }
+      const detailsBtn = e.target.closest("[data-att-details]");
+      if (detailsBtn) {
+        loadAttendanceDetails(detailsBtn.dataset.attDetails);
+        return;
+      }
+      const avEdit = e.target.closest("[data-av-edit]");
+      if (avEdit) {
+        const row = state.availability.find((item) => String(item.id) === String(avEdit.dataset.avEdit));
+        if (row && row.mine) openAvailabilityModal(row);
+        return;
+      }
+      const avDelete = e.target.closest("[data-av-delete]");
+      if (avDelete) {
+        deleteAvailability(avDelete.dataset.avDelete);
+        return;
+      }
+      const dismiss = e.target.closest("[data-conflict-dismiss]");
+      if (dismiss) {
+        state.dismissedConflicts.add(dismiss.dataset.conflictDismiss);
+        render();
+        return;
+      }
+      const avDate = e.target.closest("[data-av-date]");
+      if (avDate) {
+        const date = avDate.dataset.avDate;
+        const own = availabilityOnDate(date).find((row) => row.mine);
+        openAvailabilityModal(own || null, date);
+      }
     });
 
     async function deleteEvent(id) {
@@ -1019,6 +1313,90 @@
       }
     }
 
+    async function setRsvp(eventId, response) {
+      if (!["attending", "not_attending"].includes(response)) return;
+      const event = state.events.find((ev) => ev.id === eventId);
+      if (!event || event.status === "cancelled") return;
+      if (state.rsvpSaving.has(eventId)) return;
+      const current = state.attendance.events[eventId] || { attending: 0, not_attending: 0, mine: null };
+      if (current.mine === response) return;
+      const previous = { ...current };
+      const next = {
+        attending: Math.max(0, Number(current.attending || 0)),
+        not_attending: Math.max(0, Number(current.not_attending || 0)),
+        mine: response,
+      };
+      if (previous.mine === "attending") next.attending = Math.max(0, next.attending - 1);
+      if (previous.mine === "not_attending") next.not_attending = Math.max(0, next.not_attending - 1);
+      if (response === "attending") next.attending += 1;
+      else next.not_attending += 1;
+      state.attendance.events[eventId] = next;
+      state.rsvpSaving.add(eventId);
+      render();
+      try {
+        const res = await request("/rest/v1/rpc/set_agenda_attendance", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ p_event_id: eventId, p_response: response }),
+        });
+        if (!res.ok) throw new Error(friendlyError(await res.text()));
+        const fresh = await fetchAttendance().catch(() => null);
+        if (fresh) state.attendance = fresh;
+        delete state.attendanceDetails[eventId];
+        toast("Kehadiran diperbarui.");
+      } catch (e) {
+        state.attendance.events[eventId] = previous;
+        toast("Gagal menyimpan kehadiran: " + e.message);
+        refreshEvents(false);
+      } finally {
+        state.rsvpSaving.delete(eventId);
+        render();
+      }
+    }
+
+    async function loadAttendanceDetails(eventId) {
+      if (state.attendanceDetails[eventId]) {
+        if (state.attendanceOpen.has(eventId)) state.attendanceOpen.delete(eventId);
+        else state.attendanceOpen.add(eventId);
+        render();
+        return;
+      }
+      try {
+        const res = await request("/rest/v1/rpc/get_event_attendance_details", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ p_event_id: eventId }),
+        });
+        if (!res.ok) throw new Error(friendlyError(await res.text()));
+        const rows = await res.json();
+        state.attendanceDetails[eventId] = Array.isArray(rows) ? rows : [];
+        state.attendanceOpen.add(eventId);
+        render();
+      } catch (e) {
+        toast("Gagal memuat daftar kehadiran: " + e.message);
+      }
+    }
+
+    async function deleteAvailability(id) {
+      const row = state.availability.find((item) => String(item.id) === String(id));
+      if (!row || !row.mine) return;
+      if (!global.confirm("Hapus tanggal tidak tersedia ini?")) return;
+      try {
+        const res = await request("/rest/v1/rpc/delete_member_availability", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ p_id: id }),
+        });
+        if (!res.ok) throw new Error(friendlyError(await res.text()));
+        state.availability = state.availability.filter((item) => String(item.id) !== String(id));
+        render();
+        toast("Ketersediaan dihapus.");
+        refreshEvents(false);
+      } catch (e) {
+        toast("Gagal menghapus ketersediaan: " + e.message);
+      }
+    }
+
     form?.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (state.saving) return;
@@ -1030,17 +1408,19 @@
 
       let title = document.getElementById("evTitle").value.trim();
       const date = document.getElementById("evDate").value;
-      const time = document.getElementById("evTime").value.trim();
+      const start = document.getElementById("evStart").value;
+      const end = document.getElementById("evEnd").value;
+      const status = document.getElementById("evStatus").value;
       const category = document.getElementById("evCategory").value;
       const location = document.getElementById("evLocation").value.trim();
+      const organizer = document.getElementById("evOrganizer").value.trim();
       const notes = document.getElementById("evNotes").value.trim();
       let recurrence = document.getElementById("evRecurrence").value;
       let recurrenceUntil = document.getElementById("evRecurrenceUntil").value;
-      const availability = document.getElementById("evAvailability").value;
-      let unavailableReason = document.getElementById("evUnavailableReason").value.trim();
-      if (!title && availability === "unavailable") title = "Tidak tersedia";
-      if (!title) { toast("Isi judul kegiatan atau pilih status tidak tersedia."); return; }
+      if (!title) { toast("Isi judul kegiatan."); return; }
       if (!date) return;
+      if (end && !start) { toast("Isi jam mulai sebelum jam selesai."); return; }
+      if (start && end && end <= start) { toast("Jam selesai harus setelah jam mulai."); return; }
 
       const y = Number(date.slice(0, 4));
       if (y < MIN_YEAR || y > MAX_YEAR) return;
@@ -1052,23 +1432,20 @@
         toast("Tanggal akhir pengulangan harus setelah tanggal mulai.");
         return;
       }
-      if (availability !== "unavailable") unavailableReason = "";
-      if (unavailableReason.length > 300) {
-        toast("Alasan maksimal 300 karakter.");
-        return;
-      }
 
       const payload = {
         title,
         event_date: date,
-        event_time: time,
+        event_time: start ? `${start}${end ? " – " + end : ""}` : "",
+        start_time: start || null,
+        end_time: end || null,
         category,
         location,
+        organizer,
+        status: ["upcoming", "ongoing", "completed", "cancelled"].includes(status) ? status : "upcoming",
         notes,
         recurrence,
         recurrence_until: recurrenceUntil || null,
-        availability: availability === "unavailable" ? "unavailable" : "available",
-        unavailable_reason: unavailableReason,
       };
       const path = editingId
         ? "/rest/v1/agenda_events?id=eq." + encodeURIComponent(editingId)
@@ -1102,6 +1479,79 @@
         toast("Gagal menyimpan: " + err.message);
       } finally {
         state.saving = false;
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+
+    availabilityForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!availabilityForm) return;
+      const id = state.availabilityEditingId || document.getElementById("avId")?.value || "";
+      const date = document.getElementById("avDate")?.value || "";
+      const type = document.getElementById("avType")?.value || "all_day";
+      let start = document.getElementById("avStart")?.value || "";
+      let end = document.getElementById("avEnd")?.value || "";
+      const note = String(document.getElementById("avNote")?.value || "").trim();
+      if (!date) {
+        setAvailabilityError("Tanggal wajib diisi.");
+        return;
+      }
+      if (type === "time_range") {
+        if (!start || !end || end <= start) {
+          setAvailabilityError("Jam selesai harus setelah jam mulai.");
+          return;
+        }
+      } else {
+        start = "";
+        end = "";
+      }
+      if (note.length > 300) {
+        setAvailabilityError("Catatan maksimal 300 karakter.");
+        return;
+      }
+      setAvailabilityError("");
+      const submitBtn = availabilityForm.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+      try {
+        const res = await request("/rest/v1/rpc/set_member_availability", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            p_id: id || null,
+            p_date: date,
+            p_type: type,
+            p_start: type === "time_range" ? start : null,
+            p_end: type === "time_range" ? end : null,
+            p_note: note,
+          }),
+        });
+        if (!res.ok) throw new Error(friendlyError(await res.text()));
+        const saved = await res.json().catch(() => null);
+        if (saved && saved.id) {
+          const existing = state.availability.find((row) => String(row.id) === String(saved.id));
+          const row = {
+            ...saved,
+            availability_date: String(saved.availability_date || date).slice(0, 10),
+            start_time: normalizeClock(saved.start_time),
+            end_time: normalizeClock(saved.end_time),
+            note: String(saved.note || ""),
+            mine: true,
+            name: existing?.name || state.userName,
+          };
+          const idx = state.availability.findIndex((item) => String(item.id) === String(row.id));
+          if (idx >= 0) state.availability[idx] = row;
+          else state.availability.push(row);
+        }
+        state.selectedDate = date;
+        state.year = clampYear(Number(date.slice(0, 4)));
+        state.month = Number(date.slice(5, 7)) - 1;
+        closeAvailabilityModal();
+        render();
+        toast(id ? "Ketersediaan diperbarui." : "Tanggal ditandai tidak tersedia.");
+        refreshEvents(false);
+      } catch (err) {
+        setAvailabilityError(err.message);
+      } finally {
         if (submitBtn) submitBtn.disabled = false;
       }
     });

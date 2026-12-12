@@ -68,6 +68,30 @@ assert.equal(ev.unavailableReason, "Dinas luar");
 assert.equal(ev.createdBy, "user-1");
 assert.equal(ev.isBirthday, false);
 
+const structured = cal.normalizeEventRow({
+  id: "s1",
+  title: "Rapat koordinasi",
+  event_date: "2026-12-15",
+  event_time: "09:00 - 11:30",
+  start_time: "09:00:00",
+  end_time: "11:30:00",
+  organizer: "Divisi IT",
+  status: "cancelled",
+});
+assert.equal(structured.startTime, "09:00");
+assert.equal(structured.endTime, "11:30");
+assert.equal(structured.time, "09:00 – 11:30");
+assert.equal(structured.organizer, "Divisi IT");
+assert.equal(structured.status, "cancelled");
+const legacyStructured = cal.normalizeEventRow({
+  id: "s2",
+  title: "Legacy",
+  event_date: "2026-12-16",
+  event_time: "14:00 - 16:00",
+});
+assert.equal(legacyStructured.startTime, "14:00");
+assert.equal(legacyStructured.endTime, "16:00");
+
 const birthday = cal.normalizeEventRow({
   id: "b1",
   title: "Ulang tahun Rafi",
@@ -123,8 +147,21 @@ assert.ok(jh.includes("JH_SUPABASE.authFetch"), "jh.html must expose an authenti
 assert.ok(jh.includes("https://rust.am"), "jh.html CSP must allow the holiday API");
 assert.ok(jh.includes("wss://*.supabase.co"), "jh.html CSP must allow Supabase Realtime");
 assert.ok(jh.includes('id="evRecurrence"'), "the agenda form needs a recurrence field");
-assert.ok(jh.includes('id="evAvailability"'), "the agenda form needs an availability field");
-assert.ok(jh.includes('id="evUnavailableReason"'), "the agenda form needs an optional unavailable reason");
+assert.ok(jh.includes('id="evStart"'), "events need a structured start time");
+assert.ok(jh.includes('id="evEnd"'), "events need a structured end time");
+assert.ok(jh.includes('id="evStatus"'), "events need an upcoming/ongoing/completed/cancelled status");
+assert.ok(jh.includes('id="evOrganizer"'), "events need an organizer field");
+assert.ok(jh.includes('id="availabilityDialog"'), "members need a mark-unavailable dialog");
+assert.ok(jh.includes('id="availabilityForm"'), "the availability dialog needs its form");
+assert.ok(jh.includes('id="calAddAvailabilityBtn"'), "agenda needs a direct mark-unavailable action");
+const agendaJs = fs.readFileSync(path.join(ROOT, "assets", "agenda-calendar.js"), "utf8");
+assert.ok(agendaJs.includes("get_agenda_attendance"), "the agenda must load RSVP summaries from the secure RPC");
+assert.ok(agendaJs.includes("get_member_availability"), "the agenda must load member availability from the secure RPC");
+assert.ok(agendaJs.includes("set_agenda_attendance"), "the agenda must save RSVPs through the secure RPC");
+assert.ok(agendaJs.includes("set_member_availability"), "the agenda must save availability through the secure RPC");
+assert.ok(agendaJs.includes("cal-rsvp"), "event details need RSVP controls");
+assert.ok(agendaJs.includes("cal-avail-list"), "the date detail needs an unavailable-member list");
+assert.ok(agendaJs.includes("conflictsForEvent"), "the agenda must detect RSVP/availability conflicts");
 assert.ok(jh.includes('id="calBirthdayBtn"'), "agenda needs a quick birthday action");
 assert.ok(jh.includes('id="evBirthdayPerson"'), "birthday creation needs a member picker");
 assert.ok(jh.includes('id="evBirthdayPersonSearch"'), "birthday creation needs a searchable member input");
@@ -150,10 +187,31 @@ assert.ok(recurrenceSql.includes("created_by = auth.uid()"), "members may manage
 assert.ok(recurrenceSql.includes("public.is_hub_editor()"), "editors may manage every agenda entry");
 assert.ok(recurrenceSql.includes("to authenticated"), "agenda remains authenticated-only");
 
-// 7. The local simulator serves the agenda table so local mode keeps working
+// 7. RSVP + availability migration: secure RPCs, uniqueness and ownership
+const rsvpSql = fs.readFileSync(path.join(ROOT, "migration", "32_agenda_rsvp_availability.sql"), "utf8");
+assert.ok(rsvpSql.includes("create table if not exists public.event_attendance"), "migration must create event_attendance");
+assert.ok(rsvpSql.includes("create table if not exists public.member_availability"), "migration must create member_availability");
+assert.ok(rsvpSql.includes("event_attendance_unique unique (event_id, member_id)"), "RSVP must be unique per member and event");
+assert.ok(rsvpSql.includes("on delete cascade"), "attendance must cascade when events/members are removed");
+assert.ok(rsvpSql.includes("revoke all on public.event_attendance"), "attendance must not be writable through PostgREST");
+assert.ok(rsvpSql.includes("revoke all on public.member_availability"), "availability must not be writable through PostgREST");
+assert.ok(rsvpSql.includes("auth.uid()"), "ownership must be enforced with auth.uid()");
+assert.ok(rsvpSql.includes("perform public.assert_hub_member()"), "RSVP/availability RPCs must require an approved member");
+assert.ok(rsvpSql.includes("public.is_hub_editor()"), "organizer/editor attendance details must be authorized");
+assert.ok(rsvpSql.includes("where ma.id = p_id"), "availability edits must be scoped to the owner");
+assert.ok(rsvpSql.includes("member_id = auth.uid()"), "availability deletes must be scoped to the owner");
+assert.ok(rsvpSql.includes("event_attendance"), "migration must wire RSVP storage");
+
+// 8. The local simulator serves the agenda table and RPCs so local mode keeps working
 const server = fs.readFileSync(path.join(ROOT, "scripts", "local_server.mjs"), "utf8");
 assert.ok(server.includes('subPath === "/agenda_events"'), "local server must simulate /rest/v1/agenda_events");
 assert.ok(server.includes("agendaFields"), "local server must handle recurrence/availability fields");
 assert.ok(server.includes("row.created_by !== user.id"), "local server must enforce creator-or-editor writes");
+assert.ok(server.includes('rpcName === "get_agenda_attendance"'), "local server must simulate RSVP summaries");
+assert.ok(server.includes('rpcName === "set_agenda_attendance"'), "local server must simulate RSVP writes");
+assert.ok(server.includes('rpcName === "get_member_availability"'), "local server must simulate availability reads");
+assert.ok(server.includes('rpcName === "set_member_availability"'), "local server must simulate availability writes");
+assert.ok(server.includes('rpcName === "delete_member_availability"'), "local server must simulate availability deletes");
+assert.ok(server.includes('rpcName === "get_event_attendance_details"'), "local server must simulate organizer attendance lists");
 
-console.log("Agenda calendar check OK: calendar math, recurring birthdays, availability, dynamic holidays, DB events, and Realtime wiring verified.");
+console.log("Agenda check OK: calendar math, RSVP, availability, conflicts, secure RPCs, dynamic holidays, and Realtime wiring verified.");

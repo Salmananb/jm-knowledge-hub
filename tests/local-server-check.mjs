@@ -637,6 +637,135 @@ try {
     assert.equal(ownDelete.status, 200);
   });
 
+  await test("agenda RSVP and availability RPCs enforce ownership and organizer access", async () => {
+    const viewerTok = await login(base, "viewer@local.test");
+    const ownerTok = await login(base, "owner@local.test");
+    const created = await api(base, "/rest/v1/agenda_events", {
+      method: "POST",
+      body: JSON.stringify({
+        title: "Rapat RSVP",
+        event_date: "2026-07-20",
+        start_time: "09:00",
+        end_time: "11:00",
+        category: "Rapat",
+        organizer: "Divisi IT",
+        status: "upcoming",
+      }),
+    }, ownerTok);
+    assert.equal(created.status, 201);
+    const eventRow = created.json[0];
+    assert.equal(eventRow.start_time, "09:00");
+    assert.equal(eventRow.end_time, "11:00");
+    assert.equal(eventRow.status, "upcoming");
+
+    const rsvp = await api(base, "/rest/v1/rpc/set_agenda_attendance", {
+      method: "POST",
+      body: JSON.stringify({ p_event_id: eventRow.id, p_response: "attending" }),
+    }, viewerTok);
+    assert.equal(rsvp.status, 200);
+    const again = await api(base, "/rest/v1/rpc/set_agenda_attendance", {
+      method: "POST",
+      body: JSON.stringify({ p_event_id: eventRow.id, p_response: "not_attending" }),
+    }, viewerTok);
+    assert.equal(again.status, 200, "members may change their RSVP");
+    assert.equal(again.json.response, "not_attending");
+
+    const summary = await api(base, "/rest/v1/rpc/get_agenda_attendance", { method: "POST", body: "{}" }, viewerTok);
+    assert.equal(summary.status, 200);
+    assert.equal(summary.json.events[eventRow.id].not_attending, 1);
+    assert.equal(summary.json.events[eventRow.id].attending, 0);
+    assert.equal(summary.json.events[eventRow.id].mine, "not_attending");
+
+    const spoof = await api(base, "/rest/v1/rpc/set_agenda_attendance", {
+      method: "POST",
+      body: JSON.stringify({
+        p_event_id: eventRow.id,
+        p_response: "attending",
+        p_member_id: "spoofed-member-id",
+      }),
+    }, viewerTok);
+    assert.equal(spoof.status, 200);
+    assert.notEqual(spoof.json.member_id, "spoofed-member-id", "the RPC must ignore a spoofed member id");
+
+    const cancelledEvent = await api(base, "/rest/v1/agenda_events", {
+      method: "POST",
+      body: JSON.stringify({
+        title: "Rapat dibatalkan",
+        event_date: "2026-07-22",
+        status: "cancelled",
+      }),
+    }, ownerTok);
+    assert.equal(cancelledEvent.status, 201);
+    const cancelledRsvp = await api(base, "/rest/v1/rpc/set_agenda_attendance", {
+      method: "POST",
+      body: JSON.stringify({ p_event_id: cancelledEvent.json[0].id, p_response: "attending" }),
+    }, viewerTok);
+    assert.equal(cancelledRsvp.status, 400, "cancelled events reject RSVP changes");
+
+    const viewerDetails = await api(base, "/rest/v1/rpc/get_event_attendance_details", {
+      method: "POST",
+      body: JSON.stringify({ p_event_id: eventRow.id }),
+    }, viewerTok);
+    assert.equal(viewerDetails.status, 403, "regular members cannot view the full attendance list");
+
+    const ownerDetails = await api(base, "/rest/v1/rpc/get_event_attendance_details", {
+      method: "POST",
+      body: JSON.stringify({ p_event_id: eventRow.id }),
+    }, ownerTok);
+    assert.equal(ownerDetails.status, 200);
+    const viewerRow = ownerDetails.json.find((row) => row.name === "Dewi Viewer (Local)");
+    assert.ok(viewerRow, "the organizer list must contain the actual member name");
+    assert.equal(viewerRow.response, "attending");
+
+    const avail = await api(base, "/rest/v1/rpc/set_member_availability", {
+      method: "POST",
+      body: JSON.stringify({
+        p_date: "2026-07-20",
+        p_type: "time_range",
+        p_start: "09:30",
+        p_end: "10:30",
+        p_note: "Dinas luar",
+      }),
+    }, viewerTok);
+    assert.equal(avail.status, 200);
+    const viewerAvailabilityId = avail.json.id;
+
+    const ownerAvailability = await api(base, "/rest/v1/rpc/get_member_availability", {
+      method: "POST",
+      body: "{}",
+    }, ownerTok);
+    assert.equal(ownerAvailability.status, 200);
+    assert.ok(ownerAvailability.json.some((row) => row.id === viewerAvailabilityId && row.name === "Dewi Viewer (Local)"));
+
+    const spoofEdit = await api(base, "/rest/v1/rpc/set_member_availability", {
+      method: "POST",
+      body: JSON.stringify({
+        p_id: viewerAvailabilityId,
+        p_date: "2026-07-20",
+        p_type: "all_day",
+        p_note: "Hijacked",
+      }),
+    }, ownerTok);
+    assert.equal(spoofEdit.status, 403, "members cannot edit another member's availability");
+
+    const badRange = await api(base, "/rest/v1/rpc/set_member_availability", {
+      method: "POST",
+      body: JSON.stringify({
+        p_date: "2026-07-21",
+        p_type: "time_range",
+        p_start: "14:00",
+        p_end: "13:00",
+      }),
+    }, viewerTok);
+    assert.equal(badRange.status, 400, "end time must be after start time");
+
+    const viewerDelete = await api(base, "/rest/v1/rpc/delete_member_availability", {
+      method: "POST",
+      body: JSON.stringify({ p_id: viewerAvailabilityId }),
+    }, viewerTok);
+    assert.equal(viewerDelete.status, 200);
+  });
+
   await test("store.reset() restores clean initial fixtures", async () => {
     const resetDb = store.reset();
     assert.equal(resetDb.users.length, 6);

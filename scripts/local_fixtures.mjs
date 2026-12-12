@@ -649,6 +649,8 @@ export function createInitialDb() {
       whistle_app: { enabled: true, wip: false, roles: ["owner", "admin", "maintainer", "viewer"] },
     },
     agenda_events: [],
+    agenda_attendance: [],
+    member_availability: [],
     bingo_scores: {},
     game_scores: { bingo_perkenalan: {} },
     game_point_adjustments: [],

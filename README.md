@@ -48,14 +48,22 @@ the picker or **Kelola angkatan**, then switch to it instantly.
   member portraits with a list view fallback. Loaded on first open.
 - `assets/angkatan.css` / `assets/angkatan-editor.css` — presentation.
 - `assets/agenda-calendar.js` - Agenda & Kalender tab. Shared events live in
-  `public.agenda_events` (migration 22, extended by migration 28), update live
-  through Supabase Realtime, and fall back to polling when the socket is
-  unavailable. Every approved member can create an event and manage their own
-  entries; editors manage all entries. Events support recurrence
-  (`daily`/`weekly`/`monthly`/`yearly`), an optional recurrence end date,
-  birthday styling (🎂), and an available/unavailable state with an optional
-  reason. National holidays and cuti bersama are fetched from the public
-  `rust.am` JSON API instead of being hardcoded in the repository.
+  `public.agenda_events` (migration 22, extended by migrations 28 and 32),
+  update live through Supabase Realtime, and fall back to polling when the
+  socket is unavailable. Every approved member can create an event and manage
+  their own entries; editors manage all entries. Events support structured
+  start/end times, organizer, status (`upcoming`/`ongoing`/`completed`/
+  `cancelled`), recurrence (`daily`/`weekly`/`monthly`/`yearly`), an optional
+  recurrence end date, and birthday styling. Members can RSVP **attending** or
+  **not attending** (one row per member per event) and see live counts plus an
+  organizer-only attendee list. A separate `member_availability` table lets
+  members mark all-day or time-range unavailability; the calendar shows the
+  actual unavailable member names, and an attending RSVP that overlaps an
+  unavailable slot raises a reviewable warning without changing the RSVP.
+  RSVP and availability writes go through security-definer RPCs that derive
+  the member from `auth.uid()`; direct table access is revoked. National
+  holidays and cuti bersama are fetched from the public `rust.am` JSON API
+  instead of being hardcoded in the repository.
   **The agenda is private:** RLS only allows approved authenticated members to
   read it, and birthdays/unavailable dates are never exposed on public pages.
 - `assets/bingo.js` / `assets/bingo.css` - Bingo Perkenalan modal with 4x4 and
@@ -354,7 +362,7 @@ KnowledgeHub/
 │  ├─ whistle-public.js / .css   public wall, shader background, compose flow
 │  └─ whistle-app.js / .css      inbox, moderation, campaign editor
 ├─ robots.txt              disallow indexing
-├─ migration/              1..31 SQL migrations
+├─ migration/              1..32 SQL migrations
 ├─ scripts/
 │  ├─ apply_migrations.py  applies pending SQL once
 │  └─ create_admin.mjs     local owner-account creator (service key stays local)

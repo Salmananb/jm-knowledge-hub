@@ -171,6 +171,9 @@ export function createLocalServer(options = {}) {
   const db0 = store.get();
   if (!Array.isArray(db0.whistle_campaigns)) db0.whistle_campaigns = [];
   if (!Array.isArray(db0.whistle_messages)) db0.whistle_messages = [];
+  if (!Array.isArray(db0.agenda_events)) db0.agenda_events = [];
+  if (!Array.isArray(db0.agenda_attendance)) db0.agenda_attendance = [];
+  if (!Array.isArray(db0.member_availability)) db0.member_availability = [];
   if (!db0.flags) db0.flags = {};
   if (!db0.flags.whistle_app) {
     db0.flags.whistle_app = { enabled: true, wip: false, roles: ["owner", "admin", "maintainer", "viewer"] };
@@ -560,6 +563,149 @@ export function createLocalServer(options = {}) {
     // All remaining RPCs require an approved, active member
     if (!isApprovedMember(user)) {
       return sendError(res, 403, "Akses ditolak: akun belum disetujui atau belum login.");
+    }
+
+    // Agenda RSVP + member availability
+    if (rpcName === "get_agenda_attendance") {
+      if (!Array.isArray(db.agenda_attendance)) db.agenda_attendance = [];
+      const members = db.users.filter((u) => u.status === "approved" && u.active !== false);
+      const activeIds = new Set(members.map((u) => u.id));
+      const events = {};
+      for (const row of db.agenda_attendance) {
+        if (!activeIds.has(row.member_id)) continue;
+        if (!events[row.event_id]) events[row.event_id] = { attending: 0, not_attending: 0, mine: null };
+        if (row.response === "attending") events[row.event_id].attending += 1;
+        if (row.response === "not_attending") events[row.event_id].not_attending += 1;
+        if (row.member_id === user.id) events[row.event_id].mine = row.response;
+      }
+      return sendJson(res, 200, { total_members: members.length, events });
+    }
+
+    if (rpcName === "set_agenda_attendance") {
+      if (!Array.isArray(db.agenda_attendance)) db.agenda_attendance = [];
+      const event = db.agenda_events.find((row) => row.id === body.p_event_id);
+      if (!event) return sendError(res, 400, "Kegiatan tidak ditemukan.");
+      if (event.status === "cancelled") return sendError(res, 400, "Kegiatan ini sudah dibatalkan.");
+      if (!["attending", "not_attending"].includes(body.p_response)) {
+        return sendError(res, 400, "Respons kehadiran tidak valid.");
+      }
+      let row = db.agenda_attendance.find((item) => item.event_id === event.id && item.member_id === user.id);
+      if (row) {
+        row.response = body.p_response;
+        row.responded_at = new Date().toISOString();
+        row.updated_at = row.responded_at;
+      } else {
+        row = {
+          id: crypto.randomUUID(),
+          event_id: event.id,
+          member_id: user.id,
+          response: body.p_response,
+          responded_at: new Date().toISOString(),
+          created_at: new Date().toISOString(),
+          updated_at: new Date().toISOString(),
+        };
+        db.agenda_attendance.push(row);
+      }
+      store.save();
+      return sendJson(res, 200, row);
+    }
+
+    if (rpcName === "get_event_attendance_details") {
+      const event = db.agenda_events.find((row) => row.id === body.p_event_id);
+      if (!event) return sendError(res, 404, "Kegiatan tidak ditemukan.");
+      if (!isEditor(user) && event.created_by !== user.id) {
+        return sendError(res, 403, "Hanya penyelenggara atau editor yang dapat melihat daftar kehadiran.");
+      }
+      const responses = new Map(
+        (db.agenda_attendance || [])
+          .filter((row) => row.event_id === event.id)
+          .map((row) => [row.member_id, row.response])
+      );
+      const rows = db.users
+        .filter((u) => u.status === "approved" && u.active !== false)
+        .map((u) => ({
+          member_id: u.id,
+          name: u.display_name || u.nickname || u.email,
+          response: responses.get(u.id) || null,
+        }))
+        .sort((a, b) => String(a.name).localeCompare(String(b.name), "id"));
+      return sendJson(res, 200, rows);
+    }
+
+    if (rpcName === "get_member_availability") {
+      if (!Array.isArray(db.member_availability)) db.member_availability = [];
+      const active = new Map(
+        db.users
+          .filter((u) => u.status === "approved" && u.active !== false)
+          .map((u) => [u.id, u.display_name || u.nickname || u.email])
+      );
+      const rows = db.member_availability
+        .filter((row) => active.has(row.member_id))
+        .map((row) => ({
+          ...row,
+          name: active.get(row.member_id),
+          mine: row.member_id === user.id,
+        }))
+        .sort((a, b) => String(a.availability_date).localeCompare(String(b.availability_date)));
+      return sendJson(res, 200, rows);
+    }
+
+    if (rpcName === "set_member_availability") {
+      if (!Array.isArray(db.member_availability)) db.member_availability = [];
+      const date = String(body.p_date || "").slice(0, 10);
+      const type = body.p_type === "time_range" ? "time_range" : "all_day";
+      let start = body.p_start || null;
+      let end = body.p_end || null;
+      const note = String(body.p_note || "").trim().slice(0, 300);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return sendError(res, 400, "Tanggal wajib diisi.");
+      if (type === "time_range") {
+        if (!start || !end || end <= start) {
+          return sendError(res, 400, "Jam selesai harus setelah jam mulai.");
+        }
+      } else {
+        start = null;
+        end = null;
+      }
+      let row = body.p_id ? db.member_availability.find((item) => item.id === body.p_id) : null;
+      if (body.p_id && (!row || row.member_id !== user.id)) {
+        return sendError(res, 403, "Entri ketersediaan bukan milikmu.");
+      }
+      if (row) {
+        Object.assign(row, {
+          availability_date: date,
+          availability_type: type,
+          start_time: start,
+          end_time: end,
+          note,
+          updated_at: new Date().toISOString(),
+        });
+      } else {
+        row = {
+          id: crypto.randomUUID(),
+          member_id: user.id,
+          availability_date: date,
+          availability_type: type,
+          start_time: start,
+          end_time: end,
+          note,
+          created_at: new Date().toISOString(),
+          updated_at: new Date().toISOString(),
+        };
+        db.member_availability.push(row);
+      }
+      store.save();
+      return sendJson(res, 200, row);
+    }
+
+    if (rpcName === "delete_member_availability") {
+      if (!Array.isArray(db.member_availability)) db.member_availability = [];
+      const row = db.member_availability.find((item) => item.id === body.p_id);
+      if (!row || row.member_id !== user.id) {
+        return sendError(res, 403, "Entri ketersediaan bukan milikmu.");
+      }
+      db.member_availability = db.member_availability.filter((item) => item.id !== body.p_id);
+      store.save();
+      return sendJson(res, 200, { ok: true });
     }
 
     // Whistle member inbox + admin management
@@ -1217,6 +1363,12 @@ export function createLocalServer(options = {}) {
             recurrence_until: extra.recurrence_until,
             availability: extra.availability,
             unavailable_reason: extra.unavailable_reason,
+            start_time: row.start_time || null,
+            end_time: row.end_time || null,
+            organizer: String(row.organizer || ""),
+            status: ["upcoming", "ongoing", "completed", "cancelled"].includes(row.status)
+              ? row.status
+              : "upcoming",
             created_by: user.id,
             updated_by: user.id,
             created_at: new Date().toISOString(),
@@ -1228,6 +1380,9 @@ export function createLocalServer(options = {}) {
           if (rec.title.length > 200) return sendError(res, 400, "Judul agenda maksimal 200 karakter.");
           if (rec.recurrence_until && rec.recurrence_until < rec.event_date) {
             return sendError(res, 400, "Tanggal akhir pengulangan harus setelah tanggal mulai.");
+          }
+          if (rec.start_time && rec.end_time && String(rec.end_time) <= String(rec.start_time)) {
+            return sendError(res, 400, "Jam selesai harus setelah jam mulai.");
           }
           db.agenda_events.push(rec);
           created.push(rec);
@@ -1253,14 +1408,22 @@ export function createLocalServer(options = {}) {
           row.availability = extra.availability;
           row.unavailable_reason = extra.unavailable_reason;
         }
-        for (const key of ["title", "event_time", "category", "location", "notes"]) {
-          if (body[key] !== undefined) row[key] = String(body[key]);
+        for (const key of ["title", "event_time", "category", "location", "notes", "start_time", "end_time", "organizer"]) {
+          if (body[key] !== undefined) row[key] = body[key] === null ? null : String(body[key]);
+        }
+        if (body.status !== undefined) {
+          row.status = ["upcoming", "ongoing", "completed", "cancelled"].includes(body.status)
+            ? body.status
+            : "upcoming";
         }
         if (String(row.title || "").trim().length > 200) {
           return sendError(res, 400, "Judul agenda maksimal 200 karakter.");
         }
         if (row.recurrence_until && row.recurrence_until < row.event_date) {
           return sendError(res, 400, "Tanggal akhir pengulangan harus setelah tanggal mulai.");
+        }
+        if (row.start_time && row.end_time && String(row.end_time) <= String(row.start_time)) {
+          return sendError(res, 400, "Jam selesai harus setelah jam mulai.");
         }
         row.updated_by = user.id;
         row.updated_at = new Date().toISOString();

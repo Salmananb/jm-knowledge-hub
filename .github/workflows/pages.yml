@@ -36,6 +36,8 @@ jobs:
         run: node tests/whistle-check.mjs
       - name: Check Meet Our Leaders
         run: node tests/leaders-check.mjs
+      - name: Check Agenda RSVP and availability
+        run: node tests/agenda-calendar-check.mjs
       - name: Check local server simulation
         run: node tests/local-server-check.mjs
       - name: Verify build output

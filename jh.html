@@ -402,7 +402,64 @@ button{font-family:inherit}
 .agenda-privacy{display:flex;gap:7px;align-items:flex-start;margin:0 0 14px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel-2);font-size:11.5px;line-height:1.55;color:var(--muted)}
 .agenda-privacy span{flex:0 0 auto}
 .agenda-dialog{width:min(520px,94vw)}
-@media (max-width:640px){.cal-cake{font-size:12px}}
+.cal-cell.has-unavailable{background:#fff8f7;border-color:#f3c4c0}
+.cal-cell.has-unavailable .cal-num{color:#9f2d22}
+.cal-pill.event.cancelled{background:#f1e9e4;color:#7b6d66;text-decoration:line-through}
+.cal-item.is-cancelled{border-color:#e2d2c9;background:#faf5f0}
+.cal-item .cal-badge.status-upcoming{background:#e6eefb;color:var(--navy)}
+.cal-item .cal-badge.status-ongoing{background:var(--teal-soft);color:var(--teal)}
+.cal-item .cal-badge.status-completed{background:var(--ok-soft);color:var(--ok)}
+.cal-item .cal-badge.status-cancelled{background:#fdecea;color:#b42318}
+.cal-rsvp{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.cal-rsvp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px;font-size:12px}
+.cal-rsvp-head>b{color:var(--navy)}
+.cal-rsvp-summary{font-size:11.5px;color:var(--muted);line-height:1.4}
+.cal-rsvp-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cal-rsvp-btn{padding:5px 11px;border:1px solid var(--line-2);border-radius:999px;background:var(--panel);color:var(--muted);font:700 11px var(--font);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.cal-rsvp-btn:hover{border-color:var(--navy);color:var(--navy)}
+.cal-rsvp-btn.is-on.attending{background:var(--ok);border-color:var(--ok);color:#fff}
+.cal-rsvp-btn.is-on.not-attending{background:#8a4b3c;border-color:#8a4b3c;color:#fff}
+.cal-rsvp-btn:disabled{opacity:.55;cursor:wait}
+.cal-att-details{margin-top:8px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel-2);display:flex;flex-direction:column;gap:8px}
+.cal-att-group b{display:flex;justify-content:space-between;gap:6px;font-size:11.5px;color:var(--navy)}
+.cal-att-group b span{font-weight:600;color:var(--muted)}
+.cal-att-group ul{margin:4px 0 0;padding-left:16px;font-size:12px;line-height:1.5;color:var(--text)}
+.cal-conflict{margin-top:8px;padding:9px 10px;border:1px solid #e7b9a6;border-radius:8px;background:#fff4ee;color:#7a3e22;font-size:11.5px;line-height:1.5}
+.cal-conflict>b{display:block}
+.cal-conflict>div{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.cal-event-insight{margin-top:8px;padding:8px 10px;border:1px dashed #e7b9a6;border-radius:8px;background:#fff9f6;font-size:11.5px;line-height:1.45;color:#7a3e22}
+.cal-event-insight b{display:block;color:#8a4b3c}
+.cal-event-insight span{display:block;margin-top:2px}
+.cal-avail-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:16px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+.cal-avail-head b{font-size:13px;color:var(--navy)}
+.cal-avail-list{display:flex;flex-direction:column;gap:6px}
+.cal-avail-item{padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel);font-size:12.5px}
+.cal-avail-item.is-mine{border-color:#c8b89f;background:#fffaf0}
+.cal-avail-main{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cal-avail-main b{font-size:12.5px}
+.cal-avail-main span{font-size:11.5px;color:#9f2d22;font-weight:700}
+.cal-avail-actions{display:flex;gap:5px;margin-top:6px}
+.agenda-form-error{min-height:14px;font-size:11px;line-height:1.4;color:#b42318}
+.availability-dialog{width:min(460px,94vw)}
+.cal-mobile-marks{display:none}
+@media (max-width:640px){
+  .cal-cake{font-size:12px}
+  .cal-rsvp-head{align-items:flex-start;flex-direction:column}
+  .cal-rsvp-actions{width:100%}
+  .cal-rsvp-btn{flex:1 1 auto}
+  .cal-avail-head{align-items:flex-start}
+  .cal-grid,.cal-weekdays{gap:3px}
+  .cal-cell{min-height:62px;padding:4px;border-radius:8px;gap:3px}
+  .cal-num{font-size:13px}
+  .cal-today-tag{display:none}
+  .cal-pills{display:none}
+  .cal-mobile-marks{display:flex;flex-wrap:wrap;gap:2px;margin-top:auto}
+  .cal-mark{display:inline-flex;align-items:center;gap:1px;padding:2px 3px;border-radius:4px;font-size:8px;font-weight:800;line-height:1}
+  .cal-mark.event{background:#e6eefb;color:var(--navy)}
+  .cal-mark.unavailable{background:#fdecea;color:#b42318}
+  .cal-mark::before{content:"";width:4px;height:4px;border-radius:50%;background:currentColor}
+  .cal-mark.unavailable::before{content:"⊘";width:auto;height:auto;background:none;font-size:8px}
+}
 
 /* Supabase Auth gate */
 .jh-gate{position:fixed;inset:0;z-index:900;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 20% 10%,#123a78,#071c3f 55%,#050d1d);overflow-y:auto}
@@ -764,10 +821,11 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
         <div class="agenda-head">
           <div>
             <div class="eyebrow">Kalender &amp; Agenda · 2020–2099</div>
-            <h2 id="agendaTitle">Agenda &amp; Hari Libur Nasional <span class="cal-live" id="agendaLiveBadge" hidden>AUTO</span></h2>
+            <h2 id="agendaTitle">Agenda, Ketersediaan &amp; Hari Libur <span class="cal-live" id="agendaLiveBadge" hidden>AUTO</span></h2>
           </div>
           <div class="agenda-head-actions">
             <button type="button" class="btn-soft" id="calBirthdayBtn">🎂 Ulang tahun</button>
+            <button type="button" class="btn-soft" id="calAddAvailabilityBtn">⊘ Tandai tidak tersedia</button>
             <button type="button" class="btn-soft primary" id="calAddBtn">+ Tambah kegiatan</button>
           </div>
         </div>
@@ -954,7 +1012,7 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
     <form class="agenda-form" id="agendaForm">
       <div>
         <label for="evTitle">Judul kegiatan</label>
-        <input id="evTitle" type="text" maxlength="120" placeholder="Contoh: Rapat Koordinasi Batch 2 — atau kosongkan untuk tanggal tidak tersedia">
+        <input id="evTitle" type="text" maxlength="120" placeholder="Contoh: Rapat Koordinasi Batch 2">
       </div>
       <div class="agenda-form-row">
         <div>
@@ -962,8 +1020,23 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
           <input id="evDate" type="date" min="2020-01-01" max="2099-12-31" required>
         </div>
         <div>
-          <label for="evTime">Waktu</label>
-          <input id="evTime" type="text" maxlength="40" placeholder="09:00 - 11:00">
+          <label for="evStatus">Status</label>
+          <select id="evStatus">
+            <option value="upcoming">Akan datang</option>
+            <option value="ongoing">Berlangsung</option>
+            <option value="completed">Selesai</option>
+            <option value="cancelled">Dibatalkan</option>
+          </select>
+        </div>
+      </div>
+      <div class="agenda-form-row">
+        <div>
+          <label for="evStart">Mulai</label>
+          <input id="evStart" type="time">
+        </div>
+        <div>
+          <label for="evEnd">Selesai</label>
+          <input id="evEnd" type="time">
         </div>
       </div>
       <div class="agenda-form-row">
@@ -982,6 +1055,13 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
           <label for="evLocation">Lokasi / Link</label>
           <input id="evLocation" type="text" maxlength="100" placeholder="Ruang Rapat / Online">
         </div>
+      </div>
+      <div class="agenda-form-row">
+        <div>
+          <label for="evOrganizer">Penyelenggara</label>
+          <input id="evOrganizer" type="text" maxlength="100" placeholder="Nama penyelenggara">
+        </div>
+        <div></div>
       </div>
       <div id="evBirthdayPersonWrap" hidden>
         <label for="evBirthdayPersonSearch">Cari anggota</label>
@@ -1009,19 +1089,6 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
           <input id="evRecurrenceUntil" type="date" min="2020-01-01" max="2099-12-31">
         </div>
       </div>
-      <div class="agenda-form-row">
-        <div>
-          <label for="evAvailability">Ketersediaan</label>
-          <select id="evAvailability">
-            <option value="available">Tersedia</option>
-            <option value="unavailable">Tidak tersedia</option>
-          </select>
-        </div>
-        <div id="evReasonWrap" hidden>
-          <label for="evUnavailableReason">Alasan (opsional)</label>
-          <input id="evUnavailableReason" type="text" maxlength="300" placeholder="Contoh: cuti, dinas luar…">
-        </div>
-      </div>
       <p class="agenda-form-hint" id="evBirthdayHint" hidden>🎂 Ulang tahun otomatis berulang setiap tahun.</p>
       <div>
         <label for="evNotes">Catatan</label>
@@ -1030,6 +1097,52 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
       <div class="agenda-form-actions">
         <button type="button" class="btn-soft" id="agendaCancelBtn">Batal</button>
         <button type="submit" class="btn-soft primary">Simpan kegiatan</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<dialog class="agenda-dialog availability-dialog" id="availabilityDialog" aria-labelledby="availabilityDialogTitle">
+  <div class="agenda-dialog-inner">
+    <div class="agenda-dialog-head">
+      <h2 id="availabilityDialogTitle">Tandai tidak tersedia</h2>
+      <button type="button" class="btn-mini" id="availabilityDialogClose" aria-label="Tutup">×</button>
+    </div>
+    <form class="agenda-form" id="availabilityForm">
+      <input id="avId" type="hidden">
+      <div>
+        <label for="avDate">Tanggal</label>
+        <input id="avDate" type="date" min="2020-01-01" max="2099-12-31" required>
+      </div>
+      <div class="agenda-form-row">
+        <div>
+          <label for="avType">Tipe ketersediaan</label>
+          <select id="avType">
+            <option value="all_day">Sepanjang hari</option>
+            <option value="time_range">Rentang waktu tertentu</option>
+          </select>
+        </div>
+        <div></div>
+      </div>
+      <div class="agenda-form-row" id="avTimeRow" hidden>
+        <div>
+          <label for="avStart">Mulai</label>
+          <input id="avStart" type="time">
+        </div>
+        <div>
+          <label for="avEnd">Selesai</label>
+          <input id="avEnd" type="time">
+        </div>
+      </div>
+      <div>
+        <label for="avNote">Catatan (opsional)</label>
+        <input id="avNote" type="text" maxlength="300" placeholder="Contoh: cuti, dinas luar, urusan keluarga…">
+      </div>
+      <p class="agenda-field-hint">Catatan tidak wajib. Informasi ini terlihat oleh anggota Jetro Hub yang login.</p>
+      <div class="agenda-form-error" id="availabilityError" role="alert"></div>
+      <div class="agenda-form-actions">
+        <button type="button" class="btn-soft" id="availabilityCancelBtn">Batal</button>
+        <button type="submit" class="btn-soft primary">Simpan ketersediaan</button>
       </div>
     </form>
   </div>
