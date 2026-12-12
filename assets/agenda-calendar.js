@@ -748,10 +748,14 @@
         const hour = pair.querySelector("[data-time24-hour]");
         const minute = pair.querySelector("[data-time24-minute]");
         if (!hour || !minute || !base) return;
-        hour.innerHTML = '<option value="">--</option>' +
-          Array.from({ length: 24 }, (_, i) => `<option value="${pad2(i)}">${pad2(i)}</option>`).join("");
-        minute.innerHTML = '<option value="">--</option>' +
-          Array.from({ length: 60 }, (_, i) => `<option value="${pad2(i)}">${pad2(i)}</option>`).join("");
+        if (hour.options.length < 2) {
+          hour.innerHTML = '<option value="">--</option>' +
+            Array.from({ length: 24 }, (_, i) => `<option value="${pad2(i)}">${pad2(i)}</option>`).join("");
+        }
+        if (minute.options.length < 2) {
+          minute.innerHTML = '<option value="">--</option>' +
+            Array.from({ length: 60 }, (_, i) => `<option value="${pad2(i)}">${pad2(i)}</option>`).join("");
+        }
         const sync = (changed) => {
           if (changed === "hour") {
             if (!hour.value) {
