@@ -109,7 +109,7 @@
     if (!raw) return "";
     let hours = "";
     let minutes = "";
-    const colon = /^(\d{1,2})\s*[:.]\s*(\d{1,2})$/.exec(raw);
+    const colon = /^(\d{1,2})\s*[:.]\s*(\d{1,2})(?::\d{1,2})?$/.exec(raw);
     if (colon) {
       hours = colon[1];
       minutes = colon[2];
@@ -727,17 +727,6 @@
       return { value };
     }
 
-    function bindTime24Inputs() {
-      document.querySelectorAll("[data-time24]").forEach((input) => {
-        const format = () => {
-          const value = normalizeTime24(input.value);
-          if (value) input.value = value;
-        };
-        input.addEventListener("blur", format);
-        input.addEventListener("change", format);
-      });
-    }
-
     function syncRecurrenceUi() {
       const recurrence = document.getElementById("evRecurrence")?.value || "none";
       const untilWrap = document.getElementById("evUntilWrap");
@@ -1247,7 +1236,6 @@
     document.getElementById("evRecurrence")?.addEventListener("change", syncRecurrenceUi);
     document.getElementById("evCategory")?.addEventListener("change", syncBirthdayUi);
     document.getElementById("evDate")?.addEventListener("change", syncRecurrenceUi);
-    bindTime24Inputs();
 
 
     const birthdaySearch = document.getElementById("evBirthdayPersonSearch");

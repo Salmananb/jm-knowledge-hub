@@ -24,6 +24,7 @@ assert.equal(cal.normalizeTime24("930"), "09:30");
 assert.equal(cal.normalizeTime24("9:30"), "09:30");
 assert.equal(cal.normalizeTime24("0930"), "09:30");
 assert.equal(cal.normalizeTime24("21:00"), "21:00");
+assert.equal(cal.normalizeTime24("09:30:00"), "09:30");
 assert.equal(cal.normalizeTime24("24:00"), "");
 assert.equal(cal.normalizeTime24("09:60"), "");
 assert.equal(cal.normalizeTime24(""), "");
@@ -173,8 +174,8 @@ assert.ok(jh.includes('id="evMeetingPoint"'), "events need a separate meeting po
 assert.ok(jh.includes('id="evMeetingTime"'), "the meeting point needs its own time");
 assert.ok(jh.includes("Lokasi agenda"), "the event venue must stay separate from the meeting point");
 assert.ok(jh.includes("Jam titik temu"), "the meeting-point time must be labeled clearly");
-assert.ok(!jh.includes('type="time"'), "time fields must not fall back to the browser's AM/PM picker");
-assert.ok((jh.match(/data-time24/g) || []).length >= 5, "every time field must use the 24-hour text input");
+assert.equal((jh.match(/type="time"/g) || []).length, 5, "every time field must use the native time picker");
+assert.ok(!jh.includes("data-time24"), "the native picker replaces the manual text input");
 assert.ok(jh.includes("Format 24 jam"), "the form must explain the 24-hour format");
 assert.ok(!jh.includes('id="evImage"'), "the rejected event photo feature must stay out of the form");
 assert.ok(jh.includes('id="availabilityDialog"'), "members need a mark-unavailable dialog");
