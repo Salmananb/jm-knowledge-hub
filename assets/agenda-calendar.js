@@ -587,7 +587,7 @@
               <div class="cal-meta">${esc(e.category || "Kegiatan")}</div>
               ${(e.time || e.location || e.organizer) ? `<div class="cal-event-where">
                 ${e.time ? `<span><b>Waktu</b>${esc(e.time)}</span>` : ""}
-                ${e.location ? `<span><b>Lokasi</b>${esc(e.location)}</span>` : ""}
+                ${e.location ? `<span><b>Titik temu</b>${esc(e.location)}</span>` : ""}
                 ${e.organizer ? `<span><b>Penyelenggara</b>${esc(e.organizer)}</span>` : ""}
               </div>` : ""}
               ${badges.length ? `<div class="cal-badges">${badges.join("")}</div>` : ""}
@@ -598,7 +598,7 @@
               <button type="button" class="btn-mini danger" data-ev-del="${esc(e.id)}">Hapus</button>
             </div>` : ""}
           </div>
-          ${e.imageUrl ? `<figure class="cal-event-photo"><img src="${esc(e.imageUrl)}" alt="Foto ${esc(e.title)}" loading="lazy" decoding="async"></figure>` : ""}
+          ${e.imageUrl ? `<figure class="cal-event-photo"><img src="${esc(e.imageUrl)}" alt="Foto titik temu ${esc(e.title)}" loading="lazy" decoding="async"><figcaption>Foto titik temu</figcaption></figure>` : ""}
           ${e.notes ? `<div class="cal-meta">${esc(e.notes)}</div>` : ""}
           ${eventAttendanceHtml(e, iso)}
         </div>`;
@@ -657,7 +657,7 @@
           const kind = e.isBirthday ? "birthday" : e.availability === "unavailable" ? "unavailable" : "event";
           const sub = e.availability === "unavailable"
             ? ["Tidak tersedia", e.unavailableReason, e.time].filter(Boolean).join(" · ")
-            : [e.category, e.time, e.recurrence && e.recurrence !== "none" ? RECURRENCE_SHORT[e.recurrence] : ""].filter(Boolean).join(" · ") || "Kegiatan";
+            : [e.category, e.time, e.location, e.recurrence && e.recurrence !== "none" ? RECURRENCE_SHORT[e.recurrence] : ""].filter(Boolean).join(" · ") || "Kegiatan";
           items.push({
             date: iso,
             kind,

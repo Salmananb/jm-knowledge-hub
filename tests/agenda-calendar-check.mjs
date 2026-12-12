@@ -153,9 +153,11 @@ assert.ok(jh.includes('id="evStart"'), "events need a structured start time");
 assert.ok(jh.includes('id="evEnd"'), "events need a structured end time");
 assert.ok(jh.includes('id="evStatus"'), "events need an upcoming/ongoing/completed/cancelled status");
 assert.ok(jh.includes('id="evOrganizer"'), "events need an organizer field");
-assert.ok(jh.includes('id="evImage"'), "events need an optional group-photo upload");
-assert.ok(jh.includes('id="evImagePreview"'), "the event photo needs a preview");
-assert.ok(jh.includes("cal-event-photo"), "event details must display the uploaded photo");
+assert.ok(jh.includes('id="evImage"'), "events need an optional meeting-point photo upload");
+assert.ok(jh.includes('id="evImagePreview"'), "the meeting-point photo needs a preview");
+assert.ok(jh.includes("Foto titik temu"), "the photo field must be labeled as the meeting point");
+assert.ok(jh.includes("Titik temu / lokasi"), "events need an explicit meeting-point field");
+assert.ok(jh.includes("cal-event-photo"), "event details must display the uploaded meeting-point photo");
 assert.ok(jh.includes('id="availabilityDialog"'), "members need a mark-unavailable dialog");
 assert.ok(jh.includes('id="availabilityForm"'), "the availability dialog needs its form");
 assert.ok(jh.includes('id="calAddAvailabilityBtn"'), "agenda needs a direct mark-unavailable action");
@@ -229,4 +231,4 @@ assert.ok(server.includes('rpcName === "delete_member_availability"'), "local se
 assert.ok(server.includes('rpcName === "get_event_attendance_details"'), "local server must simulate organizer attendance lists");
 assert.ok(server.includes('"jetro-agenda"'), "local server must serve the agenda photo bucket");
 
-console.log("Agenda check OK: calendar math, RSVP, availability, conflicts, event photos, secure RPCs, dynamic holidays, and Realtime wiring verified.");
+console.log("Agenda check OK: calendar math, RSVP, availability, conflicts, meeting-point photos, secure RPCs, dynamic holidays, and Realtime wiring verified.");

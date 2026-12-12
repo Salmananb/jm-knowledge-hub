@@ -415,6 +415,7 @@ button{font-family:inherit}
 .cal-event-where b{display:block;font-family:"DM Mono",ui-monospace,monospace;font-size:8px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .cal-event-photo{margin:9px 0 2px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);overflow:hidden}
 .cal-event-photo img{display:block;width:100%;max-height:260px;object-fit:contain;background:#e9e3d9}
+.cal-event-photo figcaption{padding:6px 9px;border-top:1px solid var(--line);font-family:"DM Mono",ui-monospace,monospace;font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--panel)}
 .cal-rsvp{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
 .cal-rsvp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px;font-size:12px}
 .cal-rsvp-head>b{color:var(--navy)}
@@ -1068,8 +1069,8 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
           </select>
         </div>
         <div>
-          <label for="evLocation">Lokasi / Link</label>
-          <input id="evLocation" type="text" maxlength="100" placeholder="Ruang Rapat / Online">
+          <label for="evLocation">Titik temu / lokasi</label>
+          <input id="evLocation" type="text" maxlength="100" placeholder="Contoh: Lobbi Gedung JMTC / link Google Maps">
         </div>
       </div>
       <div class="agenda-form-row">
@@ -1111,17 +1112,17 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
         <textarea id="evNotes" rows="2" maxlength="300" placeholder="Catatan singkat kegiatan..."></textarea>
       </div>
       <div>
-        <label for="evImage">Foto kegiatan (opsional)</label>
+        <label for="evImage">Foto titik temu (opsional)</label>
         <div class="agenda-photo-row">
           <div class="agenda-photo-preview" id="evImagePreview" hidden>
-            <img id="evImagePreviewImg" alt="Pratinjau foto kegiatan">
+            <img id="evImagePreviewImg" alt="Pratinjau foto titik temu">
           </div>
           <div class="agenda-photo-actions">
-            <label class="agenda-photo-file">Pilih foto
+            <label class="agenda-photo-file">Pilih foto titik temu
               <input id="evImage" type="file" accept="image/png,image/jpeg,image/webp,image/avif">
             </label>
             <button type="button" class="btn-mini" id="evImageClear" hidden>Hapus foto</button>
-            <small class="agenda-field-hint">Boleh foto kegiatan bareng beberapa orang. Foto besar otomatis dikompres.</small>
+            <small class="agenda-field-hint">Foto tempat berkumpul. Boleh ada beberapa orang di dalamnya; foto tampil utuh tanpa dipotong.</small>
           </div>
         </div>
       </div>

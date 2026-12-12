@@ -53,8 +53,9 @@ the picker or **Kelola angkatan**, then switch to it instantly.
   socket is unavailable. Every approved member can create an event and manage
   their own entries; editors manage all entries. Events support structured
   start/end times, organizer, status (`upcoming`/`ongoing`/`completed`/
-  `cancelled`), an optional group cover photo stored privately in
-  `jetro-agenda`, recurrence (`daily`/`weekly`/`monthly`/`yearly`), an optional
+  `cancelled`), an optional meeting-point photo (which may show several people)
+  stored privately in `jetro-agenda`, recurrence
+  (`daily`/`weekly`/`monthly`/`yearly`), an optional
   recurrence end date, and birthday styling. Members can RSVP **attending** or
   **not attending** (one row per member per event) and see live counts plus an
   organizer-only attendee list. A separate `member_availability` table lets
