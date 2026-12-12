@@ -533,10 +533,15 @@ body:not(.locked) .lock-screen{display:none}
   .topsearch{display:none}
   .save-pill{display:none}
   .sync-pill{font-size:0;gap:0;padding:6px} /* cukup titik status; teks membuat halaman meluber */
+  .top-actions #appsBtn,
+  .top-actions #searchTopBtn{display:none}
 }
 @media (max-width:340px){
   .topbar{padding:10px 8px;gap:6px}
   .top-actions{gap:4px;flex-wrap:wrap;justify-content:flex-end}
+}
+@media (max-width:380px){
+  .topbar .env-badge{display:none}
 }
 .cheat-sec{padding:4px 0 14px;border-bottom:1px solid var(--line)}
 .cheat-sec:last-child{border-bottom:0}

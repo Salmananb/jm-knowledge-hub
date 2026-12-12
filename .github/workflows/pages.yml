@@ -22,12 +22,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Build standalone index.html
+      - name: Build deployable site
         env:
           APP_ENV: production
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
         run: python build.py --env production
+      - name: Run build engine unit tests
+        run: python -m unittest discover -s tests/unit -p "test_*.py" -v
+      - name: Run site structure unit tests
+        run: node --test tests/unit/structure.test.mjs
       - name: Check Angkatan data
         run: node tests/angkatan-check.js
       - name: Check organization map
@@ -42,52 +46,45 @@ jobs:
         run: node tests/local-server-check.mjs
       - name: Verify build output
         run: |
-          test -f index.html
-          test -f env-config.js
-          test -f jh.html
-          grep -q "Jetro Knowledge Hub" index.html
-          grep -q "Jetro Hub" jh.html
-          grep -q "Admin Module" admin.html
-          test -f whistle.html
-          test -f whistle-app.html
-          grep -q "Whistle" whistle.html
-          grep -q "Whistle Inbox" whistle-app.html
-          test -f assets/whistle-core.js
-          test -f assets/whistle-public.js
-          test -f assets/whistle-public.css
-          test -f assets/whistle-app.js
-          test -f assets/whistle-app.css
-          test -f assets/leaders-story.js
-          test -f assets/leaders-story.css
-          test -f assets/leaders/group.webp
-          test -f assets/leaders/leader-01.webp
-          test -f assets/leaders/leader-02.webp
-          test -f assets/leaders/leader-03.webp
-          test -f assets/angkatan-data.js
-          test -f assets/angkatan.js
-          test -f assets/angkatan-editor.js
-          test -f assets/angkatan.css
-          test -f assets/angkatan-editor.css
-          test -f assets/division-hall.js
-          test -f assets/division-hall.css
-          test -f assets/three.module.min.js
-          test -f assets/agenda-calendar.js
-          test -f assets/bingo.js
-          test -f assets/bingo.css
-          ! grep -q '"env":"local"' env-config.js
-          ! grep -q 'local-dev-anon-key' index.html
-          ! grep -q '127.0.0.1' index.html
-          mkdir -p dist
-          cp index.html dist/
-          cp env-config.js dist/
-          cp jh.html dist/
-          cp admin.html dist/
-          cp admin.css dist/
-          cp admin.js dist/
-          cp whistle.html dist/
-          cp whistle-app.html dist/
-          cp robots.txt dist/
-          cp -r assets dist/
+          test -f dist/index.html
+          test -f dist/env-config.js
+          test -f dist/jh.html
+          test -f dist/admin.html
+          test -f dist/css/admin.css
+          test -f dist/js/admin.js
+          grep -q "Jetro Knowledge Hub" dist/index.html
+          grep -q "Jetro Hub" dist/jh.html
+          grep -q "Admin Module" dist/admin.html
+          test -f dist/whistle.html
+          test -f dist/whistle-app.html
+          grep -q "Whistle" dist/whistle.html
+          grep -q "Whistle Inbox" dist/whistle-app.html
+          test -f dist/assets/whistle-core.js
+          test -f dist/assets/whistle-public.js
+          test -f dist/assets/whistle-public.css
+          test -f dist/assets/whistle-app.js
+          test -f dist/assets/whistle-app.css
+          test -f dist/assets/leaders-story.js
+          test -f dist/assets/leaders-story.css
+          test -f dist/assets/leaders/group.webp
+          test -f dist/assets/leaders/leader-01.webp
+          test -f dist/assets/leaders/leader-02.webp
+          test -f dist/assets/leaders/leader-03.webp
+          test -f dist/assets/angkatan-data.js
+          test -f dist/assets/angkatan.js
+          test -f dist/assets/angkatan-editor.js
+          test -f dist/assets/angkatan.css
+          test -f dist/assets/angkatan-editor.css
+          test -f dist/assets/division-hall.js
+          test -f dist/assets/division-hall.css
+          test -f dist/assets/three.module.min.js
+          test -f dist/assets/agenda-calendar.js
+          test -f dist/assets/bingo.js
+          test -f dist/assets/bingo.css
+          ! grep -q '"env":"local"' dist/env-config.js
+          ! grep -q 'local-dev-anon-key' dist/index.html
+          ! grep -q '127.0.0.1' dist/index.html
+          test ! -e dist/assets/angkatan
           test ! -e dist/assets/games/participants
           test ! -e dist/assets/games/participants.json
           test ! -e dist/assets/games/participants.local.json

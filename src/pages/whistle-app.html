@@ -16,24 +16,41 @@
 <body class="wa-locked">
 
 <div class="wa-app" id="waApp" inert aria-hidden="true">
-  <aside class="wa-side">
-    <a class="wa-brand" href="whistle-app.html" aria-label="Whistle Inbox">
-      <span class="wa-brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 48 48" fill="none"><path d="M24 4v40M24 4c6.5 0 10 5 10 11s-4.5 10-10 10M24 4c-6.5 0-10 5-10 11s4.5 10 10 10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="34" r="10" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="34" r="3.4" fill="currentColor"/></svg>
-      </span>
-      <span class="wa-brand-copy"><b>WHISTLE</b><small>Inbox · by Jetro</small></span>
-    </a>
-
-    <div class="wa-workspace">
+    <!-- @component components/sidebar.html
+{
+  "asideClass": "wa-side",
+  "asideAttrs": "",
+  "brandTag": "a",
+  "brandAttrs": " href=\"whistle-app.html\" aria-label=\"Whistle Inbox\"",
+  "brandClass": "wa-brand",
+  "brandMedia": "<span class=\"wa-brand-mark\" aria-hidden=\"true\">\n        <svg viewBox=\"0 0 48 48\" fill=\"none\"><path d=\"M24 4v40M24 4c6.5 0 10 5 10 11s-4.5 10-10 10M24 4c-6.5 0-10 5-10 11s4.5 10 10 10\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"34\" r=\"10\" stroke=\"currentColor\" stroke-width=\"2.4\"/><circle cx=\"24\" cy=\"34\" r=\"3.4\" fill=\"currentColor\"/></svg>\n      </span>",
+  "brandName": "WHISTLE",
+  "brandSubtitle": "Inbox · by Jetro",
+  "brandCopyTag": "span",
+  "brandCopyClass": "wa-brand-copy",
+  "brandSubtitleTag": "small",
+  "navClass": "wa-nav",
+  "navAttrs": " aria-label=\"Navigasi Whistle\"",
+  "footClass": "wa-side-foot"
+}
+-->
+  <template data-slot="preNav">
+<div class="wa-workspace">
       <span class="wa-workspace-label">Workspace</span>
       <b>Jetro Knowledge Hub</b>
     </div>
 
-    <nav class="wa-nav" aria-label="Navigasi Whistle">
+
+  </template>
+  <template data-slot="nav">
+
       <button type="button" data-view="inbox" class="active"><span class="wa-nav-ico">▤</span> Inbox <span class="wa-nav-count" id="navInboxCount">0</span></button>
       <button type="button" data-view="campaigns"><span class="wa-nav-ico">◎</span> Kampanye</button>
       <button type="button" data-view="guide"><span class="wa-nav-ico">✦</span> Panduan</button>
-    </nav>
+
+  </template>
+  <template data-slot="extra">
+
 
     <div class="wa-active-mini" id="waActiveMini">
       <span class="wa-active-label"><i></i> KAMPANYE AKTIF</span>
@@ -41,22 +58,37 @@
       <small id="waActiveEvent">—</small>
     </div>
 
-    <div class="wa-side-foot">
+
+  </template>
+  <template data-slot="foot">
+
       <a href="index.html?apps=1">⇄ Pilih aplikasi</a>
       <a href="admin.html" id="waAdminLink" hidden>⚙ Admin</a>
       <button type="button" id="waLogout">Keluar</button>
-    </div>
-  </aside>
+
+  </template>
+  <!-- @endcomponent -->
 
   <main class="wa-main">
-    <header class="wa-top">
-      <button class="wa-menu" id="waMenu" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
-      <div class="wa-top-title">
+        <!-- @component components/topbar.html
+{
+  "class": "wa-top",
+  "attrs": ""
+}
+-->
+  <template data-slot="menu">
+<button class="wa-menu" id="waMenu" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+  </template>
+  <template data-slot="main">
+<div class="wa-top-title">
         <div class="wa-eyebrow" id="waViewEyebrow">INBOX</div>
         <h1 id="waViewTitle">Pesan masuk</h1>
       </div>
-      <div class="wa-top-right">
-        <span class="wa-env" id="waEnv" hidden title="Mode pengembangan lokal">LOCAL</span>
+
+  </template>
+  <template data-slot="actions">
+<div class="wa-top-right">
+        <!-- @include components/env-badge.html {"class": "wa-env", "attrs": " id=\"waEnv\"", "title": "Mode pengembangan lokal"} -->
         <span class="wa-live" id="waLive"><i aria-hidden="true"></i> Live</span>
         <div class="wa-user">
           <span class="wa-avatar" id="waAvatar">—</span>
@@ -64,7 +96,9 @@
         </div>
         <button class="wa-icon" id="waRefresh" type="button" title="Muat ulang" aria-label="Muat ulang">↻</button>
       </div>
-    </header>
+
+  </template>
+    <!-- @endcomponent -->
     <div id="waNotice" class="wa-notice" hidden></div>
     <section id="view-inbox" class="wa-view"></section>
     <section id="view-campaigns" class="wa-view" hidden></section>

@@ -10,16 +10,27 @@
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
-<link rel="stylesheet" href="admin.css">
+<link rel="stylesheet" href="css/admin.css">
 </head>
 <body class="locked">
 <div class="admin-shell">
-  <aside class="admin-side">
-    <div class="brand">
-      <img src="assets/logo.png" alt="Jetro">
-      <div><b>Jetro Knowledge Hub</b><span>Admin Module</span></div>
-    </div>
-    <nav id="adminNav" aria-label="Navigasi admin">
+    <!-- @component components/sidebar.html
+{
+  "asideClass": "admin-side",
+  "asideAttrs": "",
+  "brandClass": "brand",
+  "brandMedia": "<img src=\"assets/logo.png\" alt=\"Jetro\">",
+  "brandName": "Jetro Knowledge Hub",
+  "brandSubtitle": "Admin Module",
+  "brandCopyTag": "div",
+  "brandCopyClass": "",
+  "navClass": "",
+  "navAttrs": " id=\"adminNav\" aria-label=\"Navigasi admin\"",
+  "footClass": "side-foot"
+}
+-->
+  <template data-slot="nav">
+
       <button type="button" data-tab="overview" class="active">Ringkasan</button>
       <button type="button" data-tab="users">Pengguna</button>
       <button type="button" data-tab="points">Poin Game</button>
@@ -29,25 +40,39 @@
       <button type="button" data-tab="data">Data</button>
       <button type="button" data-tab="links">Tautan</button>
       <button type="button" data-tab="apps">Apps</button>
-    </nav>
-    <div class="side-foot">
+
+  </template>
+  <template data-slot="foot">
+
       <a href="index.html?apps=1">⇄ Pilih aplikasi</a>
       <a href="index.html">← Knowledge Hub</a>
       <a href="jh.html">Jetro Hub</a>
       <a href="whistle-app.html">◎ Whistle Inbox</a>
-    </div>
-  </aside>
+
+  </template>
+  <!-- @endcomponent -->
 
   <main class="admin-main">
-    <header class="admin-top">
-      <div><div class="eyebrow">ADMIN MODULE</div><h1 id="pageTitle">Ringkasan</h1></div>
-      <div class="who">
-        <span class="env-badge" id="envBadge" hidden title="Mode pengembangan lokal terisolasi">LOCAL</span>
+        <!-- @component components/topbar.html
+{
+  "class": "admin-top",
+  "attrs": ""
+}
+-->
+  <template data-slot="main">
+<div><div class="eyebrow">ADMIN MODULE</div><h1 id="pageTitle">Ringkasan</h1></div>
+
+  </template>
+  <template data-slot="actions">
+<div class="who">
+        <!-- @include components/env-badge.html {"class": "env-badge", "attrs": " id=\"envBadge\"", "title": "Mode pengembangan lokal terisolasi"} -->
         <div><b id="whoName">-</b><small id="whoRole">-</small></div>
-        <a class="btn ghost sm" href="index.html?apps=1">Pilih aplikasi</a>
+        <!-- @include components/app-switcher.html {"class": "btn ghost sm", "attrs": "", "label": "Pilih aplikasi"} -->
         <button type="button" id="logoutBtn">Keluar</button>
       </div>
-    </header>
+
+  </template>
+    <!-- @endcomponent -->
     <div id="notice" class="notice" hidden></div>
     <section id="tab-overview" class="tab-panel"></section>
     <section id="tab-users" class="tab-panel" hidden></section>
@@ -129,6 +154,6 @@
 
 <script src="env-config.js"></script>
 <script src="assets/qrcode.js"></script>
-<script src="admin.js"></script>
+<script src="js/admin.js"></script>
 </body>
 </html>

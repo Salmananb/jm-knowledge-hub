@@ -6,17 +6,21 @@ in Supabase and is protected by Supabase Auth + Row Level Security (RLS).**
 
 ## Architecture
 
-- `index.html` is built from `template.html`, `app.css`, and `app.js`. It contains
-  the login screen and the app shell, but **no learning content**.
-- `jh.html` is the Jetro Hub Angkatan experience. It uses the same Supabase Auth
-  session as the Knowledge Hub.
+- `src/pages/index.html` is the Knowledge Hub shell. `build.py` inlines
+  `src/css/app.css` and `src/js/app.js`, then writes `dist/index.html`. It
+  contains the login screen and the app shell, but **no learning content**.
+- `src/pages/jh.html` is the Jetro Hub Angkatan experience. It uses the same
+  Supabase Auth session as the Knowledge Hub.
+- Reusable sidebar/navbar fragments live in `src/components/` and are expanded
+  while building. No page has to copy the sidebar shell by hand.
 - Supabase stores the shared knowledge row in `public.hub_state` and the quiz
   bank in the quiz tables. Direct table access is revoked; data is reached
   through RLS-protected tables and scoped RPCs.
 - The browser only uses the **publishable/anon key**. The `service_role` key is
   never shipped to the browser.
-- GitHub Pages serves only `index.html`, `jh.html`, `admin.html`, `robots.txt`,
-  and `assets/`. The HTML is public by nature; the data is not.
+- GitHub Pages publishes only `dist/` (`index.html`, `jh.html`, `admin.html`,
+  the Whistle pages, and `assets/`). The HTML is public by nature; the data is
+  not.
 
 ### Jetro Hub Angkatan
 
@@ -318,8 +322,8 @@ backups outside Git.
 
 ## Security rules
 
-- **Never** put the `service_role`/secret key in the frontend, `index.html`,
-  `app.js`, Git, or a screenshot. It bypasses RLS.
+- **Never** put the `service_role`/secret key in the frontend, `dist/index.html`,
+  `src/js/app.js`, Git, or a screenshot. It bypasses RLS.
 - Only the publishable/anon key may be embedded in the static shell.
 - RLS must stay enabled on `hub_state`, `profiles`, `devices`, `hub_visits`,
   `hub_presence`, `jm_flags`, and the quiz tables.
@@ -347,30 +351,42 @@ backups outside Git.
 
 ```
 KnowledgeHub/
-├─ index.html              generated public shell (gitignored)
-├─ template.html           HTML shell
-├─ app.css / app.js        UI and application logic
-├─ build.py                shell builder (fails without Supabase config)
-├─ jh.html                 Jetro Hub shell + shared Supabase session
-├─ whistle.html            public message wall (link-only, no login)
-├─ whistle-app.html        logged-in Whistle inbox (shared Supabase session)
-├─ admin.html / admin.css / admin.js   separate Admin app (owner/admin only)
-├─ assets/
+├─ src/
+│  ├─ pages/                 HTML apps: index, jh, admin, whistle, whistle-app
+│  ├─ components/            reusable sidebar, topbar/navbar, env badge, app switcher
+│  ├─ css/                   app.css, admin.css, jh.css (page-shell styles)
+│  └─ js/                    app.js, admin.js, jh.js (page-shell scripts)
+├─ assets/                   feature modules, fonts, images, vendor files
 │  ├─ logo.png / fonts / qrcode.js
-│  ├─ leaders/             optimized group + three leadership portraits
+│  ├─ leaders/               optimized group + three leadership portraits
 │  ├─ leaders-story.js / .css   Meet Our Leaders cinematic section + editor
-│  ├─ whistle-core.js      shared env guard, RPC/auth, storage, formatting
+│  ├─ whistle-core.js        shared env guard, RPC/auth, storage, formatting
 │  ├─ whistle-public.js / .css   public wall, shader background, compose flow
 │  └─ whistle-app.js / .css      inbox, moderation, campaign editor
-├─ robots.txt              disallow indexing
-├─ migration/              1..34 SQL migrations
+├─ build.py                  composes src/ into dist/ (fails without prod config)
 ├─ scripts/
-│  ├─ apply_migrations.py  applies pending SQL once
-│  └─ create_admin.mjs     local owner-account creator (service key stays local)
-├─ tests/                  dependency-free checks
-│  └─ whistle-check.mjs    Whistle static/security checks
-└─ .github/workflows/      pages.yml, migrate.yml
+│  ├─ site_build.py          renderer: includes, components, inlining, dist copy
+│  ├─ local_server.mjs       local Supabase simulation; serves dist/
+│  ├─ apply_migrations.py    applies pending SQL once
+│  └─ create_admin.mjs       local owner-account creator (service key stays local)
+├─ tests/
+│  ├─ unit/                  build-engine and site-structure unit tests
+│  └─ *-check.*              feature/security regression checks
+├─ dist/                     generated deployable site (gitignored)
+├─ robots.txt                disallow indexing
+├─ migration/                1..34 SQL migrations
+└─ .github/workflows/        pages.yml, migrate.yml
 ```
+
+### Source to deployment
+
+- Edit pages in `src/pages/`, not in `dist/`.
+- Edit shared chrome in `src/components/`. Use `<!-- @component ... -->` for
+  slot-based fragments and `<!-- @include ... -->` for small token fragments.
+- Keep page-shell CSS/JS in `src/css/` and `src/js/`; keep reusable feature
+  modules in `assets/`.
+- Run `python build.py --env local` (or start the local server) to regenerate
+  `dist/`. `dist/` is disposable and must never be edited by hand.
 
 ## Threat model notes
 
@@ -400,7 +416,7 @@ This project enforces strict isolation between **local development (`local`)** a
 - **Zero production dependencies:** Local mode does not require `.env`, production Supabase credentials, or internet access.
 - **Isolated local simulation server:** `scripts/local_server.mjs` serves all static apps (`index.html`, `jh.html`, `admin.html`) on `http://127.0.0.1:4173` and simulates Supabase Auth (`/auth/v1/*`), PostgREST (`/rest/v1/*`), RLS role/status checks, and all RPCs (`/rest/v1/rpc/*`) backed by `.local-db.json` (gitignored).
 - **Visual indicator:** A `LOCAL` badge is shown in the top bar of Knowledge Hub, Jetro Hub, and Admin when running in `local` mode.
-- **Runtime & build guardrails:** `build.py` and the browser apps (`app.js`, `admin.js`, `jh.html`) fail loudly if a production `*.supabase.co` URL is used in `local` mode, or if a local/mock URL/key is used in `production` mode.
+- **Runtime & build guardrails:** `build.py` and the browser apps (`src/js/app.js`, `src/js/admin.js`, `src/js/jh.js`) fail loudly if a production `*.supabase.co` URL is used in `local` mode, or if a local/mock URL/key is used in `production` mode.
 
 ### Starting the Application Locally
 
@@ -408,13 +424,32 @@ This project enforces strict isolation between **local development (`local`)** a
 node scripts/local_server.mjs
 ```
 
-This automatically builds `index.html` and `env-config.js` in `local` mode and starts the server at `http://127.0.0.1:4173`.
+This automatically builds the deployable site into `dist/` in `local` mode and
+starts the server at `http://127.0.0.1:4173`. All app URLs are served from
+`dist/`:
 
 - **Knowledge Hub:** `http://127.0.0.1:4173/index.html`
 - **Jetro Hub:** `http://127.0.0.1:4173/jh.html`
 - **Admin:** `http://127.0.0.1:4173/admin.html`
 - **Whistle inbox:** `http://127.0.0.1:4173/whistle-app.html`
 - **Whistle public (link-only):** `http://127.0.0.1:4173/whistle.html`
+
+### Tests
+
+```powershell
+# Fast unit tests for the component renderer and repository layout
+python -m unittest discover -s tests/unit -p "test_*.py" -v
+node --test tests/unit/structure.test.mjs
+
+# Existing feature/security checks
+node tests/whistle-check.mjs
+node tests/leaders-check.mjs
+node tests/agenda-calendar-check.mjs
+node tests/local-server-check.mjs
+```
+
+The GitHub Pages workflow runs the unit tests first, then the feature/security
+checks, then verifies the generated `dist/` before deploying it.
 
 Local photo uploads are written to `.local-storage/jetro-whistle/` (gitignored)
 and served through the simulated `/storage/v1/object/public/jetro-whistle/...`
@@ -456,7 +491,7 @@ node scripts/local_server.mjs --reset
 
 ### Troubleshooting
 
-- **"Konfigurasi environment belum dibuat" in `admin.html` or `jh.html`:** Run `python build.py` (or `node scripts/local_server.mjs`) to generate `env-config.js`.
+- **"Konfigurasi environment belum dibuat" in `dist/admin.html` or `dist/jh.html`:** Run `python build.py` (or `node scripts/local_server.mjs`) to generate `dist/env-config.js`.
 - **"SUPABASE_URL produksi terdeteksi saat build mode 'local'":** Unset `SUPABASE_URL` in your shell before running `python build.py`, or pass `--env production` if you intentionally want a production build.
 - **Tests:** Run the environment isolation and local server suites anytime:
   ```powershell

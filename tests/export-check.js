@@ -22,7 +22,7 @@ function boot(data){
     fetch(){throw new Error("cek ini tidak boleh memakai jaringan")}
   };
   ctx.window=ctx;
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8"),ctx);
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,"..","src","js","app.js"),"utf8"),ctx);
   (on.DOMContentLoaded||[]).forEach(fn=>fn());
   const act=dataset=>{const t={dataset,closest:()=>null};(on.click||[]).forEach(fn=>fn({target:{closest:s=>s==="[data-act]"?t:null},preventDefault(){}}))};
   return{hub:ctx.JMHub,act,blobs,clicks};

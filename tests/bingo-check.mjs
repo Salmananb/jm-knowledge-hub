@@ -40,7 +40,7 @@ assert.equal(bingo.bingoLines(anti6, 6), 1);
 assert.equal(bingo.bingoLines(new Set([0, 1, 2]), 4), 0);
 
 // jh.html wiring: modal, size switch, timer, leaderboard, assets.
-const jh = fs.readFileSync(path.join(ROOT, "jh.html"), "utf8");
+const jh = fs.readFileSync(path.join(ROOT, "src", "pages", "jh.html"), "utf8");
 for (const marker of [
   'id="bingoModal"',
   'id="bingoBoard"',
@@ -69,10 +69,10 @@ assert.ok(server.includes('rpcName === "bingo_award"'));
 assert.ok(server.includes('rpcName === "bingo_leaderboard"'));
 
 // Admin points menu + generic game_scores migration.
-const adminHtml = fs.readFileSync(path.join(ROOT, "admin.html"), "utf8");
+const adminHtml = fs.readFileSync(path.join(ROOT, "src", "pages", "admin.html"), "utf8");
 assert.ok(adminHtml.includes('data-tab="points"'), "admin must have a Poin Game tab");
 assert.ok(adminHtml.includes('id="pointsDialog"'), "admin must have a points dialog");
-const adminJs = fs.readFileSync(path.join(ROOT, "admin.js"), "utf8");
+const adminJs = fs.readFileSync(path.join(ROOT, "src", "js", "admin.js"), "utf8");
 for (const rpc of ["admin_list_game_scores", "admin_adjust_game_points", "admin_reset_game_points", "admin_reset_all_game_points"]) {
   assert.ok(adminJs.includes(rpc), `admin.js must call ${rpc}`);
 }

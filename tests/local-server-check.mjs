@@ -4,12 +4,21 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import vm from "node:vm";
+import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { createLocalServer } from "../scripts/local_server.mjs";
 import { LOCAL_PASSWORD } from "../scripts/local_fixtures.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.dirname(__dirname);
+const DIST = path.join(ROOT, "dist");
+
+if (!fs.existsSync(path.join(DIST, "index.html"))) {
+  const buildEnv = { ...process.env, APP_ENV: "local" };
+  delete buildEnv.SUPABASE_URL;
+  delete buildEnv.SUPABASE_ANON_KEY;
+  execFileSync("python", ["build.py", "--env", "local"], { cwd: ROOT, stdio: "ignore", env: buildEnv });
+}
 
 let passed = 0;
 async function test(name, fn) {
@@ -39,15 +48,15 @@ async function login(base, email, password = LOCAL_PASSWORD) {
 }
 
 const tmpDb = path.join(os.tmpdir(), `jmhub-local-test-${Date.now()}.json`);
-const { server, store } = createLocalServer({ dbPath: tmpDb, root: ROOT });
+const { server, store } = createLocalServer({ dbPath: tmpDb, root: DIST });
 
 await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const { port } = server.address();
 const base = `http://127.0.0.1:${port}`;
 
 try {
-  await test("serves static index.html, jh.html, admin.html, env-config.js", async () => {
-    for (const p of ["/index.html", "/jh.html", "/admin.html", "/env-config.js"]) {
+  await test("serves static index.html, jh.html, admin.html, Whistle pages, env-config.js", async () => {
+    for (const p of ["/index.html", "/jh.html", "/admin.html", "/whistle.html", "/whistle-app.html", "/env-config.js"]) {
       const r = await fetch(base + p);
       assert.equal(r.status, 200, `${p} should return 200`);
     }
@@ -292,7 +301,7 @@ try {
       fetch() { throw new Error("network should not be called in local helper check"); },
     };
     ctx.window = ctx;
-    vm.runInNewContext(fs.readFileSync(path.join(ROOT, "app.js"), "utf8"), ctx);
+    vm.runInNewContext(fs.readFileSync(path.join(ROOT, "src", "js", "app.js"), "utf8"), ctx);
 
     // Local mode rejects production URL
     ctx.JMHub.state.data.meta.env = "local";
@@ -550,8 +559,8 @@ try {
     assert.ok(saved.json.roles.includes("owner"), "saving Whistle roles must always retain owner");
     assert.ok(saved.json.roles.includes("admin"));
 
-    const template = fs.readFileSync(path.join(ROOT, "template.html"), "utf8");
-    const desktop = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
+    const template = fs.readFileSync(path.join(ROOT, "src", "pages", "index.html"), "utf8");
+    const desktop = fs.readFileSync(path.join(ROOT, "src", "js", "app.js"), "utf8");
     assert.ok(template.includes("whistle-app.html"), "app picker must link the private inbox");
     assert.ok(!template.includes('href="whistle.html"'), "app picker must not link the public wall");
     assert.ok(!desktop.includes('"whistle.html"'), "app runtime must not link the public wall");

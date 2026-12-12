@@ -10,7 +10,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.dirname(__dirname);
 const read = (...parts) => fs.readFileSync(path.join(ROOT, ...parts), "utf8");
 
-const jh = read("jh.html");
+const jh = read("src", "pages", "jh.html");
+const jhJs = read("src", "js", "jh.js");
 const js = read("assets", "leaders-story.js");
 const css = read("assets", "leaders-story.css");
 const pages = read(".github", "workflows", "pages.yml");
@@ -33,7 +34,7 @@ assert.ok(jh.indexOf('id="leadersSection"') < jh.indexOf('<main class="content">
 assert.ok(jh.includes('id="lzEditBtn"'), "owners/admins need a direct edit affordance");
 assert.ok((jh.match(/data-nav="leaders"/g) || []).length >= 2, "Leaders must appear in both the sidebar and section navigation");
 assert.ok(jh.includes('data-nav="leaders" data-goto="leadersSection"'), "the Leaders nav item must jump to the section");
-assert.ok(jh.includes('setActiveNav("leaders")'), "the Leaders nav item must highlight while the section is in view");
+assert.ok(jhJs.includes('setActiveNav("leaders")'), "the Leaders nav item must highlight while the section is in view");
 assert.ok(css.includes("scroll-margin-top: 112px"), "anchor jumps must clear the sticky navbar");
 assert.ok(js.includes("assets/leaders/group.webp"), "group photo must be the opening asset");
 assert.ok(js.includes("lz-group-cutout"), "the group image must be treated as a cutout");

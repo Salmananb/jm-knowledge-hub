@@ -155,14 +155,16 @@ assert.equal(cal.clampYear(2150), 2099);
 assert.equal(cal.getHolidaysForDate("2099-08-17").length, 0);
 
 // 5. jh.html wiring: agenda tab, DB events, Realtime and holiday API
-const jh = fs.readFileSync(path.join(ROOT, "jh.html"), "utf8");
+const jh = fs.readFileSync(path.join(ROOT, "src", "pages", "jh.html"), "utf8");
+const jhJs = fs.readFileSync(path.join(ROOT, "src", "js", "jh.js"), "utf8");
+const jhBundle = jh + "\n" + jhJs;
 assert.ok(jh.includes('id="jhTabAngkatan"'), "jh.html must contain #jhTabAngkatan");
 assert.ok(jh.includes('id="jhTabAgenda"'), "jh.html must contain #jhTabAgenda");
 assert.ok(jh.includes('id="agendaSection"'), "jh.html must contain #agendaSection");
 assert.ok(jh.includes('id="agendaDialog"'), "jh.html must contain #agendaDialog");
 assert.ok(jh.includes('id="agendaLiveBadge"'), "jh.html must contain the live badge");
 assert.ok(jh.includes("assets/agenda-calendar.js"), "jh.html must load assets/agenda-calendar.js");
-assert.ok(jh.includes("JH_SUPABASE.authFetch"), "jh.html must expose an authenticated fetch helper");
+assert.ok(jhBundle.includes("JH_SUPABASE.authFetch"), "jh.html must expose an authenticated fetch helper");
 assert.ok(jh.includes("https://rust.am"), "jh.html CSP must allow the holiday API");
 assert.ok(jh.includes("wss://*.supabase.co"), "jh.html CSP must allow Supabase Realtime");
 assert.ok(jh.includes('id="evRecurrence"'), "the agenda form needs a recurrence field");

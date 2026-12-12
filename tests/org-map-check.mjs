@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.dirname(__dirname);
 
-const jh = fs.readFileSync(path.join(ROOT, "jh.html"), "utf8");
+const jh = fs.readFileSync(path.join(ROOT, "src", "pages", "jh.html"), "utf8");
 for (const marker of [
   'id="mapDivisionCount"',
   'id="mapMemberCount"',

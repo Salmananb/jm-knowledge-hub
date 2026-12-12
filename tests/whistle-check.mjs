@@ -10,8 +10,8 @@ const ROOT = path.dirname(__dirname);
 const read = (...parts) => fs.readFileSync(path.join(ROOT, ...parts), "utf8");
 
 for (const file of [
-  "whistle.html",
-  "whistle-app.html",
+  "src/pages/whistle.html",
+  "src/pages/whistle-app.html",
   "assets/whistle-core.js",
   "assets/whistle-public.js",
   "assets/whistle-public.css",
@@ -22,18 +22,18 @@ for (const file of [
   assert.ok(fs.existsSync(path.join(ROOT, file)), `${file} must exist`);
 }
 
-const publicHtml = read("whistle.html");
+const publicHtml = read("src", "pages", "whistle.html");
 const publicJs = read("assets", "whistle-public.js");
 const publicCss = read("assets", "whistle-public.css");
-const appHtml = read("whistle-app.html");
+const appHtml = read("src", "pages", "whistle-app.html");
 const appJs = read("assets", "whistle-app.js");
 const appCss = read("assets", "whistle-app.css");
 const core = read("assets", "whistle-core.js");
 const sql = read("migration", "27_whistle.sql");
-const adminHtml = read("admin.html");
-const adminJs = read("admin.js");
-const template = read("template.html");
-const appShell = read("app.js");
+const adminHtml = read("src", "pages", "admin.html");
+const adminJs = read("src", "js", "admin.js");
+const template = read("src", "pages", "index.html");
+const appShell = read("src", "js", "app.js");
 const pages = read(".github", "workflows", "pages.yml");
 
 // Public page is anonymous and reads only the public RPC.
@@ -117,10 +117,9 @@ for (const text of [publicJs, appJs, core, adminJs, publicHtml, appHtml]) {
   assert.ok(!/SUPABASE_SERVICE_ROLE_KEY/.test(text));
 }
 
-// Deployment copies the two new shells and their assets.
-assert.ok(pages.includes("whistle.html"));
-assert.ok(pages.includes("whistle-app.html"));
-assert.ok(pages.includes("cp whistle.html dist/"));
-assert.ok(pages.includes("cp whistle-app.html dist/"));
+// Deployment publishes the two shells and their assets from dist/.
+assert.ok(pages.includes("test -f dist/whistle.html"));
+assert.ok(pages.includes("test -f dist/whistle-app.html"));
+assert.ok(pages.includes("path: dist"));
 
 console.log("Whistle check OK: public link-only wall, private inbox, RPC-only tables, bucket, and admin link directory verified.");

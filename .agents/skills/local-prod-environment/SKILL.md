@@ -15,10 +15,10 @@ These rules are **mandatory** for all future development, testing, and deploymen
 
 ## 2. Configuration & Hardcoding Rules
 
-- **Never hardcode** production Supabase URLs (`https://*.supabase.co`) or publishable/anon keys in `app.js`, `admin.js`, `admin.html`, `jh.html`, `template.html`, or `build.py`.
-- **Never commit** `.env`, `env-config.js`, `index.html`, or `.local-db.json` (all are in `.gitignore`).
-- **Never expose** `SUPABASE_SERVICE_ROLE_KEY` in any frontend file, `build.py` output, or `env-config.js`.
-- All frontend apps (`index.html`, `jh.html`, `admin.html`) must read their backend URL and key from the generated environment config (`meta.supabase` in `index.html` and `window.__JM_ENV__` in `env-config.js`).
+- **Never hardcode** production Supabase URLs (`https://*.supabase.co`) or publishable/anon keys in `src/js/app.js`, `src/js/admin.js`, `src/js/jh.js`, `src/pages/*.html`, `build.py`, or `scripts/site_build.py`.
+- **Never commit** `.env`, `.local-db.json`, or any `dist/` output (including `dist/env-config.js` and `dist/index.html`). All are in `.gitignore`.
+- **Never expose** `SUPABASE_SERVICE_ROLE_KEY` in any frontend file, `build.py` output, or `dist/env-config.js`.
+- All frontend apps (`dist/index.html`, `dist/jh.html`, `dist/admin.html`, `dist/whistle-app.html`) must read their backend URL and key from the generated environment config (`meta.supabase` in `index.html` and `window.__JM_ENV__` in `dist/env-config.js`).
 
 ## 3. Adding or Modifying Backend Integrations
 
@@ -40,4 +40,4 @@ node tests/xss-check.js
 python tests/publish-materi-check.py
 ```
 
-And ensure `git status` does not include generated secrets or local DB files (`.env`, `env-config.js`, `index.html`, `.local-db.json`).
+And ensure `git status` does not include generated secrets or local build output (`.env`, `dist/`, `.local-db.json`).

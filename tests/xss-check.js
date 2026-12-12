@@ -3,7 +3,7 @@
 // lalu memastikan semuanya masuk HTML sebagai teks.
 const fs=require("fs"),path=require("path"),vm=require("vm");
 
-function boot(data,appPath=path.join(__dirname,"..","app.js")){
+function boot(data,appPath=path.join(__dirname,"..","src","js","app.js")){
   const html=[],els={},on={};
   const el=()=>{let h="";return{
     get innerHTML(){return h},set innerHTML(v){h=String(v);html.push(h)},

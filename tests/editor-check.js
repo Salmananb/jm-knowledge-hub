@@ -52,7 +52,7 @@ const ctx={
   fetch(){throw new Error("cek ini tidak boleh memakai jaringan")}
 };
 ctx.window=ctx;
-vm.runInNewContext(fs.readFileSync(path.join(root,"app.js"),"utf8"),ctx);
+vm.runInNewContext(fs.readFileSync(path.join(root,"src","js","app.js"),"utf8"),ctx);
 const hub=ctx.JMHub;
 const save=()=>{
   const button={dataset:{act:"save-topic"}};

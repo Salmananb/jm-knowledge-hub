@@ -20,6 +20,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.dirname(__dirname);
 const DEFAULT_DB_PATH = path.join(ROOT, ".local-db.json");
 const LOCAL_STORAGE = path.join(ROOT, ".local-storage");
+const DIST = path.join(ROOT, "dist");
 
 const MIME_TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -165,7 +166,7 @@ function sendError(res, status, message) {
 
 export function createLocalServer(options = {}) {
   const dbPath = options.dbPath || DEFAULT_DB_PATH;
-  const staticRoot = options.root || ROOT;
+  const staticRoot = options.root || DIST;
   const store = createLocalStore(dbPath);
   fs.mkdirSync(LOCAL_STORAGE, { recursive: true });
   const db0 = store.get();
@@ -1658,7 +1659,7 @@ if (isMain()) {
     execFileSync("python", ["build.py", "--env", "local"], { cwd: ROOT, stdio: "inherit", env: buildEnv });
   }
 
-  const { server } = createLocalServer({ dbPath: DEFAULT_DB_PATH, root: ROOT });
+  const { server } = createLocalServer({ dbPath: DEFAULT_DB_PATH, root: DIST });
   server.listen(port, "127.0.0.1", () => {
     console.log(`\n[LOCAL] Jetro Knowledge Hub simulation running at http://127.0.0.1:${port}`);
     console.log(`[LOCAL] Apps:`);

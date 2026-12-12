@@ -33,12 +33,14 @@ def expect_error(name, fn):
 
 # 1. No hardcoded production URL or publishable key in source files
 SOURCE_FILES = [
-    "template.html",
-    "app.js",
-    "admin.html",
-    "admin.js",
-    "jh.html",
+    os.path.join("src", "pages", "index.html"),
+    os.path.join("src", "js", "app.js"),
+    os.path.join("src", "pages", "admin.html"),
+    os.path.join("src", "js", "admin.js"),
+    os.path.join("src", "pages", "jh.html"),
+    os.path.join("src", "js", "jh.js"),
     "build.py",
+    os.path.join("scripts", "site_build.py"),
     os.path.join("scripts", "local_server.mjs"),
     os.path.join("scripts", "local_fixtures.mjs"),
 ]
@@ -99,7 +101,7 @@ clean_env = {k: v for k, v in os.environ.items() if k not in ("APP_ENV", "SUPABA
 proc = subprocess.run([sys.executable, "build.py"], cwd=ROOT, env=clean_env, capture_output=True, text=True)
 check("default `python build.py` exits 0 without prod credentials", proc.returncode == 0, proc.stderr)
 
-env_js = open(os.path.join(ROOT, "env-config.js"), encoding="utf-8").read()
+env_js = open(os.path.join(ROOT, "dist", "env-config.js"), encoding="utf-8").read()
 m = re.search(r"window\.__JM_ENV__\s*=\s*(\{.*?\});", env_js, re.S)
 check("env-config.js contains __JM_ENV__", bool(m))
 if m:
@@ -108,7 +110,7 @@ if m:
     check("env-config.js supabaseUrl is local", "127.0.0.1" in parsed.get("supabaseUrl", ""))
     check("env-config.js does not contain supabase.co", "supabase.co" not in env_js)
 
-index_html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+index_html = open(os.path.join(ROOT, "dist", "index.html"), encoding="utf-8").read()
 check("index.html built in local mode", '"env": "local"' in index_html)
 check("index.html contains no supabase.co URL", not re.search(r"https?://[a-z0-9-]+\.supabase\.co", index_html, re.I))
 check("index.html contains envBadge", 'id="envBadge"' in index_html)
