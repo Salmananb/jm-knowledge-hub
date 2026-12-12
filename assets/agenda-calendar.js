@@ -362,6 +362,7 @@
 
     monthSel.innerHTML = MONTHS_ID.map((name, idx) => `<option value="${idx}">${name}</option>`).join("");
     weekdaysEl.innerHTML = DAYS_ID.map((d, idx) => `<div class="${idx === 0 ? "sun" : ""}">${d}</div>`).join("");
+    setupTime24Pairs();
     if (addBtn) addBtn.hidden = !state.canCreate;
 
     function canManageEvent(event) {
@@ -727,6 +728,52 @@
       return { value };
     }
 
+    function setTime24Value(base, value) {
+      const pair = document.querySelector(`[data-time24-base="${base}"]`);
+      const hidden = document.getElementById(base);
+      const normalized = normalizeTime24(value);
+      if (pair) {
+        const [hours, minutes] = normalized ? normalized.split(":") : ["", ""];
+        const hour = pair.querySelector("[data-time24-hour]");
+        const minute = pair.querySelector("[data-time24-minute]");
+        if (hour) hour.value = hours;
+        if (minute) minute.value = minutes;
+      }
+      if (hidden) hidden.value = normalized;
+    }
+
+    function setupTime24Pairs() {
+      document.querySelectorAll("[data-time24-base]").forEach((pair) => {
+        const base = pair.dataset.time24Base;
+        const hour = pair.querySelector("[data-time24-hour]");
+        const minute = pair.querySelector("[data-time24-minute]");
+        if (!hour || !minute || !base) return;
+        hour.innerHTML = '<option value="">--</option>' +
+          Array.from({ length: 24 }, (_, i) => `<option value="${pad2(i)}">${pad2(i)}</option>`).join("");
+        minute.innerHTML = '<option value="">--</option>' +
+          Array.from({ length: 60 }, (_, i) => `<option value="${pad2(i)}">${pad2(i)}</option>`).join("");
+        const sync = (changed) => {
+          if (changed === "hour") {
+            if (!hour.value) {
+              minute.value = "";
+            } else if (!minute.value) {
+              minute.value = "00";
+            }
+          } else if (changed === "minute") {
+            if (!minute.value) {
+              // Keep the hour visible but clear the stored time.
+            } else if (!hour.value) {
+              hour.value = "00";
+            }
+          }
+          const hidden = document.getElementById(base);
+          if (hidden) hidden.value = hour.value && minute.value ? `${hour.value}:${minute.value}` : "";
+        };
+        hour.addEventListener("change", () => sync("hour"));
+        minute.addEventListener("change", () => sync("minute"));
+      });
+    }
+
     function syncRecurrenceUi() {
       const recurrence = document.getElementById("evRecurrence")?.value || "none";
       const untilWrap = document.getElementById("evUntilWrap");
@@ -888,13 +935,13 @@
       document.getElementById("agendaDialogTitle").textContent = eventObj ? "Edit Data Kegiatan" : "Tambah Data Kegiatan";
       document.getElementById("evTitle").value = eventObj ? eventObj.title : "";
       document.getElementById("evDate").value = eventObj ? eventObj.date : (defaultDate || state.selectedDate);
-      document.getElementById("evStart").value = eventObj ? (eventObj.startTime || "") : "";
-      document.getElementById("evEnd").value = eventObj ? (eventObj.endTime || "") : "";
+      setTime24Value("evStart", eventObj ? (eventObj.startTime || "") : "");
+      setTime24Value("evEnd", eventObj ? (eventObj.endTime || "") : "");
       document.getElementById("evStatus").value = eventObj ? (eventObj.status || "upcoming") : "upcoming";
       document.getElementById("evCategory").value = eventObj ? (eventObj.category || "Rapat") : "Rapat";
       document.getElementById("evLocation").value = eventObj ? (eventObj.location || "") : "";
       document.getElementById("evMeetingPoint").value = eventObj ? (eventObj.meetingPoint || "") : "";
-      document.getElementById("evMeetingTime").value = eventObj ? (eventObj.meetingTime || "") : "";
+      setTime24Value("evMeetingTime", eventObj ? (eventObj.meetingTime || "") : "");
       document.getElementById("evOrganizer").value = eventObj ? (eventObj.organizer || "") : state.userName;
       document.getElementById("evNotes").value = eventObj ? (eventObj.notes || "") : "";
       document.getElementById("evRecurrence").value = eventObj ? (eventObj.recurrence || "none") : "none";
@@ -936,8 +983,8 @@
       document.getElementById("avType").value = row && row.availability_type === "time_range"
         ? "time_range"
         : "all_day";
-      document.getElementById("avStart").value = row ? normalizeClock(row.start_time) : "";
-      document.getElementById("avEnd").value = row ? normalizeClock(row.end_time) : "";
+      setTime24Value("avStart", row ? normalizeClock(row.start_time) : "");
+      setTime24Value("avEnd", row ? normalizeClock(row.end_time) : "");
       document.getElementById("avNote").value = row ? String(row.note || "") : "";
       setAvailabilityError("");
       syncAvailabilityTypeUi();

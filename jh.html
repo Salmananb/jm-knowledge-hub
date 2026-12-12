@@ -368,6 +368,9 @@ button{font-family:inherit}
 .agenda-form label{display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
 .agenda-form input,.agenda-form select,.agenda-form textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:13.5px var(--font);background:var(--panel);color:var(--text)}
 .agenda-form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.time24-pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4px;align-items:center}
+.time24-pair select{width:100%;padding-left:8px;padding-right:4px}
+.time24-colon{font-size:15px;font-weight:800;color:var(--muted);line-height:1}
 .agenda-form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
 @media (max-width:960px){.cal-layout{grid-template-columns:1fr}}
 @media (max-width:640px){.cal-cell{min-height:60px;padding:5px}.cal-pill{font-size:9px;padding:1px 4px}.agenda-form-row{grid-template-columns:1fr}}
@@ -1035,15 +1038,25 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
       </div>
       <div class="agenda-form-row">
         <div>
-          <label for="evStart">Mulai</label>
-          <input id="evStart" type="time" step="60" lang="id-ID" title="Format 24 jam, contoh 09:30">
+          <label for="evStartHour">Mulai</label>
+          <div class="time24-pair" data-time24-base="evStart">
+            <select id="evStartHour" aria-label="Jam mulai" data-time24-hour></select>
+            <span class="time24-colon">:</span>
+            <select id="evStartMinute" aria-label="Menit mulai" data-time24-minute></select>
+            <input id="evStart" type="hidden">
+          </div>
         </div>
         <div>
-          <label for="evEnd">Selesai</label>
-          <input id="evEnd" type="time" step="60" lang="id-ID" title="Format 24 jam, contoh 21:00">
+          <label for="evEndHour">Selesai</label>
+          <div class="time24-pair" data-time24-base="evEnd">
+            <select id="evEndHour" aria-label="Jam selesai" data-time24-hour></select>
+            <span class="time24-colon">:</span>
+            <select id="evEndMinute" aria-label="Menit selesai" data-time24-minute></select>
+            <input id="evEnd" type="hidden">
+          </div>
         </div>
       </div>
-      <p class="agenda-field-hint">Semua jam memakai format 24 jam (HH:MM).</p>
+      <p class="agenda-field-hint">Pilih jam dan menit dalam format 24 jam.</p>
       <div class="agenda-form-row">
         <div>
           <label for="evCategory">Kategori</label>
@@ -1067,8 +1080,13 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
           <input id="evMeetingPoint" type="text" maxlength="160" placeholder="Contoh: Lobi Gedung JMTC, lantai 1">
         </div>
         <div>
-          <label for="evMeetingTime">Jam titik temu</label>
-          <input id="evMeetingTime" type="time" step="60" lang="id-ID" title="Format 24 jam, contoh 08:30">
+          <label for="evMeetingTimeHour">Jam titik temu</label>
+          <div class="time24-pair" data-time24-base="evMeetingTime">
+            <select id="evMeetingTimeHour" aria-label="Jam titik temu" data-time24-hour></select>
+            <span class="time24-colon">:</span>
+            <select id="evMeetingTimeMinute" aria-label="Menit titik temu" data-time24-minute></select>
+            <input id="evMeetingTime" type="hidden">
+          </div>
         </div>
       </div>
       <div class="agenda-form-row">
@@ -1141,15 +1159,25 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
       </div>
       <div class="agenda-form-row" id="avTimeRow" hidden>
         <div>
-          <label for="avStart">Mulai</label>
-          <input id="avStart" type="time" step="60" lang="id-ID" title="Format 24 jam, contoh 09:00">
+          <label for="avStartHour">Mulai</label>
+          <div class="time24-pair" data-time24-base="avStart">
+            <select id="avStartHour" aria-label="Jam mulai" data-time24-hour></select>
+            <span class="time24-colon">:</span>
+            <select id="avStartMinute" aria-label="Menit mulai" data-time24-minute></select>
+            <input id="avStart" type="hidden">
+          </div>
         </div>
         <div>
-          <label for="avEnd">Selesai</label>
-          <input id="avEnd" type="time" step="60" lang="id-ID" title="Format 24 jam, contoh 13:00">
+          <label for="avEndHour">Selesai</label>
+          <div class="time24-pair" data-time24-base="avEnd">
+            <select id="avEndHour" aria-label="Jam selesai" data-time24-hour></select>
+            <span class="time24-colon">:</span>
+            <select id="avEndMinute" aria-label="Menit selesai" data-time24-minute></select>
+            <input id="avEnd" type="hidden">
+          </div>
         </div>
       </div>
-      <p class="agenda-field-hint">Format 24 jam (HH:MM).</p>
+      <p class="agenda-field-hint">Pilih jam dan menit dalam format 24 jam.</p>
       <div>
         <label for="avNote">Catatan (opsional)</label>
         <input id="avNote" type="text" maxlength="300" placeholder="Contoh: cuti, dinas luar, urusan keluarga…">

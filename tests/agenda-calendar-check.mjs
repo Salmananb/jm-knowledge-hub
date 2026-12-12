@@ -174,9 +174,11 @@ assert.ok(jh.includes('id="evMeetingPoint"'), "events need a separate meeting po
 assert.ok(jh.includes('id="evMeetingTime"'), "the meeting point needs its own time");
 assert.ok(jh.includes("Lokasi agenda"), "the event venue must stay separate from the meeting point");
 assert.ok(jh.includes("Jam titik temu"), "the meeting-point time must be labeled clearly");
-assert.equal((jh.match(/type="time"/g) || []).length, 5, "every time field must use the native time picker");
-assert.ok(!jh.includes("data-time24"), "the native picker replaces the manual text input");
-assert.ok(jh.includes("Format 24 jam"), "the form must explain the 24-hour format");
+assert.ok(!jh.includes('type="time"'), "native time inputs must be replaced to guarantee 24-hour dropdowns");
+assert.equal((jh.match(/data-time24-base/g) || []).length, 5, "all five time fields need hour/minute dropdowns");
+assert.ok((jh.match(/data-time24-hour/g) || []).length >= 5, "every time field needs a 24-hour dropdown");
+assert.ok((jh.match(/data-time24-minute/g) || []).length >= 5, "every time field needs a minute dropdown");
+assert.ok(jh.includes("format 24 jam"), "the form must explain the 24-hour format");
 assert.ok(!jh.includes('id="evImage"'), "the rejected event photo feature must stay out of the form");
 assert.ok(jh.includes('id="availabilityDialog"'), "members need a mark-unavailable dialog");
 assert.ok(jh.includes('id="availabilityForm"'), "the availability dialog needs its form");
