@@ -1036,13 +1036,14 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
       <div class="agenda-form-row">
         <div>
           <label for="evStart">Mulai</label>
-          <input id="evStart" type="time">
+          <input id="evStart" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" title="Format 24 jam, contoh 09:30" autocomplete="off" data-time24>
         </div>
         <div>
           <label for="evEnd">Selesai</label>
-          <input id="evEnd" type="time">
+          <input id="evEnd" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" title="Format 24 jam, contoh 21:00" autocomplete="off" data-time24>
         </div>
       </div>
+      <p class="agenda-field-hint">Semua jam memakai format 24 jam (HH:MM).</p>
       <div class="agenda-form-row">
         <div>
           <label for="evCategory">Kategori</label>
@@ -1067,7 +1068,7 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
         </div>
         <div>
           <label for="evMeetingTime">Jam titik temu</label>
-          <input id="evMeetingTime" type="time">
+          <input id="evMeetingTime" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" title="Format 24 jam, contoh 08:30" autocomplete="off" data-time24>
         </div>
       </div>
       <div class="agenda-form-row">
@@ -1141,13 +1142,14 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
       <div class="agenda-form-row" id="avTimeRow" hidden>
         <div>
           <label for="avStart">Mulai</label>
-          <input id="avStart" type="time">
+          <input id="avStart" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" title="Format 24 jam, contoh 09:00" autocomplete="off" data-time24>
         </div>
         <div>
           <label for="avEnd">Selesai</label>
-          <input id="avEnd" type="time">
+          <input id="avEnd" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" title="Format 24 jam, contoh 13:00" autocomplete="off" data-time24>
         </div>
       </div>
+      <p class="agenda-field-hint">Format 24 jam (HH:MM).</p>
       <div>
         <label for="avNote">Catatan (opsional)</label>
         <input id="avNote" type="text" maxlength="300" placeholder="Contoh: cuti, dinas luar, urusan keluarga…">

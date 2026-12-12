@@ -104,6 +104,36 @@
     return match ? `${match[1]}:${match[2]}` : "";
   }
 
+  function normalizeTime24(value) {
+    const raw = String(value || "").trim();
+    if (!raw) return "";
+    let hours = "";
+    let minutes = "";
+    const colon = /^(\d{1,2})\s*[:.]\s*(\d{1,2})$/.exec(raw);
+    if (colon) {
+      hours = colon[1];
+      minutes = colon[2];
+    } else {
+      const digits = raw.replace(/\D/g, "");
+      if (digits.length <= 2) {
+        hours = digits;
+        minutes = "00";
+      } else if (digits.length === 3) {
+        hours = digits.slice(0, 1);
+        minutes = digits.slice(1);
+      } else if (digits.length === 4) {
+        hours = digits.slice(0, 2);
+        minutes = digits.slice(2);
+      } else {
+        return "";
+      }
+    }
+    const h = Number(hours);
+    const m = Number(minutes);
+    if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) return "";
+    return `${pad2(h)}:${pad2(m)}`;
+  }
+
   function normalizeEventRow(row) {
     const recurrence = RECURRENCE_VALUES.includes(String((row && row.recurrence) || ""))
       ? String(row.recurrence)
@@ -687,6 +717,27 @@
       `;
     }
 
+    function readTime24(id, label) {
+      const input = document.getElementById(id);
+      const raw = input ? input.value.trim() : "";
+      if (!raw) return { value: "" };
+      const value = normalizeTime24(raw);
+      if (!value) return { value: "", invalid: true, label };
+      input.value = value;
+      return { value };
+    }
+
+    function bindTime24Inputs() {
+      document.querySelectorAll("[data-time24]").forEach((input) => {
+        const format = () => {
+          const value = normalizeTime24(input.value);
+          if (value) input.value = value;
+        };
+        input.addEventListener("blur", format);
+        input.addEventListener("change", format);
+      });
+    }
+
     function syncRecurrenceUi() {
       const recurrence = document.getElementById("evRecurrence")?.value || "none";
       const untilWrap = document.getElementById("evUntilWrap");
@@ -1196,6 +1247,7 @@
     document.getElementById("evRecurrence")?.addEventListener("change", syncRecurrenceUi);
     document.getElementById("evCategory")?.addEventListener("change", syncBirthdayUi);
     document.getElementById("evDate")?.addEventListener("change", syncRecurrenceUi);
+    bindTime24Inputs();
 
 
     const birthdaySearch = document.getElementById("evBirthdayPersonSearch");
@@ -1419,8 +1471,12 @@
 
       let title = document.getElementById("evTitle").value.trim();
       const date = document.getElementById("evDate").value;
-      const start = document.getElementById("evStart").value;
-      const end = document.getElementById("evEnd").value;
+      const startRead = readTime24("evStart", "jam mulai");
+      if (startRead.invalid) { toast("Jam mulai harus format 24 jam (HH:MM)."); return; }
+      const endRead = readTime24("evEnd", "jam selesai");
+      if (endRead.invalid) { toast("Jam selesai harus format 24 jam (HH:MM)."); return; }
+      const start = startRead.value;
+      const end = endRead.value;
       const status = document.getElementById("evStatus").value;
       const category = document.getElementById("evCategory").value;
       const location = document.getElementById("evLocation").value.trim();
@@ -1445,7 +1501,9 @@
       }
 
       const meetingPoint = document.getElementById("evMeetingPoint").value.trim();
-      const meetingTime = document.getElementById("evMeetingTime").value;
+      const meetingRead = readTime24("evMeetingTime", "jam titik temu");
+      if (meetingRead.invalid) { toast("Jam titik temu harus format 24 jam (HH:MM)."); return; }
+      const meetingTime = meetingRead.value;
       if (meetingTime && !meetingPoint) {
         toast("Isi titik temu atau kosongkan jam titik temu.");
         return;
@@ -1515,8 +1573,18 @@
       const id = state.availabilityEditingId || document.getElementById("avId")?.value || "";
       const date = document.getElementById("avDate")?.value || "";
       const type = document.getElementById("avType")?.value || "all_day";
-      let start = document.getElementById("avStart")?.value || "";
-      let end = document.getElementById("avEnd")?.value || "";
+      const startRead = readTime24("avStart", "jam mulai");
+      if (startRead.invalid) {
+        setAvailabilityError("Jam mulai harus format 24 jam (HH:MM).");
+        return;
+      }
+      const endRead = readTime24("avEnd", "jam selesai");
+      if (endRead.invalid) {
+        setAvailabilityError("Jam selesai harus format 24 jam (HH:MM).");
+        return;
+      }
+      let start = startRead.value;
+      let end = endRead.value;
       const note = String(document.getElementById("avNote")?.value || "").trim();
       if (!date) {
         setAvailabilityError("Tanggal wajib diisi.");
@@ -1600,6 +1668,7 @@
     buildMonthMatrix,
     clampYear,
     normalizeHolidayPayload,
+    normalizeTime24,
     normalizeEventRow,
     eventOccursOn,
     recurrenceDescription,

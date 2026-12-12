@@ -20,6 +20,13 @@ assert.ok(cal, "JHCalendar should be exported");
 assert.equal(cal.MIN_YEAR, 2020);
 assert.equal(cal.MAX_YEAR, 2099);
 assert.equal(cal.HOLIDAY_API, "https://rust.am/data/libur.json");
+assert.equal(cal.normalizeTime24("930"), "09:30");
+assert.equal(cal.normalizeTime24("9:30"), "09:30");
+assert.equal(cal.normalizeTime24("0930"), "09:30");
+assert.equal(cal.normalizeTime24("21:00"), "21:00");
+assert.equal(cal.normalizeTime24("24:00"), "");
+assert.equal(cal.normalizeTime24("09:60"), "");
+assert.equal(cal.normalizeTime24(""), "");
 
 // 1. Holiday payload normalization (the same shape returned by the public API)
 const sample = {
@@ -166,6 +173,9 @@ assert.ok(jh.includes('id="evMeetingPoint"'), "events need a separate meeting po
 assert.ok(jh.includes('id="evMeetingTime"'), "the meeting point needs its own time");
 assert.ok(jh.includes("Lokasi agenda"), "the event venue must stay separate from the meeting point");
 assert.ok(jh.includes("Jam titik temu"), "the meeting-point time must be labeled clearly");
+assert.ok(!jh.includes('type="time"'), "time fields must not fall back to the browser's AM/PM picker");
+assert.ok((jh.match(/data-time24/g) || []).length >= 5, "every time field must use the 24-hour text input");
+assert.ok(jh.includes("Format 24 jam"), "the form must explain the 24-hour format");
 assert.ok(!jh.includes('id="evImage"'), "the rejected event photo feature must stay out of the form");
 assert.ok(jh.includes('id="availabilityDialog"'), "members need a mark-unavailable dialog");
 assert.ok(jh.includes('id="availabilityForm"'), "the availability dialog needs its form");
