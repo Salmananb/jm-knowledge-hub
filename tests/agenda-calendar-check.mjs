@@ -83,6 +83,8 @@ assert.equal(structured.endTime, "11:30");
 assert.equal(structured.time, "09:00 – 11:30");
 assert.equal(structured.organizer, "Divisi IT");
 assert.equal(structured.status, "cancelled");
+assert.equal(structured.imagePath, "");
+assert.equal(cal.normalizeEventRow({ image_path: "agenda/2026-12-15/a.webp" }).imagePath, "agenda/2026-12-15/a.webp");
 const legacyStructured = cal.normalizeEventRow({
   id: "s2",
   title: "Legacy",
@@ -151,6 +153,9 @@ assert.ok(jh.includes('id="evStart"'), "events need a structured start time");
 assert.ok(jh.includes('id="evEnd"'), "events need a structured end time");
 assert.ok(jh.includes('id="evStatus"'), "events need an upcoming/ongoing/completed/cancelled status");
 assert.ok(jh.includes('id="evOrganizer"'), "events need an organizer field");
+assert.ok(jh.includes('id="evImage"'), "events need an optional group-photo upload");
+assert.ok(jh.includes('id="evImagePreview"'), "the event photo needs a preview");
+assert.ok(jh.includes("cal-event-photo"), "event details must display the uploaded photo");
 assert.ok(jh.includes('id="availabilityDialog"'), "members need a mark-unavailable dialog");
 assert.ok(jh.includes('id="availabilityForm"'), "the availability dialog needs its form");
 assert.ok(jh.includes('id="calAddAvailabilityBtn"'), "agenda needs a direct mark-unavailable action");
@@ -162,6 +167,9 @@ assert.ok(agendaJs.includes("set_member_availability"), "the agenda must save av
 assert.ok(agendaJs.includes("cal-rsvp"), "event details need RSVP controls");
 assert.ok(agendaJs.includes("cal-avail-list"), "the date detail needs an unavailable-member list");
 assert.ok(agendaJs.includes("conflictsForEvent"), "the agenda must detect RSVP/availability conflicts");
+assert.ok(agendaJs.includes("uploadAgendaImage"), "event photos must upload to private storage");
+assert.ok(agendaJs.includes("jetro-agenda"), "event photos must use the agenda bucket");
+assert.ok(agendaJs.includes("resolveAgendaImages"), "event photos must resolve signed URLs for approved members");
 assert.ok(jh.includes('id="calBirthdayBtn"'), "agenda needs a quick birthday action");
 assert.ok(jh.includes('id="evBirthdayPerson"'), "birthday creation needs a member picker");
 assert.ok(jh.includes('id="evBirthdayPersonSearch"'), "birthday creation needs a searchable member input");
@@ -202,6 +210,12 @@ assert.ok(rsvpSql.includes("where ma.id = p_id"), "availability edits must be sc
 assert.ok(rsvpSql.includes("member_id = auth.uid()"), "availability deletes must be scoped to the owner");
 assert.ok(rsvpSql.includes("event_attendance"), "migration must wire RSVP storage");
 
+const photoSql = fs.readFileSync(path.join(ROOT, "migration", "33_agenda_event_photos.sql"), "utf8");
+assert.ok(photoSql.includes("add column if not exists image_path"), "events need an image path column");
+assert.ok(photoSql.includes("'jetro-agenda'"), "migration must create the private agenda photo bucket");
+assert.ok(photoSql.includes("public.can_access_hub()"), "approved members may read and upload event photos");
+assert.ok(photoSql.includes("public.is_hub_editor()"), "only editors may replace/delete stored event photos");
+
 // 8. The local simulator serves the agenda table and RPCs so local mode keeps working
 const server = fs.readFileSync(path.join(ROOT, "scripts", "local_server.mjs"), "utf8");
 assert.ok(server.includes('subPath === "/agenda_events"'), "local server must simulate /rest/v1/agenda_events");
@@ -213,5 +227,6 @@ assert.ok(server.includes('rpcName === "get_member_availability"'), "local serve
 assert.ok(server.includes('rpcName === "set_member_availability"'), "local server must simulate availability writes");
 assert.ok(server.includes('rpcName === "delete_member_availability"'), "local server must simulate availability deletes");
 assert.ok(server.includes('rpcName === "get_event_attendance_details"'), "local server must simulate organizer attendance lists");
+assert.ok(server.includes('"jetro-agenda"'), "local server must serve the agenda photo bucket");
 
-console.log("Agenda check OK: calendar math, RSVP, availability, conflicts, secure RPCs, dynamic holidays, and Realtime wiring verified.");
+console.log("Agenda check OK: calendar math, RSVP, availability, conflicts, event photos, secure RPCs, dynamic holidays, and Realtime wiring verified.");
