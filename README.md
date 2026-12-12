@@ -1,507 +1,679 @@
-# Jetro Knowledge Hub
+<div align="center">
 
-Internal learning platform built from the Kejasamargaan training notes. The
-repository contains only the public application shell. **Learning content lives
-in Supabase and is protected by Supabase Auth + Row Level Security (RLS).**
+<img src="assets/logo.png" alt="Jetro logo" width="280">
 
-## Architecture
+<h1>Jetro Knowledge Hub</h1>
 
-- `src/pages/index.html` is the Knowledge Hub shell. `build.py` inlines
-  `src/css/app.css` and `src/js/app.js`, then writes `dist/index.html`. It
-  contains the login screen and the app shell, but **no learning content**.
-- `src/pages/jh.html` is the Jetro Hub Angkatan experience. It uses the same
-  Supabase Auth session as the Knowledge Hub.
-- Reusable sidebar/navbar fragments live in `src/components/` and are expanded
-  while building. No page has to copy the sidebar shell by hand.
-- Supabase stores the shared knowledge row in `public.hub_state` and the quiz
-  bank in the quiz tables. Direct table access is revoked; data is reached
-  through RLS-protected tables and scoped RPCs.
-- The browser only uses the **publishable/anon key**. The `service_role` key is
-  never shipped to the browser.
-- GitHub Pages publishes only `dist/` (`index.html`, `jh.html`, `admin.html`,
-  the Whistle pages, and `assets/`). The HTML is public by nature; the data is
-  not.
+<p><strong>Internal learning platform, Angkatan archive, Whistle inbox, and admin console.</strong></p>
 
-### Jetro Hub Angkatan
+<p>
+Built for Jetro / Jasamarga learning operations. The repository contains only the
+public application shell — <strong>all learning content lives in Supabase and is
+protected by Auth + Row Level Security (RLS).</strong>
+</p>
 
-`jh.html` is a data-driven archive. The searchable angkatan picker switches
-between cohorts present in `DATA.cohorts`; the bundled and verified cohort is
-**Angkatan 2026 — Batch 2 (2026–2027)**. Owners can add another angkatan from
-the picker or **Kelola angkatan**, then switch to it instantly.
+<p>
+<a href="#requirements"><img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&amp;logoColor=white" alt="Python 3.12"></a>
+<a href="#requirements"><img src="https://img.shields.io/badge/Node-20%2B-339933?logo=node.js&amp;logoColor=white" alt="Node 20+"></a>
+<a href="#architecture"><img src="https://img.shields.io/badge/Supabase-Auth%20%2B%20RLS-3ECF8E?logo=supabase&amp;logoColor=white" alt="Supabase Auth and RLS"></a>
+<a href="#production-setup"><img src="https://img.shields.io/badge/Deploy-GitHub%20Pages-222?logo=github&amp;logoColor=white" alt="Deploy on GitHub Pages"></a>
+</p>
 
-- `assets/angkatan-data.js` — seed/fallback data, one object per cohort.
-- `assets/angkatan.js` — 3D canvas map, 2D hierarchy, division inspector,
-  directory and profile modal.
-- `assets/jetro-hero.js` / `.css` — the "Jetro in Motion" hero; the nine
-  division cards form a wheel that can be dragged or stepped left/right, and
-  each card opens its division.
-- `assets/leaders-story.js` / `.css` — the **Meet Our Leaders** cinematic
-  section immediately after Jetro in Motion. It opens with the group cutout on
-  a half-height panel, then scroll-reveals Ketua Angkatan and the two Wakil
-  Ketua through a soft directional wipe. The four-stage progress rail includes
-  GROUP, 01, 02, and 03. Everyone sees the current archive state live (15s
-  polling); owner/admin can edit names, roles, quotes, biodata, and group/
-  portrait images directly from the page. Edits are stored in
-  `angkatan_state.leadershipPresentation`; uploaded images go to the private
-  `jetro-angkatan` bucket. Mobile keeps the same four-stage cinematic sequence
-  with full-width portraits and a tappable progress pill; very short screens
-  use a compact portrait-first layout. Reduced motion shows a static version.
-  A **Leaders** item in both navigations jumps directly to the section.
-- `assets/division-hall.js` / `.css` and `assets/three.module.min.js` — the
-  per-division gallery overlay (`#divisi/<id>`): a curved WebGL corridor of
-  member portraits with a list view fallback. Loaded on first open.
-- `assets/angkatan.css` / `assets/angkatan-editor.css` — presentation.
-- `assets/agenda-calendar.js` - Agenda & Kalender tab. Shared events live in
-  `public.agenda_events` (migration 22, extended by migrations 28 and 32),
-  update live through Supabase Realtime, and fall back to polling when the
-  socket is unavailable. Every approved member can create an event and manage
-  their own entries; editors manage all entries. Events support structured
-  start/end times, a separate **lokasi agenda** and **titik temu** with its own
-  meeting time, organizer, status (`upcoming`/`ongoing`/`completed`/
-  `cancelled`), recurrence (`daily`/`weekly`/`monthly`/`yearly`), an optional
-  recurrence end date, and birthday styling. Members can RSVP **attending** or
-  **not attending** (one row per member per event) and see live counts plus an
-  organizer-only attendee list. A separate `member_availability` table lets
-  members mark all-day or time-range unavailability; the calendar shows the
-  actual unavailable member names, and an attending RSVP that overlaps an
-  unavailable slot raises a reviewable warning without changing the RSVP.
-  RSVP and availability writes go through security-definer RPCs that derive
-  the member from `auth.uid()`; direct table access is revoked. National
-  holidays and cuti bersama are fetched from the public `rust.am` JSON API
-  instead of being hardcoded in the repository.
-  **The agenda is private:** RLS only allows approved authenticated members to
-  read it, and birthdays/unavailable dates are never exposed on public pages.
-- `assets/bingo.js` / `assets/bingo.css` - Bingo Perkenalan modal with 4x4 and
-  6x6 boards. Correct answers earn 10 base points plus up to 20 speed points;
-  a completed line adds 50. Points are stored per logged-in user in
-  `public.game_scores` (migration 25) and shown on the leaderboard; admins can
-  adjust them from the **Poin Game** tab.
-- `assets/angkatan-editor.js` — owner/admin/maintainer editor: add/edit cohort,
-  divisions, members, leadership, positions, searchable selects, and photo
-  upload (single or bulk by filename).
-- `migration/20_angkatan_storage.sql` — private Storage bucket
-  `jetro-angkatan` plus RLS policies.
-- `migration/21_angkatan_state.sql` — editable `public.angkatan_state` JSON row
-  with editor-only writes.
+<p>
+<a href="#ai-agents">AI agents: read this first</a> ·
+<a href="#quick-start">Quick start</a> ·
+<a href="#project-structure">Project structure</a> ·
+<a href="#testing">Testing</a> ·
+<a href="#troubleshooting">Troubleshooting</a>
+</p>
 
-Member photographs are **Supabase Storage objects**, not files in Git. The
-bucket is private; the page requests short-lived signed URLs after login. The
-`assets/angkatan/` working folder is gitignored and must never be committed.
-
-#### Editing
-
-1. Sign in as `owner`, `admin`, or `maintainer`.
-2. Open **Kelola angkatan**.
-3. Edit any cohort field, add divisions/members, set the Ketua/Wakil, assign a
-   division coordinator, or upload photos.
-4. Bulk upload matches each filename to a member by normalized full name or
-   member id (for example `Rafi Kamil Arief.webp` or `rafi-kamil-arief.jpg`).
-   Unmatched files can be assigned manually.
-
-All editor dropdowns are searchable. Changes are saved to
-`public.angkatan_state`; photos are uploaded to the private bucket. The
-Knowledge Hub quiz system is intentionally untouched — the new Jetro Hub games
-module is a separate future integration.
-
-#### Roadster numbers
-
-Every member has a verified `JETRO Roadster` number from the source deck. The
-number remains visible in the member profile and in `activityScope()`; the old
-directory quick-search bar has been removed. Numbers are never reassigned
-automatically.
-
-#### Future games isolation
-
-`window.JetroAngkatan.activityScope()` returns the active `angkatanId`, member
-ids, full names, and Roadster numbers. The games developer must persist the same
-`angkatanId` on activities, attempts, and leaderboards, and enforce it in
-Supabase RLS/RPCs — not only in the browser. The current UI exposes only
-`2026-b2` and labels the games section with that scope.
-
-### Whistle — public message wall + private inbox
-
-Whistle adds two surfaces:
-
-- **`whistle.html`** — public, no login. It shows the one active recipient
-  campaign and every published message on that campaign's wall. Visitors can
-  send anonymous or named messages through a multi-step dialog. The page is
-  **link-only**: it is intentionally absent from the app picker and from every
-  other app UI. Its link is surfaced only inside the Admin Module (**Tautan**
-  and the **Whistle** tab) for owner/admin.
-- **`whistle-app.html`** — the logged-in inbox. Approved users can read and
-  search messages; owner/admin can moderate, delete, manage campaigns, upload
-  the recipient photo, and choose the single active campaign.
-
-The initial active campaign is **Jemmy Darusman — Persuasive Communicative
-Training for Jet Roadster 2026 Batch 2 PT Jasamarga (Persero) Tbk**. It is
-seeded by `migration/27_whistle.sql` without a photo; an admin uploads the photo
-once from the campaign editor.
-
-Storage and privacy:
-
-- Recipient photos live in the public Supabase Storage bucket `jetro-whistle`
-  (required because the public wall is anonymous). Upload/update/delete are
-  owner/admin only; images are never committed to Git.
-- Messages, contacts, and IP hashes live in `public.whistle_messages`. The
-  tables have RLS enabled and no direct PostgREST grants; all access goes
-  through security-definer RPCs.
-- `get_whistle_public()` returns only the active campaign's safe fields and
-  published messages. It masks named senders to `First L.` and never returns
-  contact details or raw IPs.
-- `submit_whistle_message()` is the only anonymous write path. It validates the
-  active campaign, length, category, a honeypot field, and a hashed-IP flood
-  guard. New messages are `pending` when the campaign enables moderation,
-  otherwise `published`.
-- `get_whistle_inbox()` requires an approved active profile. Contact details
-  are returned only to owner/admin.
-
-Moderation and campaigns:
-
-- **Inbox** — search and filter by category, status, and campaign; open a
-  message to publish, hide, or delete it; export CSV/JSON (admin).
-- **Kampanye** — create/edit a recipient, event, description, photo,
-  public-wall visibility, anonymous policy, moderation, and open/closed state.
-  Campaigns are intentionally open-ended: the old close-date field is removed,
-  migration 30 clears any legacy deadline, and migration 31 reopens the active
-  campaign once. Only one campaign can be active at a time; the manual
-  **Buka pengiriman pesan** switch still lets an admin close it deliberately.
-- **Admin → Tautan** — lists every app entry point, including the existing
-  Knowledge Hub, Jetro Hub, Admin, the Whistle inbox, the public Whistle link,
-  and certificate verification. It has copy buttons and a QR code for the
-  public Whistle link.
-
-App access is controlled by the `whistle_app` flag (enabled / WIP / allowed
-roles) in **Admin → Apps**. The owner role is always retained for Whistle
-Inbox, so an admin cannot accidentally lock the recovery account out. Local
-development adds a simulated storage bucket under `.local-storage/`
-(gitignored) so photo upload can be tested offline.
-
-## Access model
-
-| Role | Capabilities |
-| --- | --- |
-| `owner` | Everything, including appointing admins. Cannot be edited by admins. |
-| `admin` | Approve/reject signups, manage maintainer/viewer roles, analytics, content, quiz. |
-| `maintainer` | Read and edit content/quiz. |
-| `viewer` | Read material and take quizzes. No edits. |
-
-New signups are **pending** by default. Pending and rejected accounts can log in
-but cannot read any hub data: `can_access_hub()` returns false, RLS blocks the
-row, and every quiz/analytics RPC starts with `assert_hub_member()` or
-`assert_hub_editor()`.
-
-The owner account is `pepsimanps4@gmail.com` (change it in
-`migration/13_roles_signup.sql` if needed).
-
-## Admin app (`admin.html`)
-
-Admin functions live in a separate app, not inside every menu. It is the
-**Admin** card in the app picker and uses the same `jmhub.auth` Supabase session
-as the Knowledge Hub.
-
-Tabs:
-
-- **Ringkasan** — active users now and visit totals.
-- **Pengguna** — approve/reject, roles, activate/deactivate, send password
-  reset, and **Tambah akun** (name/email/temporary password/role).
-- **Poin Game** — per-player game points (currently Bingo Perkenalan):
-  add a custom positive/negative amount with a reason (no 100k cap), reset
-  one player, or reset all. Changes are audited in
-  `public.game_point_adjustments`.
-- **Modul berubah** — recent content edits with editor name.
-- **Analitik** — account, name, role, page, device, and masked IP history.
-- **Data** — export a JSON backup.
-- **Apps** — Jetro Hub **WIP** toggle and role access list. If WIP is on, only
-  the selected roles can open Jetro Hub; if off, all approved roles can. The
-  picker card shows **WIP** and is disabled for roles without access.
-
-Only `owner`/`admin` can open it; maintainers keep contextual edit controls in
-the Knowledge Hub, and viewers have neither. `admin.html` is statically public
-like every GitHub Pages file, but every RPC and RLS policy re-checks the role
-server-side. The main Knowledge Hub nav no longer carries the old `Data &
-pengaturan` and `Kelola pengguna` menus.
-
-## Public signup and approval
-
-1. A user opens the site and clicks **Daftar akun**.
-2. Supabase Auth creates the account. The `handle_new_user()` trigger inserts a
-   `public.profiles` row with `role='viewer'`, `status='pending'`.
-3. The user confirms their email if email confirmation is enabled, then logs in.
-   They see **Menunggu persetujuan**.
-4. An owner/admin opens **Kelola pengguna** (`#/users`), approves or rejects the
-   account, and sets the role.
-5. Approval flips `profiles.status` to `approved`; the next request passes RLS.
-
-### Creating the owner / first admin
-
-The owner account must exist in Supabase Auth. Either:
-
-- **Dashboard:** Authentication → Users → Add user. Use
-  `pepsimanps4@gmail.com`, set a strong password, and enable auto-confirm.
-  The trigger makes that email `owner/approved`.
-- **Local script:** `node scripts/create_admin.mjs` with
-  `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` set in the environment. The
-  password is typed locally and is never written to disk. The service-role key
-  is used only by this local script, never by the website.
-
-### Signup confirmation and admin-created accounts
-
-- Keep **email signup enabled**; the approval gate is `profiles.status='pending'`.
-- To make signup instant (no confirmation email), turn off
-  **Confirm email** in Supabase → Authentication → Sign In / Providers → Email.
-  New accounts then receive a session immediately, still show the pending
-  screen, and cannot read data until an admin approves them.
-- If confirmation stays on, the user must confirm before logging in; Supabase's
-  built-in mailer has strict rate limits. Configure custom SMTP for volume.
-- **Admin add account:** open the **Kelola pengguna** page and use
-  **Tambah akun baru di Supabase Auth**. Creating Auth users requires the
-  service-role/Admin API, so it must happen in the Supabase dashboard (or a
-  server-side Edge Function), never in the static browser app. Add the user,
-  then approve/set their role on the same admin page.
-
-### Profile, lock, and live users
-
-- Users edit **Nama lengkap**, **Nama panggilan**, and **Bidang** from the
-  account dialog (top-right name). The name is shown in the top bar, the app
-  picker, and the admin list.
-- The **🔒 Kunci** button locks the tab and clears rendered content; reopening
-  requires the account password. The separate **⎋ Keluar** button logs out and
-  clears the Supabase session.
-- Admins see **Aktif sekarang** and **Riwayat kunjungan** with the account,
-  name, nickname, role, path, and masked IP. This is admin-only via
-  `get_hub_live_users()` / `get_hub_recent_users()`.
-
-### Password reset
-
-The login screen has **Lupa password?**. It calls Supabase's recovery endpoint
-and the reset link returns to the current origin; the app detects
-`type=recovery` and opens the change-password dialog. Add both
-`https://jetro.site/` and `https://mobs3288.github.io/jm-knowledge-hub/` to
-Supabase Authentication → URL Configuration → Redirect URLs (and set the Site URL
-to the domain you actually use) or the link falls back to localhost. Signup
-confirmation emails use the same Site URL.
-
-## Setup
-
-1. Create a Supabase project.
-2. Run the SQL migrations in order. The included
-   `.github/workflows/migrate.yml` applies new/changed files on `main` when the
-   `SUPABASE_DB_URL` secret is configured.
-3. Set the GitHub repository variables `SUPABASE_URL` and
-   `SUPABASE_ANON_KEY` (publishable key only).
-4. Create the owner account (see above).
-5. Deploy. The build fails closed if the Supabase variables are missing, so
-   content cannot be embedded in the public HTML by accident.
-
-The quiz bank and knowledge content were migrated into Supabase. There are no
-`knowledge.json`, `data.js`, or `sources/` files in the repository; keep local
-backups outside Git.
-
-## Editing content
-
-- `owner`, `admin`, and `maintainer` accounts can turn on **Mode edit** and edit
-  sessions, topics, blocks, cheat sheets, paths, and the quiz bank.
-- `viewer` accounts do not see edit controls and the action handlers reject
-  edits even if called manually.
-- Writes go to `public.hub_state` through PostgREST with the user's JWT; RLS
-  requires an approved profile.
-- Local data is kept in memory only. Reloading the page requires a valid session
-  and fetches fresh data. Use **Export JSON** for backups.
-- The Data page (`#/data`) is admin-only and shows masked analytics.
-
-## Jetro Hub Bingo photos
-
-- Bingo uses the current Angkatan roster and photos from the private
-  `jetro-angkatan` bucket created by `migration/20_angkatan_storage.sql`.
-  The existing Angkatan media loader requests short-lived signed URLs for
-  approved users; no second bucket, photo upload, or roster table is needed.
-- The game uses each member's Roadster ID and first two name tokens for answer
-  choices, for example `Jet00251_Grace Mutiara`.
-- Source photos under `assets/games/participants/` are local-only and ignored
-  by Git; Bingo does not read or deploy that folder.
-
-## Security rules
-
-- **Never** put the `service_role`/secret key in the frontend, `dist/index.html`,
-  `src/js/app.js`, Git, or a screenshot. It bypasses RLS.
-- Only the publishable/anon key may be embedded in the static shell.
-- RLS must stay enabled on `hub_state`, `profiles`, `devices`, `hub_visits`,
-  `hub_presence`, `jm_flags`, and the quiz tables.
-- `verify_quiz_certificate` is the only intentionally public RPC (QR
-  verification). It returns masked NK and no sensitive internal fields.
-- Public HTML cannot be made secret on GitHub Pages. `robots.txt` and the
-  `noindex` meta tag discourage search engines, but a determined person can still
-  fetch the HTML. Confidential data is protected by RLS, not by hiding the file.
-- **Direct API calls:** a static SPA cannot prevent someone from calling the
-  Supabase URL directly. What it *can* do, and does, is make the anonymous key
-  useless for data: RLS returns 401/0 rows, pending accounts are blocked by
-  `can_access_hub()`, viewers cannot write, and quiz/analytics RPCs start with
-  `assert_hub_member()`/`assert_hub_editor()`. An **approved** user can still
-  call APIs that their role allows; that is inherent to a browser app. To stop
-  even that, you would need a server-side proxy/BFF and rate limiting, which is a
-  different architecture.
-- Search engines may already have cached the old public site. After deploying,
-  use Google Search Console → Removals if you need to request removal.
-- Revoke access by setting `profiles.active=false` or deleting the Auth user.
-  `can_access_hub()` checks `active`.
-- The owner can appoint admins. Admins cannot modify owners or other admins, and
-  nobody can change their own role/status through the UI.
-
-## Repo structure
-
-```
-KnowledgeHub/
-├─ src/
-│  ├─ pages/                 HTML apps: index, jh, admin, whistle, whistle-app
-│  ├─ components/            reusable sidebar, topbar/navbar, env badge, app switcher
-│  ├─ css/                   app.css, admin.css, jh.css (page-shell styles)
-│  └─ js/                    app.js, admin.js, jh.js (page-shell scripts)
-├─ assets/                   feature modules, fonts, images, vendor files
-│  ├─ logo.png / fonts / qrcode.js
-│  ├─ leaders/               optimized group + three leadership portraits
-│  ├─ leaders-story.js / .css   Meet Our Leaders cinematic section + editor
-│  ├─ whistle-core.js        shared env guard, RPC/auth, storage, formatting
-│  ├─ whistle-public.js / .css   public wall, shader background, compose flow
-│  └─ whistle-app.js / .css      inbox, moderation, campaign editor
-├─ build.py                  composes src/ into dist/ (fails without prod config)
-├─ scripts/
-│  ├─ site_build.py          renderer: includes, components, inlining, dist copy
-│  ├─ local_server.mjs       local Supabase simulation; serves dist/
-│  ├─ apply_migrations.py    applies pending SQL once
-│  └─ create_admin.mjs       local owner-account creator (service key stays local)
-├─ tests/
-│  ├─ unit/                  build-engine and site-structure unit tests
-│  └─ *-check.*              feature/security regression checks
-├─ dist/                     generated deployable site (gitignored)
-├─ robots.txt                disallow indexing
-├─ migration/                1..34 SQL migrations
-└─ .github/workflows/        pages.yml, migrate.yml
-```
-
-### Source to deployment
-
-- Edit pages in `src/pages/`, not in `dist/`.
-- Edit shared chrome in `src/components/`. Use `<!-- @component ... -->` for
-  slot-based fragments and `<!-- @include ... -->` for small token fragments.
-- Keep page-shell CSS/JS in `src/css/` and `src/js/`; keep reusable feature
-  modules in `assets/`.
-- Run `python build.py --env local` (or start the local server) to regenerate
-  `dist/`. `dist/` is disposable and must never be edited by hand.
-
-## Threat model notes
-
-Protected: knowledge content, quiz bank/answer keys, participant results,
-certificates (except public QR verification), analytics, user list, role
-changes, Whistle contacts, unpublished/hidden Whistle messages, and the private
-Jetro Hub agenda (including birthdays and unavailable dates).
-
-Not protected: the fact that the site exists, the application JavaScript, the
-logo, the login/registration UI, and the Whistle campaign fields/messages that
-an admin explicitly published to the public wall. GitHub Pages always serves
-these publicly.
-
-If you need the **page itself** hidden (not just the data), put the site behind
-an identity-aware proxy such as Cloudflare Access, or host it on a platform with
-built-in SSO. The Supabase login gate remains mandatory in every case.
+</div>
 
 ---
 
-## Local Development vs Production Environment Separation
+> [!IMPORTANT]
+> **If you are an AI agent or AI assistant working on this project, read this
+> README from top to bottom before editing anything.** Then load the project
+> skills in `.agents/skills/` and follow the steps in order. Do not improvise a
+> new folder layout, do not edit `dist/`, and do not connect local work to the
+> production Supabase project.
 
-This project enforces strict isolation between **local development (`local`)** and **production (`production`)**.
+<a id="ai-agents"></a>
+## 🤖 AI Agents — Read This First
 
-### How Local Mode Works
+### What this repository is
 
-- **Default environment:** Running `python build.py` (without `--env`) or `node scripts/local_server.mjs` always defaults to `local` mode.
-- **Zero production dependencies:** Local mode does not require `.env`, production Supabase credentials, or internet access.
-- **Isolated local simulation server:** `scripts/local_server.mjs` serves all static apps (`index.html`, `jh.html`, `admin.html`) on `http://127.0.0.1:4173` and simulates Supabase Auth (`/auth/v1/*`), PostgREST (`/rest/v1/*`), RLS role/status checks, and all RPCs (`/rest/v1/rpc/*`) backed by `.local-db.json` (gitignored).
-- **Visual indicator:** A `LOCAL` badge is shown in the top bar of Knowledge Hub, Jetro Hub, and Admin when running in `local` mode.
-- **Runtime & build guardrails:** `build.py` and the browser apps (`src/js/app.js`, `src/js/admin.js`, `src/js/jh.js`) fail loudly if a production `*.supabase.co` URL is used in `local` mode, or if a local/mock URL/key is used in `production` mode.
+This is a **static frontend** (`src/` → `build.py` → `dist/`) backed by
+**Supabase** for authentication, content, and RLS-protected data.
 
-### Starting the Application Locally
+- `src/pages/` — the HTML apps.
+- `src/components/` — reusable sidebar, topbar/navbar, env badge, app switcher.
+- `src/css/` and `src/js/` — page-shell styles and scripts.
+- `assets/` — reusable feature modules, images, fonts, vendor files.
+- `build.py` + `scripts/site_build.py` — compose everything into `dist/`.
+- `dist/` — generated deployment output. **Never edit it by hand.**
+
+### Non-negotiable rules
+
+1. **Read this README first.** Then read the relevant skill:
+   - [`.agents/skills/frontend-structure/SKILL.md`](.agents/skills/frontend-structure/SKILL.md) — layout, components, build, tests.
+   - [`.agents/skills/local-prod-environment/SKILL.md`](.agents/skills/local-prod-environment/SKILL.md) — local vs production isolation.
+   - [`.agents/skills/responsive-qa/SKILL.md`](.agents/skills/responsive-qa/SKILL.md) — mandatory UI checks.
+2. **Work in local mode by default.** Use `python build.py --env local` or
+   `node scripts/local_server.mjs`. Never point local work at `*.supabase.co`.
+3. **Edit source, not build output.** HTML lives in `src/pages/`; page CSS/JS
+   lives in `src/css/` and `src/js/`. `dist/` is disposable.
+4. **Do not add HTML, page CSS, or page JS to the repository root.** Root
+   `index.html` / `env-config.js` are stale build artifacts. Delete them if they
+   appear.
+5. **Use the shared components.** The sidebar and topbar/navbar belong in
+   `src/components/`, not copy-pasted into pages.
+6. **Never commit secrets, build output, or private data.** No
+   `SUPABASE_SERVICE_ROLE_KEY`, no `dist/`, no `.local-db.json`, no
+   `assets/angkatan/`, no `assets/games/participants/`.
+7. **Always run the unit tests first**, then the feature/security checks that
+   match your change. UI changes also require responsive QA at 360, 390, 768,
+   1024, and 1440 px.
+8. **Add or update tests when you change structure or shared components.**
+   Unit tests live in `tests/unit/`.
+9. **When the change is finished, tested, and clean, commit and push.** Do not
+   push broken work to `main`.
+
+### Step-by-step: make a change
+
+```powershell
+# 1. Check the current state
+git status --short
+git branch --show-current
+
+# 2. Build the local site
+python build.py --env local
+
+# 3. Start the local simulation server
+node scripts/local_server.mjs
+```
+
+Open `http://127.0.0.1:4173/index.html`, sign in with a demo account below,
+make your change in `src/`, then:
+
+```powershell
+# 4. Rebuild and run the unit tests
+python build.py --env local
+python -m unittest discover -s tests/unit -p "test_*.py" -v
+node --test tests/unit/structure.test.mjs
+
+# 5. Run the relevant feature/security checks
+node tests/whistle-check.mjs
+node tests/leaders-check.mjs
+node tests/agenda-calendar-check.mjs
+node tests/local-server-check.mjs
+python tests/env-isolation-check.py
+
+# 6. Commit and push when everything is green
+git add <files>
+git commit -m "Describe the change"
+git push origin main
+```
+
+### Definition of done for an AI agent
+
+- [ ] Read this README and the matching skill.
+- [ ] Changed `src/` (or `assets/`, `scripts/`, `migration/`, `tests/`) — not `dist/`.
+- [ ] Shared sidebar/topbar changes use the components.
+- [ ] Added or updated unit tests for structural changes.
+- [ ] Unit tests pass.
+- [ ] Relevant feature/security checks pass.
+- [ ] UI verified at 360, 390, 768, 1024, and 1440 px with no overflow.
+- [ ] No secrets, local DB files, or build output staged.
+- [ ] Committed and pushed to `origin/main`.
+
+---
+
+## 📖 What is this project?
+
+Jetro Knowledge Hub is a collection of five static apps served from one
+deployment:
+
+| Page | Purpose | Access |
+| --- | --- | --- |
+| `index.html` | Knowledge Hub: sessions, topics, mind map, quizzes, certificates | Login + approved profile |
+| `jh.html` | Jetro Hub: Angkatan archive, 3D org map, Leaders, Agenda, Games | Login + approved profile + app flag |
+| `whistle.html` | Public Whistle message wall | Public, link-only, no login |
+| `whistle-app.html` | Whistle inbox, moderation, campaigns | Login + approved profile + app flag |
+| `admin.html` | Users, roles, analytics, game points, app flags, links | `owner` / `admin` only |
+
+The HTML is public by nature because GitHub Pages serves it. **The data is not
+public** — it is protected by Supabase RLS and security-definer RPCs.
+
+---
+
+<a id="quick-start"></a>
+## 🚀 Quick Start (Local)
+
+<a id="requirements"></a>
+### Requirements
+
+- **Python 3.12+**
+- **Node.js 20+** (the local server and tests use Node built-ins only)
+- No `npm install` is required.
+- No production Supabase account is required for local work.
+
+### Start everything
 
 ```powershell
 node scripts/local_server.mjs
 ```
 
-This automatically builds the deployable site into `dist/` in `local` mode and
-starts the server at `http://127.0.0.1:4173`. All app URLs are served from
-`dist/`:
+This automatically:
 
-- **Knowledge Hub:** `http://127.0.0.1:4173/index.html`
-- **Jetro Hub:** `http://127.0.0.1:4173/jh.html`
-- **Admin:** `http://127.0.0.1:4173/admin.html`
-- **Whistle inbox:** `http://127.0.0.1:4173/whistle-app.html`
-- **Whistle public (link-only):** `http://127.0.0.1:4173/whistle.html`
+1. builds `dist/` in **local** mode,
+2. starts the Supabase simulation at `http://127.0.0.1:4173`,
+3. serves all apps from `dist/`.
 
-### Tests
+### Open the apps
 
-```powershell
-# Fast unit tests for the component renderer and repository layout
-python -m unittest discover -s tests/unit -p "test_*.py" -v
-node --test tests/unit/structure.test.mjs
+| App | URL |
+| --- | --- |
+| Knowledge Hub | `http://127.0.0.1:4173/index.html` |
+| Jetro Hub | `http://127.0.0.1:4173/jh.html` |
+| Admin | `http://127.0.0.1:4173/admin.html` |
+| Whistle inbox | `http://127.0.0.1:4173/whistle-app.html` |
+| Whistle public (link-only) | `http://127.0.0.1:4173/whistle.html` |
 
-# Existing feature/security checks
-node tests/whistle-check.mjs
-node tests/leaders-check.mjs
-node tests/agenda-calendar-check.mjs
-node tests/local-server-check.mjs
-```
+### Demo accounts
 
-The GitHub Pages workflow runs the unit tests first, then the feature/security
-checks, then verifies the generated `dist/` before deploying it.
-
-Local photo uploads are written to `.local-storage/jetro-whistle/` (gitignored)
-and served through the simulated `/storage/v1/object/public/jetro-whistle/...`
-endpoint. In this workspace the provided portrait is seeded there for local
-testing; a fresh clone can upload it from **Admin → Whistle → Kelola kampanye**.
-
-Seeded local test accounts (password for all: `localdev123`):
+Password for every local account: `localdev123`
 
 | Email | Role | Status |
 | --- | --- | --- |
-| `owner@local.test` | `owner` | `approved` |
-| `admin@local.test` | `admin` | `approved` |
-| `maintainer@local.test` | `maintainer` | `approved` |
-| `viewer@local.test` | `viewer` | `approved` |
-| `pending@local.test` | `viewer` | `pending` |
-| `rejected@local.test` | `viewer` | `rejected` |
+| `owner@local.test` | `owner` | approved |
+| `admin@local.test` | `admin` | approved |
+| `maintainer@local.test` | `maintainer` | approved |
+| `viewer@local.test` | `viewer` | approved |
+| `pending@local.test` | `viewer` | pending |
+| `rejected@local.test` | `viewer` | rejected |
 
-### Resetting Local Data
+### Useful local commands
 
-To reset `.local-db.json` back to the initial fixtures:
+| Task | Command |
+| --- | --- |
+| Build local site only | `python build.py --env local` |
+| Build production site | `python build.py --env production` |
+| Start local server | `node scripts/local_server.mjs` |
+| Reset local data | `node scripts/local_server.mjs --reset --only` |
+| Reset + start | `node scripts/local_server.mjs --reset` |
+| Start on another port | `node scripts/local_server.mjs --port 4200` |
+| Skip the build step | `node scripts/local_server.mjs --no-build` |
 
-```powershell
-node scripts/local_server.mjs --reset --only
+Local data is stored in `.local-db.json` (gitignored). Local uploads are stored
+in `.local-storage/` (gitignored).
+
+---
+
+<a id="project-structure"></a>
+## 🧱 Project Structure
+
+```text
+KnowledgeHub/
+├─ src/
+│  ├─ pages/                 HTML apps: index, jh, admin, whistle, whistle-app
+│  ├─ components/            reusable sidebar, topbar, env badge, app switcher
+│  ├─ css/                   app.css, admin.css, jh.css
+│  └─ js/                    app.js, admin.js, jh.js
+├─ assets/                   feature modules, images, fonts, vendor files
+│  ├─ leaders/               leadership portraits
+│  ├─ leaders-story.js/.css  Meet Our Leaders section
+│  ├─ whistle-core.js        shared Whistle auth/env/storage helpers
+│  ├─ whistle-public.js/.css public wall
+│  └─ whistle-app.js/.css    private inbox
+├─ build.py                  CLI: local/production build
+├─ scripts/
+│  ├─ site_build.py          component/inline renderer + dist writer
+│  ├─ local_server.mjs       local Supabase simulation; serves dist/
+│  ├─ local_fixtures.mjs     seeded local accounts/data
+│  ├─ apply_migrations.py    applies pending SQL migrations
+│  └─ create_admin.mjs       local owner-account helper
+├─ tests/
+│  ├─ unit/                  build-engine + structure unit tests
+│  └─ *-check.*              feature/security regression checks
+├─ migration/                SQL migrations 1..34
+├─ dist/                     generated deployment (gitignored)
+├─ robots.txt
+└─ .github/workflows/        pages.yml, migrate.yml
 ```
 
-Or reset and start immediately:
+### Source → deployment
 
-```powershell
-node scripts/local_server.mjs --reset
+- Edit pages in `src/pages/`.
+- Edit shared chrome in `src/components/`.
+- Edit page-shell CSS/JS in `src/css/` and `src/js/`.
+- Keep reusable feature modules in `assets/`.
+- Run the build (or the local server) to regenerate `dist/`.
+- GitHub Pages uploads **only `dist/`**.
+
+### Component syntax
+
+Use a slot-based component:
+
+```html
+<!-- @component components/sidebar.html
+{
+  "asideClass": "sidebar",
+  "asideAttrs": " id=\"sidebar\"",
+  "brandClass": "brand",
+  "brandMedia": "<img src=\"assets/logo.png\" alt=\"Jetro\">",
+  "brandName": "Jetro Hub",
+  "brandSubtitle": "Pengenalan Angkatan",
+  "brandCopyClass": "brand-copy",
+  "navClass": "nav",
+  "navAttrs": " id=\"nav\" aria-label=\"Navigasi Jetro Hub\"",
+  "footClass": "side-foot"
+}
+-->
+  <template data-slot="nav">
+    <button class="nav-item" type="button" data-nav="angkatan">Angkatan</button>
+  </template>
+  <template data-slot="foot">
+    <a class="switch-link" href="index.html?apps=1">Pilih aplikasi</a>
+  </template>
+<!-- @endcomponent -->
 ```
 
-### Switching Environments & Production Injection
+Use an include for a small fragment:
 
-- **Local build (default):** `python build.py` or `python build.py --env local`
-- **Production build:** `python build.py --env production` (or `APP_ENV=production`)
-  - Requires `SUPABASE_URL` and `SUPABASE_ANON_KEY` in the environment.
-  - Rejects `127.0.0.1`/`localhost`, `local-dev` keys, non-HTTPS URLs, and `service_role` keys.
-- **CI/CD deployment:** `.github/workflows/pages.yml` explicitly runs `python build.py --env production` using GitHub repository variables (`vars.SUPABASE_URL`, `vars.SUPABASE_ANON_KEY`) and verifies that `index.html` and `env-config.js` do not contain `local` or `127.0.0.1` configuration before deploying to GitHub Pages.
+```html
+<!-- @include components/env-badge.html {"class":"env","attrs":" id=\"jhEnvBadge\""} -->
+```
 
-### Troubleshooting
+Use inline for a single-file shell:
 
-- **"Konfigurasi environment belum dibuat" in `dist/admin.html` or `dist/jh.html`:** Run `python build.py` (or `node scripts/local_server.mjs`) to generate `dist/env-config.js`.
-- **"SUPABASE_URL produksi terdeteksi saat build mode 'local'":** Unset `SUPABASE_URL` in your shell before running `python build.py`, or pass `--env production` if you intentionally want a production build.
-- **Tests:** Run the environment isolation and local server suites anytime:
-  ```powershell
-  python tests/env-isolation-check.py
-  node tests/local-server-check.mjs
-  node tests/agenda-calendar-check.mjs
-  node tests/bingo-check.mjs
-  node tests/org-map-check.mjs
-  node tests/whistle-check.mjs
-  node tests/leaders-check.mjs
-  node tests/xss-check.js
-  python tests/publish-materi-check.py
-  ```
+```html
+<!-- @inline src/css/app.css -->
+<!-- @inline src/js/app.js -->
+```
+
+More details: [`src/components/README.md`](src/components/README.md).
+
+---
+
+<a id="architecture"></a>
+## 🏗️ Architecture
+
+- **Supabase** stores the shared knowledge row in `public.hub_state`, the quiz
+  bank in quiz tables, Angkatan state, agenda, Whistle data, profiles, and
+  analytics.
+- **RLS is mandatory.** Direct table access is revoked where possible; data is
+  reached through RLS-protected tables and scoped RPCs.
+- **Only the publishable/anon key reaches the browser.** The `service_role` key
+  is never shipped to the frontend.
+- **The HTML is public; the data is not.** Every page, RPC, and RLS policy
+  re-checks the role and status server-side.
+- **Local mode never talks to production Supabase.** The local server simulates
+  Auth, PostgREST, RLS checks, RPCs, and Storage.
+
+### Local vs production
+
+| | Local | Production |
+| --- | --- | --- |
+| Build | `python build.py --env local` | `python build.py --env production` |
+| Backend | `http://127.0.0.1:4173` simulation | `https://<project>.supabase.co` |
+| Credentials | built-in local key | GitHub `vars.SUPABASE_URL` + `vars.SUPABASE_ANON_KEY` |
+| Data | `.local-db.json` | Supabase |
+| Badge | `LOCAL` badge visible | no local badge |
+
+Guardrails:
+
+- Local builds reject production `SUPABASE_URL`.
+- Production builds reject `localhost`, `local-dev` keys, non-HTTPS URLs, and
+  `service_role` keys.
+- The local server refuses to run when `APP_ENV=production`.
+
+---
+
+## ✨ Features
+
+### Knowledge Hub (`index.html`)
+
+- Login, signup, pending-approval gate, password reset, app picker.
+- Sessions, topics, mind map, cheat sheets, learning paths, glossary.
+- Quiz flow, scoring, certificates with public QR verification.
+- Owner/admin/maintainer edit mode; all writes go through Supabase with RLS.
+- Lock-tab and logout controls.
+
+### Jetro Hub — Angkatan (`jh.html`)
+
+A data-driven archive with a searchable cohort picker. The bundled verified
+cohort is **Angkatan 2026 — Batch 2 (2026–2027)**. Owners can add another cohort
+from the picker or **Kelola angkatan**.
+
+- **Jetro in Motion** — nine division cards in a draggable/steppable wheel.
+- **Meet Our Leaders** — cinematic group + Ketua/Wakil section with a four-stage
+  progress rail, live archive state, and editor controls for names, roles,
+  quotes, biodata, and photos.
+- **3D/2D organization map** — canvas map, hierarchy, division inspector,
+  member directory, profile modal.
+- **Division hall** — per-division WebGL portrait corridor (`#divisi/<id>`),
+  loaded on first open with a list fallback.
+- **Agenda & Kalender** — shared events, Realtime updates with polling fallback,
+  recurrence, RSVP, availability, national holidays, separate event location and
+  meeting point. Private to approved members.
+- **Games** — Bingo Perkenalan with 4×4/6×6 boards, time-based points, and a
+  leaderboard.
+- **Angkatan editor** — cohorts, divisions, members, leadership, positions,
+  searchable selects, and photo upload (single or bulk by filename).
+
+**Photos are Supabase Storage objects, not Git files.** They live in the private
+`jetro-angkatan` bucket and are served through short-lived signed URLs.
+`assets/angkatan/` is gitignored and must never be committed.
+
+**Roadster numbers** are verified from the source deck, visible in profiles and
+`activityScope()`, and never reassigned automatically. Future games must persist
+the same `angkatanId` and enforce it in RLS/RPCs, not only in the browser.
+
+### Whistle — public wall + private inbox
+
+- **`whistle.html`** — public, no login, link-only. Shows the active campaign and
+  published messages; visitors send anonymous or named messages through a
+  multi-step dialog.
+- **`whistle-app.html`** — approved users read/search messages; owner/admin
+  moderate, delete, manage campaigns, upload the recipient photo, and choose the
+  single active campaign.
+
+Storage and privacy:
+
+- Recipient photos live in the public `jetro-whistle` bucket (the wall is
+  anonymous). Upload/update/delete are owner/admin only.
+- Messages, contacts, and IP hashes live in `public.whistle_messages`; direct
+  PostgREST grants are revoked and all access goes through security-definer RPCs.
+- `get_whistle_public()` returns only the active campaign’s safe fields and
+  published messages, masks named senders, and never returns contacts or raw IPs.
+- `submit_whistle_message()` is the only anonymous write path and validates the
+  campaign, length, category, honeypot, and a hashed-IP flood guard.
+- `get_whistle_inbox()` requires an approved active profile; contacts are
+  visible only to owner/admin.
+
+Campaigns are intentionally open-ended: no deadline field. Only one campaign can
+be active; admins can close submissions manually. App access is controlled by
+the `whistle_app` flag in **Admin → Apps**, and the owner role is always kept so
+the recovery account cannot be locked out.
+
+### Admin (`admin.html`)
+
+A separate owner/admin app using the same `jmhub.auth` session.
+
+| Tab | What it does |
+| --- | --- |
+| **Ringkasan** | Active users and visit totals |
+| **Pengguna** | Approve/reject, roles, activate/deactivate, password reset, add account |
+| **Poin Game** | Adjust/reset Bingo points with an audit trail |
+| **Modul berubah** | Recent content edits with editor name |
+| **Analitik** | Account, role, page, device, masked IP history |
+| **Whistle** | Campaigns, moderation, recipient photo |
+| **Data** | JSON backup export |
+| **Tautan** | Every app entry point, copy buttons, QR for the public Whistle link |
+| **Apps** | Jetro Hub WIP toggle and role access lists |
+
+Only `owner`/`admin` can open it. Maintainers keep contextual edit controls in
+the Knowledge Hub; viewers have neither.
+
+### Access model
+
+| Role | Capabilities |
+| --- | --- |
+| `owner` | Everything, including appointing admins. Cannot be edited by admins. |
+| `admin` | Approve/reject signups, manage roles, analytics, content, quiz, game points. |
+| `maintainer` | Read and edit content/quiz. |
+| `viewer` | Read material and take quizzes. No edits. |
+
+New signups are **pending** by default. Pending/rejected accounts can log in but
+cannot read hub data: `can_access_hub()` returns false, RLS blocks the row, and
+RPCs start with `assert_hub_member()` / `assert_hub_editor()`.
+
+The owner account is seeded by `migration/13_roles_signup.sql`; change the email
+there if needed. Admins cannot modify owners or other admins, and nobody can
+change their own role/status through the UI.
+
+---
+
+## 🔐 Security & Threat Model
+
+> [!WARNING]
+> Never put the `service_role` key in the frontend, `dist/index.html`,
+> `src/js/app.js`, Git, or a screenshot. It bypasses RLS.
+
+- Only the publishable/anon key may be embedded in the static shell.
+- RLS must stay enabled on `hub_state`, `profiles`, `devices`, `hub_visits`,
+  `hub_presence`, `jm_flags`, quiz tables, Angkatan state, agenda, and Whistle
+  tables.
+- `verify_quiz_certificate` is the only intentionally public RPC. It returns
+  masked data and no sensitive internal fields.
+- Public HTML cannot be hidden on GitHub Pages. `robots.txt` and `noindex` only
+  discourage indexing; confidential data is protected by RLS, not by hiding the
+  file.
+- A static SPA cannot stop someone from calling the Supabase URL directly. RLS
+  makes the anonymous key useless for protected data, pending users are blocked,
+  viewers cannot write, and RPCs enforce membership/editor checks.
+- Revoke access by setting `profiles.active=false` or deleting the Auth user.
+  `can_access_hub()` checks `active`.
+- If the page itself must be hidden, put it behind an identity-aware proxy
+  (Cloudflare Access, etc.) or a server-side BFF. The Supabase login gate stays
+  mandatory in every case.
+
+**Protected:** knowledge content, quiz bank/answer keys, participant results,
+certificates (except public QR verification), analytics, user lists, role
+changes, Whistle contacts, hidden/unpublished messages, and the private agenda
+(including birthdays and unavailable dates).
+
+**Not protected:** the existence of the site, application JavaScript, the logo,
+login/registration UI, and Whistle campaigns/messages explicitly published to
+the public wall. GitHub Pages always serves these publicly.
+
+---
+
+<a id="testing"></a>
+## 🧪 Testing
+
+### Unit tests (run first)
+
+```powershell
+python -m unittest discover -s tests/unit -p "test_*.py" -v
+node --test tests/unit/structure.test.mjs
+```
+
+What they cover:
+
+- token replacement, defaults, includes, component slots, inline protection,
+- page rendering and no leftover `@component` / `@include` / `@inline` / `{{ }}`,
+- sidebar/topbar usage, required IDs, root layout guard,
+- deployable `dist/` contents and excluded local-only folders,
+- local/production config separation.
+
+### Feature and security checks
+
+```powershell
+node tests/angkatan-check.js
+node tests/org-map-check.mjs
+node tests/leaders-check.mjs
+node tests/agenda-calendar-check.mjs
+node tests/bingo-check.mjs
+node tests/whistle-check.mjs
+node tests/local-server-check.mjs
+node tests/export-check.js
+node tests/xss-check.js
+python tests/env-isolation-check.py
+```
+
+Some checks are data-dependent:
+
+- `tests/editor-check.js` and `tests/mindmap-check.js` skip when
+  `knowledge.json` is absent (it is server-only and gitignored).
+- `tests/materi-check.py` needs `origin/main:knowledge.json`; it is not part of
+  the Pages workflow.
+
+### Responsive QA
+
+For any UI change, verify at:
+
+| Width | Why |
+| --- | --- |
+| 360 × 800 | Small Android |
+| 390 × 844 | Common iPhone |
+| 768 × 1024 | Tablet portrait |
+| 1024 × 768 | Tablet landscape |
+| 1440 × 900 | Desktop |
+
+Required checks:
+
+- `document.documentElement.scrollWidth <= document.documentElement.clientWidth`
+- no clipped/overlapped controls or text
+- dialogs fit and scroll inside
+- touch targets ~44×44 px where practical
+- sticky headers do not cover anchor targets
+- long names/events/locations do not break the layout
+
+Use [`responsive-qa`](.agents/skills/responsive-qa/SKILL.md) for the full
+checklist.
+
+### CI
+
+`.github/workflows/pages.yml` runs:
+
+1. production build,
+2. build-engine unit tests,
+3. site-structure unit tests,
+4. feature/security checks,
+5. `dist/` verification,
+6. GitHub Pages deployment.
+
+---
+
+<a id="production-setup"></a>
+## 🛠️ Production Setup
+
+1. **Create a Supabase project.**
+2. **Run the migrations in order** from `migration/` (1..34).
+   `.github/workflows/migrate.yml` can apply new/changed files on `main` when
+   `SUPABASE_DB_URL` is configured.
+3. **Set GitHub repository variables:**
+   - `SUPABASE_URL`
+   - `SUPABASE_ANON_KEY` (publishable/anon key only)
+4. **Create the owner account** in Supabase Auth (see below).
+5. **Deploy:** push to `main`. The build fails closed if the variables are
+   missing, so content cannot be embedded in the public HTML by accident.
+
+### Owner account
+
+The owner must exist in Supabase Auth. Either:
+
+- **Dashboard:** Authentication → Users → Add user, then let the trigger create
+  the `public.profiles` row, or
+- **Local script:** `node scripts/create_admin.mjs` with `SUPABASE_URL` and
+  `SUPABASE_SERVICE_ROLE_KEY` set in the environment. The password is typed
+  locally and never written to disk. The service-role key is used only by this
+  script, never by the website.
+
+### Signup and approval
+
+1. User clicks **Daftar akun**.
+2. Supabase Auth creates the account; `handle_new_user()` inserts a
+   `public.profiles` row with `role='viewer'`, `status='pending'`.
+3. User confirms email if confirmation is enabled, then logs in and sees
+   **Menunggu persetujuan**.
+4. Owner/admin approves or rejects and sets the role.
+5. Approval flips `profiles.status` to `approved`; the next request passes RLS.
+
+Keep email signup enabled. To make signup instant, disable **Confirm email** in
+Supabase Auth. If confirmation stays on, configure custom SMTP for volume.
+
+### Password reset
+
+The login screen calls Supabase’s recovery endpoint. Add both production
+origins to **Authentication → URL Configuration → Redirect URLs**:
+
+- `https://jetro.site/`
+- `https://mobs3288.github.io/jm-knowledge-hub/`
+
+Set the Site URL to the domain you actually use. Signup confirmation emails use
+the same URL.
+
+### Editing content
+
+- `owner`, `admin`, and `maintainer` can turn on **Mode edit** and edit sessions,
+  topics, blocks, cheat sheets, paths, and the quiz bank.
+- `viewer` does not see edit controls and handlers reject manual edits.
+- Writes go to `public.hub_state` through PostgREST with the user’s JWT; RLS
+  requires an approved profile.
+- Local data is fetched fresh after login; use **Export JSON** for backups.
+- The Data page (`#/data`) is admin-only and shows masked analytics.
+
+### Bingo photos
+
+- Bingo uses the current Angkatan roster and photos from the private
+  `jetro-angkatan` bucket.
+- The existing Angkatan media loader requests signed URLs for approved users.
+- Answer choices use the Roadster ID and first two name tokens, for example
+  `Jet00251_Grace Mutiara`.
+- `assets/games/participants/` is local-only and ignored by Git.
+
+---
+
+<a id="troubleshooting"></a>
+## 🧰 Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| `Konfigurasi environment belum dibuat` | Run `python build.py --env local` or `node scripts/local_server.mjs` to create `dist/env-config.js`. |
+| `SUPABASE_URL produksi terdeteksi saat build mode 'local'` | Unset `SUPABASE_URL` in the shell, or use `--env production` intentionally. |
+| Local pages 404 after `--no-build` | Build first: `python build.py --env local`, or drop `--no-build`. |
+| Login says pending | Use an approved demo account, or approve the user in **Admin → Pengguna**. |
+| Whistle campaign photo 404 locally | Upload it from **Admin → Whistle → Kelola kampanye**; local files live in `.local-storage/`. |
+| Agenda/Whistle data looks stale | Reset local data with `node scripts/local_server.mjs --reset --only`. |
+| Tests fail after moving files | Update the source paths and the unit/structure tests; do not edit `dist/`. |
+| Build output contains local config | Rebuild with `--env production` and verify `dist/env-config.js`; local keys must never ship. |
+
+More commands:
+
+```powershell
+python tests/env-isolation-check.py
+node tests/local-server-check.mjs
+node tests/agenda-calendar-check.mjs
+node tests/bingo-check.mjs
+node tests/org-map-check.mjs
+node tests/whistle-check.mjs
+node tests/leaders-check.mjs
+node tests/xss-check.js
+python tests/publish-materi-check.py
+```
+
+---
+
+## 📚 Project Skills
+
+These are the project’s persistent instructions. Load the relevant one before
+changing the corresponding area:
+
+| Skill | Use it for |
+| --- | --- |
+| [`frontend-structure`](.agents/skills/frontend-structure/SKILL.md) | Layout, shared components, build pipeline, unit tests |
+| [`local-prod-environment`](.agents/skills/local-prod-environment/SKILL.md) | Local vs production isolation, secrets, config |
+| [`responsive-qa`](.agents/skills/responsive-qa/SKILL.md) | Mobile/desktop UI verification |
+
+---
+
+## 📄 Notes
+
+- The quiz bank and knowledge content were migrated into Supabase. There are no
+  `knowledge.json`, `data.js`, or `sources/` files in the repository; keep local
+  backups outside Git.
+- `dist/` is disposable and gitignored.
+- `assets/angkatan/` and `assets/games/participants/` are local-only and must
+  never be committed.
+- Search engines may have cached the old public site; use Google Search Console
+  → Removals after deploying if removal is needed.
+
+<div align="center">
+
+**Jetro Knowledge Hub** · internal project · built with Supabase, vanilla JS,
+and a small Python build pipeline.
+
+</div>
