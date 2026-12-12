@@ -44,7 +44,7 @@
         await plugin.execute({ op: 'healthy', busy }).catch(() => { });
     };
     const meta = {
-        bridgeVersion: 1, nativeTracking: true, platform, appVersion: '1.0.0',
+        bridgeVersion: 1, nativeTracking: true, platform, appVersion: '1.0.1',
         capabilities: { backgroundGps: false, screenOff: false, offlinePersistence: true,
             nativeSessionRecovery: true, pauseResume: true, foregroundService: platform === 'android' }
     };

@@ -9,6 +9,10 @@ def archive(root,out,source,revision):
     html=(root/'runner.html').read_text(encoding='utf-8')
     assert html.index('jetro-mobile.js') < html.index('env-config.js')
     assert 'window.jetroLaunch' in html and 'https://jetro.site/' in html
+    if 'runner-realtime.js' in html:
+        assert 'wss://' in html and (root/'assets/runner/runner-realtime.js').is_file()
+    assert 'window.JetroRunner =' in html
+    assert 'if(root.JetroNativeTracking)' in (root/'assets/runner/tracking-session.js').read_text(encoding='utf-8')
     config=(root/'env-config.js').read_text(encoding='utf-8')
     assert '"production"' in config and 'sb_publishable_' in config
     out.mkdir(parents=True,exist_ok=True)
