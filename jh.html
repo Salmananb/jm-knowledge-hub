@@ -318,6 +318,8 @@ button{font-family:inherit}
 .cal-dot.cuti{background:var(--warn)}
 .cal-dot.event{background:var(--navy)}
 .cal-source-note{font-size:13px;line-height:1.5;color:var(--muted);margin:0 0 14px}
+.cal-source-short{display:none;font-size:11px;line-height:1.4;color:var(--muted);margin:0 0 10px}
+.agenda-privacy-short{display:none}
 .cal-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:18px;align-items:start}
 .cal-weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:8px;text-align:center;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
 .cal-weekdays .sun{color:#b42318}
@@ -450,11 +452,42 @@ button{font-family:inherit}
 .cal-mobile-marks{display:none}
 @media (max-width:640px){
   .cal-cake{font-size:12px}
+  .agenda-head{align-items:flex-start;gap:8px}
+  .agenda-head>div:first-child{width:100%}
+  #agendaTitle{font-size:20px;line-height:1.16}
+  #agendaTitle .cal-live{display:none}
+  .agenda-head-actions{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:6px}
+  .agenda-head-actions .btn-soft{width:100%;justify-content:center;text-align:center;white-space:nowrap;font-size:11px;padding:7px 8px}
+  .agenda-head-actions #calAddBtn{grid-column:1/-1}
+  .crumb{flex:1 1 auto;overflow:hidden}
+  .crumb b{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .top-actions{flex:0 0 auto;gap:6px}
+  .top-actions .avatar{width:32px;height:32px}
+  .cal-toolbar{display:block;margin:8px 0}
+  .cal-nav{display:grid;grid-template-columns:28px minmax(0,1fr) 62px 28px auto;gap:4px;width:100%}
+  .cal-nav select,.cal-nav input[type="number"],.cal-nav .cal-btn{width:100%;min-width:0;padding:7px 4px;font-size:11.5px}
+  .cal-nav #calToday{width:auto;padding:7px 6px;font-size:10.5px}
+  .cal-legend{font-size:10px;gap:4px 9px;margin-top:8px}
+  .cal-legend span{gap:4px}
+  .cal-source-note{display:none}
+  .cal-source-short{display:block}
+  .agenda-privacy{font-size:10.5px;line-height:1.45;padding:7px 9px;margin-bottom:10px}
+  .agenda-privacy-long{display:none}
+  .agenda-privacy-short{display:inline}
+  .cal-detail-head{align-items:flex-start;gap:8px}
+  #calAddOnDay{white-space:nowrap;flex:0 0 auto}
+  .cal-item{padding:10px}
+  .cal-item-head{flex-direction:column;align-items:stretch;gap:6px}
+  .cal-item-actions{justify-content:flex-start}
+  .cal-event-where{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cal-summary-row{padding:8px 9px;gap:7px}
+  .cal-summary-date{min-width:44px;font-size:11.5px}
+  .cal-summary-copy b{white-space:normal}
+  .cal-summary-copy small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .cal-rsvp-head{align-items:flex-start;flex-direction:column}
   .cal-rsvp-actions{width:100%}
   .cal-rsvp-btn{flex:1 1 auto}
   .cal-avail-head{align-items:flex-start}
-  .cal-event-where{grid-template-columns:1fr}
   .cal-grid,.cal-weekdays{gap:3px}
   .cal-cell{min-height:62px;padding:4px;border-radius:8px;gap:3px}
   .cal-num{font-size:13px}
@@ -853,7 +886,8 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
           </div>
         </div>
         <p class="cal-source-note" id="calSourceNote"></p>
-        <p class="agenda-privacy"><span aria-hidden="true">🔒</span> Agenda privat: ulang tahun, tanggal tidak tersedia, dan catatan hanya terlihat oleh anggota yang login dan disetujui. Tidak pernah tampil di halaman publik.</p>
+        <p class="cal-source-short">Sumber hari libur: rust.am · SKB 3 Menteri</p>
+        <p class="agenda-privacy"><span aria-hidden="true">🔒</span><span class="agenda-privacy-long">Agenda privat: ulang tahun, tanggal tidak tersedia, dan catatan hanya terlihat oleh anggota yang login dan disetujui. Tidak pernah tampil di halaman publik.</span><span class="agenda-privacy-short">Agenda privat untuk anggota yang login.</span></p>
         <div class="cal-layout">
           <div>
             <div class="cal-weekdays" id="calWeekdays"></div>
