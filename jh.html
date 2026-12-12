@@ -413,9 +413,6 @@ button{font-family:inherit}
 .cal-event-where{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;margin-top:6px;font-size:12px;line-height:1.45;color:var(--text)}
 .cal-event-where span{min-width:0}
 .cal-event-where b{display:block;font-family:"DM Mono",ui-monospace,monospace;font-size:8px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.cal-event-photo{margin:9px 0 2px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);overflow:hidden}
-.cal-event-photo img{display:block;width:100%;max-height:260px;object-fit:contain;background:#e9e3d9}
-.cal-event-photo figcaption{padding:6px 9px;border-top:1px solid var(--line);font-family:"DM Mono",ui-monospace,monospace;font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--panel)}
 .cal-rsvp{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
 .cal-rsvp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px;font-size:12px}
 .cal-rsvp-head>b{color:var(--navy)}
@@ -446,14 +443,6 @@ button{font-family:inherit}
 .cal-avail-main span{font-size:11.5px;color:#9f2d22;font-weight:700}
 .cal-avail-actions{display:flex;gap:5px;margin-top:6px}
 .agenda-form-error{min-height:14px;font-size:11px;line-height:1.4;color:#b42318}
-.agenda-photo-row{display:flex;align-items:flex-start;gap:12px}
-.agenda-photo-preview{position:relative;width:148px;height:96px;flex:0 0 auto;overflow:hidden;border:1px solid var(--line);border-radius:9px;background:var(--panel-2)}
-.agenda-photo-preview[hidden]{display:none}
-.agenda-photo-preview img{display:block;width:100%;height:100%;object-fit:contain;background:#e9e3d9}
-.agenda-photo-actions{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0}
-.agenda-photo-file{display:inline-flex;align-items:center;justify-content:center;padding:8px 11px;border:1px solid rgba(11,42,91,.22);border-radius:8px;background:#fff;color:var(--navy);font:700 10px "DM Mono",ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
-.agenda-photo-file:hover{background:var(--panel-2)}
-.agenda-photo-file input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .availability-dialog{width:min(460px,94vw)}
 .cal-mobile-marks{display:none}
 @media (max-width:640px){
@@ -462,8 +451,6 @@ button{font-family:inherit}
   .cal-rsvp-actions{width:100%}
   .cal-rsvp-btn{flex:1 1 auto}
   .cal-avail-head{align-items:flex-start}
-  .agenda-photo-row{flex-direction:column}
-  .agenda-photo-preview{width:100%;height:170px}
   .cal-event-where{grid-template-columns:1fr}
   .cal-grid,.cal-weekdays{gap:3px}
   .cal-cell{min-height:62px;padding:4px;border-radius:8px;gap:3px}
@@ -1069,8 +1056,18 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
           </select>
         </div>
         <div>
-          <label for="evLocation">Titik temu / lokasi</label>
-          <input id="evLocation" type="text" maxlength="100" placeholder="Contoh: Lobbi Gedung JMTC / link Google Maps">
+          <label for="evLocation">Lokasi agenda</label>
+          <input id="evLocation" type="text" maxlength="100" placeholder="Contoh: Aula JMTC / link Zoom">
+        </div>
+      </div>
+      <div class="agenda-form-row">
+        <div>
+          <label for="evMeetingPoint">Titik temu</label>
+          <input id="evMeetingPoint" type="text" maxlength="160" placeholder="Contoh: Lobi Gedung JMTC, lantai 1">
+        </div>
+        <div>
+          <label for="evMeetingTime">Jam titik temu</label>
+          <input id="evMeetingTime" type="time">
         </div>
       </div>
       <div class="agenda-form-row">
@@ -1110,21 +1107,6 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
       <div>
         <label for="evNotes">Catatan</label>
         <textarea id="evNotes" rows="2" maxlength="300" placeholder="Catatan singkat kegiatan..."></textarea>
-      </div>
-      <div>
-        <label for="evImage">Foto titik temu (opsional)</label>
-        <div class="agenda-photo-row">
-          <div class="agenda-photo-preview" id="evImagePreview" hidden>
-            <img id="evImagePreviewImg" alt="Pratinjau foto titik temu">
-          </div>
-          <div class="agenda-photo-actions">
-            <label class="agenda-photo-file">Pilih foto titik temu
-              <input id="evImage" type="file" accept="image/png,image/jpeg,image/webp,image/avif">
-            </label>
-            <button type="button" class="btn-mini" id="evImageClear" hidden>Hapus foto</button>
-            <small class="agenda-field-hint">Foto tempat berkumpul. Boleh ada beberapa orang di dalamnya; foto tampil utuh tanpa dipotong.</small>
-          </div>
-        </div>
       </div>
       <div class="agenda-form-actions">
         <button type="button" class="btn-soft" id="agendaCancelBtn">Batal</button>

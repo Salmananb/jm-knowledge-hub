@@ -131,11 +131,11 @@
       endTime,
       category,
       location: String((row && row.location) || ""),
+      meetingPoint: String((row && row.meeting_point) || ""),
+      meetingTime: normalizeClock(row && row.meeting_time),
       notes: String((row && row.notes) || ""),
       organizer: String((row && row.organizer) || ""),
       status,
-      imagePath: String((row && row.image_path) || ""),
-      imageUrl: "",
       recurrence,
       recurrenceUntil: String((row && row.recurrence_until) || "").slice(0, 10),
       availability,
@@ -304,10 +304,6 @@
       attendanceOpen: new Set(),
       rsvpSaving: new Set(),
       dismissedConflicts: new Set(),
-      eventImagePath: "",
-      eventImageFile: null,
-      eventImagePreview: "",
-      eventImageUrls: new Map(),
       editingId: null,
       availabilityEditingId: null,
       canEdit: ["owner", "admin", "maintainer"].includes(String(sess.role || "")),
@@ -585,9 +581,11 @@
             <div>
               <b>${birthday ? "🎂 " : ""}${esc(e.title)}</b>
               <div class="cal-meta">${esc(e.category || "Kegiatan")}</div>
-              ${(e.time || e.location || e.organizer) ? `<div class="cal-event-where">
-                ${e.time ? `<span><b>Waktu</b>${esc(e.time)}</span>` : ""}
-                ${e.location ? `<span><b>Titik temu</b>${esc(e.location)}</span>` : ""}
+              ${(e.time || e.location || e.meetingPoint || e.meetingTime || e.organizer) ? `<div class="cal-event-where">
+                ${e.time ? `<span><b>Waktu agenda</b>${esc(e.time)}</span>` : ""}
+                ${e.location ? `<span><b>Lokasi agenda</b>${esc(e.location)}</span>` : ""}
+                ${e.meetingPoint ? `<span><b>Titik temu</b>${esc(e.meetingPoint)}</span>` : ""}
+                ${e.meetingTime ? `<span><b>Jam titik temu</b>${esc(e.meetingTime)}</span>` : ""}
                 ${e.organizer ? `<span><b>Penyelenggara</b>${esc(e.organizer)}</span>` : ""}
               </div>` : ""}
               ${badges.length ? `<div class="cal-badges">${badges.join("")}</div>` : ""}
@@ -598,7 +596,6 @@
               <button type="button" class="btn-mini danger" data-ev-del="${esc(e.id)}">Hapus</button>
             </div>` : ""}
           </div>
-          ${e.imageUrl ? `<figure class="cal-event-photo"><img src="${esc(e.imageUrl)}" alt="Foto titik temu ${esc(e.title)}" loading="lazy" decoding="async"><figcaption>Foto titik temu</figcaption></figure>` : ""}
           ${e.notes ? `<div class="cal-meta">${esc(e.notes)}</div>` : ""}
           ${eventAttendanceHtml(e, iso)}
         </div>`;
@@ -657,7 +654,7 @@
           const kind = e.isBirthday ? "birthday" : e.availability === "unavailable" ? "unavailable" : "event";
           const sub = e.availability === "unavailable"
             ? ["Tidak tersedia", e.unavailableReason, e.time].filter(Boolean).join(" · ")
-            : [e.category, e.time, e.location, e.recurrence && e.recurrence !== "none" ? RECURRENCE_SHORT[e.recurrence] : ""].filter(Boolean).join(" · ") || "Kegiatan";
+            : [e.category, e.time, e.location, e.meetingPoint ? `Titik temu: ${e.meetingPoint}${e.meetingTime ? " " + e.meetingTime : ""}` : "", e.recurrence && e.recurrence !== "none" ? RECURRENCE_SHORT[e.recurrence] : ""].filter(Boolean).join(" · ") || "Kegiatan";
           items.push({
             date: iso,
             kind,
@@ -843,18 +840,6 @@
       }
     }
 
-    function setEventImagePreview(url) {
-      const wrap = document.getElementById("evImagePreview");
-      const img = document.getElementById("evImagePreviewImg");
-      const clear = document.getElementById("evImageClear");
-      if (wrap) wrap.hidden = !url;
-      if (img) {
-        if (url) img.src = url;
-        else img.removeAttribute("src");
-      }
-      if (clear) clear.hidden = !(url || state.eventImagePath || state.eventImageFile);
-    }
-
     function openModal(eventObj, defaultDate) {
       if (!dialog || !form) return;
       if (eventObj && !canManageEvent(eventObj)) return;
@@ -868,14 +853,10 @@
       document.getElementById("evStatus").value = eventObj ? (eventObj.status || "upcoming") : "upcoming";
       document.getElementById("evCategory").value = eventObj ? (eventObj.category || "Rapat") : "Rapat";
       document.getElementById("evLocation").value = eventObj ? (eventObj.location || "") : "";
+      document.getElementById("evMeetingPoint").value = eventObj ? (eventObj.meetingPoint || "") : "";
+      document.getElementById("evMeetingTime").value = eventObj ? (eventObj.meetingTime || "") : "";
       document.getElementById("evOrganizer").value = eventObj ? (eventObj.organizer || "") : state.userName;
       document.getElementById("evNotes").value = eventObj ? (eventObj.notes || "") : "";
-      state.eventImagePath = eventObj ? String(eventObj.imagePath || "") : "";
-      state.eventImageFile = null;
-      state.eventImagePreview = eventObj ? String(eventObj.imageUrl || "") : "";
-      const imageInput = document.getElementById("evImage");
-      if (imageInput) imageInput.value = "";
-      setEventImagePreview(state.eventImagePreview);
       document.getElementById("evRecurrence").value = eventObj ? (eventObj.recurrence || "none") : "none";
       document.getElementById("evRecurrenceUntil").value = eventObj ? (eventObj.recurrenceUntil || "") : "";
       const birthdaySearch = document.getElementById("evBirthdayPersonSearch");
@@ -952,105 +933,6 @@
       return bridge.authFetch(path, opts);
     }
 
-    function agendaStorageEnv() {
-      const cfg = global.__JM_ENV__ || {};
-      return {
-        url: String(cfg.supabaseUrl || (bridge && bridge.url) || "").replace(/\/+$/, ""),
-        key: String(cfg.supabaseKey || (bridge && bridge.key) || ""),
-        env: String(cfg.env || ""),
-      };
-    }
-
-    function publicAgendaUrl(path) {
-      const cfg = agendaStorageEnv();
-      const clean = String(path || "").replace(/^\/+/, "");
-      return `${cfg.url}/storage/v1/object/public/jetro-agenda/${clean.split("/").map(encodeURIComponent).join("/")}`;
-    }
-
-    async function resolveAgendaImages(events) {
-      const map = new Map();
-      const paths = [...new Set((events || []).map((event) => event.imagePath).filter(Boolean))];
-      if (!paths.length) return map;
-      const cfg = agendaStorageEnv();
-      if (!cfg.url) return map;
-      if (cfg.env === "local") {
-        paths.forEach((path) => map.set(path, publicAgendaUrl(path)));
-        return map;
-      }
-      const session = bridge && typeof bridge.getSession === "function" ? bridge.getSession() : null;
-      if (!session || !session.access_token) return map;
-      try {
-        const res = await fetch(`${cfg.url}/storage/v1/object/sign/jetro-agenda`, {
-          method: "POST",
-          headers: {
-            apikey: cfg.key,
-            Authorization: `Bearer ${session.access_token}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ expiresIn: 3600, paths }),
-        });
-        if (!res.ok) return map;
-        const rows = await res.json();
-        (Array.isArray(rows) ? rows : []).forEach((row) => {
-          if (!row || row.error || !row.signedURL || !row.path) return;
-          const signed = String(row.signedURL);
-          map.set(row.path, /^https?:\/\//i.test(signed)
-            ? signed
-            : `${cfg.url}/storage/v1${signed.startsWith("/") ? "" : "/"}${signed}`);
-        });
-      } catch (e) {}
-      return map;
-    }
-
-    async function processAgendaImage(file) {
-      try {
-        if (typeof global.createImageBitmap !== "function") return file;
-        const bitmap = await global.createImageBitmap(file);
-        const ratio = Math.min(1, 1600 / bitmap.width, 1100 / bitmap.height);
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.max(1, Math.round(bitmap.width * ratio));
-        canvas.height = Math.max(1, Math.round(bitmap.height * ratio));
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-        const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/webp", 0.85));
-        return blob || file;
-      } catch (e) {
-        return file;
-      }
-    }
-
-    async function uploadAgendaImage(file, date) {
-      const cfg = agendaStorageEnv();
-      const session = bridge && typeof bridge.getSession === "function" ? bridge.getSession() : null;
-      if (!cfg.url || !cfg.key) throw new Error("Konfigurasi Supabase tidak tersedia.");
-      if (!session || !session.access_token) throw new Error("Sesi login tidak ditemukan.");
-      const blob = await processAgendaImage(file);
-      if (blob.size > 5 * 1024 * 1024) throw new Error("Foto masih lebih dari 5 MB setelah dikompres.");
-      const ext = blob.type === "image/png" ? "png" : blob.type === "image/jpeg" ? "jpg" : "webp";
-      const safeDate = /^\d{4}-\d{2}-\d{2}$/.test(String(date || "")) ? date : "event";
-      const id = global.crypto && typeof global.crypto.randomUUID === "function"
-        ? global.crypto.randomUUID()
-        : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
-      const path = `agenda/${safeDate}/${id}.${ext}`;
-      const res = await fetch(`${cfg.url}/storage/v1/object/jetro-agenda/${path.split("/").map(encodeURIComponent).join("/")}`, {
-        method: "POST",
-        headers: {
-          apikey: cfg.key,
-          Authorization: `Bearer ${session.access_token}`,
-          "Content-Type": blob.type || "image/webp",
-        },
-        body: blob,
-      });
-      if (!res.ok) {
-        const text = await res.text().catch(() => "");
-        throw new Error("Upload foto gagal (" + res.status + ")" + (text ? ": " + text.slice(0, 140) : ""));
-      }
-      return {
-        path,
-        preview: cfg.env === "local" ? publicAgendaUrl(path) : URL.createObjectURL(blob),
-      };
-    }
-
     async function fetchEvents() {
       const res = await request("/rest/v1/agenda_events?select=*&order=event_date.asc,event_time.asc", { method: "GET" });
       if (!res.ok) throw new Error(friendlyError(await res.text()));
@@ -1101,10 +983,6 @@
           fetchAttendance().catch(() => null),
           fetchAvailability().catch(() => null),
         ]);
-        state.eventImageUrls = await resolveAgendaImages(events);
-        events.forEach((event) => {
-          event.imageUrl = event.imagePath ? (state.eventImageUrls.get(event.imagePath) || "") : "";
-        });
         state.events = events;
         if (attendance && !state.rsvpSaving.size) state.attendance = attendance;
         if (availability) state.availability = availability;
@@ -1128,19 +1006,11 @@
       if ((type === "INSERT" || type === "UPDATE") && record) {
         const ev = normalizeEventRow(record);
         if (!ev.id) return;
-        ev.imageUrl = ev.imagePath ? (state.eventImageUrls.get(ev.imagePath) || "") : "";
         const idx = state.events.findIndex((x) => x.id === ev.id);
         if (idx >= 0) state.events[idx] = ev;
         else state.events.push(ev);
         sortEvents(state.events);
         render();
-        if (ev.imagePath && !ev.imageUrl) {
-          resolveAgendaImages([ev]).then((map) => {
-            map.forEach((url, path) => state.eventImageUrls.set(path, url));
-            ev.imageUrl = state.eventImageUrls.get(ev.imagePath) || "";
-            render();
-          });
-        }
       } else if (type === "DELETE" && old && old.id) {
         state.events = state.events.filter((x) => x.id !== old.id);
         render();
@@ -1326,34 +1196,7 @@
     document.getElementById("evRecurrence")?.addEventListener("change", syncRecurrenceUi);
     document.getElementById("evCategory")?.addEventListener("change", syncBirthdayUi);
     document.getElementById("evDate")?.addEventListener("change", syncRecurrenceUi);
-    document.getElementById("evImage")?.addEventListener("change", (event) => {
-      const input = event.target;
-      const file = input.files && input.files[0];
-      if (!file) return;
-      if (!["image/jpeg", "image/png", "image/webp", "image/avif"].includes(String(file.type || ""))) {
-        toast("Pilih file gambar JPG, PNG, WebP, atau AVIF.");
-        input.value = "";
-        return;
-      }
-      if (file.size > 12 * 1024 * 1024) {
-        toast("Ukuran foto maksimal 12 MB sebelum dikompres.");
-        input.value = "";
-        return;
-      }
-      if (state.eventImagePreview.startsWith("blob:")) URL.revokeObjectURL(state.eventImagePreview);
-      state.eventImageFile = file;
-      state.eventImagePreview = URL.createObjectURL(file);
-      setEventImagePreview(state.eventImagePreview);
-    });
-    document.getElementById("evImageClear")?.addEventListener("click", () => {
-      if (state.eventImagePreview.startsWith("blob:")) URL.revokeObjectURL(state.eventImagePreview);
-      state.eventImageFile = null;
-      state.eventImagePath = "";
-      state.eventImagePreview = "";
-      const input = document.getElementById("evImage");
-      if (input) input.value = "";
-      setEventImagePreview("");
-    });
+
 
     const birthdaySearch = document.getElementById("evBirthdayPersonSearch");
     const birthdayResults = document.getElementById("evBirthdayPersonResults");
@@ -1601,33 +1444,17 @@
         return;
       }
 
+      const meetingPoint = document.getElementById("evMeetingPoint").value.trim();
+      const meetingTime = document.getElementById("evMeetingTime").value;
+      if (meetingTime && !meetingPoint) {
+        toast("Isi titik temu atau kosongkan jam titik temu.");
+        return;
+      }
       const submitBtn = form.querySelector('button[type="submit"]');
       state.saving = true;
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = state.eventImageFile ? "Mengunggah foto…" : "Menyimpan…";
-      }
-      let imagePath = state.eventImagePath;
-      try {
-        if (state.eventImageFile) {
-          const uploaded = await uploadAgendaImage(state.eventImageFile, date);
-          imagePath = uploaded.path;
-          state.eventImagePath = uploaded.path;
-          state.eventImagePreview = uploaded.preview;
-          state.eventImageFile = null;
-          state.eventImageUrls.set(uploaded.path, uploaded.preview);
-          const imageInput = document.getElementById("evImage");
-          if (imageInput) imageInput.value = "";
-          if (submitBtn) submitBtn.textContent = "Menyimpan…";
-        }
-      } catch (err) {
-        toast("Gagal upload foto: " + err.message);
-        state.saving = false;
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = "Simpan kegiatan";
-        }
-        return;
+        submitBtn.textContent = "Menyimpan…";
       }
 
       const payload = {
@@ -1638,12 +1465,13 @@
         end_time: end || null,
         category,
         location,
+        meeting_point: meetingPoint,
+        meeting_time: meetingTime || null,
         organizer,
         status: ["upcoming", "ongoing", "completed", "cancelled"].includes(status) ? status : "upcoming",
         notes,
         recurrence,
         recurrence_until: recurrenceUntil || null,
-        image_path: imagePath || "",
       };
       const path = editingId
         ? "/rest/v1/agenda_events?id=eq." + encodeURIComponent(editingId)
@@ -1658,9 +1486,6 @@
         const rows = await res.json().catch(() => []);
         const saved = Array.isArray(rows) && rows.length ? normalizeEventRow(rows[0]) : null;
         if (saved) {
-          saved.imageUrl = saved.imagePath
-            ? (state.eventImageUrls.get(saved.imagePath) || state.eventImagePreview || "")
-            : "";
           const idx = state.events.findIndex((ev) => ev.id === saved.id);
           if (idx >= 0) state.events[idx] = saved;
           else state.events.push(saved);

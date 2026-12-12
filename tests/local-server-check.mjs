@@ -648,6 +648,9 @@ try {
         start_time: "09:00",
         end_time: "11:00",
         category: "Rapat",
+        location: "Aula JMTC",
+        meeting_point: "Lobi JMTC lantai 1",
+        meeting_time: "08:30",
         organizer: "Divisi IT",
         status: "upcoming",
       }),
@@ -656,30 +659,20 @@ try {
     const eventRow = created.json[0];
     assert.equal(eventRow.start_time, "09:00");
     assert.equal(eventRow.end_time, "11:00");
+    assert.equal(eventRow.location, "Aula JMTC");
+    assert.equal(eventRow.meeting_point, "Lobi JMTC lantai 1");
+    assert.equal(eventRow.meeting_time, "08:30");
     assert.equal(eventRow.status, "upcoming");
 
-    const photoPath = "agenda/2026-07-20/group-photo.webp";
-    const photo = await api(base, "/storage/v1/object/jetro-agenda/" + photoPath, {
+    const missingPoint = await api(base, "/rest/v1/agenda_events", {
       method: "POST",
-      headers: { "Content-Type": "image/webp" },
-      body: Buffer.from([0x52, 0x49, 0x46, 0x46, 0x00, 0x00, 0x00, 0x00]),
-    }, viewerTok);
-    assert.equal(photo.status, 200, "approved members may upload a group event photo");
-    const photoRead = await fetch(base + "/storage/v1/object/public/jetro-agenda/" + photoPath);
-    assert.equal(photoRead.status, 200, "the local agenda photo must resolve for the preview");
-    const pendingPhotoTok = await login(base, "pending@local.test");
-    assert.equal((await api(base, "/storage/v1/object/jetro-agenda/agenda/pending.webp", {
-      method: "POST",
-      headers: { "Content-Type": "image/webp" },
-      body: Buffer.from([0x52, 0x49, 0x46, 0x46]),
-    }, pendingPhotoTok)).status, 403, "pending members cannot upload agenda photos");
-
-    const withPhoto = await api(base, "/rest/v1/agenda_events?id=eq." + encodeURIComponent(eventRow.id), {
-      method: "PATCH",
-      body: JSON.stringify({ image_path: photoPath }),
+      body: JSON.stringify({
+        title: "Titik temu tanpa lokasi",
+        event_date: "2026-07-21",
+        meeting_time: "08:00",
+      }),
     }, ownerTok);
-    assert.equal(withPhoto.status, 200);
-    assert.equal(withPhoto.json[0].image_path, photoPath);
+    assert.equal(missingPoint.status, 400, "meeting time requires a meeting point");
 
     const rsvp = await api(base, "/rest/v1/rpc/set_agenda_attendance", {
       method: "POST",

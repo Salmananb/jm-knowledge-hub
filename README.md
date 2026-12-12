@@ -52,10 +52,9 @@ the picker or **Kelola angkatan**, then switch to it instantly.
   update live through Supabase Realtime, and fall back to polling when the
   socket is unavailable. Every approved member can create an event and manage
   their own entries; editors manage all entries. Events support structured
-  start/end times, organizer, status (`upcoming`/`ongoing`/`completed`/
-  `cancelled`), an optional meeting-point photo (which may show several people)
-  stored privately in `jetro-agenda`, recurrence
-  (`daily`/`weekly`/`monthly`/`yearly`), an optional
+  start/end times, a separate **lokasi agenda** and **titik temu** with its own
+  meeting time, organizer, status (`upcoming`/`ongoing`/`completed`/
+  `cancelled`), recurrence (`daily`/`weekly`/`monthly`/`yearly`), an optional
   recurrence end date, and birthday styling. Members can RSVP **attending** or
   **not attending** (one row per member per event) and see live counts plus an
   organizer-only attendee list. A separate `member_availability` table lets
@@ -364,7 +363,7 @@ KnowledgeHub/
 │  ├─ whistle-public.js / .css   public wall, shader background, compose flow
 │  └─ whistle-app.js / .css      inbox, moderation, campaign editor
 ├─ robots.txt              disallow indexing
-├─ migration/              1..33 SQL migrations
+├─ migration/              1..34 SQL migrations
 ├─ scripts/
 │  ├─ apply_migrations.py  applies pending SQL once
 │  └─ create_admin.mjs     local owner-account creator (service key stays local)

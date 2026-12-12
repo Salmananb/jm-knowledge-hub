@@ -1365,8 +1365,9 @@ export function createLocalServer(options = {}) {
             unavailable_reason: extra.unavailable_reason,
             start_time: row.start_time || null,
             end_time: row.end_time || null,
+            meeting_point: String(row.meeting_point || ""),
+            meeting_time: row.meeting_time || null,
             organizer: String(row.organizer || ""),
-            image_path: String(row.image_path || ""),
             status: ["upcoming", "ongoing", "completed", "cancelled"].includes(row.status)
               ? row.status
               : "upcoming",
@@ -1384,6 +1385,9 @@ export function createLocalServer(options = {}) {
           }
           if (rec.start_time && rec.end_time && String(rec.end_time) <= String(rec.start_time)) {
             return sendError(res, 400, "Jam selesai harus setelah jam mulai.");
+          }
+          if (rec.meeting_time && !String(rec.meeting_point || "").trim()) {
+            return sendError(res, 400, "Titik temu wajib diisi bila jam titik temu diisi.");
           }
           db.agenda_events.push(rec);
           created.push(rec);
@@ -1409,7 +1413,7 @@ export function createLocalServer(options = {}) {
           row.availability = extra.availability;
           row.unavailable_reason = extra.unavailable_reason;
         }
-        for (const key of ["title", "event_time", "category", "location", "notes", "start_time", "end_time", "organizer", "image_path"]) {
+        for (const key of ["title", "event_time", "category", "location", "notes", "start_time", "end_time", "meeting_point", "meeting_time", "organizer"]) {
           if (body[key] !== undefined) row[key] = body[key] === null ? null : String(body[key]);
         }
         if (body.status !== undefined) {
@@ -1425,6 +1429,9 @@ export function createLocalServer(options = {}) {
         }
         if (row.start_time && row.end_time && String(row.end_time) <= String(row.start_time)) {
           return sendError(res, 400, "Jam selesai harus setelah jam mulai.");
+        }
+        if (row.meeting_time && !String(row.meeting_point || "").trim()) {
+          return sendError(res, 400, "Titik temu wajib diisi bila jam titik temu diisi.");
         }
         row.updated_by = user.id;
         row.updated_at = new Date().toISOString();
@@ -1532,7 +1539,7 @@ export function createLocalServer(options = {}) {
     const bucket = decodeURIComponent(rest.slice(0, slash));
     const parts = safeStorageParts(rest.slice(slash + 1));
     if (!bucket || !parts || !parts.length) return sendError(res, 400, "Path storage tidak valid.");
-    if (!["jetro-whistle", "jetro-angkatan", "jetro-agenda"].includes(bucket)) {
+    if (!["jetro-whistle", "jetro-angkatan"].includes(bucket)) {
       return sendError(res, 404, "Bucket lokal tidak dikenal.");
     }
 
@@ -1561,9 +1568,7 @@ export function createLocalServer(options = {}) {
     if (bucket === "jetro-angkatan" && !isEditor(user)) {
       return sendError(res, 403, "Upload foto angkatan hanya untuk owner/admin/maintainer (RLS simulation).");
     }
-    if (bucket === "jetro-agenda" && !isApprovedMember(user)) {
-      return sendError(res, 403, "Upload foto agenda hanya untuk anggota yang disetujui (RLS simulation).");
-    }
+
 
     if (req.method === "POST" || req.method === "PUT") {
       const buffer = await readBodyBuffer(req);
