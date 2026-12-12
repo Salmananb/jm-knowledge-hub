@@ -87,6 +87,6 @@ jobs:
             parent=(-p "$(git rev-parse FETCH_HEAD)")
           fi
           export GIT_INDEX_FILE="$RUNNER_TEMP/mobile-index"
-          git --work-tree="$PWD/release" add -f -- bundle.zip version.json source.txt
+          git --work-tree="$PWD/release" add -f -- '*.zip' version.json source.txt
           commit=$(git commit-tree "$(git write-tree)" "${parent[@]}" -m "Runner web $SOURCE")
           git push origin "$commit:refs/heads/mobile-live"
