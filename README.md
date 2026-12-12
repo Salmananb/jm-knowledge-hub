@@ -39,8 +39,10 @@ the picker or **Kelola angkatan**, then switch to it instantly.
   polling); owner/admin can edit names, roles, quotes, biodata, and group/
   portrait images directly from the page. Edits are stored in
   `angkatan_state.leadershipPresentation`; uploaded images go to the private
-  `jetro-angkatan` bucket. Mobile uses a stacked readable layout, and reduced
-  motion shows a static version.
+  `jetro-angkatan` bucket. Mobile keeps the same four-stage cinematic sequence
+  with full-width portraits and a tappable progress pill; very short screens
+  use a compact portrait-first layout. Reduced motion shows a static version.
+  A **Leaders** item in both navigations jumps directly to the section.
 - `assets/division-hall.js` / `.css` and `assets/three.module.min.js` — the
   per-division gallery overlay (`#divisi/<id>`): a curved WebGL corridor of
   member portraits with a list view fallback. Loaded on first open.

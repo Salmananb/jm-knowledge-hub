@@ -31,6 +31,10 @@ assert.ok(jh.indexOf('id="leadersSection"') > jh.indexOf('id="angkatanTop"'), "l
 assert.ok(jh.indexOf('id="leadersSection"') < jh.indexOf('<main class="content">'), "leaders must precede the archive content");
 
 assert.ok(jh.includes('id="lzEditBtn"'), "owners/admins need a direct edit affordance");
+assert.ok((jh.match(/data-nav="leaders"/g) || []).length >= 2, "Leaders must appear in both the sidebar and section navigation");
+assert.ok(jh.includes('data-nav="leaders" data-goto="leadersSection"'), "the Leaders nav item must jump to the section");
+assert.ok(jh.includes('setActiveNav("leaders")'), "the Leaders nav item must highlight while the section is in view");
+assert.ok(css.includes("scroll-margin-top: 112px"), "anchor jumps must clear the sticky navbar");
 assert.ok(js.includes("assets/leaders/group.webp"), "group photo must be the opening asset");
 assert.ok(js.includes("lz-group-cutout"), "the group image must be treated as a cutout");
 assert.ok(js.includes("lz-group-panel"), "the group needs its half-height panel");
@@ -47,6 +51,8 @@ assert.ok(js.includes("progressPosition"), "scroll progress must be scrubbed");
 assert.ok(js.includes("requestAnimationFrame"), "animation must use the existing lightweight RAF approach");
 assert.ok(js.includes("prefers-reduced-motion"), "reduced motion must be handled");
 assert.ok(js.includes("matchMedia"), "responsive/reduced mode detection must exist");
+assert.ok(!js.includes("staticQuery"), "mobile must use the cinematic scrubbed layout, not the old static stack");
+assert.ok(js.includes("jumpToStep"), "the progress rail must be tappable");
 assert.ok(!js.includes("gsap"), "do not add GSAP just for this section");
 
 assert.ok(css.includes("position: sticky"), "desktop/tablet stage must pin");
@@ -59,6 +65,10 @@ assert.ok(css.includes("drop-shadow(1.5px 0 0"), "each cutout must receive a whi
 assert.ok(css.includes("mask-image"), "state transitions must use a reveal mask");
 assert.ok(css.includes(".lz-profile"), "individual profile composition must exist");
 assert.ok(css.includes(".lz-progress"), "progress indicator must exist");
+assert.ok(css.includes("height: 400vh"), "mobile must keep a scrubbed four-state story");
+assert.ok(css.includes(".lz-progress-jump"), "progress states must be tappable");
+assert.ok(css.includes(".lz-story.is-profile .lz-head::before"), "mobile profiles must keep a compact section label");
+assert.ok(css.includes("@media (max-width: 760px) and (max-height: 640px)"), "very short phones need a compact profile layout");
 
 for (const name of ["Rafi Kamil Arief", "Muhammad Rizqi Arya Pradana", "Sekar Wulan Oktavia"]) {
   assert.ok(js.includes(name), `profile must use verified name: ${name}`);
@@ -74,4 +84,4 @@ for (const quote of [
 assert.ok(pages.includes("node tests/leaders-check.mjs"), "CI must run the leaders check");
 assert.ok(pages.includes("assets/leaders/"), "CI should verify the leaders asset folder");
 
-console.log("Leaders check OK: group-first cinematic section, four progress states, verified profiles, mobile/reduced fallbacks, and local assets verified.");
+console.log("Leaders check OK: group-first cinematic section, leaders navigation, four tappable progress states, verified profiles, cinematic mobile, reduced fallback, and local assets verified.");

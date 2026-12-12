@@ -261,8 +261,10 @@
     ];
     list.innerHTML = items.map((item, index) => `
       <li data-lz-step="${index}" class="${index === 0 ? "is-active" : ""}">
-        <span class="dot"></span>
-        <span><b>${item.label}</b><small>${item.sub}</small></span>
+        <button type="button" class="lz-progress-jump" data-lz-step="${index}" aria-label="Buka ${item.label} ${item.sub}">
+          <span class="dot"></span>
+          <span><b>${item.label}</b><small>${item.sub}</small></span>
+        </button>
       </li>`).join("");
   }
 
@@ -456,9 +458,13 @@
     story.dataset.leadersStarting = "1";
 
     buildProgress(progressList);
+    progressList?.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-lz-step]");
+      if (!button) return;
+      jumpToStep(Number(button.dataset.lzStep));
+    });
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const staticQuery = window.matchMedia("(max-width: 760px)");
     const top = () => (topbar ? topbar.offsetHeight : 0);
     let staticMode = false;
     let frame = 0;
@@ -470,6 +476,7 @@
     function setStatic(on) {
       staticMode = on;
       story.classList.toggle("is-static", on);
+      if (on) story.classList.remove("is-profile");
       slides.forEach((slide) => {
         slide.style.removeProperty("opacity");
         slide.style.removeProperty("transform");
@@ -492,6 +499,27 @@
 
     function measure() {
       stage.style.setProperty("--lz-top", `${top()}px`);
+    }
+
+    function jumpToStep(index) {
+      const step = Math.max(0, Math.min(3, Number(index) || 0));
+      const behavior = reduced.matches ? "auto" : "smooth";
+      if (staticMode) {
+        const slide = slides[step];
+        if (!slide) return;
+        window.scrollTo({
+          top: window.scrollY + slide.getBoundingClientRect().top - top() - 8,
+          behavior,
+        });
+        return;
+      }
+      const start = story.getBoundingClientRect().top + window.scrollY;
+      const travel = Math.max(1, story.offsetHeight - stage.offsetHeight);
+      const fractions = [0, .36, .64, .92];
+      window.scrollTo({
+        top: Math.max(0, start + fractions[step] * travel - top()),
+        behavior,
+      });
     }
 
     function progressPosition(p) {
@@ -593,6 +621,7 @@
 
       if (progressFill) progressFill.style.transform = `scaleY(${clamp(pos / 3).toFixed(4)})`;
       const active = Math.round(pos);
+      story.classList.toggle("is-profile", active > 0);
       markers.forEach((marker, index) => marker.classList.toggle("is-active", index === active));
       if (cue) {
         cue.style.opacity = String(clamp(1 - pos * 4));
@@ -620,7 +649,7 @@
       liveSig = JSON.stringify(cohort?.leadershipPresentation || null);
       buildSlides(track, presentation);
       refreshSlideRefs();
-      setStatic(staticQuery.matches || reduced.matches);
+      setStatic(reduced.matches);
       if (!staticMode) update();
     }
 
@@ -644,7 +673,7 @@
     }
 
     function syncMode() {
-      const shouldStatic = staticQuery.matches || reduced.matches;
+      const shouldStatic = reduced.matches;
       if (shouldStatic === staticMode) {
         if (!staticMode) schedule();
         return;
@@ -670,7 +699,6 @@
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", syncMode);
     reduced.addEventListener?.("change", syncMode);
-    staticQuery.addEventListener?.("change", syncMode);
 
     let rebuildTimer = 0;
     let pendingRebuild = false;

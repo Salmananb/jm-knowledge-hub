@@ -466,6 +466,7 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
     <div class="nav-label">Workspace</div>
     <nav class="nav" id="nav" aria-label="Navigasi Jetro Hub">
       <button class="nav-item active" type="button" data-nav="angkatan" data-goto="angkatanTop" aria-current="page"><span class="ico">▤</span><span>Angkatan</span></button>
+      <button class="nav-item" type="button" data-nav="leaders" data-goto="leadersSection"><span class="ico">◈</span><span>Leaders</span></button>
       <button class="nav-item" type="button" data-nav="divisi" data-goto="angkatanTop" data-jump="division"><span class="ico">◫</span><span>Divisi</span></button>
       <button class="nav-item" type="button" data-nav="struktur" data-goto="mapSection"><span class="ico">⌘</span><span>Struktur Organisasi</span></button>
       <button class="nav-item" type="button" data-nav="peserta" data-goto="membersSection"><span class="ico">◉</span><span>Peserta</span></button>
@@ -527,6 +528,7 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
       </div>
       <nav class="section-tabs" id="sectionTabs" aria-label="Navigasi bagian arsip">
         <button class="section-tab active" type="button" data-nav="angkatan" data-goto="angkatanTop" aria-current="page"><span class="ico" aria-hidden="true">▤</span>Angkatan</button>
+        <button class="section-tab" type="button" data-nav="leaders" data-goto="leadersSection"><span class="ico" aria-hidden="true">◈</span>Leaders</button>
         <button class="section-tab" type="button" data-nav="divisi" data-goto="angkatanTop" data-jump="division"><span class="ico" aria-hidden="true">◫</span>Divisi</button>
         <button class="section-tab" type="button" data-nav="struktur" data-goto="mapSection"><span class="ico" aria-hidden="true">⌘</span>Struktur Organisasi</button>
         <button class="section-tab" type="button" data-nav="peserta" data-goto="membersSection"><span class="ico" aria-hidden="true">◉</span>Peserta</button>
@@ -1378,12 +1380,17 @@ body.jh-locked .app{filter:blur(10px);pointer-events:none;user-select:none}
     const topbarH=topbarEl?.offsetHeight||0;
     const line=topbarH+Math.min(140,window.innerHeight*0.22);
     const story=document.getElementById("angkatanTop");
+    const leaders=document.getElementById("leadersSection");
     const map=document.getElementById("mapSection");
     const members=document.getElementById("membersSection");
     const games=document.getElementById("gamesSection");
     if(games&&games.getBoundingClientRect().top<=line){setActiveNav("games");return}
     if(members&&members.getBoundingClientRect().top<=line){setActiveNav("peserta");return}
     if(map&&map.getBoundingClientRect().top<=line){setActiveNav("struktur");return}
+    if(leaders){
+      const leadersRect=leaders.getBoundingClientRect();
+      if(leadersRect.top<=line&&leadersRect.bottom>line){setActiveNav("leaders");return}
+    }
     if(story){
       const stage=story.querySelector(".jx-stage");
       const travel=Math.max(1,story.offsetHeight-(stage?.clientHeight||window.innerHeight));
