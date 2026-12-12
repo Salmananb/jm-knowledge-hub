@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#0b2a5b">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' {{CSP_CONNECT}}; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Jetro Runner — Lari, Rute, Komunitas</title>
+<meta name="description" content="Jetro Runner — rekam lari dengan GPS browser atau native, temukan rute, dan bergerak bersama komunitas Jetro.">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<!-- @inline src/css/runner-map.css -->
+<!-- @inline src/css/runner.css -->
+</head>
+<body class="rn-locked">
+<div class="rn-gate" id="rnGate">
+  <section class="rn-gate-card" id="rnLoginCard">
+    <div class="rn-gate-top">
+      <img src="assets/logo.png" alt="Jetro">
+      <span class="rn-gate-env" id="rnGateEnv" hidden>LOCAL</span>
+    </div>
+    <div class="rn-gate-eyebrow">JETRO RUNNER</div>
+    <h1>Masuk untuk mulai bergerak.</h1>
+    <p>Gunakan akun Knowledge Hub yang sudah disetujui admin. Sesi login yang sama dipakai seluruh aplikasi Jetro.</p>
+    <form id="rnLoginForm" class="rn-gate-form">
+      <label for="rnEmail">Email</label>
+      <input id="rnEmail" type="email" autocomplete="username" placeholder="nama@email.com">
+      <label for="rnPass">Password</label>
+      <input id="rnPass" type="password" autocomplete="current-password" placeholder="••••••••">
+      <button type="submit" id="rnSubmit">Masuk</button>
+      <div class="rn-gate-msg" id="rnError" role="alert"></div>
+    </form>
+    <div class="rn-gate-foot">
+      <a href="index.html?apps=1">← Pilih aplikasi</a>
+      <span id="rnGateProvider">Browser GPS · Native bridge opsional</span>
+    </div>
+  </section>
+  <section class="rn-gate-card" id="rnPendingCard" hidden>
+    <div class="rn-gate-top">
+      <img src="assets/logo.png" alt="Jetro">
+      <span class="rn-gate-env" id="rnPendingEnv" hidden>LOCAL</span>
+    </div>
+    <div class="rn-gate-eyebrow" id="rnPendingEyebrow">AKSES DIBATASI</div>
+    <h1 id="rnPendingTitle">Menunggu persetujuan</h1>
+    <p id="rnPendingText">Akunmu sudah terdaftar. Admin perlu menyetujui sebelum data Runner bisa dibuka.</p>
+    <div class="rn-gate-actions">
+      <button type="button" class="rn-btn rn-btn-primary" id="rnPendingRetry">Cek lagi</button>
+      <button type="button" class="rn-btn rn-btn-ghost" id="rnPendingLogout">Keluar</button>
+    </div>
+    <a class="rn-gate-back" href="index.html?apps=1">← Kembali ke app picker</a>
+  </section>
+</div>
+
+<div class="rn-app" id="rnApp" aria-hidden="true">
+  <!-- @component components/sidebar.html
+{
+  "asideClass": "rn-sidebar",
+  "asideAttrs": " id=\"rnSidebar\"",
+  "brandTag": "a",
+  "brandAttrs": " href=\"runner.html\"",
+  "brandClass": "rn-brand",
+  "brandMedia": "<img src=\"assets/logo.png\" alt=\"Jetro\">",
+  "brandName": "Jetro Runner",
+  "brandSubtitle": "Lari, rute, komunitas",
+  "brandCopyTag": "div",
+  "brandCopyClass": "rn-brand-copy",
+  "brandExtra": "<span class=\"rn-brand-mark\">RUN</span>",
+  "navClass": "rn-nav",
+  "navAttrs": " id=\"rnNav\" aria-label=\"Navigasi Jetro Runner\"",
+  "footClass": "rn-side-foot"
+}
+-->
+  <template data-slot="preNav"><div class="rn-nav-label">Runner</div></template>
+  <template data-slot="nav">
+    <button class="rn-nav-item" type="button" data-route="dashboard"><span class="rn-ico" aria-hidden="true">◫</span><span>Dashboard</span></button>
+    <button class="rn-nav-item rn-nav-start" type="button" data-route="record"><span class="rn-ico" aria-hidden="true">●</span><span>Mulai lari</span></button>
+    <button class="rn-nav-item" type="button" data-route="activities"><span class="rn-ico" aria-hidden="true">▤</span><span>Aktivitas</span></button>
+    <button class="rn-nav-item" type="button" data-route="routes"><span class="rn-ico" aria-hidden="true">⌖</span><span>Rute</span></button>
+    <button class="rn-nav-item" type="button" data-route="feed"><span class="rn-ico" aria-hidden="true">◈</span><span>Komunitas</span></button>
+    <button class="rn-nav-item" type="button" data-route="events"><span class="rn-ico" aria-hidden="true">▦</span><span>Event</span></button>
+    <button class="rn-nav-item" type="button" data-route="challenges"><span class="rn-ico" aria-hidden="true">✦</span><span>Tantangan</span></button>
+    <button class="rn-nav-item" type="button" data-route="profile"><span class="rn-ico" aria-hidden="true">◉</span><span>Profil</span></button>
+  </template>
+  <template data-slot="extra">
+    <div class="rn-side-card">
+      <div class="rn-side-kicker">Target minggu ini</div>
+      <b id="rnSideGoal">—</b>
+      <div class="rn-side-bar"><i id="rnSideGoalBar"></i></div>
+      <p id="rnSideGoalCopy">Atur target di halaman profil.</p>
+      <div class="rn-provider-mini" id="rnSideProvider">
+        <span class="rn-dot"></span>
+        <span>Mendeteksi provider GPS…</span>
+      </div>
+    </div>
+  </template>
+  <template data-slot="foot">
+    <a class="rn-switch-link" href="index.html?apps=1">⇄ Pilih aplikasi</a>
+    <div>Jetro Runner v1.0</div>
+    <div id="rnSideUser">Belum masuk</div>
+  </template>
+  <!-- @endcomponent -->
+
+  <div class="rn-main">
+    <!-- @component components/topbar.html
+{
+  "class": "rn-topbar",
+  "attrs": ""
+}
+-->
+    <template data-slot="menu">
+      <button class="rn-menu-btn" type="button" id="rnMenuBtn" aria-controls="rnSidebar" aria-expanded="false" aria-label="Buka navigasi">☰</button>
+    </template>
+    <template data-slot="main">
+      <div class="rn-crumb"><span>Jetro Runner</span><i>/</i><b id="rnCrumb">Dashboard</b></div>
+      <div class="rn-top-status" id="rnTopStatus"><span class="rn-dot"></span><span>Menyiapkan…</span></div>
+    </template>
+    <template data-slot="actions">
+      <div class="rn-top-actions">
+        <button class="rn-provider-chip" type="button" id="rnProviderBadge" title="Status provider GPS">
+          <span class="rn-dot"></span><span id="rnProviderLabel">GPS</span>
+        </button>
+        <!-- @include components/env-badge.html {"class": "rn-env", "attrs": " id=\"rnEnvBadge\"", "title": "Mode pengembangan lokal terisolasi"} -->
+        <!-- @include components/app-switcher.html {"class": "rn-icon-btn rn-app-switch", "attrs": "", "label": "▦"} -->
+        <button class="rn-icon-btn" type="button" id="rnLogoutTop" title="Keluar" aria-label="Keluar">⎋</button>
+        <div class="rn-user">
+          <span class="rn-avatar" id="rnAvatar">JR</span>
+          <span class="rn-user-copy"><b id="rnUserName">Jetro Runner</b><small id="rnUserRole">Akses terbatas</small></span>
+        </div>
+      </div>
+    </template>
+    <template data-slot="after"></template>
+    <!-- @endcomponent -->
+
+    <div class="rn-livebar" id="rnLiveBar" hidden>
+      <div class="rn-livebar-left">
+        <span class="rn-live-dot"></span>
+        <b>Sesi aktif</b>
+        <span id="rnLiveMeta">—</span>
+      </div>
+      <button type="button" class="rn-btn rn-btn-primary rn-btn-sm" id="rnLiveOpen">Buka sesi</button>
+    </div>
+
+    <main class="rn-main-content" id="rnMain">
+      <div class="rn-content" id="rnView" tabindex="-1">
+        <div class="rn-loading"><span></span><p>Menyiapkan Jetro Runner…</p></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<nav class="rn-bottom-nav" id="rnBottomNav" aria-label="Navigasi cepat Runner">
+  <button type="button" data-route="dashboard"><span aria-hidden="true">◫</span><b>Home</b></button>
+  <button type="button" data-route="record" class="rn-bottom-start"><span aria-hidden="true">●</span><b>Mulai</b></button>
+  <button type="button" data-route="activities"><span aria-hidden="true">▤</span><b>Aktivitas</b></button>
+  <button type="button" data-route="feed"><span aria-hidden="true">◈</span><b>Feed</b></button>
+  <button type="button" data-route="profile"><span aria-hidden="true">◉</span><b>Profil</b></button>
+</nav>
+
+<dialog class="rn-dialog" id="rnDialog" aria-labelledby="rnDialogTitle">
+  <div class="rn-dialog-head">
+    <div>
+      <div class="rn-eyebrow" id="rnDialogEyebrow">JETRO RUNNER</div>
+      <h2 id="rnDialogTitle">Dialog</h2>
+    </div>
+    <button type="button" class="rn-dialog-close" id="rnDialogClose" aria-label="Tutup">×</button>
+  </div>
+  <div class="rn-dialog-body" id="rnDialogBody"></div>
+  <div class="rn-dialog-actions" id="rnDialogActions"></div>
+</dialog>
+
+<div class="rn-toast" id="rnToast" role="status" aria-live="polite"></div>
+
+<script src="env-config.js"></script>
+<script src="assets/runner/runner-core.js"></script>
+<script src="assets/runner/tracking-contract.js"></script>
+<script src="assets/runner/browser-provider.js"></script>
+<script src="assets/runner/mock-provider.js"></script>
+<script src="assets/runner/native-provider.js"></script>
+<script src="assets/runner/runner-store.js"></script>
+<script src="assets/runner/tracking-session.js"></script>
+<script src="assets/runner/runner-data.js"></script>
+<script src="assets/runner/runner-map.js"></script>
+<script src="assets/runner/runner-share-card.js"></script>
+<script src="assets/runner/runner-app.js"></script>
+<!-- @inline src/js/runner.js -->
+</body>
+</html>

@@ -1,0 +1,69 @@
+/* Shared map + static route thumb styles.
+   Used by runner.html (inside the app) and runner-share.html (public page). */
+.rn-map {
+  --rm-navy: #0b2a5b;
+  --rm-yellow: #f5c400;
+  --rm-teal: #0f766e;
+  --rm-coral: #d9553c;
+  --rm-text: #172033;
+  --rm-muted: #6e6670;
+  --rm-panel: #fffdf8;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  overflow: hidden;
+  background: #e8e2d6;
+  touch-action: none;
+  cursor: grab;
+  outline: none;
+  border-radius: inherit;
+}
+.rn-map.is-dragging { cursor: grabbing; }
+.rn-map.is-clickable { cursor: crosshair; }
+.rn-map.is-static { cursor: default; }
+.rn-map-grid {
+  position: absolute;
+  inset: 0;
+  background-color: #e8e2d6;
+  background-image:
+    linear-gradient(rgba(11, 42, 91, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 42, 91, .05) 1px, transparent 1px),
+    linear-gradient(rgba(15, 118, 110, .04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 118, 110, .04) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+}
+.rn-map-tiles { position: absolute; inset: 0; }
+.rn-map-tile { position: absolute; top: 0; left: 0; width: 256px; height: 256px; opacity: 0; transition: opacity .18s ease; user-select: none; pointer-events: none; filter: saturate(.82) contrast(.98); }
+.rn-map-tile.is-loaded { opacity: 1; }
+.rn-map-tile.is-error { opacity: 0; }
+.rn-map-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.rn-map-route-glow { stroke: rgba(11, 42, 91, .3); stroke-width: 11; }
+.rn-map-route-line { stroke: var(--rm-yellow); stroke-width: 5; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .2)); }
+.rn-map-marker-dot { fill: var(--rm-navy); stroke: #fff; stroke-width: 2.5; }
+.rn-map-marker.start .rn-map-marker-dot { fill: var(--rm-teal); }
+.rn-map-marker.finish .rn-map-marker-dot { fill: var(--rm-coral); }
+.rn-map-marker.me .rn-map-marker-dot { fill: var(--rm-yellow); }
+.rn-map-marker.waypoint .rn-map-marker-dot { fill: var(--rm-yellow); }
+.rn-map-marker-core { fill: #fff; }
+.rn-map-replay-ring { fill: rgba(245, 196, 0, .28); stroke: #fff; stroke-width: 2; }
+.rn-map-marker-label { fill: #14213c; font-size: 9px; font-weight: 900; pointer-events: none; }
+.rn-map-marker-caption { fill: #14213c; font-size: 10px; font-weight: 800; paint-order: stroke; stroke: #fffdf8; stroke-width: 3px; }
+.rn-map-controls { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 4px; }
+.rn-map-controls button { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid rgba(11, 42, 91, .16); border-radius: 9px; background: rgba(255, 253, 248, .95); color: var(--rm-navy); font-size: 17px; font-weight: 800; box-shadow: 0 2px 6px rgba(16, 24, 40, .12); }
+.rn-map-controls button:hover { background: #fff; }
+.rn-map-scale { position: absolute; left: 10px; bottom: 22px; display: flex; align-items: center; gap: 5px; padding: 3px 6px; border-radius: 6px; background: rgba(255, 253, 248, .86); font-size: 8px; color: var(--rm-muted); }
+.rn-map-scale span { display: block; height: 4px; border: 1px solid var(--rm-text); border-top: 0; }
+.rn-map-scale b { font-weight: 700; }
+.rn-map-attribution { position: absolute; right: 6px; bottom: 5px; padding: 1px 4px; border-radius: 4px; background: rgba(255, 253, 248, .82); font-size: 8px; color: #5c6779; }
+.rn-map-offline { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); padding: 4px 9px; border-radius: 999px; background: rgba(11, 42, 91, .84); color: #fff; font-size: 9px; white-space: nowrap; }
+.rn-dialog-map { height: 280px; margin-bottom: 12px; border: 1px solid #e4ddd0; border-radius: 14px; overflow: hidden; }
+
+/* Static SVG route previews used in cards and lists. */
+.rn-thumb-empty { display: grid; place-items: center; height: 100%; min-height: 74px; color: #6e6670; font-size: 10px; background: #f3ede2; }
+.rn-thumb { display: block; width: 100%; height: 100%; }
+.rn-thumb-bg { fill: #ede8de; }
+.rn-thumb-glow { fill: none; stroke: #0b2a5b; stroke-opacity: .18; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.rn-thumb-line { fill: none; stroke: #d9a900; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.rn-thumb-start { fill: #0f766e; stroke: #fff; stroke-width: 2; }
+.rn-thumb-end { fill: #d9553c; stroke: #fff; stroke-width: 2; }

@@ -15,6 +15,8 @@ import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { createInitialDb } from "./local_fixtures.mjs";
+import { createRunnerFixtures } from "./runner_fixtures.mjs";
+import { handleRunnerRpc } from "./local_runner.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.dirname(__dirname);
@@ -171,6 +173,17 @@ export function createLocalServer(options = {}) {
   fs.mkdirSync(LOCAL_STORAGE, { recursive: true });
   const db0 = store.get();
   if (!Array.isArray(db0.whistle_campaigns)) db0.whistle_campaigns = [];
+  // Existing local databases get Runner fixtures without wiping user work.
+  if (!db0.runner_seed_meta) {
+    const runnerSeed = createRunnerFixtures(db0.users);
+    for (const key of Object.keys(runnerSeed)) {
+      if (Array.isArray(runnerSeed[key]) && (!Array.isArray(db0[key]) || db0[key].length === 0)) {
+        db0[key] = runnerSeed[key];
+      }
+    }
+    db0.runner_seed_meta = runnerSeed.runner_seed_meta;
+    store.save();
+  }
   if (!Array.isArray(db0.whistle_messages)) db0.whistle_messages = [];
   if (!Array.isArray(db0.agenda_events)) db0.agenda_events = [];
   if (!Array.isArray(db0.agenda_attendance)) db0.agenda_attendance = [];
@@ -561,9 +574,42 @@ export function createLocalServer(options = {}) {
       });
     }
 
+    if (rpcName === "runner_public_activity") {
+      const publicBody = { ...(body || {}) };
+      if (body && body.p_token != null) publicBody.token = body.p_token;
+      const result = handleRunnerRpc(rpcName, publicBody, db, user);
+      if (!result) return sendError(res, 404, "Unknown local runner RPC: " + rpcName);
+      if (!result.ok) return sendError(res, result.status || 400, result.error || "Runner request gagal.");
+      return sendJson(res, 200, result.data);
+    }
+
     // All remaining RPCs require an approved, active member
     if (!isApprovedMember(user)) {
       return sendError(res, 403, "Akses ditolak: akun belum disetujui atau belum login.");
+    }
+
+    // Jetro Runner RPCs (local simulation of migration/35_runner.sql)
+    if (rpcName.startsWith("runner_")) {
+      const runnerBody = {
+        ...(body || {}),
+        ...((body && body.p_payload && typeof body.p_payload === "object") ? body.p_payload : {}),
+      };
+      if (body) {
+        if (body.p_action != null) runnerBody.action = body.p_action;
+        if (body.p_activity != null) runnerBody.activity = body.p_activity;
+        if (body.p_points != null) runnerBody.points = body.p_points;
+        if (body.p_id != null) runnerBody.id = body.p_id;
+        if (body.p_limit != null) runnerBody.limit = body.p_limit;
+        if (body.p_before !== undefined) runnerBody.before = body.p_before;
+        if (body.p_type !== undefined) runnerBody.type = body.p_type;
+        if (body.p_metric != null) runnerBody.metric = body.p_metric;
+        if (body.p_period != null) runnerBody.period = body.p_period;
+      }
+      const result = handleRunnerRpc(rpcName, runnerBody, db, user);
+      if (!result) return sendError(res, 404, "Unknown local runner RPC: " + rpcName);
+      if (!result.ok) return sendError(res, result.status || 400, result.error || "Runner request gagal.");
+      store.save();
+      return sendJson(res, 200, result.data);
     }
 
     // Agenda RSVP + member availability

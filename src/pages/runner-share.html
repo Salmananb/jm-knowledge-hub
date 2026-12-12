@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#0b2a5b">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' {{CSP_CONNECT}}; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Jetro Runner — Aktivitas dibagikan</title>
+<meta name="description" content="Lihat aktivitas lari yang dibagikan lewat Jetro Runner, lengkap dengan rute dan replay.">
+<meta property="og:title" content="Aktivitas lari di Jetro Runner">
+<meta property="og:description" content="Lihat rute dan replay aktivitas lari yang dibagikan lewat Jetro Runner.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="assets/icon-192.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<!-- @inline src/css/runner-map.css -->
+<!-- @inline src/css/runner-share.css -->
+</head>
+<body>
+<header class="rs-header">
+  <a class="rs-brand" href="runner.html" aria-label="Jetro Runner">
+    <img src="assets/logo.png" alt="Jetro">
+    <span><b>Jetro Runner</b><small>Run together</small></span>
+  </a>
+  <nav class="rs-nav">
+    <a class="rs-btn rs-btn-ghost" href="index.html?apps=1">Pilih aplikasi</a>
+    <a class="rs-btn rs-btn-primary" href="runner.html">Buka Runner</a>
+  </nav>
+</header>
+
+<main class="rs-main">
+  <div class="rs-loading" id="rsLoading"><span></span><p>Membuka aktivitas…</p></div>
+
+  <section class="rs-error" id="rsError" hidden>
+    <div class="rs-error-mark">!</div>
+    <h1>Link tidak bisa dibuka.</h1>
+    <p id="rsErrorText">Link publik tidak valid atau sudah dinonaktifkan pemiliknya.</p>
+    <a class="rs-btn rs-btn-primary" href="runner.html">Buka Jetro Runner</a>
+  </section>
+
+  <article class="rs-activity" id="rsContent" hidden>
+    <header class="rs-hero">
+      <div class="rs-hero-copy">
+        <div class="rs-kicker" id="rsKicker">AKTIVITAS DIBAGIKAN</div>
+        <h1 id="rsTitle">—</h1>
+        <p class="rs-meta" id="rsMeta">—</p>
+        <p class="rs-caption" id="rsCaption" hidden></p>
+        <div class="rs-tags">
+          <span class="rs-tag rs-tag-public">● Link publik</span>
+          <span class="rs-tag" id="rsType">Lari</span>
+        </div>
+      </div>
+      <div class="rs-hero-distance">
+        <b id="rsDistance">—</b><span>KM</span>
+      </div>
+    </header>
+
+    <section class="rs-map-card">
+      <div class="rs-map" id="rsMap"></div>
+      <div class="rs-replay">
+        <button type="button" class="rs-replay-btn" id="rsReplayToggle" aria-label="Putar replay">▶</button>
+        <div class="rs-replay-track">
+          <input type="range" id="rsReplayRange" min="0" max="1000" value="0" step="1" aria-label="Posisi replay">
+          <div class="rs-replay-meta">
+            <span id="rsReplayTime">0:00</span>
+            <span id="rsReplayDistance">0.00 km</span>
+            <span id="rsReplayPace">—/km</span>
+          </div>
+        </div>
+        <div class="rs-replay-speed" role="group" aria-label="Kecepatan replay">
+          <button type="button" data-speed="1" class="is-active">1×</button>
+          <button type="button" data-speed="2">2×</button>
+          <button type="button" data-speed="4">4×</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="rs-stats" aria-label="Ringkasan aktivitas">
+      <div><span>Durasi aktif</span><b id="rsDuration">—</b></div>
+      <div><span>Pace rata-rata</span><b id="rsPace">—</b></div>
+      <div><span>Pace terbaik</span><b id="rsBestPace">—</b></div>
+      <div><span>Elevasi</span><b id="rsElevation">—</b></div>
+      <div><span>Kalori</span><b id="rsCalories">—</b></div>
+      <div><span>Titik GPS</span><b id="rsPoints">—</b></div>
+    </section>
+
+    <div class="rs-grid">
+      <section class="rs-panel">
+        <div class="rs-panel-head"><span>Split</span><b>Per kilometer</b></div>
+        <div class="rs-splits" id="rsSplits"></div>
+      </section>
+      <section class="rs-panel">
+        <div class="rs-panel-head"><span>Bagikan</span><b>Link publik</b></div>
+        <p class="rs-small">Siapa pun yang memiliki link ini dapat melihat aktivitas dan memutar replay. Link dapat dinonaktifkan pemilik kapan saja.</p>
+        <div class="rs-share-actions">
+          <button type="button" class="rs-btn rs-btn-primary" id="rsCopy">Salin link</button>
+          <button type="button" class="rs-btn rs-btn-soft" id="rsShare">Bagikan</button>
+        </div>
+        <p class="rs-small rs-muted" id="rsShareNote"></p>
+        <div class="rs-brand-foot">
+          <span>Dibuat dengan <b>Jetro Runner</b></span>
+          <a href="runner.html">Coba sekarang →</a>
+        </div>
+      </section>
+    </div>
+
+    <footer class="rs-footer">
+      <span>Jetro Runner · komunitas lari Jetro</span>
+      <a href="index.html?apps=1">Kembali ke Jetro Hub</a>
+    </footer>
+  </article>
+</main>
+
+<div class="rs-toast" id="rsToast" role="status" aria-live="polite"></div>
+
+<script src="env-config.js"></script>
+<script src="assets/runner/runner-core.js"></script>
+<script src="assets/runner/runner-data.js"></script>
+<script src="assets/runner/runner-map.js"></script>
+<!-- @inline src/js/runner-share-page.js -->
+</body>
+</html>

@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build  # noqa: E402
 import site_build  # noqa: E402
 
-PAGES = ("index.html", "jh.html", "admin.html", "whistle.html", "whistle-app.html")
+PAGES = ("index.html", "jh.html", "runner.html", "runner-share.html", "admin.html", "whistle.html", "whistle-app.html")
 LOCAL_CFG = {
     "env": "local",
     "url": "http://127.0.0.1:4173",
@@ -144,12 +144,19 @@ class PageRenderTests(unittest.TestCase):
         context = {"LOGO": "data:image/png;base64,TEST", "DATA": "{}", "CSP_CONNECT": "'self'"}
         index = site_build.render_page("pages/index.html", context)
         jh = site_build.render_page("pages/jh.html", context)
+        runner = site_build.render_page("pages/runner.html", context)
+        runner_share = site_build.render_page("pages/runner-share.html", context)
         admin = site_build.render_page("pages/admin.html", context)
         whistle_app = site_build.render_page("pages/whistle-app.html", context)
         self.assertIn('id="nav"', index)
         self.assertIn('data-nav="quiz-editor"', index)
         self.assertIn('data-jh-tab="agenda"', jh)
         self.assertIn('data-nav="leaders"', jh)
+        self.assertIn('id="rnLoginForm"', runner)
+        self.assertIn('data-route="record"', runner)
+        self.assertIn('assets/runner/tracking-contract.js', runner)
+        self.assertIn('id="rsMap"', runner_share)
+        self.assertIn('rsReplayToggle', runner_share)
         self.assertIn('data-tab="whistle"', admin)
         self.assertIn('data-view="campaigns"', whistle_app)
 
@@ -191,6 +198,8 @@ class RepoLayoutTests(unittest.TestCase):
             "index.html",
             "template.html",
             "jh.html",
+            "runner.html",
+            "runner-share.html",
             "admin.html",
             "whistle.html",
             "whistle-app.html",
@@ -203,13 +212,13 @@ class RepoLayoutTests(unittest.TestCase):
                 self.assertFalse((ROOT / name).exists(), f"{name} must live under src/ or dist/")
 
     def test_all_main_apps_use_the_shared_sidebar_component(self):
-        for page in ("index.html", "jh.html", "admin.html", "whistle-app.html"):
+        for page in ("index.html", "jh.html", "runner.html", "admin.html", "whistle-app.html"):
             with self.subTest(page=page):
                 html = (ROOT / "src" / "pages" / page).read_text(encoding="utf-8")
                 self.assertIn("@component components/sidebar.html", html)
 
     def test_all_main_apps_use_the_shared_topbar_component(self):
-        for page in ("index.html", "jh.html", "admin.html", "whistle-app.html"):
+        for page in ("index.html", "jh.html", "runner.html", "admin.html", "whistle-app.html"):
             with self.subTest(page=page):
                 html = (ROOT / "src" / "pages" / page).read_text(encoding="utf-8")
                 self.assertIn("@component components/topbar.html", html)
@@ -244,6 +253,9 @@ class BuildOutputTests(unittest.TestCase):
             self.assertIn('src="js/admin.js"', (out / "admin.html").read_text(encoding="utf-8"))
             self.assertTrue((out / "assets" / "whistle-core.js").is_file())
             self.assertTrue((out / "assets" / "angkatan.js").is_file())
+            self.assertTrue((out / "assets" / "runner" / "tracking-contract.js").is_file())
+            self.assertTrue((out / "assets" / "runner" / "browser-provider.js").is_file())
+            self.assertTrue((out / "assets" / "runner" / "native-provider.js").is_file())
             self.assertFalse((out / "assets" / "angkatan").exists())
             self.assertFalse((out / "assets" / "games" / "participants").exists())
         finally:

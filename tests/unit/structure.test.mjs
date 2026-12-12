@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..", "..");
 const DIST = path.join(ROOT, "dist");
-const PAGES = ["index.html", "jh.html", "admin.html", "whistle.html", "whistle-app.html"];
+const PAGES = ["index.html", "jh.html", "runner.html", "runner-share.html", "admin.html", "whistle.html", "whistle-app.html"];
 
 function ensureDist() {
   if (fs.existsSync(path.join(DIST, "index.html"))) return;
@@ -26,10 +26,10 @@ function readDist(name) {
 }
 
 test("app shells and root scripts live under src/", () => {
-  for (const name of ["index.html", "template.html", "jh.html", "admin.html", "whistle.html", "whistle-app.html", "app.js", "admin.js", "app.css", "admin.css"]) {
+  for (const name of ["index.html", "template.html", "jh.html", "runner.html", "runner-share.html", "admin.html", "whistle.html", "whistle-app.html", "app.js", "admin.js", "app.css", "admin.css"]) {
     assert.equal(fs.existsSync(path.join(ROOT, name)), false, `${name} must not be in the repository root`);
   }
-  for (const name of ["index.html", "jh.html", "admin.html", "whistle.html", "whistle-app.html"]) {
+  for (const name of ["index.html", "jh.html", "runner.html", "runner-share.html", "admin.html", "whistle.html", "whistle-app.html"]) {
     assert.ok(fs.existsSync(path.join(ROOT, "src", "pages", name)), `src/pages/${name} must exist`);
   }
   for (const name of ["app.js", "admin.js", "jh.js"]) {
@@ -41,7 +41,7 @@ test("app shells and root scripts live under src/", () => {
 });
 
 test("every app shell with a sidebar uses the shared component", () => {
-  for (const name of ["index.html", "jh.html", "admin.html", "whistle-app.html"]) {
+  for (const name of ["index.html", "jh.html", "runner.html", "admin.html", "whistle-app.html"]) {
     const html = fs.readFileSync(path.join(ROOT, "src", "pages", name), "utf8");
     assert.ok(html.includes("@component components/sidebar.html"), `${name} must use components/sidebar.html`);
     assert.ok(html.includes("@component components/topbar.html"), `${name} must use components/topbar.html`);
@@ -78,6 +78,8 @@ test("dist contains every app without unexpanded build directives", () => {
 test("built pages keep their critical ids and navigation", () => {
   const index = readDist("index.html");
   const jh = readDist("jh.html");
+  const runner = readDist("runner.html");
+  const runnerShare = readDist("runner-share.html");
   const admin = readDist("admin.html");
   const whistleApp = readDist("whistle-app.html");
   const whistle = readDist("whistle.html");
@@ -98,6 +100,31 @@ test("built pages keep their critical ids and navigation", () => {
   assert.ok(jh.includes("https://rust.am"), "hog-days API must stay allowed by CSP");
   assert.ok(jh.includes("wss://*.supabase.co"), "Realtime must stay allowed by CSP");
 
+  assert.ok(runner.includes('id="rnLoginForm"'));
+  assert.ok(runner.includes('id="rnView"'));
+  assert.ok(runner.includes('id="rnLiveBar"'));
+  assert.ok(runner.includes('id="rnDialog"'));
+  assert.ok(runner.includes('data-route="record"'));
+  assert.ok(runner.includes("assets/runner/runner-core.js"));
+  assert.ok(runner.includes("assets/runner/tracking-contract.js"));
+  assert.ok(runner.includes("assets/runner/browser-provider.js"));
+  assert.ok(runner.includes("assets/runner/mock-provider.js"));
+  assert.ok(runner.includes("assets/runner/native-provider.js"));
+  assert.ok(runner.includes("assets/runner/tracking-session.js"));
+  assert.ok(runner.includes("assets/runner/runner-app.js"));
+  assert.ok(runner.includes("assets/runner/runner-share-card.js"));
+  assert.ok(fs.readFileSync(path.join(ROOT, "assets", "runner", "runner-app.js"), "utf8").includes("rnStartForm"));
+  assert.equal(/window\.JetroNativeTracking\s*=/.test(runner), false, "the shell must not assign a fake native bridge");
+  assert.ok(runner.includes("color-scheme: only light") || runner.includes('content="only light"'));
+
+  assert.ok(runnerShare.includes('id="rsMap"'));
+  assert.ok(runnerShare.includes('id="rsReplayToggle"'));
+  assert.ok(runnerShare.includes("assets/runner/runner-data.js"));
+  assert.ok(runnerShare.includes("assets/runner/runner-map.js"));
+  assert.equal(runnerShare.includes("jmhub.auth"), false, "public share page must not read app auth");
+  assert.equal(runnerShare.includes("components/sidebar.html"), false, "public share page is standalone");
+  assert.ok(runnerShare.includes("noindex"), "tokenized share links stay unlisted");
+
   assert.ok(admin.includes('id="adminNav"'));
   assert.ok(admin.includes('<header class="admin-top">'));
   assert.ok(admin.includes('data-tab="whistle"'));
@@ -113,7 +140,7 @@ test("built pages keep their critical ids and navigation", () => {
 
 test("build output has deployable admin assets and env config", () => {
   ensureDist();
-  for (const file of ["css/admin.css", "js/admin.js", "env-config.js", "assets/whistle-core.js", "assets/angkatan.js", "assets/agenda-calendar.js"]) {
+  for (const file of ["css/admin.css", "js/admin.js", "env-config.js", "assets/whistle-core.js", "assets/angkatan.js", "assets/agenda-calendar.js", "assets/runner/runner-core.js", "assets/runner/tracking-contract.js", "assets/runner/native-provider.js", "assets/runner/runner-map.js", "assets/runner/runner-share-card.js"]) {
     assert.ok(fs.existsSync(path.join(DIST, file)), `dist/${file} must be built`);
   }
   const envConfig = fs.readFileSync(path.join(DIST, "env-config.js"), "utf8");

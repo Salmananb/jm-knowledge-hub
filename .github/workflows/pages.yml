@@ -32,6 +32,10 @@ jobs:
         run: python -m unittest discover -s tests/unit -p "test_*.py" -v
       - name: Run site structure unit tests
         run: node --test tests/unit/structure.test.mjs
+      - name: Run Runner tracking unit tests
+        run: node --test tests/unit/runner.test.mjs
+      - name: Check Runner feature flow
+        run: node tests/runner-check.mjs
       - name: Check Angkatan data
         run: node tests/angkatan-check.js
       - name: Check organization map
@@ -49,11 +53,25 @@ jobs:
           test -f dist/index.html
           test -f dist/env-config.js
           test -f dist/jh.html
+          test -f dist/runner.html
+          test -f dist/runner-share.html
           test -f dist/admin.html
           test -f dist/css/admin.css
           test -f dist/js/admin.js
           grep -q "Jetro Knowledge Hub" dist/index.html
           grep -q "Jetro Hub" dist/jh.html
+          grep -q "Jetro Runner" dist/runner.html
+          grep -q "Link publik" dist/runner-share.html
+          test -f dist/assets/runner/runner-core.js
+          test -f dist/assets/runner/tracking-contract.js
+          test -f dist/assets/runner/browser-provider.js
+          test -f dist/assets/runner/mock-provider.js
+          test -f dist/assets/runner/native-provider.js
+          test -f dist/assets/runner/tracking-session.js
+          test -f dist/assets/runner/runner-data.js
+          test -f dist/assets/runner/runner-map.js
+          test -f dist/assets/runner/runner-share-card.js
+          test -f dist/assets/runner/runner-app.js
           grep -q "Admin Module" dist/admin.html
           test -f dist/whistle.html
           test -f dist/whistle-app.html
@@ -83,7 +101,10 @@ jobs:
           test -f dist/assets/bingo.css
           ! grep -q '"env":"local"' dist/env-config.js
           ! grep -q 'local-dev-anon-key' dist/index.html
+          ! grep -q 'local-dev-anon-key' dist/runner.html
           ! grep -q '127.0.0.1' dist/index.html
+          ! grep -q '127.0.0.1' dist/runner.html
+          ! grep -q '127.0.0.1' dist/runner-share.html
           test ! -e dist/assets/angkatan
           test ! -e dist/assets/games/participants
           test ! -e dist/assets/games/participants.json

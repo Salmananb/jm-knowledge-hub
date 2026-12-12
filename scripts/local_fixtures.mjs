@@ -1,6 +1,8 @@
 // Realistic local-only fixtures for isolated development and testing.
 // No production credentials, no real user PII, no production data.
 
+import { createRunnerFixtures } from "./runner_fixtures.mjs";
+
 export const LOCAL_PASSWORD = process.env.LOCAL_DEV_PASS || ["local", "dev", "123"].join("");
 
 export function createInitialDb() {
@@ -87,7 +89,7 @@ export function createInitialDb() {
     meta: {
       title: "Jetro Knowledge Hub (Local)",
       subtitle: "Jetro Learning Knowledge Platform",
-      version: "2.0.0-local",
+      version: "2.2.0-local",
       env: "local",
       builtAt: now,
       description: "Data simulasi lokal untuk pengembangan terisolasi.",
@@ -465,6 +467,7 @@ export function createInitialDb() {
   const flags = {
     knowledge_hub: { enabled: true, wip: false, roles: ["owner", "admin", "maintainer", "viewer"] },
     jetro_hub: { enabled: true, wip: true, roles: ["owner", "admin"] },
+    jetro_runner: { enabled: true, wip: false, roles: ["owner", "admin", "maintainer", "viewer"] },
     admin_app: { enabled: true, wip: false, roles: ["owner", "admin"] },
   };
 
@@ -636,8 +639,11 @@ export function createInitialDb() {
     },
   };
 
+  const runnerFixtures = createRunnerFixtures(users);
+
   return {
     users,
+    ...runnerFixtures,
     hub_state: {
       id: "main",
       data: hubData,

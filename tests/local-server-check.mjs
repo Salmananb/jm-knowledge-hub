@@ -55,8 +55,8 @@ const { port } = server.address();
 const base = `http://127.0.0.1:${port}`;
 
 try {
-  await test("serves static index.html, jh.html, admin.html, Whistle pages, env-config.js", async () => {
-    for (const p of ["/index.html", "/jh.html", "/admin.html", "/whistle.html", "/whistle-app.html", "/env-config.js"]) {
+  await test("serves static index.html, jh.html, runner.html, admin.html, Whistle pages, env-config.js", async () => {
+    for (const p of ["/index.html", "/jh.html", "/runner.html", "/runner-share.html", "/admin.html", "/whistle.html", "/whistle-app.html", "/env-config.js"]) {
       const r = await fetch(base + p);
       assert.equal(r.status, 200, `${p} should return 200`);
     }
@@ -562,6 +562,7 @@ try {
     const template = fs.readFileSync(path.join(ROOT, "src", "pages", "index.html"), "utf8");
     const desktop = fs.readFileSync(path.join(ROOT, "src", "js", "app.js"), "utf8");
     assert.ok(template.includes("whistle-app.html"), "app picker must link the private inbox");
+  assert.ok(template.includes("runner.html"), "app picker must link Jetro Runner");
     assert.ok(!template.includes('href="whistle.html"'), "app picker must not link the public wall");
     assert.ok(!desktop.includes('"whistle.html"'), "app runtime must not link the public wall");
   });

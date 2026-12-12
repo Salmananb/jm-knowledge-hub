@@ -12,10 +12,10 @@ HTML/JS and so the sidebar/navbar is maintained once.
 ## 1. Non-negotiable layout
 
 ```
-src/pages/       HTML apps: index, jh, admin, whistle, whistle-app
+src/pages/       HTML apps: index, jh, runner, runner-share, admin, whistle, whistle-app
 src/components/  reusable HTML fragments (sidebar, env badge, app switcher)
-src/css/         page-shell CSS: app.css, admin.css, jh.css
-src/js/          page-shell JS: app.js, admin.js, jh.js
+src/css/         page-shell CSS: app.css, admin.css, jh.css, runner.css, runner-share.css, runner-map.css
+src/js/          page-shell JS: app.js, admin.js, jh.js, runner.js, runner-share-page.js
 assets/          reusable feature modules, fonts, images, vendor files
 scripts/         build/render, local server, migrations
 tests/unit/      fast unit tests for the build engine and layout

@@ -22,7 +22,7 @@ BASE = Path(__file__).resolve().parent.parent
 SRC = BASE / "src"
 DIST = BASE / "dist"
 
-PAGES = ["index.html", "jh.html", "admin.html", "whistle.html", "whistle-app.html"]
+PAGES = ["index.html", "jh.html", "runner.html", "runner-share.html", "admin.html", "whistle.html", "whistle-app.html"]
 
 TOKEN_RE = re.compile(r"\{\{\s*([A-Za-z0-9_]+)\s*(?:\|([^}]*))?\}\}")
 SLOT_RE = re.compile(r'<template\s+data-slot="([^"]+)"\s*>(.*?)</template>', re.S)
@@ -156,7 +156,7 @@ def build_site(cfg: dict) -> Path:
     meta = {
         "title": "Jetro Knowledge Hub",
         "subtitle": "Jetro Learning Knowledge Platform",
-        "version": "2.0.0",
+        "version": "2.2.0",
         "env": cfg["env"],
         "builtAt": datetime.datetime.now().isoformat(),
         "description": (

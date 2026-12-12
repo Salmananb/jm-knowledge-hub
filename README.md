@@ -100,13 +100,14 @@ make your change in `src/`, then:
 # 4. Rebuild and run the unit tests
 python build.py --env local
 python -m unittest discover -s tests/unit -p "test_*.py" -v
-node --test tests/unit/structure.test.mjs
+node --test tests/unit/structure.test.mjs tests/unit/runner.test.mjs
 
 # 5. Run the relevant feature/security checks
 node tests/whistle-check.mjs
 node tests/leaders-check.mjs
 node tests/agenda-calendar-check.mjs
 node tests/local-server-check.mjs
+node tests/runner-check.mjs
 python tests/env-isolation-check.py
 
 # 6. Commit and push when everything is green
@@ -131,19 +132,25 @@ git push origin main
 
 ## 📖 What is this project?
 
-Jetro Knowledge Hub is a collection of five static apps served from one
+Jetro Knowledge Hub is a collection of six static apps served from one
 deployment:
 
 | Page | Purpose | Access |
 | --- | --- | --- |
 | `index.html` | Knowledge Hub: sessions, topics, mind map, quizzes, certificates | Login + approved profile |
 | `jh.html` | Jetro Hub: Angkatan archive, 3D org map, Leaders, Agenda, Games | Login + approved profile + app flag |
+| `runner.html` | Jetro Runner: GPS tracking, routes, community, events, challenges | Login + approved profile + app flag |
+| `runner-share.html` | Public tokenized activity + replay (no login) | Anyone with the link |
 | `whistle.html` | Public Whistle message wall | Public, link-only, no login |
 | `whistle-app.html` | Whistle inbox, moderation, campaigns | Login + approved profile + app flag |
 | `admin.html` | Users, roles, analytics, game points, app flags, links | `owner` / `admin` only |
 
 The HTML is public by nature because GitHub Pages serves it. **The data is not
 public** — it is protected by Supabase RLS and security-definer RPCs.
+
+Jetro Runner is documented end-to-end in [`docs/runner/`](docs/runner/README.md):
+architecture, database schema, native bridge contract, API contracts, native
+integration guide, testing, and known limitations.
 
 ---
 
@@ -176,6 +183,8 @@ This automatically:
 | --- | --- |
 | Knowledge Hub | `http://127.0.0.1:4173/index.html` |
 | Jetro Hub | `http://127.0.0.1:4173/jh.html` |
+| Jetro Runner | `http://127.0.0.1:4173/runner.html` |
+| Public shared run | `http://127.0.0.1:4173/runner-share.html?t=<token>` |
 | Admin | `http://127.0.0.1:4173/admin.html` |
 | Whistle inbox | `http://127.0.0.1:4173/whistle-app.html` |
 | Whistle public (link-only) | `http://127.0.0.1:4173/whistle.html` |
@@ -216,27 +225,32 @@ in `.local-storage/` (gitignored).
 ```text
 KnowledgeHub/
 ├─ src/
-│  ├─ pages/                 HTML apps: index, jh, admin, whistle, whistle-app
+│  ├─ pages/                 HTML apps: index, jh, runner, runner-share, admin, whistle, whistle-app
 │  ├─ components/            reusable sidebar, topbar, env badge, app switcher
-│  ├─ css/                   app.css, admin.css, jh.css
-│  └─ js/                    app.js, admin.js, jh.js
+│  ├─ css/                   app.css, admin.css, jh.css, runner.css
+│  └─ js/                    app.js, admin.js, jh.js, runner.js
 ├─ assets/                   feature modules, images, fonts, vendor files
 │  ├─ leaders/               leadership portraits
 │  ├─ leaders-story.js/.css  Meet Our Leaders section
+│  ├─ runner/                tracking providers, session, store, map, views
 │  ├─ whistle-core.js        shared Whistle auth/env/storage helpers
 │  ├─ whistle-public.js/.css public wall
 │  └─ whistle-app.js/.css    private inbox
+├─ docs/runner/              architecture, DB, native bridge, API, testing
 ├─ build.py                  CLI: local/production build
 ├─ scripts/
 │  ├─ site_build.py          component/inline renderer + dist writer
 │  ├─ local_server.mjs       local Supabase simulation; serves dist/
 │  ├─ local_fixtures.mjs     seeded local accounts/data
+│  ├─ local_runner.mjs       local Runner RPC simulation
+│  ├─ runner_fixtures.mjs    local-only Runner demo data
 │  ├─ apply_migrations.py    applies pending SQL migrations
 │  └─ create_admin.mjs       local owner-account helper
 ├─ tests/
-│  ├─ unit/                  build-engine + structure unit tests
+│  ├─ unit/                  build-engine + layout + Runner tracking tests
+│  ├─ runner-check.mjs       Runner RPC/feature flow check
 │  └─ *-check.*              feature/security regression checks
-├─ migration/                SQL migrations 1..34
+├─ migration/                SQL migrations 1..36
 ├─ dist/                     generated deployment (gitignored)
 ├─ robots.txt
 └─ .github/workflows/        pages.yml, migrate.yml
@@ -370,6 +384,43 @@ from the picker or **Kelola angkatan**.
 `activityScope()`, and never reassigned automatically. Future games must persist
 the same `angkatanId` and enforce it in RLS/RPCs, not only in the browser.
 
+### Jetro Runner (`runner.html`)
+
+A provider-based running tracker for browsers and the future Capacitor app.
+
+- **Browser GPS** — real `watchPosition()` tracking, accuracy filtering,
+  distance, active duration, current/average pace, splits, route map, pause/
+  resume, local snapshot recovery, offline outbox. Ordinary browsers are
+  **foreground-only**; the UI warns before every web run.
+- **Native GPS** — `NativeTrackingProvider` adapts `window.JetroNativeTracking`
+  (contract v1.0). It fails closed when the bridge is missing, never fakes
+  native points, and detects background/screen-off/recovery capabilities.
+- **Mock GPS** — deterministic local-only simulation with signal loss and error
+  injection. Production SQL rejects `source='mock'`.
+- **Automatic provider selection** — native when a valid bridge exists; browser
+  otherwise; an explicit fallback choice when a WebView has no bridge.
+- **Dashboard and history** — weekly stats, streaks, recent runs, activity
+  detail, splits and map.
+- **Routes** — discovery plus a dependency-free click-to-draw route builder.
+- **Community** — feed posts, likes, comments, activity sharing.
+- **Share card + public replay** — download a branded PNG (4:5, 1:1, 9:16) or
+  open the OS share sheet for Instagram/WhatsApp; enable a revocable public link
+  (`runner-share.html?t=…`) that anyone can open, with route replay and speed
+  controls. Anonymous data is limited to one shared activity through a
+  security-definer RPC.
+- **Events** — group runs, training, meetups, capacity-aware participants.
+- **Challenges and leaderboards** — distance, duration, activity count, and
+  elevation; values use display units.
+- **Profiles** — bio, city, weekly goal, unit preference, public/private stats.
+- **Persistence** — browser/mock snapshots and an idempotent outbox are
+  user-scoped in `localStorage`; native owns its active session and durable
+  points. `client_id` prevents duplicate activities across retries/providers.
+
+Map tiles use keyless Esri raster tiles with an OpenStreetMap fallback and
+attribution. Native background tracking, Capacitor, permissions, and store
+packaging are intentionally **not** implemented here; see
+[`docs/runner/LIMITATIONS.md`](docs/runner/LIMITATIONS.md).
+
 ### Whistle — public wall + private inbox
 
 - **`whistle.html`** — public, no login, link-only. Shows the active campaign and
@@ -411,7 +462,7 @@ A separate owner/admin app using the same `jmhub.auth` session.
 | **Whistle** | Campaigns, moderation, recipient photo |
 | **Data** | JSON backup export |
 | **Tautan** | Every app entry point, copy buttons, QR for the public Whistle link |
-| **Apps** | Jetro Hub WIP toggle and role access lists |
+| **Apps** | App flags: Jetro Hub, Jetro Runner, Whistle roles and WIP labels |
 
 Only `owner`/`admin` can open it. Maintainers keep contextual edit controls in
 the Knowledge Hub; viewers have neither.
@@ -443,8 +494,10 @@ change their own role/status through the UI.
 
 - Only the publishable/anon key may be embedded in the static shell.
 - RLS must stay enabled on `hub_state`, `profiles`, `devices`, `hub_visits`,
-  `hub_presence`, `jm_flags`, quiz tables, Angkatan state, agenda, and Whistle
-  tables.
+  `hub_presence`, `jm_flags`, quiz tables, Angkatan state, agenda, Whistle
+  tables, and every `runner_*` table.
+- Runner writes only happen through security-definer RPCs; direct writes on
+  runner tables are revoked.
 - `verify_quiz_certificate` is the only intentionally public RPC. It returns
   masked data and no sensitive internal fields.
 - Public HTML cannot be hidden on GitHub Pages. `robots.txt` and `noindex` only
@@ -461,8 +514,9 @@ change their own role/status through the UI.
 
 **Protected:** knowledge content, quiz bank/answer keys, participant results,
 certificates (except public QR verification), analytics, user lists, role
-changes, Whistle contacts, hidden/unpublished messages, and the private agenda
-(including birthdays and unavailable dates).
+changes, Whistle contacts, hidden/unpublished messages, the private agenda
+(including birthdays and unavailable dates), private Runner activities and GPS
+points, and Runner profile statistics marked private.
 
 **Not protected:** the existence of the site, application JavaScript, the logo,
 login/registration UI, and Whistle campaigns/messages explicitly published to
@@ -477,7 +531,7 @@ the public wall. GitHub Pages always serves these publicly.
 
 ```powershell
 python -m unittest discover -s tests/unit -p "test_*.py" -v
-node --test tests/unit/structure.test.mjs
+node --test tests/unit/structure.test.mjs tests/unit/runner.test.mjs
 ```
 
 What they cover:
@@ -485,6 +539,8 @@ What they cover:
 - token replacement, defaults, includes, component slots, inline protection,
 - page rendering and no leftover `@component` / `@include` / `@inline` / `{{ }}`,
 - sidebar/topbar usage, required IDs, root layout guard,
+- Runner geometry, pace/splits, canonical activity payloads, native adapter
+  fail-closed behavior, mock production guard,
 - deployable `dist/` contents and excluded local-only folders,
 - local/production config separation.
 
@@ -498,6 +554,7 @@ node tests/agenda-calendar-check.mjs
 node tests/bingo-check.mjs
 node tests/whistle-check.mjs
 node tests/local-server-check.mjs
+node tests/runner-check.mjs
 node tests/export-check.js
 node tests/xss-check.js
 python tests/env-isolation-check.py
@@ -551,7 +608,7 @@ checklist.
 ## 🛠️ Production Setup
 
 1. **Create a Supabase project.**
-2. **Run the migrations in order** from `migration/` (1..34).
+2. **Run the migrations in order** from `migration/` (1..36).
    `.github/workflows/migrate.yml` can apply new/changed files on `main` when
    `SUPABASE_DB_URL` is configured.
 3. **Set GitHub repository variables:**
@@ -657,6 +714,11 @@ changing the corresponding area:
 | [`frontend-structure`](.agents/skills/frontend-structure/SKILL.md) | Layout, shared components, build pipeline, unit tests |
 | [`local-prod-environment`](.agents/skills/local-prod-environment/SKILL.md) | Local vs production isolation, secrets, config |
 | [`responsive-qa`](.agents/skills/responsive-qa/SKILL.md) | Mobile/desktop UI verification |
+
+Runner-specific handover docs live in [`docs/runner/`](docs/runner/README.md):
+architecture, database, native bridge contract, API contracts, native
+integration, testing, limitations, and the ready-to-hand-off mobile developer
+prompt.
 
 ---
 

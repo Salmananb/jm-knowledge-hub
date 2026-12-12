@@ -42,12 +42,14 @@
   const APPS = [
     { key: "knowledge_hub", name: "Jetro Knowledge Hub", desc: "Materi, learning path, quiz, dan sertifikat." },
     { key: "jetro_hub", name: "Jetro Hub", desc: "Pengenalan angkatan, struktur, dan games." },
+    { key: "jetro_runner", name: "Jetro Runner", desc: "GPS run tracker, rute, event, tantangan, dan komunitas." },
     { key: "whistle_app", name: "Whistle Inbox", desc: "Pesan anonim, moderasi, kampanye penerima, dan foto Supabase." },
     { key: "admin_app", name: "Admin", desc: "Akun, role, analitik, audit, dan semua tautan aplikasi. Selalu tersedia untuk owner/admin.", locked: true }
   ];
   function defaultFlag(key) {
     if (key === "knowledge_hub") return { enabled: true, wip: false, roles: ALL_ROLES };
     if (key === "jetro_hub") return { enabled: true, wip: true, roles: ["owner", "admin"] };
+    if (key === "jetro_runner") return { enabled: true, wip: false, roles: ALL_ROLES };
     if (key === "whistle_app") return { enabled: true, wip: false, roles: ALL_ROLES };
     return { enabled: true, wip: false, roles: ["owner", "admin"] };
   }
@@ -1288,6 +1290,7 @@
       { icon: "▦", name: "App picker", desc: "Pemilihan aplikasi setelah login.", file: "index.html?apps=1", tag: "Login", tone: "" },
       { icon: "JK", name: "Jetro Knowledge Hub", desc: "Materi, quiz, sertifikat, dan profil.", file: "index.html", tag: "Login", tone: "" },
       { icon: "JH", name: "Jetro Hub", desc: "Arsip angkatan, struktur organisasi, agenda, dan games.", file: "jh.html", tag: "Login", tone: "" },
+      { icon: "RN", name: "Jetro Runner", desc: "GPS run tracker, rute, event, tantangan, dan feed komunitas.", file: "runner.html", tag: "Login", tone: "" },
       { icon: "W", name: "Whistle Inbox", desc: "Inbox pesan, moderasi, dan pengaturan kampanye.", file: "whistle-app.html", tag: "Login", tone: "" },
       { icon: "AD", name: "Admin", desc: "Halaman ini — akun, role, analitik, audit, dan tautan.", file: "admin.html", tag: "Owner/Admin", tone: "" },
       { icon: "◎", name: "Admin — Whistle", desc: "Pengaturan penerima aktif, foto, kampanye, dan moderasi pesan.", file: "admin.html#whistle", tag: "Owner/Admin", tone: "" },
